@@ -1,0 +1,82 @@
+"use client";
+
+/*
+  The two things a reviewer wants to flip while looking at goo: the theme, and
+  whether motion is reduced. The theme sticks (localStorage); on a first visit
+  it starts from the system's. A script in the root layout applies it before
+  the first paint, so a dark page never flashes light. Reduced motion is for this visit only: it's a preview of the
+  fallback, not a setting anyone should forget they turned on.
+*/
+
+import { useSyncExternalStore } from "react";
+import { forceReducedMotion } from "../../../core/spring.js";
+
+export const THEME_KEY = "gk-theme";
+type Theme = "light" | "dark";
+
+const themeListeners = new Set<() => void>();
+
+/* the head script has always set it by the time React runs */
+const readTheme = (): Theme => (document.documentElement.getAttribute("data-gk-theme") === "dark" ? "dark" : "light");
+
+function subscribeTheme(fn: () => void) {
+  // another tab changed it: follow along
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === THEME_KEY && (e.newValue === "light" || e.newValue === "dark")) { document.documentElement.setAttribute("data-gk-theme", e.newValue); fn(); }
+  };
+  themeListeners.add(fn);
+  window.addEventListener("storage", onStorage);
+  return () => { themeListeners.delete(fn); window.removeEventListener("storage", onStorage); };
+}
+
+function setTheme(t: Theme) {
+  try { localStorage.setItem(THEME_KEY, t); } catch {}
+  document.documentElement.setAttribute("data-gk-theme", t);
+  themeListeners.forEach((fn) => fn());
+}
+
+/* One switch, two sides. The thumb's place and the lit icon come from CSS
+   keyed on data-gk-theme, so they're right from the first paint; React only
+   keeps aria-checked honest. Styles are in app/globals.css. */
+export function ThemeSwitch() {
+  const dark = useSyncExternalStore(subscribeTheme, () => readTheme() === "dark", () => false);
+  return (
+    <button type="button" role="switch" aria-checked={dark} aria-label="Dark theme" className="theme-toggle"
+      onClick={() => setTheme(readTheme() === "dark" ? "light" : "dark")}>
+      <span className="theme-toggle-thumb" aria-hidden />
+      <span className="theme-toggle-icon" data-mode="light" aria-hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M17 12a5 5 0 1 1-10 0a5 5 0 0 1 10 0Z" /><path d="M12 2c-.377.333-.905 1.2 0 2m0 16c.377.333.906 1.2 0 2m7.5-17.497c-.532-.033-1.575.22-1.496 1.495M5.496 17.5c.033.532-.22 1.575-1.496 1.496M5.003 4.5c-.033.532.22 1.576 1.497 1.497M18 17.503c.532-.032 1.575.208 1.496 1.414M22 12c-.333-.377-1.2-.905-2 0m-16-.5c-.333.377-1.2.906-2 0" /></svg>
+      </span>
+      <span className="theme-toggle-icon" data-mode="dark" aria-hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M19.548 18A7.960 7.960 0 0 0 22 14.176c-2.453.299-4.963-.833-6.277-3.065a6.13 6.13 0 0 1 .434-6.865a8.26 8.26 0 0 0-6.08.827c-2.77 1.570-4.246 4.493-4.061 7.427" /><path d="M2 15.374a3.15 3.15 0 0 0 3.727 0a1.910 1.910 0 0 1 2.273 0c1.136.812 2.607.83 3.727.018M17 19.635a3.15 3.150 0 0 0-3.727 0a1.940 1.940 0 0 1-2.290-.018c-1.136-.813-2.590-.813-3.710 0c-.702.498-1.588.498-2.273 0" /></svg>
+      </span>
+    </button>
+  );
+}
+
+/* reduced motion: one switch for the whole docs, shared by every copy of it */
+let still = false;
+const motionListeners = new Set<() => void>();
+const subscribeMotion = (fn: () => void) => { motionListeners.add(fn); return () => { motionListeners.delete(fn); }; };
+const QUERY = "(prefers-reduced-motion: reduce)";
+const subscribeSystem = (fn: () => void) => { const mq = matchMedia(QUERY); mq.addEventListener("change", fn); return () => mq.removeEventListener("change", fn); };
+
+export function MotionSwitch({ className = "" }: { className?: string }) {
+  const on = useSyncExternalStore(subscribeMotion, () => still, () => false);
+  const system = useSyncExternalStore(subscribeSystem, () => matchMedia(QUERY).matches, () => false);
+  const toggle = () => {
+    still = !still;
+    forceReducedMotion(still || null);
+    motionListeners.forEach((fn) => fn());
+  };
+  return (
+    <button type="button" aria-pressed={on || system} disabled={system} onClick={toggle}
+      title={system ? "Your system already asks for reduced motion" : "Preview the reduced-motion fallback"}
+      className={`flex h-8 items-center gap-2 rounded-full border border-line bg-surface pr-3 pl-2 text-xs text-muted transition-colors hover:text-fg disabled:cursor-default focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg ${className}`}>
+      <span aria-hidden className={`relative h-4 w-7 rounded-full transition-colors ${on || system ? "bg-fg" : "bg-fg/15"}`}>
+        <span className={`absolute top-0.5 size-3 rounded-full bg-bg shadow-sm transition-[left] ${on || system ? "left-3.5" : "left-0.5"}`} />
+      </span>
+      Reduce motion
+    </button>
+  );
+}

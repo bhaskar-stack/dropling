@@ -1,0 +1,54 @@
+/*
+  The sidebar's rail: a column of small dots, one per page, on a faint line.
+  The page you're on is a goo blob on its dot. Before the script runs the blob
+  is plain CSS (a bigger dot), so the first paint is right; after, the goo
+  layer draws it and the CSS dot goes back to small underneath.
+*/
+
+.side-nav { position: relative; }
+
+.side-nav-list { position: relative; }
+.side-nav-list::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  bottom: 16px;
+  left: 11.5px;
+  width: 1px;
+  background: var(--site-color-line);
+}
+
+.side-nav-mark {
+  position: relative;
+  flex: none;
+  width: 24px;
+  display: grid;
+  place-items: center;
+}
+.side-nav-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--site-color-fg) 28%, var(--site-color-bg));
+}
+.side-nav-item[data-current] .side-nav-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--site-color-fg);
+}
+.side-nav[data-goo] .side-nav-item[data-current] .side-nav-dot {
+  width: 5px;
+  height: 5px;
+  background: color-mix(in srgb, var(--site-color-fg) 28%, var(--site-color-bg));
+}
+
+.side-nav-goo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.side-nav-goo g { fill: var(--site-color-fg); stroke: var(--site-color-fg); }
+.side-nav-goo line { stroke-linecap: round; fill: none; }

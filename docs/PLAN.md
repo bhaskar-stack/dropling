@@ -67,22 +67,41 @@ site/           landing, docs, live demos (Next.js App Router)
 - **Done when:** Tip Slider and Window Seat's group can be rebuilt on `core/` and look identical side by side with the originals.
 - **Done (Dec 7).** Both rebuilds were run frame by frame against the originals on a hand-stepped clock. Tip Slider matches on every sampled frame. Window Seat's group matches on every settled, swallow, pop, bud and melt frame. The only difference is while the reach is moving: the original runs its landing seats in a separate animation-frame loop that sometimes reads the seats a frame late, while core runs the reach in the same loop, after the springs. See `/playground/compare.html`.
 
-### Phase 2: the first eight components (v0.1)
+### Phase 2: the components
 
 Each one needs: an engine, a React shell, light and dark, keyboard and ARIA, reduced motion, a docs entry, a live demo and an X clip.
 
-| # | Component | The goo's job | Built from |
-|---|---|---|---|
-| 1 | **Goo Slider** (value bubble) | Origin: the value grows from the thumb, with magnetic stops and a squash on landing. Optionally, the value *detaches* and flies to where it's used. | Tip Slider, Scrub Slider |
-| 2 | **Group Select** (seat or slot grid) | Belonging plus growth and removal: N adjacent picks joined by a neck. Drag the group; a seat buds when added and melts when removed. | Window Seat |
-| 3 | **Drop Target** (drag and drop) | Attraction plus commitment: targets reach for the carried item (a bridge when near, a teardrop when far) and swallow it on drop. Snaps if you pull away. | Window Seat sockets, Best Seat reach |
-| 4 | **Fusing Stepper** (quantity) | Growth: each unit slides out of the last and fuses. The count reads as one connected bar or table. Removal melts. | Table for N |
-| 5 | **Range Calendar** | Belonging: days between start and end fuse into one band while you drag; the end bud follows the pointer. | New, on the Window Seat neck and Table for N fusing |
-| 6 | **Segmented control / Tabs** | Letting go plus attraction: the indicator stretches a neck toward the new option, snaps off the old one and lands with a squash. | New, on the Tip Slider squash and Best Seat snap |
-| 7 | **Chip group / Tag input** | Belonging: chips of the same kind join. Drag one out and its neck stretches and snaps; drop it into another group and it's swallowed. | New |
-| 8 | **Toast stack** | Growth plus belonging: toasts of the same kind merge into one with a count, and pull apart into a list on hover or focus. | New |
+A component makes the list only if its goo shows a relationship. Button, Input, Textarea, Dialog and a plain Select are left out on purpose: goo there would only be decoration. The docs sidebar files components by kind (how people look for one); each card and page names its relationship (the idea behind the kit). The list lives in `registry/entries/index.ts`.
 
-Order: 1 → 2 → 3 first (proven in our screens, they exercise every primitive), then 4, 5, 6, 7, 8.
+| Kind | Component | Relationship | What the goo does |
+|---|---|---|---|
+| Inputs | **Goo Slider** (done) | Origin | The value grows out of the thumb, with magnetic stops and a squash on landing; optionally it detaches and floats to where it's used. From Tip Slider, Scrub Slider. |
+| | **Switch** | Letting go | The knob stretches across, pinches off one side and lands on the other. |
+| | **Range Slider** | Belonging, Letting go | Two thumbs join on a neck when they're close, and snap apart when pulled. |
+| | **Stepper** | Growth, Removal | Each unit buds out of the last and fuses in; minus melts one back. From Table for N. |
+| | **OTP Input** | Growth | Each digit buds from the last; a complete code fuses into one pill. |
+| | **Rating** | Growth | The fill buds from one star to the next. |
+| | **Swipe to Confirm** | Commitment | Carry the thumb to the end and the end swallows it. |
+| Selection | **Segmented Control** | Letting go | The indicator stretches to the new option, snaps off the old one and lands with a squash. |
+| | **Tabs** | Letting go | The Segmented Control engine, as an underline. |
+| | **Radio Group** | Letting go | The dot travels on a neck from the old choice to the new. |
+| | **Toggle Group** | Belonging | Neighbouring picks fuse into one band (a weekday picker: Mon–Wed as one). |
+| | **Chip Group** | Belonging | Chips of a kind join; drag one out and its neck snaps; drop it in another group and it's swallowed. Covers tag input. |
+| | **Group Select** | Belonging, Growth | Seats or time slots side by side join and move as one; a seat buds when added and melts when removed. From Window Seat. |
+| | **Range Calendar** | Belonging | The days between start and end fuse into one band while you drag. |
+| Drag and drop | **Drop Target** | Attraction, Commitment | Targets reach for the carried item and swallow it on drop; it snaps if you pull away. From Window Seat sockets, Best Seat. |
+| | **Sortable List** | Attraction | Neighbours lean in as you lift an item, and the gap closes behind it. |
+| | **Add to Cart** | Commitment | The item flies into the cart, which swallows it, and the count pops. |
+| Navigation | **Pagination Dots** | Letting go | The current dot stretches to the next and snaps over. |
+| | **Progress Steps** | Growth | Finished steps fuse into one bar. |
+| | **Pull to Refresh** | Origin | A drop stretches out of the top edge, then snaps back. |
+| Feedback and overlays | **Toast Stack** | Growth, Belonging | Toasts of a kind merge into one with a count, and pull apart on hover or focus. |
+| | **Badge** | Origin | The badge buds out of its icon; the count pops when it changes. |
+| | **Popover** | Origin | The menu grows out of its button on a neck, and its items bud in. Covers tooltip. |
+| | **Action Button** | Growth | Actions bud out of a floating button. |
+| | **Avatar Group** | Belonging | Stacked faces are joined, and spread apart on necks on hover. |
+
+Order: one component at a time, each finished and reviewed before the next. Switch first (it sets up the stretch, snap and land that Segmented Control, Tabs, Radio Group and Pagination Dots reuse), then Segmented Control and Tabs, then Range Slider; the rest after.
 
 Specs to settle per component before building: props, states (idle, hover, pressed, dragging, disabled, invalid), the keyboard map, ARIA roles, the reduced-motion behaviour, and what the X clip shows (a 6–10s loop).
 
