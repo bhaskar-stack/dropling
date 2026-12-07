@@ -32,9 +32,10 @@ import { onFrame, animate } from "./spring.js";
  */
 
 /**
+ * @template {Element} R
  * @template O, A
- * @param {Element} root
- * @param {(root: Element, scope: Scope, options: O) => A} engine
+ * @param {R} root
+ * @param {(root: R, scope: Scope, options: O) => A} engine
  * @param {O} [options]
  * @returns {{ api: A, unmount: () => void }}
  */
