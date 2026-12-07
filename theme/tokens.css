@@ -1,0 +1,45 @@
+/*
+  Goo Kit theme tokens.
+
+  Every component reads its colours from here, so the goo ink follows the theme
+  and nothing is hard-coded. Each value is a light-dark() pair: the page's
+  color-scheme picks the side, so light and dark come from one list.
+
+  Naming: --gk-<category>-<role>[-<variant>]. "gk" is the placeholder prefix
+  for Goo Kit; renaming the library means replacing it here and in the classes.
+
+  Theme: follows the system by default. Set data-gk-theme="light" or "dark" on
+  any element (usually <html>) to pin it.
+*/
+
+:root {
+  color-scheme: light dark;
+
+  /* surfaces and text */
+  --gk-color-bg: light-dark(#fbfaf9, #141213);
+  --gk-color-surface: light-dark(#ffffff, #1d1a1c);
+  --gk-color-fg: light-dark(#1a1718, #f3f0f1);
+  --gk-color-muted: light-dark(#6b6466, #a39c9f);
+  --gk-color-line: light-dark(#e7e3e4, #2e2a2c);
+
+  /* the one accent: Best Seat's rose */
+  --gk-color-accent: #cc385a;
+  /* text or icons sitting on the accent (4.9:1 with the rose) */
+  --gk-color-accent-contrast: #ffffff;
+  /* the accent used as text: the rose itself reads on light, but on dark it
+     needs lifting to a lighter rose to stay above 4.5:1 */
+  --gk-color-accent-text: light-dark(#cc385a, #e8607e);
+
+  /* goo inks: one ink per goo layer. "goo" is the accent blob; "goo-plain" is
+     what carried shapes turn while a target's reach meets them */
+  --gk-color-goo: var(--gk-color-accent);
+  --gk-color-goo-plain: var(--gk-color-fg);
+}
+
+[data-gk-theme="light"] {
+  color-scheme: light;
+}
+
+[data-gk-theme="dark"] {
+  color-scheme: dark;
+}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reach · Goo Kit playground</title>
+  <link rel="stylesheet" href="playground.css" />
+  <style>
+    .carried { fill: var(--gk-color-goo-plain); stroke: var(--gk-color-goo-plain); }
+    .target { fill: var(--gk-color-goo); stroke: var(--gk-color-goo); }
+    .target line { stroke-linecap: round; }
+  </style>
+</head>
+<body>
+  <header class="pg-bar"><a href="/playground">← Playground</a><h1>Reach</h1><p>The target stretches toward what you carry, further and thicker as it nears, until they melt together.</p></header>
+  <main class="pg-main">
+    <div class="pg-stage" id="stage">
+      <svg class="pg-goo" aria-hidden="true"><g id="ink"><g class="target" id="target"></g><rect class="carried" id="carried" rx="12"/></g></svg>
+      <p class="pg-hint">Move the pointer around the stage: you're carrying the light shape.</p>
+    </div>
+    <aside class="pg-panel" id="panel"></aside>
+  </main>
+  <script type="module">
+    import { ensureGooFilter, GOO } from "../core/filter.js";
+    import { reach, bridge, fadeLife, REACH } from "../core/reach.js";
+    import { animate } from "../core/spring.js";
+    import { sliders, buttons, heading, switches, local, svg } from "./controls.js";
+
+    switches(document.querySelector(".pg-bar"));
+    const stage = document.getElementById("stage"), panel = document.getElementById("panel");
+    const target = document.getElementById("target"), carried = document.getElementById("carried");
+    document.getElementById("ink").setAttribute("filter", ensureGooFilter("pg-goo-seats", GOO.seats));
+
+    const SEAT = 46, CUSH = 40;
+    const values = { arms: REACH.ARM, radius: REACH.RADIUS, rx: REACH.RX, range: REACH.RANGE };
+    let variant = "chain", want = 1, life = 0, seed = Math.random() * 100;
+    let at = { x: 0, y: 0 }, home = { x: 0, y: 0 };
+
+    const seat = svg("rect", { rx: 11 }), line = svg("line");
+    let circles = [];
+    function build() {
+      target.replaceChildren(seat, line);
+      circles = Array.from({ length: values.arms }, () => target.appendChild(svg("circle")));
+    }
+
+    function frame(dt, now) {
+      life = fadeLife(life, want, dt);
+      const near = variant === "chain"
+        ? reach(circles, home, at, { life, radius: values.radius, rx: values.rx, range: values.range, t: now / 1000, seed })
+        : (circles.forEach((c) => c.setAttribute("r", 0)), 0);
+      if (variant === "bridge") bridge(line, home, at, { amount: life });
+      else line.setAttribute("stroke-width", 0);
+      const sc = life * (0.8 + 0.2 * near), w = (SEAT - 2) * sc, h = (CUSH - 2) * sc;
+      seat.setAttribute("x", home.x - w / 2); seat.setAttribute("y", home.y - h / 2);
+      seat.setAttribute("width", Math.max(0, w)); seat.setAttribute("height", Math.max(0, h)); seat.setAttribute("rx", Math.max(0, 11 * sc));
+      carried.setAttribute("x", at.x - SEAT / 2); carried.setAttribute("y", at.y - CUSH / 2);
+      carried.setAttribute("width", SEAT); carried.setAttribute("height", CUSH);
+      readout.textContent = `near  ${near.toFixed(2)}\nlife  ${life.toFixed(2)}\ngap   ${Math.round(Math.hypot(at.x - home.x, at.y - home.y))} px`;
+      return true;                                                // keep the wobble going
+    }
+
+    heading(panel, "Variant");
+    const variants = buttons(panel, [
+      ["Chain (Window Seat)", (b) => pick("chain", b)],
+      ["Bridge (Best Seat)", (b) => pick("bridge", b)],
+    ]);
+    function pick(v, b) { variant = v; [...variants.children].forEach((x) => x.setAttribute("aria-pressed", x === b)); }
+    variants.firstChild.setAttribute("aria-pressed", "true");
+    heading(panel, "Chain");
+    sliders(panel, {
+      arms: ["Circles in the arm", 1, 10, 1],
+      radius: ["First circle's radius", 2, 24, 0.5],
+      rx: ["Where the arm starts (half-width)", 0, 40, 1],
+      range: ["Range: starts reaching at, px", 60, 600, 10],
+    }, values, (k) => { if (k === "arms" || k === null) build(); });
+    heading(panel, "Target");
+    buttons(panel, [["Fade out / in", () => { want = 1 - want; }], ["Reset", () => { const r = stage.getBoundingClientRect(); home = { x: r.width / 2, y: r.height / 2 }; at = { x: home.x + 200, y: home.y - 80 }; }]]).lastChild.click();
+    const readout = document.createElement("div"); readout.className = "pg-readout"; panel.appendChild(readout);
+
+    stage.addEventListener("pointermove", (e) => { at = local(stage, e); });
+    build();
+    animate(frame);
+  </script>
+</body>
+</html>

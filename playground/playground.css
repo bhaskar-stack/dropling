@@ -1,0 +1,64 @@
+/* The tuning playground: a stage on the left, the numbers on the right. Plain
+   CSS on the library's tokens, so it shows the goo in the real theme. */
+
+@import url("../theme/tokens.css");
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--gk-color-bg);
+  color: var(--gk-color-fg);
+  font: 14px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.pg-bar {
+  display: flex; align-items: center; gap: 16px;
+  padding: 14px 20px; border-bottom: 1px solid var(--gk-color-line);
+}
+.pg-bar h1 { margin: 0; font-size: 15px; font-weight: 600; }
+.pg-bar p { margin: 0; color: var(--gk-color-muted); flex: 1; }
+.pg-bar a { color: var(--gk-color-muted); text-decoration: none; }
+.pg-bar a:hover { color: var(--gk-color-fg); }
+.pg-switches { display: flex; gap: 14px; color: var(--gk-color-muted); font-size: 13px; }
+.pg-switches label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+
+.pg-main { display: grid; grid-template-columns: 1fr 320px; min-height: 0; }
+@media (max-width: 760px) { .pg-main { grid-template-columns: 1fr; } }
+.pg-stage { position: relative; min-height: 360px; overflow: hidden; touch-action: none; }
+.pg-panel {
+  border-left: 1px solid var(--gk-color-line); padding: 18px 20px;
+  display: flex; flex-direction: column; gap: 14px; overflow-y: auto;
+}
+.pg-panel h2 { margin: 6px 0 0; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--gk-color-muted); }
+
+.pg-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; }
+.pg-row span { font-size: 13px; }
+.pg-row output { font: 12px ui-monospace, monospace; color: var(--gk-color-muted); }
+.pg-row input[type="range"] { grid-column: 1 / -1; width: 100%; accent-color: var(--gk-color-accent); }
+
+.pg-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+.pg-buttons button {
+  font: inherit; font-size: 12.5px; padding: 5px 10px; border-radius: 999px; cursor: pointer;
+  background: var(--gk-color-surface); color: var(--gk-color-fg); border: 1px solid var(--gk-color-line);
+}
+.pg-buttons button:hover { border-color: var(--gk-color-muted); }
+.pg-buttons button[aria-pressed="true"] { background: var(--gk-color-accent); border-color: var(--gk-color-accent); color: var(--gk-color-accent-contrast); }
+
+.pg-readout { font: 12px ui-monospace, monospace; color: var(--gk-color-muted); white-space: pre-line; }
+.pg-hint { position: absolute; left: 20px; bottom: 16px; margin: 0; color: var(--gk-color-muted); font-size: 12.5px; pointer-events: none; }
+
+/* the goo layer on every stage: visual only */
+.pg-goo { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.pg-ink { fill: var(--gk-color-goo); stroke: var(--gk-color-goo); transition: fill .25s, stroke .25s; }
+.pg-ink line { stroke-linecap: round; fill: none; }
+.pg-ink-plain { fill: var(--gk-color-goo-plain); stroke: var(--gk-color-goo-plain); transition: fill .25s, stroke .25s; }
+.pg-ink-plain line { stroke-linecap: round; fill: none; }
+
+/* the index */
+.pg-list { list-style: none; margin: 0; padding: 28px 20px; display: grid; gap: 10px; max-width: 640px; }
+.pg-list a { display: block; padding: 14px 16px; border: 1px solid var(--gk-color-line); border-radius: 12px; color: inherit; text-decoration: none; background: var(--gk-color-surface); }
+.pg-list a:hover { border-color: var(--gk-color-accent); }
+.pg-list b { display: block; font-weight: 600; }
+.pg-list small { color: var(--gk-color-muted); font-size: 13px; }

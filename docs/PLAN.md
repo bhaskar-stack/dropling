@@ -1,0 +1,108 @@
+# Plan: a component library where things that belong together stick together
+
+Working name **Goo Kit** (a placeholder; see Phase 0). Read `CONTEXT.md` first for the background and the standing rules.
+
+## The thesis
+
+Goo isn't the decoration here. It is **the language for relationships** in an interface:
+
+| Relationship | What the goo does | Where we've already done it |
+|---|---|---|
+| **Belonging:** these items are one group | They're joined by a thin neck and move as one, trailing each other | Window Seat |
+| **Attraction:** this is where it will land | The target reaches out for what you're carrying, and the reach grows as you near | Window Seat, Best Seat |
+| **Commitment:** it's done, it's in | The target swallows the item, then everything splits back with a pop | Window Seat |
+| **Growth:** more of the same | A new unit buds out of the last one and fuses into the whole | Table for N, Window Seat |
+| **Removal:** less | The unit melts back into its neighbour before it goes | Window Seat |
+| **Origin:** where a value comes from | The readout grows out of the control on a neck, then pinches off when it's sent somewhere | Tip Slider, Scrub Slider |
+| **Letting go:** no longer together | The neck stretches into a bridge, thins and snaps | Best Seat |
+
+**Pitch line (draft):** *Components where things that belong together stick together.*
+
+**Where the goo earns its place (`CONTEXT.md`):** goo as a texture on a single control is common. Ours describes groups, targets and change. So build components where that is the point: grouping, selection, drag and drop, ranges, counts and stacks. Avoid ones where goo would just be a skin.
+
+## Design principles (rules for every component)
+
+1. **The goo always means something.** If removing it loses no information, it doesn't belong.
+2. **One ink per goo layer.** The blur blends colours together, so colours that must stay apart go in separate layers. When two layers meet, recolour one (as Window Seat turns your seats plain while you carry them, so the orange reach meets them).
+3. **Text never goes inside the filter.** Labels sit on top in a normal layer and follow the shapes (as `.you-l` and `.gs-label` do now).
+4. **The goo layer is visual only:** `aria-hidden`, `pointer-events: none`. Real elements carry the semantics and the hit areas.
+5. **Every animation runs on springs**, in one shared loop that sleeps once everything settles.
+6. **Reduced motion:** springs jump straight to their targets; no wobble, no squash, no reach. The meaning has to survive as plain state (colour, position).
+7. **The first paint is right before JS runs.** Set CSS variables server-side (a `--p` for a slider's position, say), so nothing jumps on hydration.
+8. **Keep the filter cheap.** Use a small blur, a filter region sized to the moving parts, and as few filtered nodes as possible. Test on Safari and on a mid-range Android phone.
+9. **Light and dark** come from tokens. The goo ink follows the theme; no hard-coded colours.
+10. **Keyboard first-class.** Everything the pointer can do, keys can do, and the goo shows it too (Tip Slider raises its bubble while the arrow keys are held).
+
+## Architecture
+
+```
+core/           plain JS, no framework: what every component shares
+  spring.js     spring(init, {stiffness, damping, mass}), one frame loop, onFrame(fn), reduced()
+  filter.js     ensureGooFilter(id, {blur, alpha, bias, crisp}) → url(#id); an SVG defs sheet injected once
+  neck.js       neck(line, a, b, width): the stroke between two centres, which the filter rounds off
+  reach.js      reach(circles, from, to, {life, near, radius, t, seed}): a tapering chain of blobs
+  lifecycle.js  bud / melt / pop / swallow helpers built on the springs
+  mount.js      run an engine and undo everything it attached
+engines/        one per component, plain JS: geometry and motion
+components/     React 19 shells: refs, props, ARIA, CSS (component-prefixed classes)
+registry/       shadcn registry JSON, built from the docs entries
+site/           landing, docs, live demos (Next.js App Router)
+```
+
+- Engines stay framework-free, so the same engine can serve a vanilla build, React and later Vue or Svelte.
+- Distribute through the **shadcn registry**: copy-in source, no package to maintain. It's the standard now.
+- **Recommended: a new repo** for the library, keeping AI-masti as the lab. Copy the recorders across (`tools/video*.mjs`, `alpha-capture.mjs`, `alpha-encode.sh`) for the launch clips.
+
+## Phases
+
+### Phase 0: decisions (one session)
+- [ ] **Name.** *(Deferred: "Goo Kit" stays the placeholder. Shortlist from the Dec 7 check: Cohesion UI, which was free everywhere, then Cohesion Kit and Clasp UI.)* Check the domain, npm, GitHub and X handles. Keep clear of anything that implies a goo kit for its own sake. Directions: *Cohere*, *Tether*, *Kin*, *Bond*, *Meld*, *Gather*. Bhaskar decides.
+- [x] **New repo** (`feature/…` branches) and the stack: Next.js App Router, React 19, TypeScript for the shells, plain JS for core and engines, Tailwind only on the site.
+- [x] **The look:** one accent plus ink tokens. The signature accent is Best Seat's rose `#CC385A` (`theme/tokens.css`).
+
+### Phase 1: the core (one or two sessions)
+- [x] Extract `spring`, `filter`, `neck`, `reach` and the lifecycle helpers from the reference code (`REFERENCE.md`) into `core/`, tidied but with the same numbers.
+- [x] Write `mount.js`: engines must survive Strict Mode double mounting with no leaked listeners.
+- [x] Build a plain HTML playground page per primitive, with sliders for the numbers, to tune feel before any React.
+- **Done when:** Tip Slider and Window Seat's group can be rebuilt on `core/` and look identical side by side with the originals.
+- **Done (Dec 7).** Both rebuilds were run frame by frame against the originals on a hand-stepped clock. Tip Slider matches on every sampled frame. Window Seat's group matches on every settled, swallow, pop, bud and melt frame. The only difference is while the reach is moving: the original runs its landing seats in a separate animation-frame loop that sometimes reads the seats a frame late, while core runs the reach in the same loop, after the springs. See `/playground/compare.html`.
+
+### Phase 2: the first eight components (v0.1)
+
+Each one needs: an engine, a React shell, light and dark, keyboard and ARIA, reduced motion, a docs entry, a live demo and an X clip.
+
+| # | Component | The goo's job | Built from |
+|---|---|---|---|
+| 1 | **Goo Slider** (value bubble) | Origin: the value grows from the thumb, with magnetic stops and a squash on landing. Optionally, the value *detaches* and flies to where it's used. | Tip Slider, Scrub Slider |
+| 2 | **Group Select** (seat or slot grid) | Belonging plus growth and removal: N adjacent picks joined by a neck. Drag the group; a seat buds when added and melts when removed. | Window Seat |
+| 3 | **Drop Target** (drag and drop) | Attraction plus commitment: targets reach for the carried item (a bridge when near, a teardrop when far) and swallow it on drop. Snaps if you pull away. | Window Seat sockets, Best Seat reach |
+| 4 | **Fusing Stepper** (quantity) | Growth: each unit slides out of the last and fuses. The count reads as one connected bar or table. Removal melts. | Table for N |
+| 5 | **Range Calendar** | Belonging: days between start and end fuse into one band while you drag; the end bud follows the pointer. | New, on the Window Seat neck and Table for N fusing |
+| 6 | **Segmented control / Tabs** | Letting go plus attraction: the indicator stretches a neck toward the new option, snaps off the old one and lands with a squash. | New, on the Tip Slider squash and Best Seat snap |
+| 7 | **Chip group / Tag input** | Belonging: chips of the same kind join. Drag one out and its neck stretches and snaps; drop it into another group and it's swallowed. | New |
+| 8 | **Toast stack** | Growth plus belonging: toasts of the same kind merge into one with a count, and pull apart into a list on hover or focus. | New |
+
+Order: 1 → 2 → 3 first (proven in our screens, they exercise every primitive), then 4, 5, 6, 7, 8.
+
+Specs to settle per component before building: props, states (idle, hover, pressed, dragging, disabled, invalid), the keyboard map, ARIA roles, the reduced-motion behaviour, and what the X clip shows (a 6–10s loop).
+
+### Phase 3: site and registry
+- [ ] Docs entries (one file per component) drive both the docs pages and `registry.json`. Build `public/r/*.json` with `shadcn build`.
+- [ ] **Landing:** the thesis in one line, then a grid of live components. Each card says the relationship it shows ("Belonging", "Attraction" and so on): that's the story. Then the install command and an email list.
+- [ ] **Docs:** install, theming, each component with a live demo, props, the keyboard map and an accessibility note.
+- [ ] Recorders for the site's posters and the X clips. Transparent takes for the portfolio.
+
+### Phase 4: launch
+- [ ] An X clip per component, one every day or two, before the launch post.
+- [ ] Launch post: a 10–15s montage, the site link, the thesis line.
+- [ ] The README: install, the components table, how to add one.
+
+## Risks and how to handle them
+
+| Risk | Mitigation |
+|---|---|
+| Reads as just another goo effect | The relationship framing everywhere (pitch, card labels, docs). Avoid single-control goo pieces beyond the slider. Keep our own look and accent. |
+| SVG filter cost (blur on big regions, Safari) | Tight filter regions, few nodes, blur no more than 4.4. Profile early in Phase 1. Fall back to plain shapes when the frame time is bad. |
+| Colours muddying in the blur | One ink per layer (principle 2). The `feComposite atop` variant keeps the source shapes crisp over the goo. |
+| Accessibility treated as an afterthought | Principles 4, 6 and 10 are part of each component's done criteria, not a later pass. |
+| Scope creep | v0.1 is eight components. Ideas go to a backlog: OTP fuse, sortable list with neighbours that bulge, pagination dots, stepper progress, pull to refresh drip, multi-select table rows, a map pin cluster that merges and splits on zoom. |

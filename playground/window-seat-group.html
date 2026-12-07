@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Window Seat's group, rebuilt on core · Goo Kit playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inclusive+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      var t = new URLSearchParams(location.search).get("theme");
+      if (t) document.documentElement.setAttribute("data-gk-theme", t);
+      if (window.self !== window.top) document.documentElement.classList.add("embedded");
+    })();
+  </script>
+  <link rel="stylesheet" href="../theme/tokens.css" />
+  <style>
+    /* Window Seat's seat map, kept exactly: the same grid, colours and finish, so the
+       group can be laid next to the original. Only the motion moved, onto core/. */
+    :root {
+      --app-bg: light-dark(#f6f6f7, #0b0b0d); --app-fg: light-dark(#111113, #f4f4f6); --app-muted: light-dark(#77777f, #8e8e96);
+      --app-line: light-dark(rgba(0,0,0,.08), rgba(255,255,255,.1)); --card: light-dark(#ffffff, #161619);
+      --seat-free: light-dark(rgba(0,0,0,.16), rgba(255,255,255,.2)); --seat-taken: light-dark(rgba(0,0,0,.045), rgba(255,255,255,.045));
+      --seat-you: #f2421f; --seat-you-ink: #ffffff; --led: #f2421f;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body { background: var(--app-bg); color: var(--app-fg); font-family: "Inclusive Sans", -apple-system, system-ui, sans-serif; display: grid; place-items: center; }
+    .back { position: fixed; top: 20px; left: 20px; color: var(--app-muted); text-decoration: none; font-size: 13px; }
+    .embedded .back, .embedded .travellers { display: none; }
+
+    .screen { position: relative; width: 402px; }
+    .colhead { position: relative; height: 16px; margin-bottom: 8px; pointer-events: none; }
+    .colhead span { position: absolute; top: 0; width: 46px; text-align: center; font-size: 12px; font-weight: 600; color: var(--app-muted); }
+    .scroller { height: min(640px, calc(100vh - 120px)); overflow-y: auto; overflow-x: hidden; scrollbar-width: none; }
+    .embedded .scroller { height: calc(100vh - 24px); }
+
+    .cabin { position: relative; width: 100%; height: var(--ch, 1800px); touch-action: pan-y; }
+    .rownum { position: absolute; width: 30px; margin-left: -15px; text-align: center; font-size: 11.5px; color: var(--app-muted); font-variant-numeric: tabular-nums; }
+    .exit { position: absolute; font-size: 10px; letter-spacing: .08em; color: var(--app-muted); }
+    .seat { position: absolute; width: 46px; height: 40px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--seat-free);
+      display: grid; place-items: center; font-size: 12px; font-weight: 500; color: var(--app-fg); font-variant-numeric: tabular-nums; }
+    .seat.taken { box-shadow: none; background: var(--seat-taken); color: color-mix(in srgb, var(--app-fg) 26%, transparent); }
+    .seat.hit { cursor: pointer; }
+    .cabin.can-grab, .cabin.can-grab .seat { cursor: grab; }
+    .cabin.grabbing, .cabin.grabbing * { cursor: grabbing !important; }
+
+    /* your seats: one gooey layer, letters on top */
+    .goo { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+    .goo g.ink { fill: var(--seat-you); transition: fill .25s ease; }
+    .goo.lifted g.ink { fill: var(--app-fg); }                 /* carried seats turn plain, so the orange reach meets them */
+    .goo.lifted ~ .you-l { color: var(--app-bg); }
+    .sock-goo { fill: var(--led); }
+    .goo g.ink line.neck { stroke: var(--seat-you); stroke-linecap: round; transition: stroke .25s ease; }
+    .goo.lifted g.ink line.neck { stroke: var(--app-fg); }
+    .you-l { position: absolute; left: 0; top: 0; width: 46px; height: 40px; margin: 0; display: grid; place-items: center; font-size: 13px; font-weight: 700;
+      color: var(--seat-you-ink); pointer-events: none; font-variant-numeric: tabular-nums; border-radius: 12px;
+      box-shadow: 0 3px 6px rgba(0,0,0,.2), inset 0 0 6px 2px rgba(255,255,255,.24), 0 0 0 1px var(--seat-you); transition: color .25s ease, box-shadow .25s ease; }
+    .you-l::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+      background: linear-gradient(180deg, rgba(255,255,255,.4), rgba(255,255,255,0)); transition: opacity .25s ease;
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+    .goo.lifted ~ .you-l { box-shadow: none; }
+    .goo.lifted ~ .you-l::before { opacity: 0; }
+    @supports (background-clip: border-area) {
+      .you-l::before { padding: 0; border: 1px solid transparent;
+        background: linear-gradient(180deg, rgba(255,255,255,.4), rgba(255,255,255,0)) border-box; background-clip: border-area; -webkit-mask: none; mask: none; }
+    }
+    @supports (corner-shape: superellipse(2)) {
+      .seat, .you-l { border-radius: 19.2px; }
+      .seat, .you-l, .you-l::before { corner-shape: superellipse(1.78); }
+    }
+    .tag { position: absolute; padding: 6px 11px; border-radius: 999px; background: var(--app-fg); color: var(--app-bg); font-size: 12.5px; z-index: 4; font-weight: 600; white-space: nowrap; pointer-events: none;
+      transform: translate(-50%, -100%); opacity: 0; transition: opacity .2s ease; }
+    .tag.on { opacity: 1; }
+
+    .travellers { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 14px; font-size: 13px; color: var(--app-muted); }
+    .travellers button { width: 32px; height: 32px; border-radius: 50%; border: 0; font: inherit; font-size: 18px; cursor: pointer;
+      background: color-mix(in srgb, var(--app-fg) 9%, transparent); color: var(--app-fg); }
+  </style>
+</head>
+<body>
+  <a class="back" href="/playground">← Playground</a>
+  <div class="screen">
+    <div class="colhead" id="colhead"></div>
+    <div class="scroller" id="scroller"><div class="cabin" id="cabin"></div></div>
+    <div class="travellers"><button type="button" id="minus" aria-label="One fewer traveller">−</button><span id="count"></span><button type="button" id="plus" aria-label="One more traveller">+</button></div>
+  </div>
+
+  <script type="module">
+    import { spring, onFrame, animate, reduced, SPRINGS } from "../core/spring.js";
+    import { ensureGooFilter, GOO } from "../core/filter.js";
+    import { neck, fitNecks, NECK_WIDTH } from "../core/neck.js";
+    import { reach, fadeLife, REACH } from "../core/reach.js";
+    import { bud, melt, pop, growIn, swallowScale, pulse, LIFE } from "../core/lifecycle.js";
+
+    const $ = (id) => document.getElementById(id);
+    const params = new URLSearchParams(location.search);
+    const autoplay = (document.documentElement.classList.contains("embedded") || params.has("capture")) && !params.has("driven");
+
+    /* ---- the map: the same grid as Window Seat ---- */
+    const ROWS = 30, SEAT = 46, GAP = 8, AISLE = 36, PITCH = 58, Y0 = 24, EXIT = 12, MAXN = 3, CUSH = 40;
+    const STEP = SEAT + GAP, PADX = (402 - (SEAT * 6 + GAP * 4 + AISLE)) / 2;
+    const colX = (side, i) => PADX + side * (SEAT * 3 + GAP * 2 + AISLE) + i * STEP;
+    const rowY = (r) => Y0 + (r - 1) * PITCH + (r >= EXIT ? 20 : 0);
+    const LETTERS = ["A", "B", "C", "D", "E", "F"];
+    const kind = (col) => col === 0 || col === 5 ? "Window" : col === 2 || col === 3 ? "Aisle" : "Middle";
+    const cabin = $("cabin"), scroller = $("scroller");
+    const keepFree = new Set(["6-0", "6-1", "6-2", "15-0", "15-1", "15-2", "12-3", "12-4", "12-5", "4-0", "4-1", "16-4", "16-5", "3-3", "3-4", "22-5", "22-4", "25-0", "25-1"]);
+    const taken = new Set();
+    for (let r = 1; r <= ROWS; r++) for (let c = 0; c < 6; c++) if (!keepFree.has(`${r}-${c}`) && ((r * 7 + c * 13 + r * c * 3) % 10) < 4) taken.add(`${r}-${c}`);
+    const free = (r, c) => r >= 1 && r <= ROWS && c >= 0 && c < 6 && !taken.has(`${r}-${c}`);
+    cabin.style.setProperty("--ch", rowY(ROWS) + SEAT + 40 + "px");
+    $("colhead").innerHTML = LETTERS.map((l, c) => `<span style="left:${colX(c > 2 ? 1 : 0, c % 3)}px">${l}</span>`).join("");
+    let html = "";
+    for (let r = 1; r <= ROWS; r++) {
+      html += `<span class="rownum" style="left:201px; top:${rowY(r) + 15}px">${r}</span>`;
+      for (let c = 0; c < 6; c++) html += `<span class="seat${taken.has(`${r}-${c}`) ? " taken" : " hit"}" data-r="${r}" data-c="${c}" style="left:${colX(c > 2 ? 1 : 0, c % 3)}px; top:${rowY(r)}px">${r}${LETTERS[c]}</span>`;
+    }
+    html += `<span class="exit" style="left:${PADX}px; top:${rowY(EXIT) - 17}px">◂ EXIT</span><span class="exit" style="right:${PADX}px; top:${rowY(EXIT) - 17}px">EXIT ▸</span>`;
+    html += `<svg class="goo" id="gooSvg" aria-hidden="true"><g class="ink" id="ink"></g></svg><span class="tag" id="tag"></span>`;
+    cabin.innerHTML = html;
+    const ink = $("ink"), tag = $("tag"), gooSvg = $("gooSvg"), NS = "http://www.w3.org/2000/svg";
+    ink.setAttribute("filter", ensureGooFilter("ws-seat-goo", GOO.seats));
+
+    /* ---- your group: a run of seats in one row, on one side ---- */
+    let grp = { r: 6, side: 0, start: 0, n: 2 }, placed = false;
+    const seatsOf = (g) => Array.from({ length: g.n }, (_, i) => ({ r: g.r, c: g.side * 3 + g.start + i }));
+    const fits = (g) => g.start >= 0 && g.start + g.n <= 3 && seatsOf(g).every((s0) => free(s0.r, s0.c));
+    const you = [], leaving = [], necks = [];
+    const grow = spring(0, SPRINGS.grow);                         // the seats swell into one blob on a pulse
+    function addSeat(x, y) {
+      const rect = document.createElementNS(NS, "rect"); rect.setAttribute("rx", 12); ink.appendChild(rect);
+      const l = document.createElement("span"); l.className = "you-l"; cabin.appendChild(l);
+      const sp = { x: spring(x, SPRINGS.seat), y: spring(y, SPRINGS.seat), pop: spring(1, SPRINGS.pop), rect, l };
+      you.push(sp); return sp;
+    }
+    const discard = (sp) => { sp.rect.remove(); sp.l.remove(); };
+    function place(g, how) {
+      seatsOf(g).forEach((s0, i) => {
+        const x = colX(g.side, g.start + i), y = rowY(g.r);
+        const last = you[you.length - 1];
+        const sp = you[i] || addSeat(last ? last.x.x : x, last ? last.y.x : y);     // a new seat starts where the last one is
+        if (how === "jump") { sp.x.jump(x); sp.y.jump(y); } else { sp.x.set(x); sp.y.set(y); }
+        sp.l.textContent = s0.r + LETTERS[s0.c];
+      });
+      while (you.length > g.n) discard(you.pop());
+    }
+
+    onFrame(() => {
+      const gw = grow.x;
+      [...you, ...leaving].forEach((sp) => {
+        const k = Math.max(0, sp.pop.x), w = Math.max(0, SEAT * k + gw * 16), h = Math.max(0, CUSH * k + gw * 4), yy = sp.y.x;
+        sp.rect.setAttribute("x", (sp.x.x + SEAT / 2 - w / 2).toFixed(2)); sp.rect.setAttribute("y", (yy + CUSH / 2 - h / 2).toFixed(2));
+        sp.rect.setAttribute("width", w.toFixed(2)); sp.rect.setAttribute("height", h.toFixed(2));
+        sp.l.style.transform = `translate(${sp.x.x.toFixed(2)}px, ${yy.toFixed(2)}px) scale(${k.toFixed(3)})`;
+        sp.l.style.opacity = (1 - gw * .7).toFixed(2);
+      });
+      // the join: the goo softens each bar into a 2–4px neck, the same at rest and as the seats trail one another
+      fitNecks(necks, Math.max(0, you.length - 1), ink);
+      necks.forEach((l, i) => {
+        const a = you[i], b = you[i + 1], k = Math.max(0, Math.min(a.pop.x, b.pop.x, 1));
+        neck(l, { x: a.x.x + SEAT / 2, y: a.y.x + CUSH / 2 }, { x: b.x.x + SEAT / 2, y: b.y.x + CUSH / 2 }, NECK_WIDTH * k);
+      });
+      if (dragging && you.length) placeTag();
+    });
+
+    /* ---- the landing seats reach for the group, then swallow it ---- */
+    const sockets = new Map();                                    // "row-col" → a socket
+    let socketsRunning = false;
+    const sockEl = (t) => { const e = document.createElementNS(NS, t); e.setAttribute("class", "sock-goo"); return e; };
+    function makeSocket(r, c, side, i) {
+      const els = [sockEl("rect"), ...Array.from({ length: REACH.ARM }, () => sockEl("circle"))];
+      els.forEach((e) => ink.insertBefore(e, ink.firstChild));    // under your seats
+      return { cx: colX(side, c % 3) + SEAT / 2, cy: rowY(r) + CUSH / 2, i, life: 0, want: 1, lock: 0, seed: Math.random() * 100, els };
+    }
+    const dropSocket = (key, so) => { so.els.forEach((e) => e.remove()); sockets.delete(key); };
+    function setSockets(g, lockIt) {
+      const keep = new Set();
+      if (g) seatsOf(g).forEach((s0, i) => {
+        const k = s0.r + "-" + s0.c; keep.add(k);
+        let so = sockets.get(k);
+        if (!so) { so = makeSocket(s0.r, s0.c, g.side, i); sockets.set(k, so); if (lockIt) so.life = 1; }
+        so.want = 1; so.i = i;
+        if (lockIt && !so.lock) so.lock = performance.now();
+      });
+      for (const [k, so] of sockets) if (!keep.has(k)) so.want = 0;
+      if (!socketsRunning && sockets.size) { socketsRunning = true; animate(socketFrame); }
+    }
+    function socketFrame(dt, now) {
+      for (const [key, so] of sockets) {
+        so.life = fadeLife(so.life, so.want, dt);
+        const sp = you[so.i] || you[0], to = sp ? { x: sp.x.x + SEAT / 2, y: sp.y.x + CUSH / 2 } : { x: so.cx, y: so.cy };
+        let lk = 0;
+        if (so.lock) { lk = Math.min(1, (now - so.lock) / LIFE.SWALLOW_MS); if (lk >= 1) { dropSocket(key, so); continue; } }
+        else if (!so.want && so.life < .02) { dropSocket(key, so); continue; }
+        const [rect, ...arm] = so.els;
+        const near = reach(arm, { x: so.cx, y: so.cy }, to, { life: so.life, t: now / 1000, seed: so.seed, still: !!so.lock });
+        // the seat: an orange cushion that swells a touch as you near; on release it's swallowed under yours
+        const sc = so.life * (.8 + .2 * near) * (so.lock ? swallowScale(lk) : 1);
+        const rw = (SEAT - 2) * sc, rh = (CUSH - 2) * sc;
+        rect.setAttribute("x", (so.cx - rw / 2).toFixed(2)); rect.setAttribute("y", (so.cy - rh / 2).toFixed(2));
+        rect.setAttribute("width", Math.max(0, rw).toFixed(2)); rect.setAttribute("height", Math.max(0, rh).toFixed(2)); rect.setAttribute("rx", Math.max(0, 11 * sc).toFixed(2));
+      }
+      if (!sockets.size) socketsRunning = false;
+      return sockets.size > 0;
+    }
+
+    /* the label rides on the far side of your seats from where they'd land, so the reach never runs into it */
+    const span = (g) => { const a = LETTERS[g.side * 3 + g.start], b = LETTERS[g.side * 3 + g.start + g.n - 1]; return a === b ? a : `${a}–${b}`; };
+    const label = (g) => { const ks = seatsOf(g).map((s0) => kind(s0.c)); const best = ks.includes("Window") ? "Window" : ks.includes("Aisle") ? "Aisle" : "Middle"; return `Row ${g.r} · ${span(g)} · ${best}`; };
+    let tagSide = "top";
+    function placeTag() {
+      const n = you.length, gw = n * STEP - GAP, gx = you[0].x.x, gy = you[0].y.x, gcx = gx + gw / 2, gcy = gy + CUSH / 2;
+      if (target) {
+        const tcx = colX(target.side, target.start) + gw / 2, tcy = rowY(target.r) + CUSH / 2, dx = tcx - gcx, dy = tcy - gcy;
+        if (Math.hypot(dx, dy) > 18) tagSide = Math.abs(dy) >= Math.abs(dx) * .8 ? (dy < 0 ? "bottom" : "top") : (dx < 0 ? "right" : "left");
+      }
+      const pad = 14;
+      const [x, y, tf] = {
+        top: [gcx, gy - pad + 4, "translate(-50%, -100%)"],
+        bottom: [gcx, gy + CUSH + pad + 4, "translate(-50%, 0)"],
+        left: [gx - pad, gcy, "translate(-100%, -50%)"],
+        right: [gx + gw + pad, gcy, "translate(0, -50%)"],
+      }[tagSide];
+      tag.style.left = x.toFixed(1) + "px"; tag.style.top = y.toFixed(1) + "px"; tag.style.transform = tf;
+    }
+
+    /* ---- dragging the group: the seat you hold follows the finger, each after it trails the one before ---- */
+    let dragging = false, grabDX = 0, grabDY = 0, target = null;
+    const local = (e) => { const r = cabin.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+    function nearest(x, y, n) {
+      let best = null, bd = 1e9;
+      for (let r = 1; r <= ROWS; r++) for (let side = 0; side < 2; side++) for (let st = 0; st + n <= 3; st++) {
+        const g = { r, side, start: st, n };
+        if (!fits(g)) continue;
+        const d = Math.hypot(colX(side, st) - x, (rowY(r) - y) * 1.15);
+        if (d < bd) { bd = d; best = g; }
+      }
+      return best;
+    }
+    function grab(p) {
+      gooSvg.classList.add("lifted");
+      dragging = true; cabin.classList.add("grabbing"); grabDX = p.x - you[0].x.x; grabDY = p.y - you[0].y.x;
+      tag.classList.add("on"); drag(p);
+    }
+    function drag(p) {
+      if (!dragging) return;
+      const lx = p.x - grabDX, ly = p.y - grabDY;
+      you.forEach((sp, i) => {
+        const tx = i === 0 ? lx : you[i - 1].x.x + STEP, ty = i === 0 ? ly : you[i - 1].y.x;
+        if (i === 0) { sp.x.jump(tx); sp.y.jump(ty); } else { sp.x.set(tx); sp.y.set(ty); }
+      });
+      target = nearest(lx, ly, grp.n);
+      setSockets(target);
+      if (target) tag.textContent = label(target);
+    }
+    function dropGroup() {
+      if (!dragging) return;
+      setTimeout(() => gooSvg.classList.remove("lifted"), 260);     // the blob settles into the real seats
+      dragging = false; cabin.classList.remove("grabbing");
+      grow.set(0);
+      if (target) grp = target;
+      setSockets(grp, true);                                        // the landing seats take it
+      place(grp);
+      pop(you);                                                     // and the group splits back into seats, with a pop
+      setTimeout(() => { if (!dragging) tag.classList.remove("on"); }, 900);
+    }
+    const onYou = (p) => you.some((sp) => p.x >= sp.x.x - 4 && p.x <= sp.x.x + SEAT + 4 && p.y >= sp.y.x - 4 && p.y <= sp.y.x + SEAT + 4);
+
+    /* dragging near the top or bottom of the cabin scrolls it */
+    let lastPt = null, edgeRaf = 0;
+    function edgeScroll() {
+      edgeRaf = 0;
+      if (!dragging || !lastPt) return;
+      const r = scroller.getBoundingClientRect(), y = lastPt.clientY, zone = 70;
+      let v = 0;
+      if (y < r.top + zone) v = -(1 - (y - r.top) / zone);
+      else if (y > r.bottom - zone) v = 1 - (r.bottom - y) / zone;
+      if (v) { scroller.scrollTop += Math.max(-1, Math.min(1, v)) * 12; drag(local(lastPt)); }
+      edgeRaf = requestAnimationFrame(edgeScroll);
+    }
+
+    cabin.addEventListener("pointerdown", (e) => {
+      if (e.button) return;
+      const p = local(e);
+      if (onYou(p)) { e.preventDefault(); stopDemo(); cabin.setPointerCapture(e.pointerId); lastPt = e; grab(p); if (!edgeRaf) edgeRaf = requestAnimationFrame(edgeScroll); return; }
+      const hit = e.target.closest(".seat.hit");                     // a tap on a free seat brings the group there
+      if (!hit) return;
+      stopDemo();
+      const r = +hit.dataset.r, c = +hit.dataset.c, side = c > 2 ? 1 : 0;
+      let g = null;
+      for (const st of [c % 3, c % 3 - 1, c % 3 - 2, c % 3 - grp.n + 1]) { const t = { r, side, start: st, n: grp.n }; if (fits(t)) { g = t; break; } }
+      if (!g) g = nearest(colX(side, c % 3), rowY(r), grp.n);
+      if (!g) return;
+      grp = g;
+      if (!placed) { placed = true; place(grp, "jump"); growIn(you); }  // the first choice: the seats grow out of the one you tapped
+      else { place(grp); pop(you, 5, 0); }
+      setSockets(grp, true); count();
+    });
+    cabin.addEventListener("touchstart", (e) => { const t0 = e.touches[0]; if (t0 && onYou(local(t0))) e.preventDefault(); }, { passive: false });
+    cabin.addEventListener("pointermove", (e) => {
+      if (dragging) { lastPt = e; drag(local(e)); return; }
+      cabin.classList.toggle("can-grab", e.pointerType === "mouse" && onYou(local(e)));
+    });
+    cabin.addEventListener("pointerleave", () => cabin.classList.remove("can-grab"));
+    for (const ev of ["pointerup", "pointercancel", "lostpointercapture"]) cabin.addEventListener(ev, dropGroup);
+
+    /* ---- travellers: a seat buds off the end, or one melts back into its neighbour ---- */
+    function addTraveller() {
+      if (grp.n >= MAXN) return;
+      const n = grp.n + 1;
+      const g = [{ ...grp, n }, { ...grp, n, start: grp.start - 1 }].find(fits) || nearest(colX(grp.side, grp.start), rowY(grp.r), n);
+      if (!g) return;
+      grp = g; place(grp); bud(you[you.length - 1]); pulse(grow, () => dragging); count();
+    }
+    function removeTraveller() {
+      if (grp.n <= 1) return;
+      grp = { ...grp, n: grp.n - 1 };
+      const gone = you.pop(); leaving.push(gone);
+      melt(gone, you[you.length - 1], () => { leaving.splice(leaving.indexOf(gone), 1); discard(gone); });
+      place(grp); pulse(grow, () => dragging); count();
+    }
+    function count() { $("count").textContent = `${grp.n} traveller${grp.n > 1 ? "s" : ""}`; }
+    $("plus").addEventListener("click", addTraveller);
+    $("minus").addEventListener("click", removeTraveller);
+    count();
+
+    /* ---- the card's demo, as in the original (without the trip to the window) ---- */
+    let demoOn = false, demoRun = 0;
+    function stopDemo() { demoOn = false; demoRun++; }
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    function glide(fromP, toP, ms, follow) {
+      return new Promise((done) => {
+        const t0 = performance.now();
+        (function step(now) {
+          const u = Math.min(1, (now - t0) / ms), e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+          const y = fromP.y + (toP.y - fromP.y) * e;
+          drag({ x: fromP.x + (toP.x - fromP.x) * e, y });
+          if (follow) scroller.scrollTop = y - scroller.clientHeight / 2;
+          if (u < 1) requestAnimationFrame(step); else done();
+        })(t0);
+      });
+    }
+    function scrollToGroup() { scroller.scrollTop = Math.max(0, rowY(grp.r) + SEAT / 2 - scroller.clientHeight / 2); }
+    async function demo() {
+      demoOn = true; const run = ++demoRun, alive = () => demoOn && run === demoRun;
+      while (alive()) {
+        grp = { r: 6, side: 0, start: 0, n: 2 }; placed = true; place(grp); scrollToGroup();
+        await sleep(900); if (!alive()) return;
+        const a = { x: colX(0, 0) + SEAT / 2, y: rowY(6) + SEAT / 2 };
+        grab(a); await glide(a, { x: colX(0, 0) + SEAT / 2, y: rowY(15) + SEAT / 2 }, 1800, true); await sleep(250); dropGroup();
+        await sleep(1100 + 3600 + 2400); if (!alive()) return;                 // the original's look out of the window takes this long
+      }
+    }
+    if (autoplay) demo();
+
+    function clearSeats() { while (you.length) discard(you.pop()); placed = false; setSockets(null); tag.classList.remove("on"); }
+    /* the same handle the original exposes, so both can be driven by one script */
+    window.__seat = {
+      clear: clearSeats, grab: (x, y) => grab({ x, y }), drag: (x, y) => drag({ x, y }), drop: dropGroup,
+      lead: () => ({ x: you[0].x.x + SEAT / 2, y: you[0].y.x + SEAT / 2 }), scroller: () => scroller,
+      at: (r, c) => ({ x: colX(c > 2 ? 1 : 0, c % 3) + SEAT / 2, y: rowY(r) + SEAT / 2 }), plus: addTraveller, minus: removeTraveller, scale: () => 1,
+      place: (r, side, start, n) => { grp = { r, side, start, n }; placed = true; place(grp, "jump"); count(); },
+      reduced,
+    };
+  </script>
+</body>
+</html>
