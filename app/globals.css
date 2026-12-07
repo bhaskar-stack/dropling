@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@import "../theme/tokens.css";
+
+/* Tailwind is for the site only. It reads the library's tokens, never the
+   other way round, so components stay usable without Tailwind. */
+@theme inline {
+  --color-bg: var(--gk-color-bg);
+  --color-surface: var(--gk-color-surface);
+  --color-fg: var(--gk-color-fg);
+  --color-muted: var(--gk-color-muted);
+  --color-line: var(--gk-color-line);
+  --color-accent: var(--gk-color-accent);
+  --color-accent-contrast: var(--gk-color-accent-contrast);
+  --color-accent-text: var(--gk-color-accent-text);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--gk-color-bg);
+  color: var(--gk-color-fg);
+}

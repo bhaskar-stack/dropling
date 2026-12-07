@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lifecycle · Goo Kit playground</title>
+  <link rel="stylesheet" href="playground.css" />
+  <style>.sock { fill: var(--gk-color-goo-plain); }</style>
+</head>
+<body>
+  <header class="pg-bar"><a href="/playground">← Playground</a><h1>Lifecycle</h1><p>Bud, melt, pop, grow in, swallow and pulse: how a group gains, loses and settles.</p></header>
+  <main class="pg-main">
+    <div class="pg-stage" id="stage">
+      <svg class="pg-goo" aria-hidden="true"><g class="pg-ink" id="ink"></g></svg>
+      <p class="pg-hint">A group of seats joined by necks. Use the buttons on the right.</p>
+    </div>
+    <aside class="pg-panel" id="panel"></aside>
+  </main>
+  <script type="module">
+    import { spring, onFrame, animate, SPRINGS } from "../core/spring.js";
+    import { ensureGooFilter, GOO } from "../core/filter.js";
+    import { neck, fitNecks, NECK_WIDTH } from "../core/neck.js";
+    import { bud, melt, pop, growIn, swallowScale, pulse, LIFE } from "../core/lifecycle.js";
+    import { sliders, buttons, heading, switches, svg } from "./controls.js";
+
+    switches(document.querySelector(".pg-bar"));
+    const stage = document.getElementById("stage"), ink = document.getElementById("ink"), panel = document.getElementById("panel");
+    ink.setAttribute("filter", ensureGooFilter("pg-goo-seats", GOO.seats));
+
+    const SEAT = 46, CUSH = 40, STEP = 54, MAX = 6;
+    const values = { kick: LIFE.POP_KICK, ripple: LIFE.POP_RIPPLE, meltMs: LIFE.MELT_MS, stagger: LIFE.GROW_IN_STAGGER_MS, peak: LIFE.PULSE_PEAK };
+    const grow = spring(0, SPRINGS.grow);
+    const items = [], leaving = [], necks = [];
+    let origin = { x: 0, y: 0 };
+
+    const slot = (i) => ({ x: origin.x + i * STEP, y: origin.y });
+    function make(at) {
+      const rect = ink.appendChild(svg("rect", { rx: 12 }));
+      return { x: spring(at.x, SPRINGS.seat), y: spring(at.y, SPRINGS.seat), pop: spring(1, SPRINGS.pop), rect };
+    }
+    function layout() {
+      const r = stage.getBoundingClientRect();
+      origin = { x: r.width / 2 - ((items.length - 1) * STEP) / 2 - SEAT / 2, y: r.height / 2 - CUSH / 2 };
+      items.forEach((it, i) => { const p = slot(i); it.x.set(p.x); it.y.set(p.y); });
+    }
+
+    onFrame(() => {
+      const g = grow.x;
+      for (const it of [...items, ...leaving]) {
+        const k = Math.max(0, it.pop.x), w = Math.max(0, SEAT * k + g * 16), h = Math.max(0, CUSH * k + g * 4);
+        it.rect.setAttribute("x", (it.x.x + SEAT / 2 - w / 2).toFixed(2)); it.rect.setAttribute("y", (it.y.x + CUSH / 2 - h / 2).toFixed(2));
+        it.rect.setAttribute("width", w.toFixed(2)); it.rect.setAttribute("height", h.toFixed(2));
+      }
+      fitNecks(necks, Math.max(0, items.length - 1), ink);
+      necks.forEach((l, i) => {
+        const a = items[i], b = items[i + 1], k = Math.max(0, Math.min(a.pop.x, b.pop.x, 1));
+        neck(l, { x: a.x.x + SEAT / 2, y: a.y.x + CUSH / 2 }, { x: b.x.x + SEAT / 2, y: b.y.x + CUSH / 2 }, NECK_WIDTH * k);
+      });
+    });
+
+    function add() {
+      if (items.length >= MAX) return;
+      const last = items[items.length - 1];
+      const it = make(last ? { x: last.x.x, y: last.y.x } : slot(0));   // budding off the end
+      items.push(it); layout(); bud(it);
+      pulse(grow);
+    }
+    function remove() {
+      if (items.length <= 1) return;
+      const gone = items.pop(); leaving.push(gone);
+      melt(gone, items[items.length - 1], () => { leaving.splice(leaving.indexOf(gone), 1); gone.rect.remove(); }, values.meltMs);
+      layout(); pulse(grow);
+    }
+    function swallow() {
+      const last = items[items.length - 1], cx = last.x.target + SEAT / 2 + STEP, cy = last.y.target + CUSH / 2;
+      const sock = ink.insertBefore(svg("rect", { class: "sock" }), ink.firstChild), t0 = performance.now();
+      animate((dt, now) => {
+        const p = Math.min(1, (now - t0) / LIFE.SWALLOW_MS), s = p < 0.15 ? p / 0.15 : swallowScale((p - 0.15) / 0.85);
+        const w = (SEAT - 2) * s, h = (CUSH - 2) * s;
+        sock.setAttribute("x", cx - w / 2); sock.setAttribute("y", cy - h / 2); sock.setAttribute("width", Math.max(0, w)); sock.setAttribute("height", Math.max(0, h)); sock.setAttribute("rx", 11 * s);
+        if (p >= 1) { sock.remove(); return false; }
+      });
+    }
+
+    heading(panel, "Moments");
+    buttons(panel, [
+      ["Add one (bud)", add], ["Remove one (melt)", remove],
+      ["Drop (pop)", () => pop(items, values.kick, values.ripple)],
+      ["Grow in", () => growIn(items, values.stagger)],
+      ["Pulse", () => pulse(grow)],
+      ["Swallow", swallow],
+    ]);
+    heading(panel, "Numbers");
+    sliders(panel, {
+      kick: ["Pop: first item's push", 0, 20, 0.5],
+      ripple: ["Pop: extra per item", 0, 6, 0.1],
+      meltMs: ["Melt: removed after, ms", 80, 800, 10],
+      stagger: ["Grow in: stagger, ms", 0, 300, 5],
+    }, values, () => {});
+
+    for (let i = 0; i < 3; i++) items.push(make({ x: 0, y: 0 }));
+    layout(); items.forEach((it) => { it.x.jump(it.x.target); it.y.jump(it.y.target); });
+    new ResizeObserver(layout).observe(stage);
+  </script>
+</body>
+</html>

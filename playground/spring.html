@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Spring · Goo Kit playground</title>
+  <link rel="stylesheet" href="playground.css" />
+  <style>
+    .curve { position: absolute; left: 24px; right: 24px; top: 24px; height: 52%; }
+    .lane { position: absolute; left: 24px; right: 24px; bottom: 70px; height: 2px; background: var(--gk-color-line); border-radius: 1px; }
+    .dot { position: absolute; left: 0; top: -11px; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; background: var(--gk-color-accent); }
+  </style>
+</head>
+<body>
+  <header class="pg-bar"><a href="/playground">← Playground</a><h1>Spring</h1><p>Stiffness pulls, damping slows. The curve is a step from 0 to 1; the dot runs the real loop.</p></header>
+  <main class="pg-main">
+    <div class="pg-stage" id="stage">
+      <canvas class="curve" id="curve"></canvas>
+      <div class="lane"><div class="dot" id="dot"></div></div>
+      <p class="pg-hint">Click the stage to send the dot across. Kick gives it a push that springs back.</p>
+    </div>
+    <aside class="pg-panel" id="panel"></aside>
+  </main>
+  <script type="module">
+    import { spring, onFrame, SPRINGS } from "../core/spring.js";
+    import { sliders, buttons, heading, switches } from "./controls.js";
+
+    switches(document.querySelector(".pg-bar"));
+    const panel = document.getElementById("panel"), canvas = document.getElementById("curve"), dot = document.getElementById("dot");
+    const values = { ...SPRINGS.bubble, mass: 1 };
+    let live = spring(0, values), side = 0;
+
+    /* the curve: the same spring stepped offline, in the loop's 1/240 s slices */
+    function simulate() {
+      const s = spring(0, values), pts = [];
+      s.target = 1;
+      let settleAt = null, peak = 0;
+      for (let i = 0; i <= 240 * 1.5; i++) {
+        if (i) s.step(1 / 240);
+        pts.push(s.x); peak = Math.max(peak, s.x);
+        if (settleAt === null && Math.abs(s.x - 1) < 0.01 && Math.abs(s.v) < 0.05) settleAt = i / 240;
+        if (settleAt !== null && Math.abs(s.x - 1) >= 0.01) settleAt = null;
+      }
+      return { pts, peak, settleAt };
+    }
+    function draw() {
+      const dpr = devicePixelRatio || 1, w = canvas.clientWidth, h = canvas.clientHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      const g = canvas.getContext("2d"); g.scale(dpr, dpr);
+      const css = getComputedStyle(document.documentElement);
+      const { pts, peak, settleAt } = simulate(), top = Math.max(1.05, peak + 0.05);
+      const y = (v) => h - 8 - (v / top) * (h - 16), x = (i) => (i / (pts.length - 1)) * w;
+      g.strokeStyle = css.getPropertyValue("--gk-color-line"); g.lineWidth = 1;
+      g.beginPath(); g.moveTo(0, y(1)); g.lineTo(w, y(1)); g.moveTo(0, y(0)); g.lineTo(w, y(0)); g.stroke();
+      g.strokeStyle = css.getPropertyValue("--gk-color-accent"); g.lineWidth = 2;
+      g.beginPath(); pts.forEach((v, i) => (i ? g.lineTo(x(i), y(v)) : g.moveTo(x(i), y(v)))); g.stroke();
+      readout.textContent = `overshoot  ${Math.max(0, (peak - 1) * 100).toFixed(1)}%\nsettles in ${settleAt === null ? "> 1500" : Math.round(settleAt * 1000)} ms\n(1.5 s shown)`;
+    }
+
+    heading(panel, "Feel");
+    const setValues = sliders(panel, {
+      stiffness: ["Stiffness", 10, 1000, 5],
+      damping: ["Damping", 1, 80, 1],
+      mass: ["Mass", 0.2, 5, 0.1],
+    }, values, () => { const x = live.x; live = spring(x, values); live.jump(x); draw(); });
+    heading(panel, "Tuned in the screens");
+    buttons(panel, Object.entries(SPRINGS).map(([name, s]) => [name, () => setValues({ ...s, mass: 1 })]));
+    heading(panel, "Try it");
+    buttons(panel, [["Send across", () => go()], ["Kick", () => live.kick(side ? -6 : 6)]]);
+    const readout = document.createElement("div"); readout.className = "pg-readout"; panel.appendChild(readout);
+
+    const lane = dot.parentElement;
+    function go() { side = 1 - side; live.set(side); }
+    document.getElementById("stage").addEventListener("pointerdown", go);
+    onFrame(() => { dot.style.transform = `translateX(${(live.x * lane.clientWidth).toFixed(2)}px)`; });
+    new ResizeObserver(draw).observe(canvas);
+    document.querySelector('[data-k="dark"]').addEventListener("change", () => requestAnimationFrame(draw));
+  </script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Filter and neck · Goo Kit playground</title>
+  <link rel="stylesheet" href="playground.css" />
+</head>
+<body>
+  <header class="pg-bar"><a href="/playground">← Playground</a><h1>Filter and neck</h1><p>Shapes close enough melt into one. A neck between them makes two things one group.</p></header>
+  <main class="pg-main">
+    <div class="pg-stage" id="stage">
+      <svg class="pg-goo" aria-hidden="true"><g class="pg-ink" id="ink"></g></svg>
+      <p class="pg-hint">Drag the right-hand shape toward the left one, and away again.</p>
+    </div>
+    <aside class="pg-panel" id="panel"></aside>
+  </main>
+  <script type="module">
+    import { gooFilterMarkup, GOO } from "../core/filter.js";
+    import { neck } from "../core/neck.js";
+    import { sliders, buttons, heading, switches, local, svg } from "./controls.js";
+
+    switches(document.querySelector(".pg-bar"));
+    const stage = document.getElementById("stage"), ink = document.getElementById("ink"), panel = document.getElementById("panel");
+    const values = { ...GOO.seats, regionX: GOO.seats.region[0], regionY: GOO.seats.region[1], neck: 3, size: 46 };
+
+    /* the filter is rebuilt on every change: ensureGooFilter keeps the first one it made, which is right in an app but not here */
+    const sheet = svg("svg", { width: 0, height: 0, "aria-hidden": "true", style: "position:absolute" });
+    document.body.prepend(sheet);
+    function refilter() {
+      sheet.innerHTML = gooFilterMarkup("pg-goo", { ...values, crisp: !!values.crisp, region: [values.regionX, values.regionY] });
+      ink.setAttribute("filter", "url(#pg-goo)");
+    }
+
+    const a = svg("rect"), b = svg("rect"), line = svg("line");
+    ink.append(line, a, b);
+    let pa = { x: 0, y: 0 }, pb = { x: 0, y: 0 };
+    function place() {
+      const w = values.size, h = Math.round(values.size * 40 / 46);
+      for (const [r, p] of [[a, pa], [b, pb]]) {
+        r.setAttribute("x", p.x - w / 2); r.setAttribute("y", p.y - h / 2);
+        r.setAttribute("width", w); r.setAttribute("height", h); r.setAttribute("rx", Math.min(12, h / 2));
+      }
+      neck(line, pa, pb, values.neck);
+      readout.textContent = `gap  ${Math.max(0, Math.round(Math.hypot(pb.x - pa.x, pb.y - pa.y) - w))} px`;
+    }
+    function reset() {
+      const r = stage.getBoundingClientRect();
+      pa = { x: r.width / 2 - 60, y: r.height / 2 }; pb = { x: r.width / 2 + 2, y: r.height / 2 };
+      place();
+    }
+
+    heading(panel, "Filter");
+    const setValues = sliders(panel, {
+      blur: ["Blur", 0, 10, 0.1],
+      alpha: ["Alpha (edge sharpness)", 1, 40, 1],
+      bias: ["Bias (edge position)", -20, 0, 0.1],
+      regionX: ["Region x, % past the box", 0, 80, 5],
+      regionY: ["Region y, % past the box", 0, 80, 5],
+    }, values, () => { refilter(); place(); });
+    buttons(panel, [["Crisp shapes over the goo", (btn) => { values.crisp = !values.crisp; btn.setAttribute("aria-pressed", values.crisp); refilter(); }]])
+      .firstChild.setAttribute("aria-pressed", values.crisp);
+    heading(panel, "Tuned in the screens");
+    buttons(panel, Object.entries(GOO).map(([name, g]) => [name, () => {
+      values.crisp = g.crisp; document.querySelector('[aria-pressed]').setAttribute("aria-pressed", g.crisp);
+      setValues({ ...g, regionX: g.region[0], regionY: g.region[1] });
+    }]));
+    heading(panel, "Shapes");
+    sliders(panel, { neck: ["Neck width", 0, 12, 0.5], size: ["Size", 12, 80, 1] }, values, place);
+    const readout = document.createElement("div"); readout.className = "pg-readout"; panel.appendChild(readout);
+
+    let dragging = false;
+    stage.addEventListener("pointerdown", (e) => { dragging = true; stage.setPointerCapture(e.pointerId); pb = local(stage, e); place(); });
+    stage.addEventListener("pointermove", (e) => { if (dragging) { pb = local(stage, e); place(); } });
+    for (const ev of ["pointerup", "pointercancel", "lostpointercapture"]) stage.addEventListener(ev, () => { dragging = false; });
+    refilter(); reset();
+    new ResizeObserver(reset).observe(stage);
+  </script>
+</body>
+</html>
