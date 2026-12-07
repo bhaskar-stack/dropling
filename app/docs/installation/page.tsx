@@ -67,8 +67,10 @@ export default function Installation() {
       <Section id="theming" title="Theming">
         <p className={step}>
           Light and dark follow the system on their own. To pin one, set <code className={code}>data-gk-theme=&quot;light&quot;</code> or{" "}
-          <code className={code}>&quot;dark&quot;</code> on any element, and everything inside it follows. To change the accent, set{" "}
-          <code className={code}>--gk-color-accent</code>.
+          <code className={code}>&quot;dark&quot;</code> on any element, and everything inside it follows. To change the colour, set{" "}
+          <code className={code}>--gk-color-accent</code> (what a component highlights with, like a switch that&apos;s on) and{" "}
+          <code className={code}>--gk-color-ink</code> (what it draws its main shape in, like a slider&apos;s thumb), with{" "}
+          <code className={code}>--gk-color-ink-contrast</code> for text on that ink.
         </p>
         <p className={step}>
           Reduced motion is respected without any setup: when the system asks for it, things move straight to their places.

@@ -13,6 +13,7 @@ import { notFound } from "next/navigation";
 import { READY, entryBySlug } from "../../../registry/entries";
 import { DEMOS } from "../_demos";
 import { CodeBlock } from "../_shell/code-block";
+import { AccentPicker } from "../_shell/preferences";
 import { TickToc, type TocItem } from "../_shell/tick-toc";
 import { Page, RelationshipTags, Section } from "../_shell/page-parts";
 
@@ -72,7 +73,7 @@ async function Entry({ params }: { params: PageProps<"/docs/[slug]">["params"] }
         <p className="text-muted">{entry.description}</p>
       </header>
 
-      <Section id="demos" title="Demos">
+      <Section id="demos" title="Demos" action={<AccentPicker />}>
         <Demos />
       </Section>
 

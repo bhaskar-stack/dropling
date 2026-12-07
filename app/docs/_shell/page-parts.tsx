@@ -26,10 +26,13 @@ export function RelationshipTags({ names }: { names: Relationship[] }) {
   );
 }
 
-export function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+export function Section({ id, title, action, children }: { id: string; title: string; action?: ReactNode; children: ReactNode }) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="flex scroll-mt-24 flex-col gap-4">
-      <h2 id={`${id}-title`} className="text-xl font-semibold tracking-tight">{title}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 id={`${id}-title`} className="text-xl font-semibold tracking-tight">{title}</h2>
+        {action}
+      </div>
       {children}
     </section>
   );
