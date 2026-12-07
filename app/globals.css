@@ -1,22 +1,110 @@
 @import "tailwindcss";
 @import "../theme/tokens.css";
 
-/* Tailwind is for the site only. It reads the library's tokens, never the
-   other way round, so components stay usable without Tailwind. */
+/* The site around the components is black and white, in both themes, so the
+   only colour on a page is the components' own: the rose belongs to the goo.
+   These follow data-gk-theme through color-scheme, like the library's tokens,
+   but they're the site's and never reach a component. */
+:root {
+  --site-color-bg: light-dark(#ffffff, #0a0a0a);
+  --site-color-surface: light-dark(#fafafa, #121212);
+  --site-color-fg: light-dark(#0a0a0a, #f5f5f5);
+  --site-color-muted: light-dark(#6b6b6b, #a1a1a1);
+  --site-color-line: light-dark(#e8e8e8, #262626);
+}
+
+/* Tailwind is for the site only, and it gets no accent on purpose: an accent
+   class in site code generates nothing, so the rose can't leak out of the
+   components by accident. */
 @theme inline {
-  --color-bg: var(--gk-color-bg);
-  --color-surface: var(--gk-color-surface);
-  --color-fg: var(--gk-color-fg);
-  --color-muted: var(--gk-color-muted);
-  --color-line: var(--gk-color-line);
-  --color-accent: var(--gk-color-accent);
-  --color-accent-contrast: var(--gk-color-accent-contrast);
-  --color-accent-text: var(--gk-color-accent-text);
+  --color-bg: var(--site-color-bg);
+  --color-surface: var(--site-color-surface);
+  --color-fg: var(--site-color-fg);
+  --color-muted: var(--site-color-muted);
+  --color-line: var(--site-color-line);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 body {
-  background: var(--gk-color-bg);
-  color: var(--gk-color-fg);
+  background: var(--site-color-bg);
+  color: var(--site-color-fg);
+}
+
+/* Scrolling stays, the bars go: the page and the docs sidebar scroll by wheel,
+   touch and keys without a grey bar down the edge. */
+html, .no-scrollbar { scrollbar-width: none; }
+html::-webkit-scrollbar, .no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* the demo total's bump as a let-go tip arrives */
+.demo-bump { animation: demo-bump .42s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes demo-bump { 35% { transform: translateY(-2px) scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .demo-bump { animation: none; } }
+
+/* The docs theme switch: one track, a thumb that slides to the lit side with
+   a slight overshoot, and leans toward the other side on hover, as if it
+   wants to go. Everything keys off data-gk-theme on <html>, which the head
+   script sets before the first paint, so it's never drawn on the wrong side. */
+:root {
+  --theme-toggle-track: #eeeef0;
+  --theme-toggle-line: rgba(0, 0, 0, .09);
+  --theme-toggle-thumb: #ffffff;
+  --theme-toggle-icon: #98989d;
+  --theme-toggle-icon-on: #1a1a1a;
+}
+:root[data-gk-theme="dark"] {
+  --theme-toggle-track: #232323;
+  --theme-toggle-line: rgba(255, 255, 255, .10);
+  --theme-toggle-thumb: #45454c;
+  --theme-toggle-icon: #6f6f6f;
+  --theme-toggle-icon-on: #f4f4f4;
+}
+
+.theme-toggle {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: none;
+  border-radius: 999px;
+  background: var(--theme-toggle-track);
+  box-shadow: inset 0 0 0 1px var(--theme-toggle-line);
+  cursor: pointer;
+}
+.theme-toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  z-index: 0;
+  width: 26px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--theme-toggle-thumb);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .12);
+  transform: translateX(0);
+  transition: transform .34s cubic-bezier(.34, 1.56, .64, 1), width .16s ease;
+}
+:root[data-gk-theme="dark"] .theme-toggle-thumb { transform: translateX(28px); }
+:root[data-gk-theme="light"] .theme-toggle:hover .theme-toggle-thumb { width: 29px; }
+:root[data-gk-theme="dark"] .theme-toggle:hover .theme-toggle-thumb { width: 29px; transform: translateX(25px); }
+
+.theme-toggle-icon {
+  position: relative;
+  z-index: 1;
+  width: 26px;
+  height: 24px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  color: var(--theme-toggle-icon);
+  transition: color .15s ease;
+}
+.theme-toggle-icon svg { width: 15px; height: 15px; }
+:root[data-gk-theme="light"] .theme-toggle-icon[data-mode="light"],
+:root[data-gk-theme="dark"] .theme-toggle-icon[data-mode="dark"] { color: var(--theme-toggle-icon-on); }
+.theme-toggle:focus-visible { outline: 2px solid var(--theme-toggle-icon-on); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle-thumb, .theme-toggle-icon { transition: none; }
 }

@@ -1,9 +1,9 @@
+import Link from "next/link";
+
 /* A placeholder home until the landing is built in Phase 3: the thesis line and
    the theme tokens, so a light or dark mistake shows up at a glance. */
 
 const swatches = [
-  { token: "--gk-color-accent", label: "accent" },
-  { token: "--gk-color-accent-text", label: "accent text" },
   { token: "--gk-color-fg", label: "fg" },
   { token: "--gk-color-muted", label: "muted" },
   { token: "--gk-color-line", label: "line" },
@@ -17,11 +17,14 @@ export default function Home() {
         <p className="text-sm text-muted">Goo Kit · working name</p>
         <h1 className="text-4xl font-semibold tracking-tight text-balance">
           Components where things that belong together{" "}
-          <span className="text-accent-text">stick together</span>.
+          <span className="text-muted">stick together</span>.
         </h1>
+        <Link href="/docs" className="w-fit rounded-full bg-fg px-4 py-1.5 text-sm font-medium text-bg hover:opacity-90">
+          See the components
+        </Link>
       </header>
 
-      <ul className="grid grid-cols-3 gap-3 sm:grid-cols-6">
+      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {swatches.map(({ token, label }) => (
           <li key={token} className="flex flex-col gap-2">
             <span

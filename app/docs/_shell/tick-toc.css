@@ -1,0 +1,109 @@
+/*
+  Tick contents: the page's sections folded down to a column of dashes against
+  the right edge, one per heading. Sub-headings get shorter dashes, and the
+  one you're reading is longer and brighter. Hover the column (or tab into it,
+  or tap it) and it opens leftward, with no panel behind it: the rows spread apart
+  from the middle and each dash grows its name, one after another. Leave and
+  it folds back. It's the mirror of a left-hand rail, so the dashes stay where
+  the pointer found them.
+
+  Everything keys off data-gk-theme on <html>, set before the first paint.
+*/
+
+.tick-toc {
+  --tick-toc-dash: rgba(0, 0, 0, .16);
+  --tick-toc-dash-hover: rgba(0, 0, 0, .4);
+  --tick-toc-ease: cubic-bezier(.22, .61, .36, 1);
+  position: relative;
+  z-index: 20;
+  height: 100%;
+}
+:root[data-gk-theme="dark"] .tick-toc {
+  --tick-toc-dash: rgba(255, 255, 255, .22);
+  --tick-toc-dash-hover: rgba(255, 255, 255, .5);
+}
+
+.tick-toc-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  overflow: hidden;
+  transition: width .42s var(--tick-toc-ease);
+}
+/* no panel behind it: the names just appear beside their dashes */
+.tick-toc[data-open] .tick-toc-panel { width: 232px; }
+
+.tick-toc-list {
+  flex: none;
+  width: 232px;
+  margin: 0;
+  padding: 0 14px 0 0;
+  list-style: none;
+}
+
+.tick-toc-link {
+  --tick-toc-row: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  height: var(--tick-toc-row);
+  color: var(--site-color-muted);
+  font-size: 13px;
+  white-space: nowrap;
+  text-decoration: none;
+  outline: none;
+  transition: height .42s var(--tick-toc-ease), color .2s ease;
+}
+.tick-toc[data-open] .tick-toc-link { --tick-toc-row: 24px; }
+.tick-toc-link:hover,
+.tick-toc-link[aria-current] { color: var(--site-color-fg); }
+.tick-toc-link[aria-current] { font-weight: 500; }
+
+/* the dash, in a fixed slot so short and long dashes share the right edge */
+.tick-toc-mark {
+  flex: none;
+  width: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+.tick-toc-dash {
+  display: block;
+  width: 14px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--tick-toc-dash);
+  transition: width .35s var(--tick-toc-ease), background .2s ease;
+}
+.tick-toc-link[data-depth="3"] .tick-toc-dash { width: 8px; }
+.tick-toc-link:hover .tick-toc-dash { background: var(--tick-toc-dash-hover); }
+.tick-toc-link[aria-current] .tick-toc-dash { width: 20px; background: var(--site-color-fg); }
+
+/* the name: hidden while folded, grown in one row after another on opening */
+.tick-toc-name {
+  opacity: 0;
+  transform: translateX(6px);
+  filter: blur(2px);
+  transition: opacity .16s ease, transform .2s ease, filter .16s ease;
+}
+.tick-toc[data-open] .tick-toc-name {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition:
+    opacity .26s ease calc(var(--k) * 16ms + 70ms),
+    transform .34s var(--tick-toc-ease) calc(var(--k) * 16ms + 70ms),
+    filter .26s ease calc(var(--k) * 16ms + 70ms);
+}
+.tick-toc-link[data-depth="3"] .tick-toc-name { padding-right: 10px; }
+.tick-toc-link:focus-visible .tick-toc-name { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tick-toc-panel, .tick-toc-link, .tick-toc-name, .tick-toc-dash { transition: none !important; }
+}
