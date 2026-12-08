@@ -156,16 +156,20 @@ const subscribeMotion = (fn: () => void) => { motionListeners.add(fn); return ()
 const QUERY = "(prefers-reduced-motion: reduce)";
 const subscribeSystem = (fn: () => void) => { const mq = matchMedia(QUERY); mq.addEventListener("change", fn); return () => mq.removeEventListener("change", fn); };
 
-/* The kit's own Switch, small, in the site's black and white. Turning it on
-   reduces motion at once, so the switch itself jumps rather than stretches:
-   the first thing it shows is the fallback. */
+/* The kit's own Switch, small, in the site's black and white. It flips with
+   its full goo both ways, so turning it on doesn't snap the knob across while
+   the track is still fading. Motion is cut only once the flip has started:
+   the switch's own effect runs before this one (React runs a child's effects
+   first), and a spring already under way finishes its move. Turning it off
+   hands motion back first, so that flip stretches too. */
 export function MotionSwitch() {
   const on = useSyncExternalStore(subscribeMotion, () => still, () => false);
   const system = useSyncExternalStore(subscribeSystem, () => matchMedia(QUERY).matches, () => false);
   const id = useId();
+  useEffect(() => { if (on) forceReducedMotion(true); }, [on]);
   const set = (next: boolean) => {
     still = next;
-    forceReducedMotion(still || null);
+    if (!next) forceReducedMotion(null);
     motionListeners.forEach((fn) => fn());
   };
   return (
