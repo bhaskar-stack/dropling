@@ -17,6 +17,7 @@ export const segmentedControl: DocsEntry = {
     { name: "onValueChange", type: "(value: string) => void", description: "Every new choice, by pointer or key." },
     { name: "name", type: "string", description: "Submits the value with a form." },
     { name: "disabled", type: "boolean", default: "false", description: "Turns every option off." },
+    { name: "orientation", type: "\"horizontal\" | \"vertical\"", default: "\"horizontal\"", description: "A row, or a stacked column; the capsule travels, stretches and lets go along whichever way they run." },
     { name: "aria-label", type: "string", description: "Names the group, unless aria-labelledby points at a visible label." },
   ],
   keyboard: [

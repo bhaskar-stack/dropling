@@ -11,6 +11,10 @@
     pill       a filled capsule behind the option, for a segmented control
     underline  a short bar under the tab, for tabs
 
+  The pill goes whichever way the options are laid out: in a row it travels
+  sideways, in a column (flex-direction: column) it travels up and down, and
+  the stretch, the squash and the waist turn with it.
+
   The engine is only the motion. React keeps the state, the keys and the ARIA:
   the engine finds the chosen item by aria-checked or aria-selected, and
   update() plays the move to whichever item that is now.
@@ -34,7 +38,7 @@ const TRAVEL = { stiffness: 380, damping: 30 };   // quick, a hint of overshoot
 const LET_GO = { stiffness: 150, damping: 22 };   // the old option's share melting, a beat slower than the move
 const SQUASH = { stiffness: 520, damping: 16 };   // stretched while it leaves, a wobble as it lands
 const SQUASH_KICK = 4;
-const SQUASH_W_PX = 40;                           // how much wider the squash makes it, per unit of squash
+const SQUASH_W_PX = 40;                           // how much longer the squash makes it, per unit of squash
 
 /* The two looks. neck: the waist's width as a share of the indicator's height.
    The pill also flattens as it stretches and its old share shrinks both ways;
@@ -85,11 +89,20 @@ export function segmentedControl(root, scope, { variant = "pill", item, prefix, 
       : { cx: left + w / 2, w: Math.max(8, w - 2 * look.inset), cy: top + h - look.bar / 2, h: look.bar }; // on the list's hairline
   }
 
-  const cx = spring(0, TRAVEL);
-  const w = spring(0, TRAVEL);
+  /* the axis it travels along: down a column, or along a row (tabs always go along) */
+  let vertical = false;
+  function readAxis() {
+    const [a, b] = items();
+    vertical = variant === "pill" && !!a && !!b && Math.abs(b.offsetLeft - a.offsetLeft) < 1 && b.offsetTop > a.offsetTop;
+  }
+  /* an item's box, as a place and length along the axis and across it */
+  const along = (b) => (vertical ? { m: b.cy, ms: b.h, c: b.cx, cs: b.w } : { m: b.cx, ms: b.w, c: b.cy, cs: b.h });
+
+  const pos = spring(0, TRAVEL);     // the indicator's centre, along the axis
+  const size = spring(0, TRAVEL);    // and its length along it
   const share = spring(0, LET_GO);   // how much of it is still on the old item
   const squash = spring(0, SQUASH);
-  let cy = 0, h = 0, tailCx = 0, tailW = 0, at = -1;
+  let cross = 0, thick = 0, tailPos = 0, tailSize = 0, at = -1;
 
   function rect(el, x, y, width, height) {
     el.setAttribute("x", x.toFixed(2));
@@ -99,22 +112,26 @@ export function segmentedControl(root, scope, { variant = "pill", item, prefix, 
     el.setAttribute("rx", (Math.max(0, Math.min(width, height)) / 2).toFixed(2));
   }
 
+  /* a shape centred at m along the axis and c across it, ms long and cs thick */
+  const put = (el, m, c, ms, cs) => (vertical ? rect(el, c - cs / 2, m - ms / 2, cs, ms) : rect(el, m - ms / 2, c - cs / 2, ms, cs));
+  const pt = (m, c) => (vertical ? { x: c, y: m } : { x: m, y: c });
+
   function paint() {
     const s = squash.x, t = letGoShare(share.x); // the old item's share, gone as the indicator lands
-    const hw = w.x + s * SQUASH_W_PX, hh = h * (1 - s * look.flatten);
-    rect(head, cx.x - hw / 2, cy - hh / 2, hw, hh);
-    const tw = tailW * t, th = look.shrinkTail ? h * t : h;
-    rect(tail, tailCx - tw / 2, cy - th / 2, t > .01 ? tw : 0, th);
-    neck(line, { x: tailCx, y: cy }, { x: cx.x, y: cy }, t > .02 ? h * look.neck * t : 0);
+    put(head, pos.x, cross, size.x + s * SQUASH_W_PX, thick * (1 - s * look.flatten));
+    put(tail, tailPos, cross, t > .01 ? tailSize * t : 0, look.shrinkTail ? thick * t : thick);
+    neck(line, pt(tailPos, cross), pt(pos.x, cross), t > .02 ? thick * look.neck * t : 0);
   }
 
   /* put it on the chosen item at once: the first paint, and whenever the sizes change */
   function place() {
+    readAxis();
     at = chosen();
     const b = box(at);
-    if (!b) { w.jump(0); share.jump(0); paint(); return; }
-    cx.jump(b.cx); w.jump(b.w); share.jump(0); squash.jump(0);
-    cy = b.cy; h = b.h;
+    if (!b) { size.jump(0); share.jump(0); paint(); return; }
+    const a = along(b);
+    pos.jump(a.m); size.jump(a.ms); share.jump(0); squash.jump(0);
+    cross = a.c; thick = a.cs;
     paint();
   }
 
@@ -134,12 +151,13 @@ export function segmentedControl(root, scope, { variant = "pill", item, prefix, 
       const b = box(next);
       if (at < 0 || !b) return place();
       at = next;
-      tailCx = cx.x; tailW = w.x;
+      const a = along(b);
+      tailPos = pos.x; tailSize = size.x;
       share.jump(1);
       share.set(0);
       squash.kick(SQUASH_KICK);
-      cx.set(b.cx); w.set(b.w);
-      cy = b.cy; h = b.h;
+      pos.set(a.m); size.set(a.ms);
+      cross = a.c; thick = a.cs;
     },
   };
 }

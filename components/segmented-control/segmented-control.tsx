@@ -32,6 +32,8 @@ export interface SegmentedControlProps {
   /** Submits the value with a form. */
   name?: string;
   disabled?: boolean;
+  /** Lay the options out in a row, or stacked in a column. The arrow keys work either way. */
+  orientation?: "horizontal" | "vertical";
   className?: string;
   style?: CSSProperties;
   "aria-label"?: string;
@@ -42,7 +44,7 @@ export interface SegmentedControlProps {
 const PREFIX = "gk-segmented-control";
 
 export function SegmentedControl({
-  options, value, defaultValue, onValueChange, name, disabled = false, className = "", style, ...aria
+  options, value, defaultValue, onValueChange, name, disabled = false, orientation = "horizontal", className = "", style, ...aria
 }: SegmentedControlProps) {
   const [inner, setInner] = useState(() => defaultValue ?? options.find((o) => !o.disabled)?.value);
   const current = value ?? inner;
@@ -78,6 +80,7 @@ export function SegmentedControl({
   return (
     <>
       <div ref={root} role="radiogroup" aria-disabled={disabled || undefined} data-disabled={disabled ? "" : undefined}
+        data-orientation={orientation === "vertical" ? "vertical" : undefined}
         className={`${PREFIX} ${className}`.trim()} style={style} onKeyDown={onKeyDown} {...aria}>
         <svg className={`${PREFIX}-goo`} aria-hidden>
           <g>

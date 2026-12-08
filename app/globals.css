@@ -57,8 +57,7 @@ html::-webkit-scrollbar, .no-scrollbar::-webkit-scrollbar { display: none; }
   --stage-tool-tile: color-mix(in srgb, var(--site-color-fg) 16%, var(--site-color-surface));
   --stage-tool-lift: drop-shadow(0 1px 1.5px rgb(0 0 0 / .5)) drop-shadow(0 3px 8px rgb(0 0 0 / .3));
 }
-.gk-segmented-control.accent-picker,
-.motion-switch {
+.gk-segmented-control.accent-picker {
   --gk-color-accent: var(--site-color-fg);
   -webkit-backdrop-filter: blur(12px) saturate(1.4);
   backdrop-filter: blur(12px) saturate(1.4);
@@ -70,6 +69,8 @@ html::-webkit-scrollbar, .no-scrollbar::-webkit-scrollbar { display: none; }
   --gk-segmented-control-ink: var(--stage-tool-tile);
   gap: 2px;
 }
+/* a column down the stage's right edge, from where there's room beside the demos */
+@media (min-width: 40rem) { .gk-segmented-control.accent-picker { flex-direction: column; } }
 .accent-picker .gk-segmented-control-goo { filter: var(--stage-tool-lift); }
 .gk-segmented-control.accent-picker .gk-segmented-control-item { display: grid; place-items: center; padding: 7px; }
 /* the bead: the colour, a highlight up and to the left, a touch of shade underneath */
@@ -97,17 +98,26 @@ html[data-site-accent="green"] .accent-picker[data-static] [data-accent-option="
   filter: var(--stage-tool-lift);
 }
 
-/* reduce motion: a small Switch in a pane, black on white (white on black in dark) */
+/* reduce motion: a small Switch in the header beside the theme, on the same
+   track, black on white (white on black in dark). On a phone it's just the
+   switch; the label stays for screen readers. */
 .motion-switch {
+  --gk-color-accent: var(--site-color-fg);
+  flex: none;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 36px;
-  padding: 0 12px 0 8px;
+  height: 30px;
+  padding: 0 12px 0 6px;
   border-radius: 999px;
-  background: var(--stage-tool-glass);
+  background: var(--theme-toggle-track);
+  box-shadow: inset 0 0 0 1px var(--theme-toggle-line);
   color: var(--site-color-muted);
   font-size: 12px;
+}
+@media (max-width: 39.99rem) {
+  .motion-switch { padding: 0 6px; }
+  .motion-switch label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 .motion-switch label { cursor: pointer; transition: color .15s ease; }
 .motion-switch:hover label { color: var(--site-color-fg); }
@@ -131,6 +141,8 @@ html[data-site-accent="green"] .accent-picker[data-static] [data-accent-option="
   --gk-segmented-control-track: color-mix(in srgb, var(--site-color-fg) 7%, var(--site-color-surface));
   --gk-color-accent: var(--site-color-fg);
 }
+/* and small: it picks the scene, it isn't the thing to look at */
+.demo-stage .demo-stage-scenes .gk-segmented-control-item { padding: 4px 11px; font-size: 13px; }
 
 /* the demo total's bump as a let-go tip arrives */
 .demo-bump { animation: demo-bump .42s cubic-bezier(.3, 1.6, .5, 1); }
