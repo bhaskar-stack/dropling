@@ -15,6 +15,7 @@ import { stepperEntry } from "./stepper";
 import { ratingEntry } from "./rating";
 import { swipeToConfirm } from "./swipe-to-confirm";
 import { selectEntry } from "./select";
+import { searchFieldEntry } from "./search-field";
 
 export const CATEGORIES: Category[] = ["Inputs", "Selection", "Drag and drop", "Navigation", "Feedback and overlays"];
 
@@ -29,14 +30,13 @@ export const RELATIONSHIPS: { name: Relationship; meaning: string }[] = [
   { name: "Letting go", meaning: "No longer together." },
 ];
 
-export const READY: DocsEntry[] = [gooSlider, switchEntry, rangeSlider, stepperEntry, ratingEntry, swipeToConfirm, selectEntry, segmentedControl, tabs, radioGroup, paginationDots];
+export const READY: DocsEntry[] = [gooSlider, switchEntry, rangeSlider, stepperEntry, ratingEntry, swipeToConfirm, selectEntry, searchFieldEntry, segmentedControl, tabs, radioGroup, paginationDots];
 
 export type PlannedEntry = Pick<DocsEntry, "slug" | "title" | "category" | "relationships" | "summary">;
 
 /* in build order within each kind; the sidebar keeps this order */
 export const PLANNED: PlannedEntry[] = [
   { slug: "otp-input", title: "OTP Input", category: "Inputs", relationships: ["Growth"], summary: "Each digit buds from the last, and a complete code fuses into one." },
-  { slug: "search-field", title: "Search Field", category: "Inputs", relationships: ["Removal", "Origin"], summary: "A clear button buds out as you type, and swallows the text when pressed." },
   { slug: "file-upload", title: "File Upload", category: "Inputs", relationships: ["Attraction", "Commitment", "Growth"], summary: "The drop zone reaches for the file and swallows it, then the file buds into the list." },
   { slug: "checkbox-list", title: "Checkbox List", category: "Inputs", relationships: ["Belonging"], summary: "Ticked neighbours fuse into one ribbon. Untick one and it pinches in two." },
   { slug: "password-field", title: "Password Field", category: "Inputs", relationships: ["Growth", "Removal"], summary: "Strength segments bud and fuse into one bar as the password gets stronger." },

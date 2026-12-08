@@ -83,7 +83,7 @@ A component makes the list only if its goo shows a relationship. Button, Input, 
 | | **Rating** (built, in review) | Growth | One star travels to the score, filling the stars it passes. |
 | | **Swipe to Confirm** (built, in review) | Commitment | Carry the thumb to the end and the end swallows it. |
 | | **Select** (built, in review) | Origin, Commitment | The menu drips out of the trigger on a neck and its options bud in; one blob of ink follows the pointer down the list; the pick is drawn back up into the trigger and the menu melts away. Popover reuses its engine. |
-| | **Search Field** | Removal, Origin | A clear button buds out of the field's end as you type; press it and the text is swallowed into it, then it melts back into the field. |
+| | **Search Field** (built, in review) | Removal, Origin | A clear button buds out of the field's end as you type; press it and the text is swallowed into it, then it melts back into the field. |
 | | **File Upload** | Attraction, Commitment, Growth | The drop zone reaches for a file dragged over the page and swallows it on drop; the file buds into the list below and its progress fills and fuses. Built on `reach.js`; Drop Target follows from it. |
 | | **Checkbox List** | Belonging | Ticked neighbours fuse their boxes into one ribbon down the side; select all ripples down; unticking one pinches the ribbon in two. Shares its engine with Toggle Group. |
 | | **Password Field** (trial) | Growth, Removal | Strength segments bud and fuse into one bar as the password gets stronger, and melt back as it weakens. |
