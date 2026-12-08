@@ -19,6 +19,8 @@
   background: var(--gk-segmented-control-track);
   vertical-align: middle;
 }
+/* stacked: the capsule travels up and down instead (the engine reads the layout) */
+.gk-segmented-control[data-orientation="vertical"] { flex-direction: column; }
 
 .gk-segmented-control-goo {
   position: absolute;
