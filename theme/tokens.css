@@ -31,6 +31,9 @@
   /* the accent used as text: the rose itself reads on light, but on dark it
      needs lifting to a lighter rose to stay above 4.5:1 */
   --gk-color-accent-text: light-dark(#cc385a, #e8607e);
+  /* for errors, apart from the accent, so a failure never reads as a pick
+     or a success whatever the accent is (5.4:1 on white, 7:1 on dark) */
+  --gk-color-danger: light-dark(#c4322a, #ff7b72);
 
   /* a component's main ink where it isn't the accent (a slider's thumb and
      bubble), and what sits on it. Point these and the accent at one colour
