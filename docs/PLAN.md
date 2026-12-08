@@ -81,7 +81,7 @@ A component makes the list only if its goo shows a relationship. Button, Input, 
 | | **Stepper** (built, in review) | Growth, Removal | Each unit buds out of the last and fuses in; minus melts one back. From Table for N. |
 | | **OTP Input** | Growth | Each digit buds from the last; a complete code fuses into one pill. |
 | | **Rating** (built, in review) | Growth | The fill buds from one star to the next. |
-| | **Swipe to Confirm** | Commitment | Carry the thumb to the end and the end swallows it. |
+| | **Swipe to Confirm** (built, in review) | Commitment | Carry the thumb to the end and the end swallows it. |
 | Selection | **Segmented Control** (built, in review) | Letting go | The capsule stretches to the new option, snaps off the old one and lands with a squash. |
 | | **Tabs** (built, in review) | Letting go | The Segmented Control engine, as an underline. |
 | | **Radio Group** (built, in review) | Letting go | The dot travels on a neck from the old choice to the new. |
