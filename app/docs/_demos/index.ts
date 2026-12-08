@@ -8,6 +8,7 @@ import * as segmentedControl from "./segmented-control";
 import * as tabs from "./tabs";
 import * as rangeSlider from "./range-slider";
 import * as radioGroup from "./radio-group";
+import * as paginationDots from "./pagination-dots";
 
 export const DEMOS: Record<string, { Hero: ComponentType; Demos: ComponentType }> = {
   "goo-slider": gooSlider,
@@ -16,4 +17,5 @@ export const DEMOS: Record<string, { Hero: ComponentType; Demos: ComponentType }
   "segmented-control": segmentedControl,
   tabs,
   "radio-group": radioGroup,
+  "pagination-dots": paginationDots,
 };

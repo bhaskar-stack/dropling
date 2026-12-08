@@ -92,7 +92,7 @@ A component makes the list only if its goo shows a relationship. Button, Input, 
 | Drag and drop | **Drop Target** | Attraction, Commitment | Targets reach for the carried item and swallow it on drop; it snaps if you pull away. From Window Seat sockets, Best Seat. |
 | | **Sortable List** | Attraction | Neighbours lean in as you lift an item, and the gap closes behind it. |
 | | **Add to Cart** | Commitment | The item flies into the cart, which swallows it, and the count pops. |
-| Navigation | **Pagination Dots** | Letting go | The current dot stretches to the next and snaps over. |
+| Navigation | **Pagination Dots** (built, in review) | Letting go | The current dot stretches to the next and snaps over. |
 | | **Progress Steps** | Growth | Finished steps fuse into one bar. |
 | | **Pull to Refresh** | Origin | A drop stretches out of the top edge, then snaps back. |
 | Feedback and overlays | **Toast Stack** | Growth, Belonging | Toasts of a kind merge into one with a count, and pull apart on hover or focus. |
