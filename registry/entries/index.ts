@@ -10,6 +10,7 @@ import { segmentedControl } from "./segmented-control";
 import { tabs } from "./tabs";
 import { rangeSlider } from "./range-slider";
 import { radioGroup } from "./radio-group";
+import { paginationDots } from "./pagination-dots";
 
 export const CATEGORIES: Category[] = ["Inputs", "Selection", "Drag and drop", "Navigation", "Feedback and overlays"];
 
@@ -24,7 +25,7 @@ export const RELATIONSHIPS: { name: Relationship; meaning: string }[] = [
   { name: "Letting go", meaning: "No longer together." },
 ];
 
-export const READY: DocsEntry[] = [gooSlider, switchEntry, rangeSlider, segmentedControl, tabs, radioGroup];
+export const READY: DocsEntry[] = [gooSlider, switchEntry, rangeSlider, segmentedControl, tabs, radioGroup, paginationDots];
 
 export type PlannedEntry = Pick<DocsEntry, "slug" | "title" | "category" | "relationships" | "summary">;
 
@@ -44,7 +45,6 @@ export const PLANNED: PlannedEntry[] = [
   { slug: "sortable-list", title: "Sortable List", category: "Drag and drop", relationships: ["Attraction"], summary: "Neighbours lean in as you lift an item, and the gap closes behind it." },
   { slug: "add-to-cart", title: "Add to Cart", category: "Drag and drop", relationships: ["Commitment"], summary: "The item flies into the cart, which swallows it, and the count pops." },
 
-  { slug: "pagination-dots", title: "Pagination Dots", category: "Navigation", relationships: ["Letting go"], summary: "The current dot stretches to the next one and snaps over." },
   { slug: "progress-steps", title: "Progress Steps", category: "Navigation", relationships: ["Growth"], summary: "Finished steps fuse into one bar." },
   { slug: "pull-to-refresh", title: "Pull to Refresh", category: "Navigation", relationships: ["Origin"], summary: "A drop stretches out of the top edge, then snaps back." },
 
