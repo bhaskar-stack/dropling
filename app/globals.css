@@ -186,6 +186,21 @@ html[data-site-accent="green"] .accent-picker[data-static] [data-accent-option="
 :root[data-gk-theme="light"] .theme-toggle:hover .theme-toggle-thumb { width: 29px; }
 :root[data-gk-theme="dark"] .theme-toggle:hover .theme-toggle-thumb { width: 29px; transform: translateX(25px); }
 
+/* the goo thumb: drawn by the engine once it starts, in place of the plain one */
+.theme-toggle-goo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .12));
+}
+.theme-toggle-goo g { fill: var(--theme-toggle-thumb); stroke: var(--theme-toggle-thumb); }
+.theme-toggle-neck { fill: none; stroke-linecap: round; }
+.theme-toggle[data-mounted] .theme-toggle-thumb { display: none; }
+
 .theme-toggle-icon {
   position: relative;
   z-index: 1;
