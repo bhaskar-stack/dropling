@@ -21,6 +21,7 @@
 import { spring } from "../core/spring.js";
 import { ensureGooFilter } from "../core/filter.js";
 import { neck } from "../core/neck.js";
+import { letGoShare } from "../core/lifecycle.js";
 
 const NS = "http://www.w3.org/2000/svg";
 
@@ -62,7 +63,7 @@ export function gooSwitch(root, scope) {
   let tailX = x.x;
 
   function paint() {
-    const r = SWITCH.KNOB_R, s = squash.x, tr = Math.max(0, tailR.x);
+    const r = SWITCH.KNOB_R, s = squash.x, tr = r * letGoShare(tailR.x / r); // the old side, gone as the knob lands
     knob.setAttribute("cx", x.x.toFixed(2));
     knob.setAttribute("cy", String(CY));
     knob.setAttribute("rx", (r * (1 + s)).toFixed(2));

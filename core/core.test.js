@@ -141,3 +141,13 @@ test("arrows move between the options that are on, wrapping at the ends", () => 
   assert.equal(rovingIndex(0, "ArrowRight", [true, true]), -1);  // nothing to choose
   assert.equal(rovingIndex(0, "a", off), -1);
 });
+
+const { letGoShare, LET_GO_CUT } = await import("./lifecycle.js");
+
+test("what lets go is gone at a fifth of itself, and whole at the start", () => {
+  assert.equal(letGoShare(1), 1);
+  assert.equal(letGoShare(LET_GO_CUT), 0);
+  assert.equal(letGoShare(0.1), 0);
+  assert.equal(letGoShare(-0.05), 0);            // a spring's undershoot stays gone
+  assert.ok(Math.abs(letGoShare(0.6) - 0.5) < 1e-9);
+});
