@@ -35,4 +35,4 @@ The sidebar, the overview and the page at `/docs/<slug>` follow from that.
 
 ## Naming
 
-One naming scheme runs through everything. "Goo Kit", `goo-kit` and the `gk` prefix are placeholders until the name is chosen.
+See [docs/CONVENTIONS.md](docs/CONVENTIONS.md), which also covers comments and commit messages. "Goo Kit", `goo-kit` and the `gk` prefix are placeholders until the name is chosen.
