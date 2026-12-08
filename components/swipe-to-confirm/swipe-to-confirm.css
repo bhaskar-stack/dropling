@@ -1,0 +1,108 @@
+/*
+  Swipe to Confirm. The track is the button; the thumb, the end and the arm
+  between them are a goo layer inside it (engines/swipe-to-confirm.js), with
+  the arrow and the tick drawn sharp on top. The label fades as the thumb
+  travels (the engine sets --gk-swipe-progress), and the confirmed label
+  comes in once the end has swallowed the thumb.
+*/
+
+.gk-swipe {
+  --gk-swipe-track: color-mix(in srgb, var(--gk-color-fg) 7%, transparent);
+  --gk-swipe-track-done: color-mix(in srgb, var(--gk-swipe-ink) 12%, transparent);
+  --gk-swipe-ink: var(--gk-color-accent);
+  --gk-swipe-icon: var(--gk-color-accent-contrast);
+
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 220px;
+}
+
+.gk-swipe-track {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--gk-swipe-track);
+  font: inherit;
+  cursor: grab;
+  touch-action: pan-y;            /* a sideways drag is the swipe, not a scroll */
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .3s ease .2s;
+}
+.gk-swipe-track[data-dragging] { cursor: grabbing; }
+.gk-swipe[data-state="confirmed"] .gk-swipe-track { background: var(--gk-swipe-track-done); cursor: default; }
+.gk-swipe-track:focus-visible { box-shadow: 0 0 0 2px var(--gk-color-bg), 0 0 0 4px var(--gk-swipe-ink); }
+.gk-swipe-track:disabled { opacity: .45; cursor: not-allowed; }
+
+/* the two labels share the middle, clear of the thumb and the end */
+.gk-swipe-label,
+.gk-swipe-done {
+  position: absolute;
+  inset: 0 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.gk-swipe-label { color: var(--gk-color-muted); opacity: calc(1 - var(--gk-swipe-progress, 0) * 1.8); }
+.gk-swipe-done {
+  color: var(--gk-color-accent-text);
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(3px);
+  transition: opacity .2s ease, transform .2s ease;
+}
+.gk-swipe[data-state="confirmed"] .gk-swipe-label { opacity: 0; }
+.gk-swipe[data-state="confirmed"] .gk-swipe-done { opacity: 1; transform: none; transition-delay: .35s; }
+
+/* the goo layer, and the icons over it */
+.gk-swipe-goo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / .16));
+}
+.gk-swipe-ink { fill: var(--gk-swipe-ink); }
+.gk-swipe-arm { stroke: var(--gk-swipe-ink); stroke-linecap: round; }
+.gk-swipe-icons path { fill: none; stroke: var(--gk-swipe-icon); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* before the engine runs: the thumb in place, at the start or (confirmed) at the end */
+.gk-swipe-track:not([data-mounted])::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--gk-swipe-ink);
+}
+.gk-swipe[data-state="confirmed"] .gk-swipe-track:not([data-mounted])::before { left: auto; right: 4px; }
+
+.gk-swipe-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gk-swipe-track, .gk-swipe-done { transition: none; }
+  .gk-swipe[data-state="confirmed"] .gk-swipe-done { transition-delay: 0s; }
+}
