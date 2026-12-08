@@ -1,0 +1,68 @@
+/*
+  Stepper. A quiet pill with minus, the number and plus; beside it, the units
+  as one goo strip that grows a unit at a time (engines/stepper.js). The units
+  are the accent.
+*/
+
+.gk-stepper {
+  --gk-stepper-track: color-mix(in srgb, var(--gk-color-fg) 7%, transparent);
+  --gk-stepper-button-hover: color-mix(in srgb, var(--gk-color-fg) 8%, transparent);
+  --gk-stepper-text: var(--gk-color-fg);
+  --gk-stepper-muted: var(--gk-color-muted);
+  --gk-stepper-unit: var(--gk-color-accent);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  vertical-align: middle;
+}
+.gk-stepper[data-disabled] { opacity: .45; }
+
+.gk-stepper-control {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--gk-stepper-track);
+}
+
+.gk-stepper-button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--gk-stepper-text);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .15s ease, color .15s ease;
+}
+.gk-stepper-button:hover:not(:disabled) { background: var(--gk-stepper-button-hover); }
+.gk-stepper-button[data-at-end] { color: var(--gk-stepper-muted); }
+.gk-stepper-button:disabled { cursor: not-allowed; }
+
+/* the number: the spin button, holding focus */
+.gk-stepper-value {
+  min-width: 3ch;
+  padding: 0 4px;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  color: var(--gk-stepper-text);
+  outline: none;
+  cursor: default;
+}
+.gk-stepper-value:focus-visible { box-shadow: 0 0 0 2px color-mix(in srgb, var(--gk-stepper-text) 35%, transparent); }
+
+/* the strip of units; it may grow past its box a little as units bud and bump */
+.gk-stepper-units { flex: none; overflow: visible; }
+.gk-stepper-unit { fill: var(--gk-stepper-unit); }
+
+@media (prefers-reduced-motion: reduce) { .gk-stepper-button { transition: none; } }
