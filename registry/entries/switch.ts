@@ -42,6 +42,7 @@ export const switchEntry: DocsEntry = {
     "core/spring.js",
     "core/filter.js",
     "core/neck.js",
+    "core/lifecycle.js",
     "core/mount.js",
     "theme/tokens.css",
   ],

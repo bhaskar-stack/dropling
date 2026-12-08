@@ -107,3 +107,19 @@ export function pulse(grow, hold = () => false) {
   const id = setTimeout(() => { if (!hold()) grow.set(0); }, LIFE.PULSE_MS);
   return () => clearTimeout(id);
 }
+
+/** Below this share of itself, a shape that's letting go is drawn as gone. */
+export const LET_GO_CUT = 0.2;
+
+/**
+ * How much of a shape that's letting go is still there, from the spring that
+ * melts it (its share, 1 down to 0). A spring spends its last fifth crawling
+ * to zero, and a droplet that hangs on that long reads as stuck rather than
+ * melting. So it's drawn as gone once its share is down to a fifth, and the
+ * rest is stretched to fill 1 to 0: the stretch at the start is untouched,
+ * and the leftover vanishes about as the shape that left lands.
+ * @param {number} share
+ */
+export function letGoShare(share) {
+  return Math.max(0, (share - LET_GO_CUT) / (1 - LET_GO_CUT));
+}

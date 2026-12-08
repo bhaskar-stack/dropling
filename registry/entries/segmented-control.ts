@@ -43,6 +43,7 @@ export const segmentedControl: DocsEntry = {
     "core/spring.js",
     "core/filter.js",
     "core/neck.js",
+    "core/lifecycle.js",
     "core/mount.js",
     "core/roving.js",
     "theme/tokens.css",
