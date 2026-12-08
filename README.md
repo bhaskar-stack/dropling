@@ -23,7 +23,15 @@ It grows out of the gooey screens in the AI-masti lab. Start with [docs/README.m
 npm run dev
 ```
 
-The site is at `http://localhost:3000`, and the tuning playground at `/playground` (development only). `npm test` runs the core's tests.
+The site is at `http://localhost:3000`, the docs at `/docs`, and the tuning playground at `/playground` (development only). `npm test` runs the core's tests.
+
+## Adding a component to the docs
+
+1. Write its entry in `registry/entries/<slug>.ts` (props, keyboard, accessibility, reduced motion, files).
+2. Write its demos in `app/docs/_demos/<slug>.tsx`, exporting `Hero` (the overview card) and `Demos` (its page).
+3. In `registry/entries/index.ts`, move it from `PLANNED` to `READY`; in `app/docs/_demos/index.ts`, add its demos.
+
+The sidebar, the overview and the page at `/docs/<slug>` follow from that.
 
 ## Naming
 
