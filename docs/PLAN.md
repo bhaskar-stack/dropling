@@ -84,7 +84,7 @@ A component makes the list only if its goo shows a relationship. Button, Input, 
 | | **Swipe to Confirm** | Commitment | Carry the thumb to the end and the end swallows it. |
 | Selection | **Segmented Control** (built, in review) | Letting go | The capsule stretches to the new option, snaps off the old one and lands with a squash. |
 | | **Tabs** (built, in review) | Letting go | The Segmented Control engine, as an underline. |
-| | **Radio Group** | Letting go | The dot travels on a neck from the old choice to the new. |
+| | **Radio Group** (built, in review) | Letting go | The dot travels on a neck from the old choice to the new. |
 | | **Toggle Group** | Belonging | Neighbouring picks fuse into one band (a weekday picker: Mon–Wed as one). |
 | | **Chip Group** | Belonging | Chips of a kind join; drag one out and its neck snaps; drop it in another group and it's swallowed. Covers tag input. |
 | | **Group Select** | Belonging, Growth | Seats or time slots side by side join and move as one; a seat buds when added and melts when removed. From Window Seat. |
