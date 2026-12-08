@@ -51,9 +51,11 @@ export const UNDERLINE = Object.freeze({ BAR_PX: LOOKS.underline.bar, INSET_PX: 
 /**
  * @param {HTMLElement} root  the list; must be positioned, with the items as its children
  * @param {import("../core/mount.js").Scope} scope
- * @param {{ variant?: "pill" | "underline", item: string, prefix: string }} options
+ * @param {{ variant?: "pill" | "underline", item: string, prefix: string, chosen?: () => number }} options
+ *   chosen: which item is chosen, when it isn't marked with ARIA on the items
+ *   (a two-sided toggle whose state is on the button itself, say)
  */
-export function segmentedControl(root, scope, { variant = "pill", item, prefix }) {
+export function segmentedControl(root, scope, { variant = "pill", item, prefix, chosen: readChosen }) {
   const look = LOOKS[variant];
   const goo = root.querySelector(`:scope > .${prefix}-goo`) || scope.append(root, (() => {
     const svg = document.createElementNS(NS, "svg");
@@ -70,7 +72,7 @@ export function segmentedControl(root, scope, { variant = "pill", item, prefix }
 
   /** @returns {HTMLElement[]} */
   const items = () => [...root.querySelectorAll(item)];
-  const chosen = () => items().findIndex((el) => el.getAttribute("aria-checked") === "true" || el.getAttribute("aria-selected") === "true");
+  const chosen = readChosen ?? (() => items().findIndex((el) => el.getAttribute("aria-checked") === "true" || el.getAttribute("aria-selected") === "true"));
 
   /* where the indicator sits on item i, in the list's own pixels */
   function box(i) {
