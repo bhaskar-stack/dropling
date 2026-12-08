@@ -142,16 +142,16 @@ html[data-site-accent="green"] .accent-picker[data-static] [data-accent-option="
    wants to go. Everything keys off data-gk-theme on <html>, which the head
    script sets before the first paint, so it's never drawn on the wrong side. */
 :root {
-  --theme-toggle-track: #eeeef0;
+  --theme-toggle-track: #eeeeee;
   --theme-toggle-line: rgba(0, 0, 0, .09);
   --theme-toggle-thumb: #ffffff;
-  --theme-toggle-icon: #98989d;
+  --theme-toggle-icon: #999999;
   --theme-toggle-icon-on: #1a1a1a;
 }
 :root[data-gk-theme="dark"] {
   --theme-toggle-track: #232323;
   --theme-toggle-line: rgba(255, 255, 255, .10);
-  --theme-toggle-thumb: #45454c;
+  --theme-toggle-thumb: #454545;
   --theme-toggle-icon: #6f6f6f;
   --theme-toggle-icon-on: #f4f4f4;
 }

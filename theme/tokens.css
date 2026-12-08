@@ -15,12 +15,14 @@
 :root {
   color-scheme: light dark;
 
-  /* surfaces and text */
-  --gk-color-bg: light-dark(#fbfaf9, #141213);
-  --gk-color-surface: light-dark(#ffffff, #1d1a1c);
-  --gk-color-fg: light-dark(#1a1718, #f3f0f1);
-  --gk-color-muted: light-dark(#6b6466, #a39c9f);
-  --gk-color-line: light-dark(#e7e3e4, #2e2a2c);
+  /* surfaces and text: true greys, with no warm or cool tint, so they sit
+     under any accent without colouring it, and dark mode reads as grey
+     rather than brown */
+  --gk-color-bg: light-dark(#ffffff, #0a0a0a);
+  --gk-color-surface: light-dark(#fafafa, #121212);
+  --gk-color-fg: light-dark(#0a0a0a, #f5f5f5);
+  --gk-color-muted: light-dark(#6b6b6b, #a1a1a1);
+  --gk-color-line: light-dark(#e8e8e8, #262626);
 
   /* the one accent: Best Seat's rose */
   --gk-color-accent: #cc385a;
