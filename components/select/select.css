@@ -1,0 +1,124 @@
+/*
+  Select. The trigger's surface and the menu's are one goo layer drawn under
+  the real text (engines/select.js), so the menu can drip out of the trigger
+  and go back into it. The options come in one after another as it opens
+  (the engine sets --gk-select-open on the list, 0 to 1, and turns the
+  chevron on the same spring), and a tinted ink sits under the one you're on.
+*/
+
+.gk-select {
+  --gk-select-surface: light-dark(#ffffff, #1c1c1c);
+  --gk-select-edge: light-dark(rgb(0 0 0 / .14), rgb(255 255 255 / .14));
+  --gk-select-ink: color-mix(in srgb, var(--gk-color-accent) 14%, var(--gk-select-surface));
+
+  position: relative;
+  display: inline-block;
+  width: 100%;                       /* it fills what it's put in, like a field; size it with its container */
+  min-width: 0;
+  vertical-align: middle;
+}
+.gk-select[data-open],
+.gk-select[data-shown] { z-index: 20; }
+
+.gk-select-trigger {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  height: 44px;
+  padding: 0 12px 0 16px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--gk-color-fg);
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.gk-select-trigger:focus-visible { box-shadow: 0 0 0 2px var(--gk-color-bg), 0 0 0 4px var(--gk-color-accent); }
+.gk-select-trigger:disabled { cursor: not-allowed; }
+.gk-select[data-disabled] { opacity: .45; }
+/* before the engine runs, the trigger paints its own surface */
+.gk-select:not([data-mounted]) .gk-select-trigger { background: var(--gk-select-surface); box-shadow: 0 0 0 1px var(--gk-select-edge); }
+
+/* the value, and the old one over it while it melts into the new one (engines/select.js) */
+.gk-select-text { display: grid; flex: 1; min-width: 0; }
+.gk-select-text > * { grid-area: 1 / 1; }
+.gk-select-value { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.gk-select-ghost { visibility: hidden; pointer-events: none; }
+.gk-select-value[data-placeholder] { color: var(--gk-color-muted); }
+.gk-select-chevron { flex: none; color: var(--gk-color-muted); }
+/* before the engine runs, the chevron just flips */
+.gk-select:not([data-mounted])[data-open] .gk-select-chevron { rotate: 180deg; }
+
+.gk-select-list {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 10px);
+  left: 0;
+  right: 0;
+  max-height: 244px;                 /* six options and a half, so a longer list shows it scrolls */
+  margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 6px;          /* the keys scroll to an option with the list's padding still showing */
+  outline: none;
+}
+.gk-select-list[hidden] { display: none; }
+.gk-select:not([data-open]) .gk-select-list { pointer-events: none; }
+
+/* each option comes in a beat after the one above it, counting from the first one in view
+   (the engine sets --gk-select-first) and only the first eight apart, so every option ends
+   fully in however long the list is */
+.gk-select-option {
+  --gk-select-in: clamp(0, calc(var(--gk-select-open, 0) * 2.2 - .6 - clamp(0, var(--i, 0) - var(--gk-select-first, 0), 7) * .08), 1);
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  color: var(--gk-color-fg);
+  font-size: 14px;
+  cursor: pointer;
+  opacity: var(--gk-select-in);
+  transform: translateY(calc((1 - var(--gk-select-in)) * -5px));
+}
+.gk-select-option[aria-selected="true"] { color: var(--gk-color-accent-text); font-weight: 500; }
+.gk-select-option[aria-disabled="true"] { color: var(--gk-color-muted); cursor: not-allowed; }
+.gk-select-label { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.gk-select-tick { flex: none; }
+
+/* the goo layers: surfaces under the text, the ink under the options, the pick over them */
+.gk-select-panel,
+.gk-select-lift {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.gk-select-panel {
+  z-index: 0;
+  /* two shadows, not three: an edge and a lift (the filter runs every frame the menu moves) */
+  filter: drop-shadow(0 0 .7px light-dark(rgb(0 0 0 / .26), rgb(255 255 255 / .24))) drop-shadow(0 8px 18px rgb(0 0 0 / .12));
+}
+.gk-select-panel g { fill: var(--gk-select-surface); stroke: var(--gk-select-surface); }
+.gk-select-lift { z-index: 2; }
+.gk-select-glow { position: absolute; top: 0; left: 0; width: 100%; overflow: visible; pointer-events: none; z-index: 0; }
+.gk-select-lift g,
+.gk-select-glow g { fill: var(--gk-select-ink); stroke: var(--gk-select-ink); }
+.gk-select-panel rect,
+.gk-select-lift rect,
+.gk-select-glow rect { stroke: none; }
