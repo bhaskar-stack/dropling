@@ -24,10 +24,16 @@ function Project({ disabled = false }: { disabled?: boolean }) {
       { value: "activity", label: "Activity", content: <Lines rows={[["Asha merged the pricing page", "2h"], ["Ravi opened 2 tasks", "5h"], ["You left a comment", "1d"]]} /> },
       { value: "members", label: "Members", disabled, content: <Lines rows={[["Asha", "Owner"], ["Ravi", "Editor"], ["You", "Editor"]]} /> },
       { value: "settings", label: "Settings", content: (
-        <label className="flex cursor-pointer items-center justify-between gap-4 py-2.5 text-sm">
-          <span>Email me about new tasks</span>
-          <Switch defaultChecked />
-        </label>
+        <ul className="flex flex-col divide-y divide-line text-sm">
+          {([["Email me about new tasks", true], ["Notify me when I'm mentioned", true], ["Weekly summary", false]] as const).map(([label, on]) => (
+            <li key={label}>
+              <label className="flex cursor-pointer items-center justify-between gap-4 py-[5px]">
+                <span>{label}</span>
+                <Switch defaultChecked={on} />
+              </label>
+            </li>
+          ))}
+        </ul>
       ) },
     ]} />
   );
