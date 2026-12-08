@@ -1,11 +1,11 @@
 "use client";
 
-/* Live demos for Goo Slider: the hero on the overview, and the set on its
+/* Live demos for Goo Slider: the hero on the overview, and the scenes on its
    own page, each one a place the value has somewhere to go. */
 
 import { useRef, useState } from "react";
 import { GooSlider } from "../../../components/goo-slider/goo-slider";
-import { DemoCard as Card } from "./demo-card";
+import { DemoStage } from "../_shell/demo-stage";
 
 const money = (n: number) => "$" + n.toFixed(2);
 
@@ -41,58 +41,42 @@ export function Hero() {
   return <TipSlider />;
 }
 
-function TipDemo() {
-  return (
-    <Card title="Tip" note="Stops at the common tips. Let go and the amount floats up into the total.">
-      <TipSlider />
-    </Card>
-  );
-}
-
-function VolumeDemo() {
+function Volume() {
   const [log, setLog] = useState<string[]>([]);
   return (
-    <Card title="Plain" note="No stops or detach: the reading rises while you hold it and sinks back after.">
-      <div className="flex flex-col items-center gap-2">
-        <GooSlider aria-label="Volume" defaultValue={40} marks={[{ value: 0, label: "0", major: true }, { value: 50, label: "50", major: true }, { value: 100, label: "100", major: true }]}
-          formatValue={(v) => `${v}%`} onValueCommit={(v) => setLog((l) => [`committed ${v}`, ...l].slice(0, 3))} name="volume" />
-        <p className="h-4 font-mono text-xs text-muted">{log[0] ?? " "}</p>
-      </div>
-    </Card>
+    <div className="flex w-full max-w-md flex-col items-center gap-2">
+      <GooSlider aria-label="Volume" defaultValue={40} marks={[{ value: 0, label: "0", major: true }, { value: 50, label: "50", major: true }, { value: 100, label: "100", major: true }]}
+        formatValue={(v) => `${v}%`} onValueCommit={(v) => setLog((l) => [`committed ${v}`, ...l].slice(0, 3))} name="volume" />
+      <p className="h-4 font-mono text-xs text-muted">{log[0] ?? " "}</p>
+    </div>
   );
 }
 
-function ChaptersDemo() {
+function Chapters() {
   const CHAPTERS: [number, string][] = [[0, "Intro"], [95, "Setup"], [260, "The build"], [410, "Wrap-up"]];
   const time = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
   const chapter = (s: number) => [...CHAPTERS].reverse().find(([at]) => s >= at)![1];
   return (
-    <Card title="Chapters" note="The track breaks at each chapter, and the starts are stops, so you land on them.">
+    <div className="w-full max-w-md">
       <GooSlider aria-label="Video position" min={0} max={540} defaultValue={120} segments={CHAPTERS.slice(1).map(([at]) => at)}
         stops={CHAPTERS.slice(1).map(([at]) => at)}
         formatValue={(v) => <><span>{time(v)}</span><small>{chapter(v)}</small></>}
         getAriaValueText={(v) => `${time(v)}, ${chapter(v)}`} />
-    </Card>
-  );
-}
-
-function DisabledDemo() {
-  return (
-    <Card title="Disabled" note="Not focusable, no bubble.">
-      <GooSlider aria-label="Locked" defaultValue={30} disabled marks={[{ value: 0, label: "0", major: true }, { value: 100, label: "100", major: true }]} />
-    </Card>
+    </div>
   );
 }
 
 export function Demos() {
   return (
-    <div className="grid gap-4">
-      <TipDemo />
-      <div className="grid gap-4 md:grid-cols-2">
-        <VolumeDemo />
-        <ChaptersDemo />
-      </div>
-      <DisabledDemo />
-    </div>
+    <DemoStage scenes={[
+      { name: "Tip", note: "Stops at the common tips. Let go and the amount floats up into the total.", demo: <div className="w-full max-w-md"><TipSlider /></div> },
+      { name: "Plain", note: "No stops or detach: the reading rises while you hold it and sinks back after.", demo: <Volume /> },
+      { name: "Chapters", note: "The track breaks at each chapter, and the starts are stops, so you land on them.", demo: <Chapters /> },
+      { name: "Disabled", note: "Not focusable, no bubble.", demo: (
+        <div className="w-full max-w-md">
+          <GooSlider aria-label="Locked" defaultValue={30} disabled marks={[{ value: 0, label: "0", major: true }, { value: 100, label: "100", major: true }]} />
+        </div>
+      ) },
+    ]} />
   );
 }

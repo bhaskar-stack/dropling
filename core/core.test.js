@@ -125,3 +125,19 @@ test("mount, unmount, mount again (Strict Mode): no listeners or nodes left over
   assert.equal(root.listeners, 0);
   settle();
 });
+
+const { rovingIndex } = await import("./roving.js");
+
+test("arrows move between the options that are on, wrapping at the ends", () => {
+  const off = [false, true, false, false];               // the second one is off
+  assert.equal(rovingIndex(0, "ArrowRight", off), 2);    // skips it
+  assert.equal(rovingIndex(3, "ArrowRight", off), 0);    // wraps
+  assert.equal(rovingIndex(0, "ArrowLeft", off), 3);
+  assert.equal(rovingIndex(0, "ArrowDown", off), -1);    // not a key for a row
+  assert.equal(rovingIndex(0, "ArrowDown", off, { orientation: "both" }), 2);
+  assert.equal(rovingIndex(0, "ArrowRight", off, { rtl: true }), 3);
+  assert.equal(rovingIndex(2, "Home", [true, false, false]), 1);
+  assert.equal(rovingIndex(0, "End", [false, false, true]), 1);
+  assert.equal(rovingIndex(0, "ArrowRight", [true, true]), -1);  // nothing to choose
+  assert.equal(rovingIndex(0, "a", off), -1);
+});

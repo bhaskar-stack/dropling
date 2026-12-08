@@ -1,0 +1,74 @@
+/*
+  Tabs. A row of tabs on a hairline, the open one marked by a short bar of ink
+  that sits on the line. The bar is a goo layer, so it stretches to the next
+  tab and snaps off the last one (engines/segmented-control.js).
+*/
+
+.gk-tabs {
+  --gk-tabs-line: color-mix(in srgb, var(--gk-color-fg) 12%, transparent);
+  --gk-tabs-ink: var(--gk-color-ink);
+  --gk-tabs-text: color-mix(in srgb, var(--gk-color-fg) 60%, transparent);
+
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.gk-tabs-list {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  /* the hairline is drawn inside the list, so the bar can sit on it without the scrolling clipping it */
+  box-shadow: inset 0 -1px 0 var(--gk-tabs-line);
+}
+.gk-tabs-list::-webkit-scrollbar { display: none; }
+
+.gk-tabs-goo {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.gk-tabs-goo g { fill: var(--gk-tabs-ink); stroke: var(--gk-tabs-ink); }
+.gk-tabs-neck { fill: none; stroke-linecap: round; }
+
+.gk-tabs-tab {
+  position: relative;
+  flex: none;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 8px 8px 0 0;
+  background: transparent;
+  color: var(--gk-tabs-text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color .2s ease .06s;
+}
+.gk-tabs-tab:not(:disabled):hover,
+.gk-tabs-tab[aria-selected="true"] { color: var(--gk-color-fg); }
+.gk-tabs-tab:focus-visible { box-shadow: inset 0 0 0 2px var(--gk-color-accent); }
+.gk-tabs-tab:disabled { opacity: .4; cursor: not-allowed; }
+
+/* before the engine starts: the open tab draws its own bar, where the goo one will be (3px, 10px in from each side) */
+.gk-tabs-list:not([data-mounted]) .gk-tabs-tab[aria-selected="true"] {
+  background: linear-gradient(var(--gk-tabs-ink), var(--gk-tabs-ink)) no-repeat center bottom / calc(100% - 20px) 3px;
+}
+
+.gk-tabs-panel { padding-top: 16px; outline: none; border-radius: 8px; }
+.gk-tabs-panel:focus-visible { box-shadow: 0 0 0 2px var(--gk-color-bg), 0 0 0 4px var(--gk-color-accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .gk-tabs-tab { transition: none; }
+}

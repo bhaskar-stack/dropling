@@ -74,6 +74,21 @@ html[data-site-accent="green"] .accent-picker-option[data-accent-option="green"]
 .accent-picker-option:focus-visible { outline: 2px solid var(--site-color-fg); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .accent-picker-option { transition: none; } }
 
+/* the demo stage: a faint dot grid, like a bench to try things on */
+.demo-stage {
+  background-color: var(--site-color-surface);
+  background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--site-color-fg) 9%, transparent) 1px, transparent 0);
+  background-size: 18px 18px;
+  background-position: center;
+}
+/* its scene switcher is the site's, not a demo: black and white whatever colour the demos are in */
+.demo-stage .demo-stage-scenes {
+  --gk-segmented-control-ink: var(--site-color-fg);
+  --gk-segmented-control-on-ink: var(--site-color-bg);
+  --gk-segmented-control-track: color-mix(in srgb, var(--site-color-fg) 7%, var(--site-color-surface));
+  --gk-color-accent: var(--site-color-fg);
+}
+
 /* the demo total's bump as a let-go tip arrives */
 .demo-bump { animation: demo-bump .42s cubic-bezier(.3, 1.6, .5, 1); }
 @keyframes demo-bump { 35% { transform: translateY(-2px) scale(1.08); } }
