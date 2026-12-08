@@ -17,7 +17,9 @@
   sits at its top, so anything that opens downwards (a menu, a list) has the
   room under it. The switcher is small, and the note goes under it on one
   quiet line (two on a phone), so moving between scenes or pages never makes
-  the page jump.
+  the page jump. A component that grows a long way down (a file list under
+  its drop zone) asks for a taller stage, the same on every scene; its scene
+  can fill the box, and anything at its foot sits 24px above the switcher.
 */
 
 import { useState, type ReactNode } from "react";
@@ -32,7 +34,7 @@ export interface Scene {
   demo: ReactNode;
 }
 
-export function DemoStage({ scenes }: { scenes: Scene[] }) {
+export function DemoStage({ scenes, tall = false }: { scenes: Scene[]; tall?: boolean }) {
   const [name, setName] = useState(scenes[0].name);
   const scene = scenes.find((s) => s.name === name) ?? scenes[0];
   return (
@@ -40,7 +42,7 @@ export function DemoStage({ scenes }: { scenes: Scene[] }) {
       <div className="flex justify-end p-3 sm:absolute sm:top-0 sm:right-0 sm:z-10">
         <AccentPicker />
       </div>
-      <div key={scene.name} className="flex h-93 w-full items-start justify-center px-6 pt-8 pb-8 sm:px-10">
+      <div key={scene.name} className={`flex ${tall ? "h-116 pb-6" : "h-93 pb-8"} w-full items-start justify-center px-6 pt-8 sm:px-10`}>
         {scene.demo}
       </div>
       <div className="flex flex-col items-center gap-2.5 px-6 pb-5">

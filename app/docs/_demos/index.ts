@@ -14,6 +14,7 @@ import * as rating from "./rating";
 import * as swipeToConfirm from "./swipe-to-confirm";
 import * as selectDemos from "./select";
 import * as searchFieldDemos from "./search-field";
+import * as fileUploadDemos from "./file-upload";
 
 export const DEMOS: Record<string, { Hero: ComponentType; Demos: ComponentType }> = {
   "goo-slider": gooSlider,
@@ -24,6 +25,7 @@ export const DEMOS: Record<string, { Hero: ComponentType; Demos: ComponentType }
   "swipe-to-confirm": swipeToConfirm,
   select: selectDemos,
   "search-field": searchFieldDemos,
+  "file-upload": fileUploadDemos,
   "segmented-control": segmentedControl,
   tabs,
   "radio-group": radioGroup,
