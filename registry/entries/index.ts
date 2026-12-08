@@ -35,6 +35,15 @@ export type PlannedEntry = Pick<DocsEntry, "slug" | "title" | "category" | "rela
 /* in build order within each kind; the sidebar keeps this order */
 export const PLANNED: PlannedEntry[] = [
   { slug: "otp-input", title: "OTP Input", category: "Inputs", relationships: ["Growth"], summary: "Each digit buds from the last, and a complete code fuses into one." },
+  { slug: "select", title: "Select", category: "Inputs", relationships: ["Origin", "Commitment"], summary: "The menu drips out of the trigger, and your pick is drawn back into it." },
+  { slug: "search-field", title: "Search Field", category: "Inputs", relationships: ["Removal", "Origin"], summary: "A clear button buds out as you type, and swallows the text when pressed." },
+  { slug: "file-upload", title: "File Upload", category: "Inputs", relationships: ["Attraction", "Commitment", "Growth"], summary: "The drop zone reaches for the file and swallows it, then the file buds into the list." },
+  { slug: "checkbox-list", title: "Checkbox List", category: "Inputs", relationships: ["Belonging"], summary: "Ticked neighbours fuse into one ribbon. Untick one and it pinches in two." },
+  { slug: "password-field", title: "Password Field", category: "Inputs", relationships: ["Growth", "Removal"], summary: "Strength segments bud and fuse into one bar as the password gets stronger." },
+  { slug: "tag-input", title: "Tag Input", category: "Inputs", relationships: ["Growth", "Removal"], summary: "Each tag buds out of the text, and Backspace melts the last one back." },
+  { slug: "colour-swatches", title: "Colour Swatches", category: "Inputs", relationships: ["Letting go"], summary: "The ring travels to the picked swatch on a neck." },
+  { slug: "dial", title: "Dial", category: "Inputs", relationships: ["Letting go"], summary: "The marker travels round the ring and lands on a stop with a squash." },
+  { slug: "reaction-picker", title: "Reaction Picker", category: "Inputs", relationships: ["Origin", "Commitment"], summary: "Reactions bud out of the button, and the pick is swallowed back with a pop." },
 
   { slug: "toggle-group", title: "Toggle Group", category: "Selection", relationships: ["Belonging"], summary: "Neighbouring picks fuse into one band, like Monday to Wednesday in a week." },
   { slug: "chip-group", title: "Chip Group", category: "Selection", relationships: ["Belonging"], summary: "Chips of a kind join. Pull one out and its neck snaps." },
