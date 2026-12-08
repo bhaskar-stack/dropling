@@ -5,3 +5,4 @@ export { neck, fitNecks, NECK_WIDTH } from "./neck.js";
 export { reach, fadeLife, bridge, REACH, BRIDGE } from "./reach.js";
 export { bud, melt, pop, growIn, swallowScale, pulse, LIFE } from "./lifecycle.js";
 export { mount } from "./mount.js";
+export { rovingIndex } from "./roving.js";

@@ -1,5 +1,7 @@
-/* One page per component, all from its docs entry: what the goo means, the
-   live demos, how to get it, and the props, keys and fallbacks.
+/* One page per component, all from its docs entry. It opens on the component
+   itself: a name, a line on what the goo means, and the demo stage right
+   under it. What it feels like, how to get it, and the props, keys and
+   fallbacks follow.
 
    The slug is read inside a Suspense boundary, not at the top, so one shared
    shell serves every component link and moving between pages is instant. The
@@ -13,7 +15,6 @@ import { notFound } from "next/navigation";
 import { READY, entryBySlug } from "../../../registry/entries";
 import { DEMOS } from "../_demos";
 import { CodeBlock } from "../_shell/code-block";
-import { AccentPicker } from "../_shell/preferences";
 import { TickToc, type TocItem } from "../_shell/tick-toc";
 import { Page, RelationshipTags, Section } from "../_shell/page-parts";
 
@@ -27,7 +28,8 @@ export async function generateMetadata({ params }: PageProps<"/docs/[slug]">): P
 }
 
 const SECTIONS: TocItem[] = [
-  { id: "demos", title: "Demos" },
+  { id: "demo", title: "Demo" },
+  { id: "how-it-feels", title: "How it feels" },
   { id: "installation", title: "Installation" },
   { id: "props", title: "Props" },
   { id: "keyboard", title: "Keyboard" },
@@ -52,7 +54,7 @@ function Skeleton() {
       <div className={`h-5 w-20 rounded-full ${bar}`} />
       <div className={`h-10 w-64 ${bar}`} />
       <div className={`h-6 w-full max-w-xl ${bar}`} />
-      <div className={`mt-12 h-64 w-full rounded-2xl ${bar}`} />
+      <div className={`mt-5 h-[30rem] w-full rounded-2xl ${bar}`} />
     </div>
   );
 }
@@ -66,15 +68,19 @@ async function Entry({ params }: { params: PageProps<"/docs/[slug]">["params"] }
 
   return (
     <>
-      <header className="flex flex-col gap-3">
-        <RelationshipTags names={entry.relationships} />
-        <h1 className="text-4xl font-semibold tracking-tight">{entry.title}</h1>
-        <p className="text-lg text-balance">{entry.summary}</p>
-        <p className="text-muted">{entry.description}</p>
-      </header>
+      <div className="flex flex-col gap-8">
+        <header className="flex flex-col gap-3">
+          <RelationshipTags names={entry.relationships} />
+          <h1 className="text-4xl font-semibold tracking-tight">{entry.title}</h1>
+          <p className="text-lg text-balance text-muted">{entry.summary}</p>
+        </header>
+        <section id="demo" aria-label="Demo" className="scroll-mt-24">
+          <Demos />
+        </section>
+      </div>
 
-      <Section id="demos" title="Demos" action={<AccentPicker />}>
-        <Demos />
+      <Section id="how-it-feels" title="How it feels">
+        <p className="text-pretty">{entry.description}</p>
       </Section>
 
       <Section id="installation" title="Installation">
@@ -120,7 +126,7 @@ async function Entry({ params }: { params: PageProps<"/docs/[slug]">["params"] }
 
       <Section id="reduced-motion" title="Reduced motion">
         <p className="text-sm">{entry.reducedMotion}</p>
-        <p className="text-sm text-muted">Use the Reduce motion switch at the top to try it on the demos above.</p>
+        <p className="text-sm text-muted">Use the Reduce motion switch in the demo stage&apos;s corner to try it.</p>
       </Section>
     </>
   );

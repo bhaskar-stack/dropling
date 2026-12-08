@@ -6,6 +6,8 @@
 import type { Category, DocsEntry, Relationship } from "./types";
 import { gooSlider } from "./goo-slider";
 import { switchEntry } from "./switch";
+import { segmentedControl } from "./segmented-control";
+import { tabs } from "./tabs";
 
 export const CATEGORIES: Category[] = ["Inputs", "Selection", "Drag and drop", "Navigation", "Feedback and overlays"];
 
@@ -20,7 +22,7 @@ export const RELATIONSHIPS: { name: Relationship; meaning: string }[] = [
   { name: "Letting go", meaning: "No longer together." },
 ];
 
-export const READY: DocsEntry[] = [gooSlider, switchEntry];
+export const READY: DocsEntry[] = [gooSlider, switchEntry, segmentedControl, tabs];
 
 export type PlannedEntry = Pick<DocsEntry, "slug" | "title" | "category" | "relationships" | "summary">;
 
@@ -32,8 +34,6 @@ export const PLANNED: PlannedEntry[] = [
   { slug: "rating", title: "Rating", category: "Inputs", relationships: ["Growth"], summary: "The fill buds from one star to the next." },
   { slug: "swipe-to-confirm", title: "Swipe to Confirm", category: "Inputs", relationships: ["Commitment"], summary: "Carry the thumb to the end and the end swallows it." },
 
-  { slug: "segmented-control", title: "Segmented Control", category: "Selection", relationships: ["Letting go"], summary: "The indicator stretches to the new option, snaps off the old and lands with a squash." },
-  { slug: "tabs", title: "Tabs", category: "Selection", relationships: ["Letting go"], summary: "The underline stretches to the new tab and snaps off the old one." },
   { slug: "radio-group", title: "Radio Group", category: "Selection", relationships: ["Letting go"], summary: "The dot travels on a neck from the old choice to the new." },
   { slug: "toggle-group", title: "Toggle Group", category: "Selection", relationships: ["Belonging"], summary: "Neighbouring picks fuse into one band, like Monday to Wednesday in a week." },
   { slug: "chip-group", title: "Chip Group", category: "Selection", relationships: ["Belonging"], summary: "Chips of a kind join. Pull one out and its neck snaps." },

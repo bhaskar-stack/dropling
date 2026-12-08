@@ -4,8 +4,12 @@
 import type { ComponentType } from "react";
 import * as gooSlider from "./goo-slider";
 import * as switchDemos from "./switch";
+import * as segmentedControl from "./segmented-control";
+import * as tabs from "./tabs";
 
 export const DEMOS: Record<string, { Hero: ComponentType; Demos: ComponentType }> = {
   "goo-slider": gooSlider,
   switch: switchDemos,
+  "segmented-control": segmentedControl,
+  tabs,
 };
