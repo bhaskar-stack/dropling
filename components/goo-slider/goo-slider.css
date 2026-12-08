@@ -9,8 +9,8 @@
 */
 
 .gk-goo-slider {
-  --gk-goo-slider-ink: var(--gk-color-fg);                       /* thumb, neck, bubble, filled track */
-  --gk-goo-slider-on-ink: var(--gk-color-bg);                    /* the label on the bubble */
+  --gk-goo-slider-ink: var(--gk-color-ink);                      /* thumb, neck, bubble, filled track */
+  --gk-goo-slider-on-ink: var(--gk-color-ink-contrast);         /* the label on the bubble */
   --gk-goo-slider-track: color-mix(in srgb, var(--gk-color-fg) 14%, transparent);
   --gk-goo-slider-tick: color-mix(in srgb, var(--gk-color-fg) 20%, transparent);
   --gk-goo-slider-muted: var(--gk-color-muted);

@@ -54,6 +54,61 @@ export function ThemeSwitch() {
   );
 }
 
+/*
+  The demo colour: try every component in one of a few colours. It points the
+  library's accent and ink tokens at the colour on <html>, so every demo on
+  every page follows, and it sticks (localStorage, applied before the first
+  paint by the head script, which also marks the choice in data-site-accent
+  so the picker is drawn right from the start). "Default" clears it and each
+  component goes back to its own look. Every colour here keeps white text at
+  4.5:1 or better on it, and has a lighter version for text in dark mode.
+*/
+export const ACCENT_KEY = "gk-accent";
+const ACCENT_VARS = ["--gk-color-accent", "--gk-color-accent-text", "--gk-color-ink", "--gk-color-ink-contrast"] as const;
+const tone = (c: string, darkText: string) => ({
+  "--gk-color-accent": c, "--gk-color-accent-text": `light-dark(${c}, ${darkText})`, "--gk-color-ink": c, "--gk-color-ink-contrast": "#ffffff",
+});
+const ACCENTS: { name: string; label: string; swatch?: string; vars?: Record<(typeof ACCENT_VARS)[number], string> }[] = [
+  { name: "default", label: "Each component's own colours" },
+  { name: "rose", label: "Rose", swatch: "#cc385a", vars: tone("#cc385a", "#e8607e") },
+  { name: "blue", label: "Blue", swatch: "#2563eb", vars: tone("#2563eb", "#6b9bff") },
+  { name: "violet", label: "Violet", swatch: "#7c3aed", vars: tone("#7c3aed", "#a98bff") },
+  { name: "orange", label: "Orange", swatch: "#c2410c", vars: tone("#c2410c", "#f08a4b") },
+  { name: "green", label: "Green", swatch: "#15803d", vars: tone("#15803d", "#3fbf74") },
+];
+
+const accentListeners = new Set<() => void>();
+const readAccent = () => document.documentElement.getAttribute("data-site-accent") ?? "default";
+const subscribeAccent = (fn: () => void) => { accentListeners.add(fn); return () => { accentListeners.delete(fn); }; };
+
+function setAccent(name: string) {
+  const root = document.documentElement, pick = ACCENTS.find((a) => a.name === name);
+  ACCENT_VARS.forEach((k) => root.style.removeProperty(k));
+  if (pick?.vars) {
+    Object.entries(pick.vars).forEach(([k, v]) => root.style.setProperty(k, v));
+    root.setAttribute("data-site-accent", name);
+    try { localStorage.setItem(ACCENT_KEY, JSON.stringify({ name, vars: pick.vars })); } catch {}
+  } else {
+    root.removeAttribute("data-site-accent");
+    try { localStorage.removeItem(ACCENT_KEY); } catch {}
+  }
+  accentListeners.forEach((fn) => fn());
+}
+
+/* Styles are in app/globals.css (.accent-picker), keyed on data-site-accent like the theme toggle. */
+export function AccentPicker() {
+  const current = useSyncExternalStore(subscribeAccent, readAccent, () => "default");
+  return (
+    <div role="group" aria-label="Demo colour" className="accent-picker">
+      {ACCENTS.map((a) => (
+        <button key={a.name} type="button" className="accent-picker-option" data-accent-option={a.name}
+          aria-label={a.label} title={a.label} aria-pressed={current === a.name} onClick={() => setAccent(a.name)}
+          style={a.swatch ? { background: a.swatch } : undefined} />
+      ))}
+    </div>
+  );
+}
+
 /* reduced motion: one switch for the whole docs, shared by every copy of it */
 let still = false;
 const motionListeners = new Set<() => void>();
