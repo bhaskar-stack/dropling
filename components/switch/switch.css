@@ -25,6 +25,9 @@
   -webkit-tap-highlight-color: transparent;
   transition: background-color .22s ease;
 }
+/* small: the same switch scaled down whole, knob and goo with it (the goo layer
+   has a viewBox), keeping the 52 × 30 proportions so nothing is squeezed */
+.gk-switch[data-size="sm"] { width: calc(20px * 52 / 30); height: 20px; }
 .gk-switch:not(:disabled):hover { background: var(--gk-switch-track-hover); }
 .gk-switch[aria-checked="true"],
 .gk-switch[aria-checked="true"]:not(:disabled):hover { background: var(--gk-switch-track-on); }

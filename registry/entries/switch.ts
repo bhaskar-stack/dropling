@@ -15,6 +15,7 @@ export const switchEntry: DocsEntry = {
     { name: "defaultChecked", type: "boolean", default: "false", description: "Starting state when uncontrolled." },
     { name: "onCheckedChange", type: "(checked: boolean) => void", description: "Every flip, by pointer or key." },
     { name: "disabled", type: "boolean", default: "false", description: "Not focusable and can't be flipped." },
+    { name: "size", type: "\"sm\" | \"md\"", default: "\"md\"", description: "md (52 × 30) beside a label with a hint under it; sm (about 35 × 20) beside a single line of text." },
     { name: "name", type: "string", description: "Submits value with a form while it's on, like a checkbox." },
     { name: "value", type: "string", default: "\"on\"", description: "What's submitted under name." },
     { name: "id", type: "string", description: "For a <label htmlFor> elsewhere on the page." },
