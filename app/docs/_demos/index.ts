@@ -3,7 +3,9 @@
 
 import type { ComponentType } from "react";
 import * as gooSlider from "./goo-slider";
+import * as switchDemos from "./switch";
 
 export const DEMOS: Record<string, { Hero: ComponentType; Demos: ComponentType }> = {
   "goo-slider": gooSlider,
+  switch: switchDemos,
 };

@@ -5,6 +5,7 @@
 
 import type { Category, DocsEntry, Relationship } from "./types";
 import { gooSlider } from "./goo-slider";
+import { switchEntry } from "./switch";
 
 export const CATEGORIES: Category[] = ["Inputs", "Selection", "Drag and drop", "Navigation", "Feedback and overlays"];
 
@@ -19,13 +20,12 @@ export const RELATIONSHIPS: { name: Relationship; meaning: string }[] = [
   { name: "Letting go", meaning: "No longer together." },
 ];
 
-export const READY: DocsEntry[] = [gooSlider];
+export const READY: DocsEntry[] = [gooSlider, switchEntry];
 
 export type PlannedEntry = Pick<DocsEntry, "slug" | "title" | "category" | "relationships" | "summary">;
 
 /* in build order within each kind; the sidebar keeps this order */
 export const PLANNED: PlannedEntry[] = [
-  { slug: "switch", title: "Switch", category: "Inputs", relationships: ["Letting go"], summary: "The knob stretches across, pinches off one side and lands on the other." },
   { slug: "range-slider", title: "Range Slider", category: "Inputs", relationships: ["Belonging", "Letting go"], summary: "Two thumbs join on a neck when they're close, and snap apart when pulled." },
   { slug: "stepper", title: "Stepper", category: "Inputs", relationships: ["Growth", "Removal"], summary: "Each unit buds out of the last and fuses in; taking one away melts it back." },
   { slug: "otp-input", title: "OTP Input", category: "Inputs", relationships: ["Growth"], summary: "Each digit buds from the last, and a complete code fuses into one." },
