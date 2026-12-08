@@ -6,10 +6,12 @@ import * as gooSlider from "./goo-slider";
 import * as switchDemos from "./switch";
 import * as segmentedControl from "./segmented-control";
 import * as tabs from "./tabs";
+import * as rangeSlider from "./range-slider";
 
 export const DEMOS: Record<string, { Hero: ComponentType; Demos: ComponentType }> = {
   "goo-slider": gooSlider,
   switch: switchDemos,
+  "range-slider": rangeSlider,
   "segmented-control": segmentedControl,
   tabs,
 };
