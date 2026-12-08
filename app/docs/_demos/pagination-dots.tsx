@@ -3,18 +3,16 @@
 /* Live demos for Pagination Dots: carousels, where the dot stretching to the
    next page says which way you went and how far. */
 
-import Image from "next/image";
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { onFrame, spring } from "../../../core/spring.js";
+import { useEffect, useId, useState, type ReactNode } from "react";
 import { PaginationDots } from "../../../components/pagination-dots/pagination-dots";
 import { DemoStage } from "../_shell/demo-stage";
+import { GooWipe } from "./goo-wipe";
 
 const Chevron = ({ back }: { back?: boolean }) => (
   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
     <path d={back ? "M10 3.5 5.5 8l4.5 4.5" : "m6 3.5 4.5 4.5L6 12.5"} stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
-const TRACK = { stiffness: 240, damping: 30 };   // the photo track: a firm glide with no overshoot past the frame
 const ARROW = "grid size-8 place-items-center rounded-full text-muted transition-colors hover:bg-fg/5 hover:text-fg disabled:opacity-30 disabled:hover:bg-transparent";
 
 /* a card of slides with the dots and arrows under it; the dots and slides are linked as tabs and panels */
@@ -58,13 +56,14 @@ export function Hero() {
   return <Onboarding />;
 }
 
-/* a photo gallery: the photos slide across in step with the dot. The track
-   moves on a core spring, so reduced motion (the system's, or the docs'
-   switch) turns it into a cut, the same as the dot. */
+/* a photo gallery: the next photo pours in from the side the dot is heading,
+   its front edge a row of goo drops (see goo-wipe.tsx). The photo frame is
+   aria-hidden; each caption is the tab panel its dot points at, and carries
+   the photo's description. */
 const PHOTOS = [
   { file: "tram", place: "Tram 28", area: "Graça", by: "Aayush Gupta", id: "ljhCEaHYWJ8", alt: "A yellow tram on a narrow street of old buildings" },
   { file: "harbour", place: "Harbour at dawn", area: "Cais do Sodré", by: "Carlos Santos", id: "PEtSBWGEAfw", alt: "Small boats moored at a pier under a pink sunrise" },
-  { file: "bookstall", place: "Flea market", area: "Campo de Santa Clara", by: "Bob van Aubel", id: "bNyjfOOonlM", alt: "A woman browsing an old bookstall at the market" },
+  { file: "bookstall", place: "Flea market", area: "Santa Clara", by: "Bob van Aubel", id: "bNyjfOOonlM", alt: "A woman browsing an old bookstall at the market" },
   { file: "bridge", place: "The red bridge", area: "Alcântara", by: "Damian Kamp", id: "DSwxazIAayk", alt: "The 25 de Abril suspension bridge over the river" },
   { file: "castle", place: "Castle view", area: "Baixa", by: "Hongbin", id: "6I0wZxgAc3c", alt: "Terracotta rooftops with the castle on the hill behind" },
   { file: "viewpoint", place: "Viewpoint", area: "Santa Luzia", by: "Lisha Riabinina", id: "xmVC-K5U268", alt: "Rooftops down to the river, with a cruise ship moored" },
@@ -74,38 +73,26 @@ const PHOTOS = [
 function Gallery() {
   const id = useId();
   const [page, setPage] = useState(1);
-  const [first] = useState(page);   // where the server draws the track; the spring moves it after that
-  const track = useRef<HTMLDivElement>(null);
-  const slide = useRef<ReturnType<typeof spring> | null>(null);
-  useEffect(() => {
-    const s = spring(page, TRACK);
-    slide.current = s;
-    const stop = onFrame(() => { if (track.current) track.current.style.transform = `translateX(${(-s.x * 100).toFixed(3)}%)`; });
-    return () => { stop(); slide.current = null; };
-    // the spring is made once; page changes go through set() below
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-  useEffect(() => { slide.current?.set(page); }, [page]);
   return (
     <div className="flex w-80 flex-col gap-3" role="group" aria-roledescription="carousel" aria-label="Lisbon photos">
       <div className="relative h-60 overflow-hidden rounded-2xl bg-surface">
-        <div ref={track} className="flex h-full" style={{ transform: `translateX(${-first * 100}%)` }}>
-          {PHOTOS.map((p, i) => (
-            <figure key={p.file} id={`${id}-${i}`} role="tabpanel" aria-label={`${p.place}, ${i + 1} of ${PHOTOS.length}`}
-              inert={i !== page} className="relative h-full w-full shrink-0">
-              <Image src={`/demos/lisbon/${p.file}.webp`} alt={p.alt} width={640} height={480} sizes="320px" loading="eager"
-                className="size-full object-cover" draggable={false} />
-              <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-linear-to-t from-black/70 via-black/35 to-transparent px-4 pt-10 pb-3 text-white">
-                <span className="flex flex-col">
-                  <span className="font-semibold leading-tight">{p.place}</span>
-                  <span className="text-xs text-white/75">{p.area}, Lisbon</span>
-                </span>
-                <a href={`https://unsplash.com/photos/${p.id}`} target="_blank" rel="noopener noreferrer"
-                  className="text-[10px] text-white/60 underline-offset-2 hover:text-white hover:underline">Photo: {p.by} / Unsplash</a>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
+        <GooWipe srcs={PHOTOS.map((p) => `/demos/lisbon/${p.file}.webp`)} page={page} className="absolute inset-0 size-full" />
+        {/* under the caption: a frosted band that fades in from the bottom, then a light shade, so the text reads on any photo */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 backdrop-blur-md [mask-image:linear-gradient(to_top,black_40%,transparent)]" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-black/55 via-black/20 to-transparent" />
+        {PHOTOS.map((p, i) => (
+          <div key={p.file} id={`${id}-${i}`} role="tabpanel" aria-label={`${p.place}, ${i + 1} of ${PHOTOS.length}`} hidden={i !== page}
+            className="demo-caption-in absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 px-4 pb-3.5 text-white">
+            <span role="img" aria-label={p.alt} className="sr-only" />
+            <span className="flex min-w-0 flex-col gap-0.5">
+              <span className="truncate text-[15px] font-semibold leading-5">{p.place}</span>
+              <span className="truncate text-xs leading-4 text-white/80">{p.area}, Lisbon</span>
+            </span>
+            <a href={`https://unsplash.com/photos/${p.id}`} target="_blank" rel="noopener noreferrer"
+              aria-label={`Photo by ${p.by} on Unsplash`}
+              className="shrink-0 whitespace-nowrap text-[10px] leading-4 text-white/65 underline-offset-2 hover:text-white hover:underline">Photo: {p.by}</a>
+          </div>
+        ))}
       </div>
       <div className="flex items-center justify-between">
         <button type="button" className={ARROW} aria-label="Previous photo" disabled={page === 0} onClick={() => setPage(page - 1)}><Chevron back /></button>
@@ -146,7 +133,7 @@ export function Demos() {
   return (
     <DemoStage scenes={[
       { name: "Onboarding", note: "A page at a time, the dot stretches over and snaps. Try the arrows, or the arrow keys on the dots.", demo: <Onboarding /> },
-      { name: "Gallery", note: "Eight photos: click a dot across the row and the dot leaves on a long neck while the photos glide over.", demo: <Gallery /> },
+      { name: "Gallery", note: "Eight photos: click a dot across the row and the dot leaves on a long neck while the next photo pours in.", demo: <Gallery /> },
       { name: "Autoplay", note: "Turns every few seconds; it waits while you hover or focus it, and Pause stops it.", demo: <Autoplay /> },
     ]} />
   );
