@@ -19,6 +19,8 @@ export interface SwitchProps {
   defaultChecked?: boolean;
   onCheckedChange?: (checked: boolean) => void;
   disabled?: boolean;
+  /** md (52 × 30) sits beside a label with a hint under it; sm (about 35 × 20) beside a single line of text. */
+  size?: "sm" | "md";
   /** Submits value with a form while it's on, like a checkbox. */
   name?: string;
   value?: string;
@@ -31,7 +33,7 @@ export interface SwitchProps {
 }
 
 export function Switch({
-  checked, defaultChecked = false, onCheckedChange, disabled = false, name, value = "on",
+  checked, defaultChecked = false, onCheckedChange, disabled = false, size = "md", name, value = "on",
   id, className = "", style, ...aria
 }: SwitchProps) {
   const [inner, setInner] = useState(defaultChecked);
@@ -56,7 +58,7 @@ export function Switch({
 
   return (
     <>
-      <button ref={root} type="button" role="switch" aria-checked={on} id={id} disabled={disabled} onClick={toggle}
+      <button ref={root} type="button" role="switch" aria-checked={on} id={id} disabled={disabled} data-size={size} onClick={toggle}
         className={`gk-switch ${className}`.trim()} style={style} {...aria}>
         <svg className="gk-switch-goo" aria-hidden viewBox={`0 0 ${SWITCH.WIDTH_PX} ${SWITCH.HEIGHT_PX}`}>
           <g>

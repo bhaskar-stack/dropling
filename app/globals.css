@@ -36,52 +36,45 @@ body {
 html, .no-scrollbar { scrollbar-width: none; }
 html::-webkit-scrollbar, .no-scrollbar::-webkit-scrollbar { display: none; }
 
-/* The demo colour picker: a pane of frosted glass with the colours set into
-   it as small glossy beads. The chosen one sits on a raised tile of its own.
-   Like the theme toggle it keys off an attribute the head script sets, so
-   it's right from the first paint. "Default" is half ink, half paper: each
-   component's own look. */
+/* The demo stage's tools: the colour picker and the reduce-motion switch.
+   They're the kit's own Segmented Control and Switch, set in panes of
+   frosted glass and kept in the site's black and white whatever colour the
+   demos are in. The picker's colours are small glossy beads, and the chosen
+   one sits on a raised tile: the Segmented Control's capsule, so it lets go
+   of one colour and lands on the next. The tile has to be opaque, or the goo
+   filter would cut it away. */
 :root {
-  --accent-picker-glass: color-mix(in srgb, var(--site-color-fg) 4%, rgb(255 255 255 / .6));
-  --accent-picker-edge: color-mix(in srgb, var(--site-color-fg) 9%, transparent);
-  --accent-picker-shine: rgb(255 255 255 / .9);
-  --accent-picker-tile: #ffffff;
-  --accent-picker-tile-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 2px 8px rgb(0 0 0 / .06);
+  --stage-tool-glass: color-mix(in srgb, var(--site-color-fg) 4%, rgb(255 255 255 / .6));
+  --stage-tool-edge: color-mix(in srgb, var(--site-color-fg) 9%, transparent);
+  --stage-tool-shine: rgb(255 255 255 / .9);
+  --stage-tool-tile: #ffffff;
+  --stage-tool-lift: drop-shadow(0 1px 1.5px rgb(0 0 0 / .14)) drop-shadow(0 2px 5px rgb(0 0 0 / .07));
 }
 :root[data-gk-theme="dark"] {
-  --accent-picker-glass: color-mix(in srgb, var(--site-color-fg) 6%, rgb(18 18 18 / .6));
-  --accent-picker-edge: color-mix(in srgb, var(--site-color-fg) 10%, transparent);
-  --accent-picker-shine: rgb(255 255 255 / .08);
-  --accent-picker-tile: color-mix(in srgb, var(--site-color-fg) 12%, transparent);
-  --accent-picker-tile-shadow: 0 1px 2px rgb(0 0 0 / .4), 0 4px 10px rgb(0 0 0 / .25);
+  --stage-tool-glass: color-mix(in srgb, var(--site-color-fg) 6%, rgb(18 18 18 / .6));
+  --stage-tool-edge: color-mix(in srgb, var(--site-color-fg) 10%, transparent);
+  --stage-tool-shine: rgb(255 255 255 / .08);
+  --stage-tool-tile: color-mix(in srgb, var(--site-color-fg) 16%, var(--site-color-surface));
+  --stage-tool-lift: drop-shadow(0 1px 1.5px rgb(0 0 0 / .5)) drop-shadow(0 3px 8px rgb(0 0 0 / .3));
 }
-.accent-picker {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  padding: 3px;
-  border-radius: 13px;
-  background: var(--accent-picker-glass);
+.gk-segmented-control.accent-picker,
+.motion-switch {
+  --gk-color-accent: var(--site-color-fg);
   -webkit-backdrop-filter: blur(12px) saturate(1.4);
   backdrop-filter: blur(12px) saturate(1.4);
-  box-shadow: inset 0 0 0 1px var(--accent-picker-edge), inset 0 1px 0 var(--accent-picker-shine);
+  box-shadow: inset 0 0 0 1px var(--stage-tool-edge), inset 0 1px 0 var(--stage-tool-shine);
 }
-.accent-picker-option {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  padding: 0;
-  border: 0;
-  border-radius: 10px;
-  background: transparent;
-  cursor: pointer;
-  outline: none;
-  transition: background-color .2s ease, box-shadow .2s ease;
+
+.gk-segmented-control.accent-picker {
+  --gk-segmented-control-track: var(--stage-tool-glass);
+  --gk-segmented-control-ink: var(--stage-tool-tile);
+  gap: 2px;
 }
+.accent-picker .gk-segmented-control-goo { filter: var(--stage-tool-lift); }
+.gk-segmented-control.accent-picker .gk-segmented-control-item { display: grid; place-items: center; padding: 7px; }
 /* the bead: the colour, a highlight up and to the left, a touch of shade underneath */
-.accent-picker-option::before {
-  content: "";
+.accent-picker-bead {
+  display: block;
   width: 16px;
   height: 16px;
   border-radius: 50%;
@@ -89,21 +82,40 @@ html::-webkit-scrollbar, .no-scrollbar::-webkit-scrollbar { display: none; }
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / .22), inset 0 -2px 3px rgb(0 0 0 / .14), 0 1px 2px rgb(0 0 0 / .2);
   transition: transform .25s cubic-bezier(.3, 1.6, .5, 1);
 }
-.accent-picker-option:hover::before { transform: scale(1.12); }
-.accent-picker-option[data-accent-option="default"] {
-  --swatch: linear-gradient(135deg, var(--site-color-fg) 50%, var(--site-color-bg) 50%);
+.accent-picker-bead[data-accent-option="default"] { --swatch: linear-gradient(135deg, var(--site-color-fg) 50%, var(--site-color-bg) 50%); }
+.accent-picker .gk-segmented-control-item:hover .accent-picker-bead { transform: scale(1.12); }
+/* Before the page hydrates the saved colour isn't known to React, so a
+   static copy stands in, its tile placed by the attribute the head script
+   sets. It's swapped for the live control with the tile already in place. */
+html:not([data-site-accent]) .accent-picker[data-static] [data-accent-option="default"].gk-segmented-control-item,
+html[data-site-accent="rose"] .accent-picker[data-static] [data-accent-option="rose"].gk-segmented-control-item,
+html[data-site-accent="blue"] .accent-picker[data-static] [data-accent-option="blue"].gk-segmented-control-item,
+html[data-site-accent="violet"] .accent-picker[data-static] [data-accent-option="violet"].gk-segmented-control-item,
+html[data-site-accent="orange"] .accent-picker[data-static] [data-accent-option="orange"].gk-segmented-control-item,
+html[data-site-accent="green"] .accent-picker[data-static] [data-accent-option="green"].gk-segmented-control-item {
+  background: var(--stage-tool-tile);
+  filter: var(--stage-tool-lift);
 }
-html:not([data-site-accent]) .accent-picker-option[data-accent-option="default"],
-html[data-site-accent="rose"] .accent-picker-option[data-accent-option="rose"],
-html[data-site-accent="blue"] .accent-picker-option[data-accent-option="blue"],
-html[data-site-accent="violet"] .accent-picker-option[data-accent-option="violet"],
-html[data-site-accent="orange"] .accent-picker-option[data-accent-option="orange"],
-html[data-site-accent="green"] .accent-picker-option[data-accent-option="green"] {
-  background: var(--accent-picker-tile);
-  box-shadow: inset 0 0 0 1px var(--accent-picker-edge), inset 0 1px 0 var(--accent-picker-shine), var(--accent-picker-tile-shadow);
+
+/* reduce motion: a small Switch in a pane, black on white (white on black in dark) */
+.motion-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px 0 8px;
+  border-radius: 999px;
+  background: var(--stage-tool-glass);
+  color: var(--site-color-muted);
+  font-size: 12px;
 }
-.accent-picker-option:focus-visible { outline: 2px solid var(--site-color-fg); outline-offset: 1px; }
-@media (prefers-reduced-motion: reduce) { .accent-picker-option, .accent-picker-option::before { transition: none; } }
+.motion-switch label { cursor: pointer; transition: color .15s ease; }
+.motion-switch:hover label { color: var(--site-color-fg); }
+.motion-switch:has(:disabled) label { cursor: default; }
+.motion-switch .gk-switch { --gk-switch-track-on: var(--site-color-fg); }
+.motion-switch .gk-switch[aria-checked="true"] { --gk-switch-knob: var(--site-color-bg); }
+.motion-switch .gk-switch-goo g { transition: fill .2s ease, stroke .2s ease; }
+@media (prefers-reduced-motion: reduce) { .accent-picker-bead, .motion-switch label, .motion-switch .gk-switch-goo g { transition: none; } }
 
 /* the demo stage: a faint dot grid, like a bench to try things on */
 .demo-stage {

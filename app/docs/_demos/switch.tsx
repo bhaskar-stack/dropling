@@ -20,6 +20,16 @@ function Row({ label, hint, defaultChecked = false, disabled = false }: { label:
   );
 }
 
+function SmallRow({ label, defaultChecked = false }: { label: string; defaultChecked?: boolean }) {
+  const id = useId();
+  return (
+    <div className="flex items-center justify-between gap-6 py-3">
+      <label htmlFor={id} className="cursor-pointer text-sm">{label}</label>
+      <Switch id={id} size="sm" defaultChecked={defaultChecked} />
+    </div>
+  );
+}
+
 /* the hero: a short settings list */
 export function Hero() {
   return (
@@ -55,6 +65,13 @@ export function Demos() {
         </div>
       ) },
       { name: "Controlled", note: "The state lives outside, in the page.", demo: <Controlled /> },
+      { name: "Sizes", note: "md beside a label with a hint under it, sm beside a single line.", demo: (
+        <div className="flex w-full max-w-sm flex-col divide-y divide-line">
+          <Row label="Notifications" hint="When someone replies to you" defaultChecked />
+          <SmallRow label="Show previews" />
+          <SmallRow label="Play a sound" defaultChecked />
+        </div>
+      ) },
       { name: "Disabled", note: "Not focusable, can't be flipped.", demo: (
         <div className="flex gap-4">
           <Switch aria-label="Locked off" disabled />
