@@ -27,7 +27,7 @@ export function Hero() {
   return <Recipe />;
 }
 
-/* ten points: long jumps bud a run of stars, one after another */
+/* ten points: a long jump is a long run, filling star after star on the way */
 function Ten() {
   const heading = useId();
   const [score, setScore] = useState(3);
@@ -59,8 +59,8 @@ function Review() {
 export function Demos() {
   return (
     <DemoStage scenes={[
-      { name: "Recipe", note: "Tap a star and the fill buds out to it, star by star. Tap the same star again to clear it.", demo: <Recipe /> },
-      { name: "Ten", note: "Out of ten: a long jump sends a run of stars out, each from the one before.", demo: <Ten /> },
+      { name: "Recipe", note: "Tap a star and the top star travels to it, filling the ones it passes. Tap the same star again to clear it.", demo: <Recipe /> },
+      { name: "Ten", note: "Out of ten: a long jump stretches and snaps past each star on the way.", demo: <Ten /> },
       { name: "Review", note: "Several ratings in a form, each one its own Tab stop.", demo: <Review /> },
       { name: "Disabled", note: "Shows the score; can't be changed or focused.", demo: <Rating aria-label="Average rating" defaultValue={4} disabled /> },
     ]} />

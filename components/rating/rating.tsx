@@ -3,7 +3,7 @@
 /*
   Rating, the React shell. A radio group of stars: one Tab stop, the arrows
   choose as they move, and each star is a real <button role="radio"> with an
-  outline. The fill is a layer the engine draws and grows from star to star
+  outline. The fill is a layer the engine draws, one star travelling from star to star
   (engines/rating.js); until it starts, CSS fills the chosen outlines, so the
   first paint is already right. Hovering a star tints the outlines up to it,
   as a preview; only a press changes the score.
