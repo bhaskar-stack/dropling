@@ -8,7 +8,7 @@
   fallback, not a setting anyone should forget they turned on.
 */
 
-import { useSyncExternalStore } from "react";
+import { useSyncExternalStore, type CSSProperties } from "react";
 import { forceReducedMotion } from "../../../core/spring.js";
 
 export const THEME_KEY = "gk-theme";
@@ -103,7 +103,7 @@ export function AccentPicker() {
       {ACCENTS.map((a) => (
         <button key={a.name} type="button" className="accent-picker-option" data-accent-option={a.name}
           aria-label={a.label} title={a.label} aria-pressed={current === a.name} onClick={() => setAccent(a.name)}
-          style={a.swatch ? { background: a.swatch } : undefined} />
+          style={a.swatch ? ({ "--swatch": a.swatch } as CSSProperties) : undefined} />
       ))}
     </div>
   );

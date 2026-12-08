@@ -36,32 +36,62 @@ body {
 html, .no-scrollbar { scrollbar-width: none; }
 html::-webkit-scrollbar, .no-scrollbar::-webkit-scrollbar { display: none; }
 
-/* The demo colour picker: a row of swatches on the same track as the theme
-   toggle. The chosen one gets a ring; like the toggle it keys off an
-   attribute the head script sets, so it's right from the first paint.
-   "Default" is half ink, half paper: each component's own look. */
+/* The demo colour picker: a pane of frosted glass with the colours set into
+   it as small glossy beads. The chosen one sits on a raised tile of its own.
+   Like the theme toggle it keys off an attribute the head script sets, so
+   it's right from the first paint. "Default" is half ink, half paper: each
+   component's own look. */
+:root {
+  --accent-picker-glass: color-mix(in srgb, var(--site-color-fg) 4%, rgb(255 255 255 / .6));
+  --accent-picker-edge: color-mix(in srgb, var(--site-color-fg) 9%, transparent);
+  --accent-picker-shine: rgb(255 255 255 / .9);
+  --accent-picker-tile: #ffffff;
+  --accent-picker-tile-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 2px 8px rgb(0 0 0 / .06);
+}
+:root[data-gk-theme="dark"] {
+  --accent-picker-glass: color-mix(in srgb, var(--site-color-fg) 6%, rgb(18 18 18 / .6));
+  --accent-picker-edge: color-mix(in srgb, var(--site-color-fg) 10%, transparent);
+  --accent-picker-shine: rgb(255 255 255 / .08);
+  --accent-picker-tile: color-mix(in srgb, var(--site-color-fg) 12%, transparent);
+  --accent-picker-tile-shadow: 0 1px 2px rgb(0 0 0 / .4), 0 4px 10px rgb(0 0 0 / .25);
+}
 .accent-picker {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 4px;
-  border-radius: 999px;
-  background: var(--theme-toggle-track);
-  box-shadow: inset 0 0 0 1px var(--theme-toggle-line);
+  gap: 2px;
+  padding: 3px;
+  border-radius: 13px;
+  background: var(--accent-picker-glass);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  backdrop-filter: blur(12px) saturate(1.4);
+  box-shadow: inset 0 0 0 1px var(--accent-picker-edge), inset 0 1px 0 var(--accent-picker-shine);
 }
 .accent-picker-option {
-  width: 20px;
-  height: 20px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
   padding: 0;
   border: 0;
-  border-radius: 50%;
+  border-radius: 10px;
+  background: transparent;
   cursor: pointer;
-  box-shadow: inset 0 0 0 1px rgb(0 0 0 / .12);
-  transition: box-shadow .15s ease, transform .15s ease;
+  outline: none;
+  transition: background-color .2s ease, box-shadow .2s ease;
 }
-.accent-picker-option:hover { transform: scale(1.08); }
+/* the bead: the colour, a highlight up and to the left, a touch of shade underneath */
+.accent-picker-option::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, rgb(255 255 255 / .6), rgb(255 255 255 / 0) 55%), var(--swatch);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .22), inset 0 -2px 3px rgb(0 0 0 / .14), 0 1px 2px rgb(0 0 0 / .2);
+  transition: transform .25s cubic-bezier(.3, 1.6, .5, 1);
+}
+.accent-picker-option:hover::before { transform: scale(1.12); }
 .accent-picker-option[data-accent-option="default"] {
-  background: linear-gradient(135deg, var(--site-color-fg) 50%, var(--site-color-bg) 50%);
+  --swatch: linear-gradient(135deg, var(--site-color-fg) 50%, var(--site-color-bg) 50%);
 }
 html:not([data-site-accent]) .accent-picker-option[data-accent-option="default"],
 html[data-site-accent="rose"] .accent-picker-option[data-accent-option="rose"],
@@ -69,10 +99,11 @@ html[data-site-accent="blue"] .accent-picker-option[data-accent-option="blue"],
 html[data-site-accent="violet"] .accent-picker-option[data-accent-option="violet"],
 html[data-site-accent="orange"] .accent-picker-option[data-accent-option="orange"],
 html[data-site-accent="green"] .accent-picker-option[data-accent-option="green"] {
-  box-shadow: 0 0 0 2px var(--theme-toggle-track), 0 0 0 3.5px var(--site-color-fg);
+  background: var(--accent-picker-tile);
+  box-shadow: inset 0 0 0 1px var(--accent-picker-edge), inset 0 1px 0 var(--accent-picker-shine), var(--accent-picker-tile-shadow);
 }
-.accent-picker-option:focus-visible { outline: 2px solid var(--site-color-fg); outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) { .accent-picker-option { transition: none; } }
+.accent-picker-option:focus-visible { outline: 2px solid var(--site-color-fg); outline-offset: 1px; }
+@media (prefers-reduced-motion: reduce) { .accent-picker-option, .accent-picker-option::before { transition: none; } }
 
 /* the demo stage: a faint dot grid, like a bench to try things on */
 .demo-stage {
