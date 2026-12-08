@@ -13,6 +13,7 @@ import * as stepper from "./stepper";
 import * as rating from "./rating";
 import * as swipeToConfirm from "./swipe-to-confirm";
 import * as selectDemos from "./select";
+import * as searchFieldDemos from "./search-field";
 
 export const DEMOS: Record<string, { Hero: ComponentType; Demos: ComponentType }> = {
   "goo-slider": gooSlider,
@@ -22,6 +23,7 @@ export const DEMOS: Record<string, { Hero: ComponentType; Demos: ComponentType }
   rating,
   "swipe-to-confirm": swipeToConfirm,
   select: selectDemos,
+  "search-field": searchFieldDemos,
   "segmented-control": segmentedControl,
   tabs,
   "radio-group": radioGroup,
