@@ -11,6 +11,7 @@ import { tabs } from "./tabs";
 import { rangeSlider } from "./range-slider";
 import { radioGroup } from "./radio-group";
 import { paginationDots } from "./pagination-dots";
+import { stepperEntry } from "./stepper";
 
 export const CATEGORIES: Category[] = ["Inputs", "Selection", "Drag and drop", "Navigation", "Feedback and overlays"];
 
@@ -25,13 +26,12 @@ export const RELATIONSHIPS: { name: Relationship; meaning: string }[] = [
   { name: "Letting go", meaning: "No longer together." },
 ];
 
-export const READY: DocsEntry[] = [gooSlider, switchEntry, rangeSlider, segmentedControl, tabs, radioGroup, paginationDots];
+export const READY: DocsEntry[] = [gooSlider, switchEntry, rangeSlider, stepperEntry, segmentedControl, tabs, radioGroup, paginationDots];
 
 export type PlannedEntry = Pick<DocsEntry, "slug" | "title" | "category" | "relationships" | "summary">;
 
 /* in build order within each kind; the sidebar keeps this order */
 export const PLANNED: PlannedEntry[] = [
-  { slug: "stepper", title: "Stepper", category: "Inputs", relationships: ["Growth", "Removal"], summary: "Each unit buds out of the last and fuses in; taking one away melts it back." },
   { slug: "otp-input", title: "OTP Input", category: "Inputs", relationships: ["Growth"], summary: "Each digit buds from the last, and a complete code fuses into one." },
   { slug: "rating", title: "Rating", category: "Inputs", relationships: ["Growth"], summary: "The fill buds from one star to the next." },
   { slug: "swipe-to-confirm", title: "Swipe to Confirm", category: "Inputs", relationships: ["Commitment"], summary: "Carry the thumb to the end and the end swallows it." },
