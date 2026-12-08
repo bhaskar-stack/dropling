@@ -27,7 +27,7 @@ export const fileUploadEntry: DocsEntry = {
     { name: "browseLabel", type: "string", default: "\"browse\"", description: "The browse button's text." },
     { name: "removeLabel", type: "(name: string) => string", default: "Remove {name}", description: "The remove button's accessible name." },
     { name: "name / id", type: "string", description: "On the file input, for a form or a <label htmlFor>." },
-    { name: "ref", type: "Ref<FileUploadHandle>", description: "carry(x, y, size) and release(x, y, files), to drag something to it by hand from elsewhere on the page: the pill is drawn as goo the zone reaches for, and swallowed when let go over it." },
+    { name: "ref", type: "Ref<FileUploadHandle>", description: "carry(x, y, size) and release(x, y, files), to drag something to it by hand from elsewhere on the page: the pill is drawn as goo the zone reaches for, and swallowed when let go touching it. carry returns whether it's over the zone, so the page can lift its own copy of the pill there." },
   ],
   keyboard: [
     { keys: "Tab", action: "To the browse button, Clear all, then each file's retry and remove buttons." },
