@@ -1,0 +1,54 @@
+/*
+  Pagination Dots. A row of quiet dots, one per page; the current page is an
+  ink dot in a goo layer over them, so it can stretch to the next page and
+  snap over (engines/pagination-dots.js). Each dot sits in a 20 × 24 button,
+  so the targets are bigger than the dots.
+*/
+
+.gk-pagination-dots {
+  --gk-pagination-dots-dot: color-mix(in srgb, var(--gk-color-fg) 22%, transparent);
+  --gk-pagination-dots-dot-hover: color-mix(in srgb, var(--gk-color-fg) 40%, transparent);
+  --gk-pagination-dots-ink: var(--gk-color-ink);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+.gk-pagination-dots[data-disabled] { opacity: .45; }
+
+.gk-pagination-dots-item {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.gk-pagination-dots-item:disabled { cursor: not-allowed; }
+
+.gk-pagination-dots-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gk-pagination-dots-dot);
+  transition: background-color .18s ease, box-shadow .18s ease;
+}
+.gk-pagination-dots-item:hover:not(:disabled) .gk-pagination-dots-dot { background: var(--gk-pagination-dots-dot-hover); }
+.gk-pagination-dots-item:focus-visible .gk-pagination-dots-dot {
+  box-shadow: 0 0 0 3px var(--gk-color-bg), 0 0 0 5px color-mix(in srgb, var(--gk-pagination-dots-ink) 35%, transparent);
+}
+/* before the engine runs, the current dot fills itself, so the first paint is right */
+.gk-pagination-dots:not([data-mounted]) .gk-pagination-dots-item[aria-selected="true"] .gk-pagination-dots-dot { background: var(--gk-pagination-dots-ink); }
+
+/* the goo layer covers the row; the ink dot rides over the quiet ones */
+.gk-pagination-dots-goo { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.gk-pagination-dots-goo g { fill: var(--gk-pagination-dots-ink); stroke: var(--gk-pagination-dots-ink); }
+.gk-pagination-dots-neck { fill: none; stroke-linecap: round; }
+
+@media (prefers-reduced-motion: reduce) { .gk-pagination-dots-dot { transition: none; } }
