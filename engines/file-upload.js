@@ -265,7 +265,12 @@ export function fileUpload(root, scope, { prefix = "gk-file-upload" } = {}) {
   let carried = { w: 0, h: 0 }, home = { x: 0, y: 0 }, carrying = false;
   const pillX = spring(0, HOME), pillY = spring(0, HOME), pillK = spring(0, SWALLOW);
   const toRoot = (x, y) => { const b = root.getBoundingClientRect(); return { x: x - b.left, y: y - b.top }; };
-  const inZone = (p) => p.x >= zone.x && p.x <= zone.x + zone.w && p.y >= zone.y && p.y <= zone.y + zone.h;
+  // a carried pill is over the zone as soon as any of it touches the zone, swollen as it would be:
+  // where the two goos meet they've already run together, so letting go there has to count
+  const touches = (p) => {
+    const hw = carried.w / 2 + SWELL_PX, hh = carried.h / 2 + SWELL_PX;
+    return p.x + hw >= zone.x && p.x - hw <= zone.x + zone.w && p.y + hh >= zone.y && p.y - hh <= zone.y + zone.h;
+  };
   const uploading = (r) => !r.gone && r.gather.target === 0 && r.fill.target > 0 && r.fill.target < 1;
   // the arm wavers and the bars' heads fizz on a clock of their own, so the loop stays awake for them
   function wake() {
@@ -400,7 +405,7 @@ export function fileUpload(root, scope, { prefix = "gk-file-upload" } = {}) {
     drag,
     /**
      * Carry something toward the zone by hand: a pill of size w × h, centred at client x, y.
-     * Call it on every move; the first call picks it up where it is.
+     * Call it on every move; the first call picks it up where it is. Returns whether it's over the zone.
      * @param {number} x  @param {number} y  @param {{ w: number, h: number }} [size]
      */
     carry(x, y, size) {
@@ -412,8 +417,10 @@ export function fileUpload(root, scope, { prefix = "gk-file-upload" } = {}) {
         pillK.jump(1);
       }
       pillX.jump(p.x); pillY.jump(p.y);
-      drag(inZone(p) ? "zone" : "page", x, y);
+      const over = touches(p);
+      drag(over ? "zone" : "page", x, y);
       aimX.jump(p.x); aimY.jump(p.y);        // the arm keeps up with the hand exactly
+      return over;
     },
     /**
      * Let the carried pill go at client x, y. Over the zone, and welcome, it's swallowed (call gulp()
@@ -424,7 +431,7 @@ export function fileUpload(root, scope, { prefix = "gk-file-upload" } = {}) {
     release(x, y, welcome = true) {
       if (!carrying) return false;
       carrying = false;
-      const p = toRoot(x, y), over = inZone(p), taken = over && welcome;
+      const p = toRoot(x, y), over = touches(p), taken = over && welcome;
       drag("off");
       if (taken) { pillX.set(zone.x + zone.w / 2); pillY.set(zone.y + zone.h / 2); }
       else { pillX.set(home.x); pillY.set(home.y); }

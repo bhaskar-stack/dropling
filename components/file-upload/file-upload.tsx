@@ -31,9 +31,9 @@ export interface FileUploadItem {
 
 /** For carrying something to the zone by hand, from elsewhere on the page (a sample file's pill, say). */
 export interface FileUploadHandle {
-  /** On every move: a pill of w × h centred at client x, y. The zone reaches for it, and it's drawn as goo. */
-  carry(x: number, y: number, size?: { w: number; h: number }): void;
-  /** Let it go at client x, y. Over the zone, the files are taken as if dropped and it returns true; elsewhere, or if none match accept, the pill goes back. */
+  /** On every move: a pill of w × h centred at client x, y. The zone reaches for it, and it's drawn as goo. Returns whether it's over the zone (any of it touching). */
+  carry(x: number, y: number, size?: { w: number; h: number }): boolean;
+  /** Let it go centred at client x, y. Over the zone, the files are taken as if dropped and it returns true; elsewhere, or if none match accept, the pill goes back. */
   release(x: number, y: number, files: File[]): boolean;
 }
 
@@ -149,7 +149,7 @@ export function FileUpload({
   });
 
   useImperativeHandle(ref, () => ({
-    carry: (x, y, size) => { if (!disabled) api.current?.carry(x, y, size); },
+    carry: (x, y, size) => (disabled ? false : (api.current?.carry(x, y, size) ?? false)),
     release: (x, y, files) => {
       // a pill the zone won't take goes back where it came from; the turned-away files are still reported
       const welcome = files.some((f) => accepts(f, accept));

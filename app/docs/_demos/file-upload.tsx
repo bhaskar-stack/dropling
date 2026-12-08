@@ -67,14 +67,15 @@ function useUploads(limit: number) {
 }
 
 /* sample files to carry in. A page can't put a made-up file into a real drag, so these are carried by
-   hand instead (the pointer is captured, so the cursor stays the pill's grabbing hand): picked up, the pill turns to goo the zone can reach for, and let go over the zone it's
-   dropped in as a real (tiny) file. Click one, or press Enter on it, to add it without the drag. */
+   hand instead (the pointer is captured, so the cursor stays the pill's grabbing hand): picked up, the pill turns to goo the zone can reach for, and let go
+   touching the zone it's dropped in as a real (tiny) file. Over the zone its goo has run into the zone's, so the pill lifts out as a card of its own, or
+   it would vanish and its words would land on the zone's. Click one, or press Enter on it, to add it without the drag. */
 const PILL = "light-dark(#ffffff, #212121)";   /* the zone's panel colour, the same as the goo a carried pill turns into */
 function Samples({ samples, target, onPick }: { samples: Sample[]; target: RefObject<FileUploadHandle | null>; onPick: (s: Sample) => void }) {
   type Press = { s: Sample; x: number; y: number; dx: number; dy: number; w: number; h: number; moved: boolean };
   const press = useRef<Press | null>(null);
   const dragged = useRef(false);
-  const [held, setHeld] = useState<(Press & { px: number; py: number }) | null>(null);
+  const [held, setHeld] = useState<(Press & { px: number; py: number; over: boolean }) | null>(null);
   const centre = (p: Press, x: number, y: number) => [x - p.dx + p.w / 2, y - p.dy + p.h / 2] as const;
   const end = (x: number, y: number) => {
     const p = press.current;
@@ -93,6 +94,7 @@ function Samples({ samples, target, onPick }: { samples: Sample[]; target: RefOb
           <button key={s.name} type="button"
             onPointerDown={(e) => {
               if (e.button !== 0) return;
+              dragged.current = false;   // a drag whose click never came mustn't swallow this one
               const b = e.currentTarget.getBoundingClientRect();
               press.current = { s, x: e.clientX, y: e.clientY, dx: e.clientX - b.left, dy: e.clientY - b.top, w: b.width, h: b.height, moved: false };
               e.currentTarget.setPointerCapture(e.pointerId);
@@ -102,11 +104,12 @@ function Samples({ samples, target, onPick }: { samples: Sample[]; target: RefOb
               if (!p || (!p.moved && Math.hypot(e.clientX - p.x, e.clientY - p.y) < 4)) return;
               p.moved = true;
               const [cx, cy] = centre(p, e.clientX, e.clientY);
-              target.current?.carry(cx, cy, { w: p.w, h: p.h });
-              setHeld({ ...p, px: e.clientX, py: e.clientY });
+              const over = target.current?.carry(cx, cy, { w: p.w, h: p.h }) ?? false;
+              setHeld({ ...p, px: e.clientX, py: e.clientY, over });
             }}
             onPointerUp={(e) => end(e.clientX, e.clientY)}
             onPointerCancel={() => end(NaN, NaN)}
+            onLostPointerCapture={(e) => end(e.clientX, e.clientY)}
             onClick={() => { if (dragged.current) { dragged.current = false; return; } onPick(s); }}
             style={held?.s.name === s.name ? undefined : { background: PILL }}
             className={`flex h-7 shrink-0 cursor-grab touch-none items-center gap-1.5 rounded-full border px-2.5 text-xs whitespace-nowrap select-none ${
@@ -117,8 +120,9 @@ function Samples({ samples, target, onPick }: { samples: Sample[]; target: RefOb
       </div>
       {/* the carried pill's words, over its goo */}
       {held && (
-        <div aria-hidden="true" className="pointer-events-none fixed z-50 flex items-center gap-1.5 px-2.5 text-xs whitespace-nowrap"
-          style={{ left: held.px - held.dx, top: held.py - held.dy, width: held.w, height: held.h }}>
+        <div aria-hidden="true" className={`pointer-events-none fixed z-50 flex items-center gap-1.5 rounded-full border px-2.5 text-xs whitespace-nowrap transition-[border-color,box-shadow,background-color] duration-150 ${
+          held.over ? "border-line shadow-[0_6px_16px_rgb(0_0_0/.18)]" : "border-transparent"}`}
+          style={{ left: held.px - held.dx, top: held.py - held.dy, width: held.w, height: held.h, background: held.over ? PILL : "transparent" }}>
           <SampleLabel s={held.s} />
         </div>
       )}
@@ -166,12 +170,11 @@ function Limits() {
           label="Drop your invoice" hint="PDF, up to 10 MB"
           onFilesAdded={(list) => { setNote(""); add(list.map((f) => ({ name: f.name, size: sizeOf(f), type: f.type }))); }}
           onFilesRejected={(list) => turnAway(list.map((f) => f.name))} />
+        {/* why a file was turned away, right under the card it was turned away from */}
+        <p className="mt-2 h-4 px-3.5 text-xs text-[var(--gk-color-danger)]" aria-live="polite">{note}</p>
       </div>
-      <div className="flex flex-col items-center gap-2">
-        <span className="h-4 text-center text-xs text-muted" aria-live="polite">{note}</span>
-        <Samples samples={[INVOICE, SCAN, MOODBOARD]} target={up}
-          onPick={(s) => { if (s.type === "application/pdf") { setNote(""); add([s]); } else turnAway([s.name]); }} />
-      </div>
+      <Samples samples={[INVOICE, SCAN, MOODBOARD]} target={up}
+        onPick={(s) => { if (s.type === "application/pdf") { setNote(""); add([s]); } else turnAway([s.name]); }} />
     </div>
   );
 }
