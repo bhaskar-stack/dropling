@@ -12,6 +12,7 @@ import * as paginationDots from "./pagination-dots";
 import * as stepper from "./stepper";
 import * as rating from "./rating";
 import * as swipeToConfirm from "./swipe-to-confirm";
+import * as selectDemos from "./select";
 
 export const DEMOS: Record<string, { Hero: ComponentType; Demos: ComponentType }> = {
   "goo-slider": gooSlider,
@@ -20,6 +21,7 @@ export const DEMOS: Record<string, { Hero: ComponentType; Demos: ComponentType }
   stepper,
   rating,
   "swipe-to-confirm": swipeToConfirm,
+  select: selectDemos,
   "segmented-control": segmentedControl,
   tabs,
   "radio-group": radioGroup,
