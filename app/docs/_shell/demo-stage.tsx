@@ -40,7 +40,7 @@ export function DemoStage({ scenes }: { scenes: Scene[] }) {
       <div className="flex justify-end p-3 sm:absolute sm:top-0 sm:right-0 sm:z-10">
         <AccentPicker />
       </div>
-      <div key={scene.name} className="flex h-90 w-full items-start justify-center px-6 pt-5 pb-8 sm:px-10">
+      <div key={scene.name} className="flex h-93 w-full items-start justify-center px-6 pt-8 pb-8 sm:px-10">
         {scene.demo}
       </div>
       <div className="flex flex-col items-center gap-2.5 px-6 pb-5">
