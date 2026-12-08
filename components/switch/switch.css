@@ -1,0 +1,49 @@
+/*
+  Switch. The track is the button; the knob is a goo layer inside it, so it
+  can stretch and pinch as it crosses (engines/switch.js). Off is a quiet
+  grey track, on is the accent.
+*/
+
+.gk-switch {
+  --gk-switch-track: color-mix(in srgb, var(--gk-color-fg) 16%, transparent);
+  --gk-switch-track-hover: color-mix(in srgb, var(--gk-color-fg) 22%, transparent);
+  --gk-switch-track-on: var(--gk-color-accent);
+  --gk-switch-knob: #ffffff;
+
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 52px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--gk-switch-track);
+  cursor: pointer;
+  outline: none;
+  vertical-align: middle;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .22s ease;
+}
+.gk-switch:not(:disabled):hover { background: var(--gk-switch-track-hover); }
+.gk-switch[aria-checked="true"],
+.gk-switch[aria-checked="true"]:not(:disabled):hover { background: var(--gk-switch-track-on); }
+.gk-switch:focus-visible { box-shadow: 0 0 0 2px var(--gk-color-bg), 0 0 0 4px var(--gk-color-accent); }
+.gk-switch:disabled { opacity: .45; cursor: not-allowed; }
+
+/* the knob: one ink, with a soft shadow laid over the goo's outline */
+.gk-switch-goo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / .2));
+}
+.gk-switch-goo g { fill: var(--gk-switch-knob); stroke: var(--gk-switch-knob); }
+.gk-switch-neck { fill: none; stroke-linecap: round; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gk-switch { transition: none; }
+}
