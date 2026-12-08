@@ -5,7 +5,7 @@
 
 import { useId, useState } from "react";
 import { Switch } from "../../../components/switch/switch";
-import { DemoCard } from "./demo-card";
+import { DemoStage } from "../_shell/demo-stage";
 
 function Row({ label, hint, defaultChecked = false, disabled = false }: { label: string; hint?: string; defaultChecked?: boolean; disabled?: boolean }) {
   const id = useId();
@@ -46,25 +46,21 @@ function Controlled() {
 
 export function Demos() {
   return (
-    <div className="grid gap-4">
-      <DemoCard title="Settings" note="Flip one, then flip it back before it lands: it turns around mid-way.">
+    <DemoStage scenes={[
+      { name: "Settings", note: "Flip one, then flip it back before it lands: it turns around mid-way.", demo: (
         <div className="flex w-full max-w-sm flex-col divide-y divide-line">
           <Row label="Notifications" hint="When someone replies to you" />
           <Row label="Auto-save" hint="Every few seconds while you type" defaultChecked />
           <Row label="Weekly digest" hint="A summary every Monday" />
         </div>
-      </DemoCard>
-      <div className="grid gap-4 md:grid-cols-2">
-        <DemoCard title="Controlled" note="The state lives outside, in the page.">
-          <Controlled />
-        </DemoCard>
-        <DemoCard title="Disabled" note="Not focusable, can't be flipped.">
-          <div className="flex gap-4">
-            <Switch aria-label="Locked off" disabled />
-            <Switch aria-label="Locked on" defaultChecked disabled />
-          </div>
-        </DemoCard>
-      </div>
-    </div>
+      ) },
+      { name: "Controlled", note: "The state lives outside, in the page.", demo: <Controlled /> },
+      { name: "Disabled", note: "Not focusable, can't be flipped.", demo: (
+        <div className="flex gap-4">
+          <Switch aria-label="Locked off" disabled />
+          <Switch aria-label="Locked on" defaultChecked disabled />
+        </div>
+      ) },
+    ]} />
   );
 }
