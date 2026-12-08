@@ -9,6 +9,7 @@ import { switchEntry } from "./switch";
 import { segmentedControl } from "./segmented-control";
 import { tabs } from "./tabs";
 import { rangeSlider } from "./range-slider";
+import { radioGroup } from "./radio-group";
 
 export const CATEGORIES: Category[] = ["Inputs", "Selection", "Drag and drop", "Navigation", "Feedback and overlays"];
 
@@ -23,7 +24,7 @@ export const RELATIONSHIPS: { name: Relationship; meaning: string }[] = [
   { name: "Letting go", meaning: "No longer together." },
 ];
 
-export const READY: DocsEntry[] = [gooSlider, switchEntry, rangeSlider, segmentedControl, tabs];
+export const READY: DocsEntry[] = [gooSlider, switchEntry, rangeSlider, segmentedControl, tabs, radioGroup];
 
 export type PlannedEntry = Pick<DocsEntry, "slug" | "title" | "category" | "relationships" | "summary">;
 
@@ -34,7 +35,6 @@ export const PLANNED: PlannedEntry[] = [
   { slug: "rating", title: "Rating", category: "Inputs", relationships: ["Growth"], summary: "The fill buds from one star to the next." },
   { slug: "swipe-to-confirm", title: "Swipe to Confirm", category: "Inputs", relationships: ["Commitment"], summary: "Carry the thumb to the end and the end swallows it." },
 
-  { slug: "radio-group", title: "Radio Group", category: "Selection", relationships: ["Letting go"], summary: "The dot travels on a neck from the old choice to the new." },
   { slug: "toggle-group", title: "Toggle Group", category: "Selection", relationships: ["Belonging"], summary: "Neighbouring picks fuse into one band, like Monday to Wednesday in a week." },
   { slug: "chip-group", title: "Chip Group", category: "Selection", relationships: ["Belonging"], summary: "Chips of a kind join. Pull one out and its neck snaps." },
   { slug: "group-select", title: "Group Select", category: "Selection", relationships: ["Belonging", "Growth"], summary: "Seats or slots side by side join on a neck and move as one." },
