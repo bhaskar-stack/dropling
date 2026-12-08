@@ -193,7 +193,7 @@ export function gooSlider(root, scope, opts) {
   set(value, "jump");
   fitBubble("jump");
   paint();
-  scope.on(window, "resize", () => { measure(); paint(); });
+  scope.resize(track, () => { measure(); paint(); });   // its own size, so a fluid width (a container resizing, not just the window) keeps up
   document.fonts?.ready.then(() => { if (scope.alive()) { measure(); fitBubble("jump"); paint(); } });
 
   return {

@@ -10,6 +10,10 @@
   and the two things that change how the demos look (their colour, and
   whether motion is reduced) sit in the stage's corner, on the thing they
   change. The switcher itself stays in the site's black and white.
+
+  The stage is one height whatever the scene: the scene gets a fixed box
+  and sits in its middle, and the note gets room for two lines (three on a
+  phone), so moving between scenes or pages never makes the page jump.
 */
 
 import { useState, type ReactNode } from "react";
@@ -33,11 +37,11 @@ export function DemoStage({ scenes }: { scenes: Scene[] }) {
         <AccentPicker />
         <MotionSwitch />
       </div>
-      <div key={scene.name} className="flex min-h-80 w-full items-center justify-center px-6 py-8 sm:px-10">
+      <div key={scene.name} className="flex h-80 w-full items-center justify-center px-6 py-8 sm:px-10">
         {scene.demo}
       </div>
       <div className="flex flex-col items-center gap-4 px-6 pb-6">
-        <p className="max-w-md text-center text-sm text-balance text-muted">{scene.note}</p>
+        <p className="h-15 max-w-md text-center text-sm text-balance text-muted sm:h-10">{scene.note}</p>
         {scenes.length > 1 && (
           <SegmentedControl aria-label="Demo" className="demo-stage-scenes" value={scene.name} onValueChange={setName}
             options={scenes.map((s) => ({ value: s.name, label: s.name }))} />

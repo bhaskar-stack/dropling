@@ -3,7 +3,7 @@
 /* Live demos for Goo Slider: the hero on the overview, and the scenes on its
    own page, each one a place the value has somewhere to go. */
 
-import { useRef, useState } from "react";
+import { useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { GooSlider } from "../../../components/goo-slider/goo-slider";
 import { DemoStage } from "../_shell/demo-stage";
 
@@ -36,6 +36,11 @@ function TipSlider() {
   );
 }
 
+/* on the stage, each slider fills the scene's width, so it lines up with the heading and total above it */
+function Fill({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return <div className={`w-full max-w-md ${className}`} style={{ "--gk-goo-slider-width": "100%" } as CSSProperties}>{children}</div>;
+}
+
 /* the hero: a tip whose amount floats up into the total when you let go */
 export function Hero() {
   return <TipSlider />;
@@ -44,11 +49,11 @@ export function Hero() {
 function Volume() {
   const [log, setLog] = useState<string[]>([]);
   return (
-    <div className="flex w-full max-w-md flex-col items-center gap-2">
+    <Fill className="flex flex-col items-center gap-2">
       <GooSlider aria-label="Volume" defaultValue={40} marks={[{ value: 0, label: "0", major: true }, { value: 50, label: "50", major: true }, { value: 100, label: "100", major: true }]}
         formatValue={(v) => `${v}%`} onValueCommit={(v) => setLog((l) => [`committed ${v}`, ...l].slice(0, 3))} name="volume" />
       <p className="h-4 font-mono text-xs text-muted">{log[0] ?? " "}</p>
-    </div>
+    </Fill>
   );
 }
 
@@ -57,25 +62,25 @@ function Chapters() {
   const time = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
   const chapter = (s: number) => [...CHAPTERS].reverse().find(([at]) => s >= at)![1];
   return (
-    <div className="w-full max-w-md">
+    <Fill>
       <GooSlider aria-label="Video position" min={0} max={540} defaultValue={120} segments={CHAPTERS.slice(1).map(([at]) => at)}
         stops={CHAPTERS.slice(1).map(([at]) => at)}
         formatValue={(v) => <><span>{time(v)}</span><small>{chapter(v)}</small></>}
         getAriaValueText={(v) => `${time(v)}, ${chapter(v)}`} />
-    </div>
+    </Fill>
   );
 }
 
 export function Demos() {
   return (
     <DemoStage scenes={[
-      { name: "Tip", note: "Stops at the common tips. Let go and the amount floats up into the total.", demo: <div className="w-full max-w-md"><TipSlider /></div> },
+      { name: "Tip", note: "Stops at the common tips. Let go and the amount floats up into the total.", demo: <Fill><TipSlider /></Fill> },
       { name: "Plain", note: "No stops or detach: the reading rises while you hold it and sinks back after.", demo: <Volume /> },
       { name: "Chapters", note: "The track breaks at each chapter, and the starts are stops, so you land on them.", demo: <Chapters /> },
       { name: "Disabled", note: "Not focusable, no bubble.", demo: (
-        <div className="w-full max-w-md">
+        <Fill>
           <GooSlider aria-label="Locked" defaultValue={30} disabled marks={[{ value: 0, label: "0", major: true }, { value: 100, label: "100", major: true }]} />
-        </div>
+        </Fill>
       ) },
     ]} />
   );
