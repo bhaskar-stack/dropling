@@ -9,11 +9,13 @@ import * as tabs from "./tabs";
 import * as rangeSlider from "./range-slider";
 import * as radioGroup from "./radio-group";
 import * as paginationDots from "./pagination-dots";
+import * as stepper from "./stepper";
 
 export const DEMOS: Record<string, { Hero: ComponentType; Demos: ComponentType }> = {
   "goo-slider": gooSlider,
   switch: switchDemos,
   "range-slider": rangeSlider,
+  stepper,
   "segmented-control": segmentedControl,
   tabs,
   "radio-group": radioGroup,
