@@ -9,7 +9,7 @@ import Link from "next/link";
 import { navGroups } from "../../registry/entries";
 import { SideNav } from "./_shell/side-nav";
 import { MobileNav } from "./_shell/mobile-nav";
-import { ThemeSwitch } from "./_shell/preferences";
+import { MotionSwitch, ThemeSwitch } from "./_shell/preferences";
 
 /* two drops joined by a neck: the whole idea, small */
 function Mark() {
@@ -33,6 +33,7 @@ export default function DocsLayout({ children }: LayoutProps<"/docs">) {
           </Link>
           <span className="rounded-full border border-line px-2 text-xs leading-5 text-muted">Docs</span>
           <div className="ml-auto flex items-center gap-2">
+            <MotionSwitch />
             <ThemeSwitch />
             <MobileNav groups={groups} />
           </div>

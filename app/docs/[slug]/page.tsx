@@ -126,7 +126,7 @@ async function Entry({ params }: { params: PageProps<"/docs/[slug]">["params"] }
 
       <Section id="reduced-motion" title="Reduced motion">
         <p className="text-sm">{entry.reducedMotion}</p>
-        <p className="text-sm text-muted">Use the Reduce motion switch in the demo stage&apos;s corner to try it.</p>
+        <p className="text-sm text-muted">Use the Reduce motion switch in the header to try it.</p>
       </Section>
     </>
   );

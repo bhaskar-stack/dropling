@@ -6,19 +6,23 @@
   Each component page opens on this. A scene is one way the component gets
   used; the switcher under it picks the scene, and it's the kit's own
   Segmented Control, so every page shows a second component at work. Every
-  scene is centred on one line, the component and then a note on what to try,
-  and the two things that change how the demos look (their colour, and
-  whether motion is reduced) sit in the stage's corner, on the thing they
-  change. The switcher itself stays in the site's black and white.
+  scene is centred across the stage, the component and then a note on what to
+  try. The demos' colour sits in the stage's corner, on the thing it changes:
+  a column down the right edge, so it takes no height (a row across the top
+  on a phone, where the side is too narrow). Reduced motion is in the header,
+  by the theme, since it changes the whole page. The switcher itself stays in
+  the site's black and white.
 
-  The stage is one height whatever the scene: the scene gets a fixed box
-  and sits in its middle, and the note gets room for two lines (three on a
-  phone), so moving between scenes or pages never makes the page jump.
+  The stage is one height whatever the scene: the scene gets a fixed box and
+  sits at its top, so anything that opens downwards (a menu, a list) has the
+  room under it. The switcher is small, and the note goes under it on one
+  quiet line (two on a phone), so moving between scenes or pages never makes
+  the page jump.
 */
 
 import { useState, type ReactNode } from "react";
 import { SegmentedControl } from "../../../components/segmented-control/segmented-control";
-import { AccentPicker, MotionSwitch } from "./preferences";
+import { AccentPicker } from "./preferences";
 
 export interface Scene {
   /** Short: it's the switcher's label. */
@@ -32,20 +36,19 @@ export function DemoStage({ scenes }: { scenes: Scene[] }) {
   const [name, setName] = useState(scenes[0].name);
   const scene = scenes.find((s) => s.name === name) ?? scenes[0];
   return (
-    <div className="demo-stage flex flex-col rounded-2xl border border-line">
-      <div className="flex flex-wrap items-center justify-end gap-2 p-3">
+    <div className="demo-stage relative flex flex-col rounded-2xl border border-line">
+      <div className="flex justify-end p-3 sm:absolute sm:top-0 sm:right-0 sm:z-10">
         <AccentPicker />
-        <MotionSwitch />
       </div>
-      <div key={scene.name} className="flex h-80 w-full items-center justify-center px-6 py-8 sm:px-10">
+      <div key={scene.name} className="flex h-90 w-full items-start justify-center px-6 pt-5 pb-8 sm:px-10">
         {scene.demo}
       </div>
-      <div className="flex flex-col items-center gap-4 px-6 pb-6">
-        <p className="h-15 max-w-md text-center text-sm text-balance text-muted sm:h-10">{scene.note}</p>
+      <div className="flex flex-col items-center gap-2.5 px-6 pb-5">
         {scenes.length > 1 && (
           <SegmentedControl aria-label="Demo" className="demo-stage-scenes" value={scene.name} onValueChange={setName}
             options={scenes.map((s) => ({ value: s.name, label: s.name }))} />
         )}
+        <p className="h-8 max-w-full text-center text-xs leading-4 font-normal text-balance text-muted sm:h-4 sm:truncate">{scene.note}</p>
       </div>
     </div>
   );
