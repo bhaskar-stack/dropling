@@ -219,3 +219,8 @@ html[data-site-accent="green"] .accent-picker[data-static] [data-accent-option="
 @media (prefers-reduced-motion: reduce) {
   .theme-toggle-thumb, .theme-toggle-icon { transition: none; }
 }
+
+/* a demo caption arriving as its photo pours in */
+@keyframes demo-caption-in { from { opacity: 0; transform: translateY(4px); } }
+.demo-caption-in:not([hidden]) { animation: demo-caption-in .32s .14s both cubic-bezier(.2, .7, .2, 1); }
+@media (prefers-reduced-motion: reduce) { .demo-caption-in:not([hidden]) { animation: none; } }
