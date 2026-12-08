@@ -8,7 +8,9 @@
   fallback, not a setting anyone should forget they turned on.
 */
 
-import { useSyncExternalStore, type CSSProperties } from "react";
+import { useId, useSyncExternalStore, type CSSProperties } from "react";
+import { SegmentedControl } from "../../../components/segmented-control/segmented-control";
+import { Switch } from "../../../components/switch/switch";
 import { forceReducedMotion } from "../../../core/spring.js";
 
 export const THEME_KEY = "gk-theme";
@@ -95,17 +97,31 @@ function setAccent(name: string) {
   accentListeners.forEach((fn) => fn());
 }
 
-/* Styles are in app/globals.css (.accent-picker), keyed on data-site-accent like the theme toggle. */
+const bead = (a: (typeof ACCENTS)[number]) => (
+  <span className="accent-picker-bead" data-accent-option={a.name} style={a.swatch ? ({ "--swatch": a.swatch } as CSSProperties) : undefined} />
+);
+
+/* false while the page hydrates, true after: what's saved in localStorage can't be known before */
+const noSubscribe = () => () => {};
+const useHydrated = () => useSyncExternalStore(noSubscribe, () => true, () => false);
+
+/* The kit's own Segmented Control, with beads for labels (styles in
+   app/globals.css, .accent-picker). Until the page hydrates, a static copy
+   shows the saved colour from the head script's attribute; the live control
+   then starts with its tile already there, rather than sliding over to it. */
 export function AccentPicker() {
   const current = useSyncExternalStore(subscribeAccent, readAccent, () => "default");
+  const hydrated = useHydrated();
+  if (!hydrated) {
+    return (
+      <div aria-hidden className="gk-segmented-control accent-picker" data-static="">
+        {ACCENTS.map((a) => <span key={a.name} className="gk-segmented-control-item" data-accent-option={a.name}>{bead(a)}</span>)}
+      </div>
+    );
+  }
   return (
-    <div role="group" aria-label="Demo colour" className="accent-picker">
-      {ACCENTS.map((a) => (
-        <button key={a.name} type="button" className="accent-picker-option" data-accent-option={a.name}
-          aria-label={a.label} title={a.label} aria-pressed={current === a.name} onClick={() => setAccent(a.name)}
-          style={a.swatch ? ({ "--swatch": a.swatch } as CSSProperties) : undefined} />
-      ))}
-    </div>
+    <SegmentedControl aria-label="Demo colour" className="accent-picker" value={current} onValueChange={setAccent}
+      options={ACCENTS.map((a) => ({ value: a.name, label: bead(a), "aria-label": a.label }))} />
   );
 }
 
@@ -116,22 +132,22 @@ const subscribeMotion = (fn: () => void) => { motionListeners.add(fn); return ()
 const QUERY = "(prefers-reduced-motion: reduce)";
 const subscribeSystem = (fn: () => void) => { const mq = matchMedia(QUERY); mq.addEventListener("change", fn); return () => mq.removeEventListener("change", fn); };
 
-export function MotionSwitch({ className = "" }: { className?: string }) {
+/* The kit's own Switch, small, in the site's black and white. Turning it on
+   reduces motion at once, so the switch itself jumps rather than stretches:
+   the first thing it shows is the fallback. */
+export function MotionSwitch() {
   const on = useSyncExternalStore(subscribeMotion, () => still, () => false);
   const system = useSyncExternalStore(subscribeSystem, () => matchMedia(QUERY).matches, () => false);
-  const toggle = () => {
-    still = !still;
+  const id = useId();
+  const set = (next: boolean) => {
+    still = next;
     forceReducedMotion(still || null);
     motionListeners.forEach((fn) => fn());
   };
   return (
-    <button type="button" aria-pressed={on || system} disabled={system} onClick={toggle}
-      title={system ? "Your system already asks for reduced motion" : "Preview the reduced-motion fallback"}
-      className={`flex h-8 items-center gap-2 rounded-full border border-line bg-surface pr-3 pl-2 text-xs text-muted transition-colors hover:text-fg disabled:cursor-default focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg ${className}`}>
-      <span aria-hidden className={`relative h-4 w-7 rounded-full transition-colors ${on || system ? "bg-fg" : "bg-fg/15"}`}>
-        <span className={`absolute top-0.5 size-3 rounded-full bg-bg shadow-sm transition-[left] ${on || system ? "left-3.5" : "left-0.5"}`} />
-      </span>
-      Reduce motion
-    </button>
+    <div className="motion-switch" title={system ? "Your system already asks for reduced motion" : "Preview the reduced-motion fallback"}>
+      <Switch id={id} size="sm" checked={on || system} disabled={system} onCheckedChange={set} />
+      <label htmlFor={id}>Reduce motion</label>
+    </div>
   );
 }
