@@ -1,0 +1,282 @@
+/*
+  File Upload: one window. The card holds the zone, inset 2px at the top and
+  sides as a raised panel, and the list of files under it. The card, the
+  zone's panel and the files' icons are drawn by the engine
+  (engines/file-upload.js) under the real elements, so the card can grow to
+  fit the list, the zone can reach for a dragged file and each file's icon
+  can bud out of it. The engine sets
+  --gk-file-upload-wake (0 to 1) on the root while a file is dragged, for the
+  zone's lift and stipple (in grey, so it's the same whatever the accent),
+  and --gk-file-upload-done (0 to 1) on each row as
+  its tick rounds out in the icon's place. Before it starts, CSS paints all
+  of it.
+*/
+
+.gk-file-upload {
+  --gk-file-upload-card: light-dark(#f4f4f4, #161616);
+  --gk-file-upload-panel: light-dark(#ffffff, #212121);   /* the zone and the files' icons */
+  --gk-file-upload-edge: light-dark(rgb(0 0 0 / .12), rgb(255 255 255 / .09));
+  --gk-file-upload-chip: color-mix(in oklab, var(--gk-color-fg) 7%, transparent);
+  /* woken by a dragged file, the zone lifts in grey (lighter on dark, darker on light), whatever the accent */
+  --gk-file-upload-woken: color-mix(in oklab, var(--gk-color-fg) calc(var(--gk-file-upload-wake, 0) * 30%), var(--gk-file-upload-edge));
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  padding: 2px;                        /* the zone sits 2px in from the card's top and sides */
+  border-radius: 20px;                 /* ZONE_R + 2 */
+  color: var(--gk-color-fg);
+}
+.gk-file-upload[data-disabled] { opacity: .45; }
+/* before the engine runs, the card paints itself */
+.gk-file-upload:not([data-mounted]) { background: var(--gk-file-upload-card); box-shadow: inset 0 0 0 1px var(--gk-file-upload-edge); }
+
+/* ---- the zone ---- */
+.gk-file-upload-zone {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: 116px;
+  padding: 0 16px;
+  border-radius: 18px;                 /* ZONE_R in the engine */
+  color: var(--gk-color-muted);
+  font-size: 14px;
+  line-height: 20px;
+  text-align: center;
+  cursor: pointer;
+}
+.gk-file-upload[data-disabled] .gk-file-upload-zone { cursor: not-allowed; }
+.gk-file-upload:not([data-mounted]) .gk-file-upload-zone { background: var(--gk-file-upload-panel); box-shadow: 0 0 0 1px var(--gk-file-upload-edge); }
+/* with a file dragged over the page, a fine stipple comes up inside the zone, thickest in the middle */
+.gk-file-upload-zone::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(color-mix(in oklab, var(--gk-color-fg) 30%, transparent) 1px, transparent 1.5px) 0 0 / 7px 7px;
+  -webkit-mask: radial-gradient(farthest-side, #000 30%, transparent);
+  mask: radial-gradient(farthest-side, #000 30%, transparent);
+  opacity: calc(var(--gk-file-upload-wake, 0) * .9);
+  pointer-events: none;
+}
+.gk-file-upload-badge {
+  position: relative;                  /* over the stipple */
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  background: var(--gk-file-upload-chip);
+  color: var(--gk-color-fg);
+  translate: 0 calc(var(--gk-file-upload-wake, 0) * -2px);
+}
+.gk-file-upload-label { position: relative; color: var(--gk-color-fg); font-weight: 500; }
+.gk-file-upload-hint { position: relative; font-size: 12px; line-height: 16px; }
+.gk-file-upload-browse {
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+  text-underline-offset: 3px;
+}
+.gk-file-upload-browse:hover { color: var(--gk-color-accent-text); text-decoration-color: currentColor; }
+.gk-file-upload-browse:focus-visible { outline: 2px solid var(--gk-color-accent); outline-offset: 2px; }
+.gk-file-upload-browse:disabled { cursor: not-allowed; }
+.gk-file-upload-input { display: none; }
+
+/* ---- the count and Clear all ---- */
+.gk-file-upload-head {
+  position: relative;                  /* over the card */
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 28px;
+  margin: 10px 8px 2px 14px;
+  color: var(--gk-color-muted);
+  font-size: 12px;
+  line-height: 16px;
+  transition: opacity .25s ease;
+}
+@starting-style { .gk-file-upload-head { opacity: 0; } }
+.gk-file-upload-clear {
+  padding: 2px 4px;
+  margin-right: -4px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--gk-color-muted);
+  font: inherit;
+  cursor: pointer;
+}
+.gk-file-upload-clear:hover { color: var(--gk-color-fg); }
+.gk-file-upload-clear:focus-visible { outline: 2px solid var(--gk-color-accent); }
+
+/* ---- the files ---- */
+.gk-file-upload-list {
+  display: flex;                       /* not positioned: the rows measure against the root */
+  flex-direction: column;
+  margin: 0;
+  padding: 0 0 4px;
+  list-style: none;
+}
+.gk-file-upload-list:empty { display: none; }
+.gk-file-upload-row {
+  position: relative;                  /* the track and icon measure against it */
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  height: 60px;
+  padding: 0 10px 0 12px;              /* flat in the card: its icon is the only surface */
+}
+
+/* the file's kind, on a chip the engine draws (it buds out of the zone); once it's done, the icon gives
+   way to the tick's mark. A failed one turns to the danger colour. */
+.gk-file-upload-kind {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;                 /* CHIP_R */
+  color: var(--gk-color-muted);
+}
+.gk-file-upload:not([data-mounted]) .gk-file-upload-kind { background: var(--gk-file-upload-panel); box-shadow: 0 0 0 1px var(--gk-file-upload-edge); }
+.gk-file-upload-kind > svg { grid-area: 1 / 1; }
+.gk-file-upload-kind > svg:first-child { opacity: calc(1 - var(--gk-file-upload-done, 0)); }
+.gk-file-upload-check {
+  color: var(--gk-color-accent-contrast);
+  opacity: var(--gk-file-upload-done, 0);
+  scale: calc(.6 + var(--gk-file-upload-done, 0) * .4);
+}
+/* before the engine runs, a finished file shows its tick on a plain drop */
+.gk-file-upload:not([data-mounted]) .gk-file-upload-row[data-done] { --gk-file-upload-done: 1; }
+.gk-file-upload:not([data-mounted]) .gk-file-upload-row[data-done] .gk-file-upload-kind { background: none; }
+.gk-file-upload:not([data-mounted]) .gk-file-upload-row[data-done] .gk-file-upload-check {
+  width: 24px; height: 24px; padding: 5px; border-radius: 50%; background: var(--gk-color-accent);
+}
+.gk-file-upload-row[data-error] .gk-file-upload-kind {
+  background: color-mix(in oklab, var(--gk-color-danger) 16%, transparent);
+  color: var(--gk-color-danger);
+}
+
+/* name and status, the track under them, then the sizes */
+.gk-file-upload-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: 18px 8px 16px;   /* the bar runs in the 8px between the name and the sizes */
+  align-items: center;
+  column-gap: 8px;
+  min-width: 0;
+  transition: grid-template-rows .3s ease;
+}
+/* with no bar, the name and the size close up to 4px */
+.gk-file-upload-row:is([data-done], [data-error]) .gk-file-upload-body { grid-template-rows: 18px 4px 16px; }
+@media (prefers-reduced-motion: reduce) { .gk-file-upload-body { transition: none; } }
+.gk-file-upload-name { overflow: hidden; font-size: 13px; line-height: 18px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.gk-file-upload-status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--gk-color-muted);
+  font-size: 12px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.gk-file-upload-track {
+  grid-column: 1 / -1;
+  height: 3px;
+  border-radius: 2px;
+  background: color-mix(in oklab, var(--gk-color-fg) 8%, transparent);
+}
+.gk-file-upload-row:is([data-done], [data-error]) .gk-file-upload-track { background: none; }
+/* before the engine runs, a file on its way shows a plain bar */
+.gk-file-upload:not([data-mounted]) .gk-file-upload-row:not([data-done], [data-error]) .gk-file-upload-track {
+  background: linear-gradient(90deg, var(--gk-color-accent) calc(var(--gk-file-upload-progress, 0) * 100%), color-mix(in oklab, var(--gk-color-fg) 8%, transparent) 0);
+}
+.gk-file-upload-meta {
+  grid-column: 1 / -1;
+  overflow: hidden;
+  color: var(--gk-color-muted);
+  font-size: 12px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gk-file-upload-row[data-error] .gk-file-upload-meta { color: var(--gk-color-danger); }
+
+.gk-file-upload-actions { display: flex; gap: 2px; }
+.gk-file-upload-remove,
+.gk-file-upload-retry {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--gk-color-muted);
+  cursor: pointer;
+}
+.gk-file-upload-remove:hover,
+.gk-file-upload-retry:hover { color: var(--gk-color-fg); background: color-mix(in oklab, var(--gk-color-fg) 6%, transparent); }
+.gk-file-upload-remove:focus-visible,
+.gk-file-upload-retry:focus-visible { outline: 2px solid var(--gk-color-accent); outline-offset: 1px; }
+
+.gk-file-upload-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gk-file-upload-head { transition: none; }
+}
+
+/* ---- the card and the goo layers, under the zone and the rows ---- */
+.gk-file-upload-card,
+.gk-file-upload-surfaces,
+.gk-file-upload-zone-goo,
+.gk-file-upload-ink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.gk-file-upload-card rect { fill: var(--gk-file-upload-card); stroke: var(--gk-file-upload-edge); stroke-width: 1; }
+.gk-file-upload-surfaces { filter: drop-shadow(0 0 .6px var(--gk-file-upload-edge)) drop-shadow(0 1px 2px rgb(0 0 0 / .08)); }
+.gk-file-upload-surfaces g { fill: var(--gk-file-upload-panel); stroke: var(--gk-file-upload-panel); }
+/* woken by a dragged file: the zone and its edge lift a shade of grey */
+.gk-file-upload-zone-goo { filter: drop-shadow(0 0 .7px var(--gk-file-upload-woken)) drop-shadow(0 1px 3px rgb(0 0 0 / .1)); }
+.gk-file-upload-zone-goo g {
+  fill: color-mix(in oklab, var(--gk-color-fg) calc(var(--gk-file-upload-wake, 0) * 5%), var(--gk-file-upload-panel));
+}
+.gk-file-upload-ink g { fill: var(--gk-color-accent); stroke: var(--gk-color-accent); }
+.gk-file-upload-surfaces rect,
+.gk-file-upload-ink rect,
+.gk-file-upload-ink circle { stroke: none; }
+/* the zone, focused from the keyboard, rings in the accent */
+.gk-file-upload:has(.gk-file-upload-browse:focus-visible) .gk-file-upload-zone-goo {
+  filter: drop-shadow(0 0 .8px var(--gk-color-accent)) drop-shadow(0 0 .8px var(--gk-color-accent)) drop-shadow(0 1px 3px rgb(0 0 0 / .1));
+}
