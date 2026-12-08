@@ -36,6 +36,44 @@ body {
 html, .no-scrollbar { scrollbar-width: none; }
 html::-webkit-scrollbar, .no-scrollbar::-webkit-scrollbar { display: none; }
 
+/* The demo colour picker: a row of swatches on the same track as the theme
+   toggle. The chosen one gets a ring; like the toggle it keys off an
+   attribute the head script sets, so it's right from the first paint.
+   "Default" is half ink, half paper: each component's own look. */
+.accent-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--theme-toggle-track);
+  box-shadow: inset 0 0 0 1px var(--theme-toggle-line);
+}
+.accent-picker-option {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / .12);
+  transition: box-shadow .15s ease, transform .15s ease;
+}
+.accent-picker-option:hover { transform: scale(1.08); }
+.accent-picker-option[data-accent-option="default"] {
+  background: linear-gradient(135deg, var(--site-color-fg) 50%, var(--site-color-bg) 50%);
+}
+html:not([data-site-accent]) .accent-picker-option[data-accent-option="default"],
+html[data-site-accent="rose"] .accent-picker-option[data-accent-option="rose"],
+html[data-site-accent="blue"] .accent-picker-option[data-accent-option="blue"],
+html[data-site-accent="violet"] .accent-picker-option[data-accent-option="violet"],
+html[data-site-accent="orange"] .accent-picker-option[data-accent-option="orange"],
+html[data-site-accent="green"] .accent-picker-option[data-accent-option="green"] {
+  box-shadow: 0 0 0 2px var(--theme-toggle-track), 0 0 0 3.5px var(--site-color-fg);
+}
+.accent-picker-option:focus-visible { outline: 2px solid var(--site-color-fg); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .accent-picker-option { transition: none; } }
+
 /* the demo total's bump as a let-go tip arrives */
 .demo-bump { animation: demo-bump .42s cubic-bezier(.3, 1.6, .5, 1); }
 @keyframes demo-bump { 35% { transform: translateY(-2px) scale(1.08); } }

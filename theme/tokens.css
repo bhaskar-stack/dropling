@@ -30,6 +30,12 @@
      needs lifting to a lighter rose to stay above 4.5:1 */
   --gk-color-accent-text: light-dark(#cc385a, #e8607e);
 
+  /* a component's main ink where it isn't the accent (a slider's thumb and
+     bubble), and what sits on it. Point these and the accent at one colour
+     and every component takes it on. */
+  --gk-color-ink: var(--gk-color-fg);
+  --gk-color-ink-contrast: var(--gk-color-bg);
+
   /* goo inks: one ink per goo layer. "goo" is the accent blob; "goo-plain" is
      what carried shapes turn while a target's reach meets them */
   --gk-color-goo: var(--gk-color-accent);

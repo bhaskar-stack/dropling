@@ -19,9 +19,10 @@ export const metadata: Metadata = {
 
 /* Runs before the first paint: the saved theme, or the system's on a first
    visit, is set before anything shows, so the page never flashes the other
-   one and the theme switch is drawn on the right side. Keep the key in step
-   with THEME_KEY in app/docs/_shell/preferences.tsx. */
-const THEME_SCRIPT = `try{var t=localStorage.getItem("gk-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-gk-theme",t)}catch(e){}`;
+   one and the theme switch is drawn on the right side. A saved demo colour is
+   applied the same way. Keep the keys in step with THEME_KEY and ACCENT_KEY
+   in app/docs/_shell/preferences.tsx. */
+const THEME_SCRIPT = `try{var d=document.documentElement,t=localStorage.getItem("gk-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-gk-theme",t);var a=JSON.parse(localStorage.getItem("gk-accent")||"null");if(a&&a.vars){for(var k in a.vars)if(k.indexOf("--gk-color-")===0)d.style.setProperty(k,a.vars[k]);d.setAttribute("data-site-accent",String(a.name))}}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
