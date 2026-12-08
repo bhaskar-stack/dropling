@@ -26,6 +26,7 @@
 import { spring } from "../core/spring.js";
 import { ensureGooFilter } from "../core/filter.js";
 import { neck } from "../core/neck.js";
+import { letGoShare } from "../core/lifecycle.js";
 
 const NS = "http://www.w3.org/2000/svg";
 
@@ -99,7 +100,7 @@ export function segmentedControl(root, scope, { variant = "pill", item, prefix, 
   }
 
   function paint() {
-    const s = squash.x, t = Math.max(0, share.x);
+    const s = squash.x, t = letGoShare(share.x); // the old item's share, gone as the indicator lands
     const hw = w.x + s * SQUASH_W_PX, hh = h * (1 - s * look.flatten);
     rect(head, cx.x - hw / 2, cy - hh / 2, hw, hh);
     const tw = tailW * t, th = look.shrinkTail ? h * t : h;
