@@ -13,17 +13,9 @@ Read this first in a fresh chat. It holds what the last chat knew, so nothing ha
   - `tools/alpha-capture.mjs` and `tools/alpha-encode.sh` make transparent WebM VP9 and HEVC `.mov` takes for the portfolio.
   - A new library can reuse all of this for its launch clips.
 
-## Standing rules (carry them over)
+## House style
 
-- **Commit and push only when Bhaskar says so** ("push it"). Don't commit on your own.
-- Commit as `git -c user.name=Bhaskar -c user.email=<Bhaskar's commit email> commit`. Ask if you don't have it.
-- Never commit `interactions/cards in wallet.svg`.
-- Name branches `<type>/<kebab-case>`, where type is one of feature, fix, chore, refactor or docs.
-- Use few tokens, but never at the cost of quality. Read only what you need, batch edits, verify with targeted checks and at most one or two screenshots.
-- **House style:**
-  - Code comments are plain prose that explain the *feel*, not just the mechanics: "the bubble trails the thumb a little", "a let-go bubble pinches off first".
-  - Commit messages describe outcomes: "Window Seat: the gooey reach back to full orange for contrast".
-  - Keep both.
+Naming, comments and commit messages follow [CONVENTIONS.md](CONVENTIONS.md). In short: comments explain the *feel*, not just the mechanics ("the bubble trails the thumb a little", "a let-go bubble pinches off first"), and commit messages describe outcomes ("Window Seat: the gooey reach back to full orange for contrast").
 
 ## What already exists: the goo work
 
