@@ -8,10 +8,12 @@
   fallback, not a setting anyone should forget they turned on.
 */
 
-import { useId, useSyncExternalStore, type CSSProperties } from "react";
+import { useEffect, useId, useRef, useSyncExternalStore, type CSSProperties } from "react";
 import { SegmentedControl } from "../../../components/segmented-control/segmented-control";
 import { Switch } from "../../../components/switch/switch";
 import { forceReducedMotion } from "../../../core/spring.js";
+import { mount } from "../../../core/mount.js";
+import { segmentedControl } from "../../../engines/segmented-control.js";
 
 export const THEME_KEY = "gk-theme";
 type Theme = "light" | "dark";
@@ -37,14 +39,36 @@ function setTheme(t: Theme) {
   themeListeners.forEach((fn) => fn());
 }
 
-/* One switch, two sides. The thumb's place and the lit icon come from CSS
-   keyed on data-gk-theme, so they're right from the first paint; React only
-   keeps aria-checked honest. Styles are in app/globals.css. */
+/* One switch, two sides, and the thumb lets go of one to land on the other:
+   the same goo as the kit's Switch and Segmented Control (the Segmented
+   Control engine, as a pill under the lit icon). Before the engine starts,
+   a plain thumb placed by CSS keyed on data-gk-theme shows the right side
+   from the first paint. The engine reads the side from that attribute too,
+   so it starts on the right one rather than sliding there as the page
+   hydrates. React only keeps aria-checked honest. Styles are in
+   app/globals.css. */
 export function ThemeSwitch() {
   const dark = useSyncExternalStore(subscribeTheme, () => readTheme() === "dark", () => false);
+  const root = useRef<HTMLButtonElement>(null);
+  const api = useRef<ReturnType<typeof segmentedControl> | null>(null);
+  useEffect(() => {
+    const { api: engine, unmount } = mount(root.current!, segmentedControl, {
+      variant: "pill", item: ".theme-toggle-icon", prefix: "theme-toggle", chosen: () => (readTheme() === "dark" ? 1 : 0),
+    });
+    api.current = engine;
+    return () => { unmount(); api.current = null; };
+  }, []);
+  useEffect(() => { api.current?.update(); }, [dark]);
   return (
-    <button type="button" role="switch" aria-checked={dark} aria-label="Dark theme" className="theme-toggle"
+    <button ref={root} type="button" role="switch" aria-checked={dark} aria-label="Dark theme" className="theme-toggle"
       onClick={() => setTheme(readTheme() === "dark" ? "light" : "dark")}>
+      <svg className="theme-toggle-goo" aria-hidden>
+        <g>
+          <line className="theme-toggle-neck" />
+          <rect className="theme-toggle-tail" />
+          <rect className="theme-toggle-indicator" />
+        </g>
+      </svg>
       <span className="theme-toggle-thumb" aria-hidden />
       <span className="theme-toggle-icon" data-mode="light" aria-hidden>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M17 12a5 5 0 1 1-10 0a5 5 0 0 1 10 0Z" /><path d="M12 2c-.377.333-.905 1.2 0 2m0 16c.377.333.906 1.2 0 2m7.5-17.497c-.532-.033-1.575.22-1.496 1.495M5.496 17.5c.033.532-.22 1.575-1.496 1.496M5.003 4.5c-.033.532.22 1.576 1.497 1.497M18 17.503c.532-.032 1.575.208 1.496 1.414M22 12c-.333-.377-1.2-.905-2 0m-16-.5c-.333.377-1.2.906-2 0" /></svg>
