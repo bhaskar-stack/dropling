@@ -71,7 +71,7 @@ site/           landing, docs, live demos (Next.js App Router)
 
 Each one needs: an engine, a React shell, light and dark, keyboard and ARIA, reduced motion, a docs entry, a live demo and an X clip.
 
-A component makes the list only if its goo shows a relationship. Button, Input, Textarea, Dialog and a plain Select are left out on purpose: goo there would only be decoration. The docs sidebar files components by kind (how people look for one); each card and page names its relationship (the idea behind the kit). The list lives in `registry/entries/index.ts`.
+A component makes the list only if its goo shows a relationship. Button, Input, Textarea and Dialog are left out on purpose: goo there would only be decoration. Select is in because its menu grows out of the trigger and the choice is drawn back into it; a select without that would stay out. The docs sidebar files components by kind (how people look for one); each card and page names its relationship (the idea behind the kit). The list lives in `registry/entries/index.ts`.
 
 | Kind | Component | Relationship | What the goo does |
 |---|---|---|---|
@@ -80,13 +80,22 @@ A component makes the list only if its goo shows a relationship. Button, Input, 
 | | **Range Slider** (built, in review) | Belonging, Letting go | Two thumbs join on a neck when they're close, and snap apart when pulled. |
 | | **Stepper** (built, in review) | Growth, Removal | Each unit buds out of the last and fuses in; minus melts one back. From Table for N. |
 | | **OTP Input** | Growth | Each digit buds from the last; a complete code fuses into one pill. |
-| | **Rating** (built, in review) | Growth | The fill buds from one star to the next. |
+| | **Rating** (built, in review) | Growth | One star travels to the score, filling the stars it passes. |
 | | **Swipe to Confirm** (built, in review) | Commitment | Carry the thumb to the end and the end swallows it. |
+| | **Select** | Origin, Commitment | The menu drips out of the trigger on a neck and its options bud in; one blob of ink follows the pointer down the list; the pick is drawn back up into the trigger and the menu melts away. Popover reuses its engine. |
+| | **Search Field** | Removal, Origin | A clear button buds out of the field's end as you type; press it and the text is swallowed into it, then it melts back into the field. |
+| | **File Upload** | Attraction, Commitment, Growth | The drop zone reaches for a file dragged over the page and swallows it on drop; the file buds into the list below and its progress fills and fuses. Built on `reach.js`; Drop Target follows from it. |
+| | **Checkbox List** | Belonging | Ticked neighbours fuse their boxes into one ribbon down the side; select all ripples down; unticking one pinches the ribbon in two. Shares its engine with Toggle Group. |
+| | **Password Field** (trial) | Growth, Removal | Strength segments bud and fuse into one bar as the password gets stronger, and melt back as it weakens. |
+| | **Tag Input** (trial) | Growth, Removal | Press Enter and the tag buds out of the text; Backspace on an empty field melts the last tag back into it. Chip Group's goo, in a field. |
+| | **Colour Swatches** (trial) | Letting go | The ring travels to the picked swatch on a neck, like the Radio Group's dot. |
+| | **Dial** (trial) | Letting go | The marker travels round the ring on a neck and lands on a stop with a squash. |
+| | **Reaction Picker** (trial) | Origin, Commitment | Reactions bud out of the button one after another; the picked one is swallowed back into it and the count pops. |
 | Selection | **Segmented Control** (built, in review) | Letting go | The capsule stretches to the new option, snaps off the old one and lands with a squash. |
 | | **Tabs** (built, in review) | Letting go | The Segmented Control engine, as an underline. |
 | | **Radio Group** (built, in review) | Letting go | The dot travels on a neck from the old choice to the new. |
 | | **Toggle Group** | Belonging | Neighbouring picks fuse into one band (a weekday picker: Mon–Wed as one). |
-| | **Chip Group** | Belonging | Chips of a kind join; drag one out and its neck snaps; drop it in another group and it's swallowed. Covers tag input. |
+| | **Chip Group** | Belonging | Chips of a kind join; drag one out and its neck snaps; drop it in another group and it's swallowed. Tag Input puts the same goo in a field. |
 | | **Group Select** | Belonging, Growth | Seats or time slots side by side join and move as one; a seat buds when added and melts when removed. From Window Seat. |
 | | **Range Calendar** | Belonging | The days between start and end fuse into one band while you drag. |
 | Drag and drop | **Drop Target** | Attraction, Commitment | Targets reach for the carried item and swallow it on drop; it snaps if you pull away. From Window Seat sockets, Best Seat. |
@@ -102,6 +111,8 @@ A component makes the list only if its goo shows a relationship. Button, Input, 
 | | **Avatar Group** | Belonging | Stacked faces are joined, and spread apart on necks on hover. |
 
 Order: one component at a time, each finished and reviewed before the next. Switch first (it sets up the stretch, snap and land that Segmented Control, Tabs, Radio Group and Pagination Dots reuse), then Segmented Control and Tabs, then Range Slider; the rest after.
+
+The Inputs added on Dec 8 are built in the order listed (Select, Search Field, File Upload, Checkbox List, then the trials). A trial stays only if, once built and tuned, its goo shows something a plain version can't.
 
 Specs to settle per component before building: props, states (idle, hover, pressed, dragging, disabled, invalid), the keyboard map, ARIA roles, the reduced-motion behaviour, and what the X clip shows (a 6–10s loop).
 
