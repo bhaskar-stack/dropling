@@ -13,10 +13,17 @@
     mount(el, gooSlider, { min: 0, max: 30, value: 15, fmt: (v) => `${v}%` })
 
   Options: min, max, value, step, fmt(v) → label HTML, text(v) → aria-valuetext,
-  ticks [{ v, major, label }], segments (values where the track breaks into
-  chapters), pull(v, pressed) → v (magnetic stops), round(v) → v, stops (values
-  that squash on landing), detach + onDetach, keyStep(v, d) → v, bubbleH,
-  onInput(v), onPress(pressed).
+  ariaValue(v) → the number to report as aria-valuenow, ticks [{ v, major,
+  label }], segments (values where the track breaks into chapters),
+  pull(v, pressed) → v (magnetic stops), round(v) → v, stops (values that
+  squash on landing), detach + onDetach, keyStep(v, d) → v, bubbleH, disabled,
+  onInput(v), onCommit(v), onPress(pressed).
+
+  The parts can already be in the root (server-rendered by the React shell, so
+  the first paint is right before any JS): the engine adopts what it finds and
+  builds only what's missing. Without fmt it leaves the label's content alone,
+  and refit() eases the bubble to the label's new width after someone else
+  changes it.
 */
 
 import { spring, SPRINGS, reduced } from "../core/spring.js";
@@ -38,30 +45,34 @@ export function gooSlider(root, scope, opts) {
   const o = { step: 1, bubbleH: 26, round: (v) => v, ...opts };
   const span = o.max - o.min, frac = (v) => (v - o.min) / span;
 
-  /* the parts: the goo layer (thumb, neck and bubble as one blob), the track, the label on top, the ruler */
-  const goo = scope.append(root, document.createElementNS(NS, "svg"));
-  goo.setAttribute("class", "gk-goo-slider-goo");
-  goo.setAttribute("aria-hidden", "true");
-  const ink = goo.appendChild(document.createElementNS(NS, "g"));
-  ink.setAttribute("filter", ensureGooFilter("gk-goo-slider-filter", GOO.slider));
-  const neck = ink.appendChild(document.createElementNS(NS, "line"));
-  neck.setAttribute("class", "gk-goo-slider-neck");
-  const bub = ink.appendChild(document.createElementNS(NS, "rect"));
-  const thumb = ink.appendChild(document.createElementNS(NS, "circle"));
-  thumb.setAttribute("r", THUMB_R);
-  const track = scope.append(root, el("div", "gk-goo-slider-track"));
-  const label = scope.append(root, el("div", "gk-goo-slider-label"));
-  const ruler = scope.append(root, el("div", "gk-goo-slider-ruler"));
+  /* the parts: the goo layer (thumb, neck and bubble as one blob), the track, the label on top, the ruler.
+     Adopted if they're already there, built (and removed again on unmount) if not. */
+  const own = (cls, make) => root.querySelector(`:scope > .${cls}`) || scope.append(root, make());
+  const goo = own("gk-goo-slider-goo", () => {
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("class", "gk-goo-slider-goo");
+    svg.setAttribute("aria-hidden", "true");
+    svg.innerHTML = `<g><line class="gk-goo-slider-neck"/><rect class="gk-goo-slider-bubble"/><circle class="gk-goo-slider-thumb" r="${THUMB_R}"/></g>`;
+    return svg;
+  });
+  const ink = goo.querySelector("g");
+  scope.attr(ink, "filter", ensureGooFilter("gk-goo-slider-filter", GOO.slider));
+  const neck = goo.querySelector(".gk-goo-slider-neck");
+  const bub = goo.querySelector(".gk-goo-slider-bubble");
+  const thumb = goo.querySelector(".gk-goo-slider-thumb");
+  const track = own("gk-goo-slider-track", () => el("div", "gk-goo-slider-track"));
+  const label = own("gk-goo-slider-label", () => el("div", "gk-goo-slider-label"));
+  const ruler = own("gk-goo-slider-ruler", () => el("div", "gk-goo-slider-ruler"));
 
-  /* the track: a segment per chapter (or one) */
+  /* the track: a segment per chapter (or one); the ruler's ticks */
   const bounds = [o.min, ...(o.segments || []), o.max];
-  track.innerHTML = bounds.slice(1).map((b, i) => `<span class="gk-goo-slider-segment" style="--len:${b - bounds[i]}"><i></i></span>`).join("");
+  if (!track.children.length) track.innerHTML = bounds.slice(1).map((b, i) => `<span class="gk-goo-slider-segment" style="--len:${b - bounds[i]}"><i></i></span>`).join("");
   const segs = [...track.children];
-  ruler.innerHTML = (o.ticks || []).map((t) =>
+  if (!ruler.children.length) ruler.innerHTML = (o.ticks || []).map((t) =>
     `<span class="gk-goo-slider-tick" data-v="${t.v}"${t.major ? " data-major" : ""} style="left:${(frac(t.v) * 100).toFixed(3)}%">${t.label ? `<b>${t.label}</b>` : ""}</span>`).join("");
   const ticks = [...ruler.children];
 
-  let value = o.value, pressed = false, W = 0;
+  let value = o.value, pressed = false, disabled = !!o.disabled, W = 0;
   const BH = o.bubbleH;
   const tx = spring(frac(value), SPRINGS.thumb);
   const bx = spring(frac(value), SPRINGS.bubble);      // trails the thumb
@@ -103,18 +114,18 @@ export function gooSlider(root, scope, opts) {
   scope.frame(paint);
 
   const fitBubble = (how) => bw[how](Math.max(BH, label.offsetWidth + LABEL_PAD_PX));
-  function set(v, how) {
+  /* quiet: move without telling onInput (a controlled value being set from outside) */
+  function set(v, how, quiet) {
     v = Math.max(o.min, Math.min(o.max, v));
     if (o.pull) v = o.pull(v, pressed);
     const changed = v !== value, landed = changed && pressed && o.stops?.includes(v);
     value = v;
     if (landed) sq.kick(SQUASH_KICK);
-    root.setAttribute("aria-valuenow", value);
+    root.setAttribute("aria-valuenow", String(o.ariaValue ? o.ariaValue(value) : value));
     root.setAttribute("aria-valuetext", o.text ? o.text(value) : String(value));
     if (how === "jump") { tx.jump(frac(v)); bx.jump(frac(v)); } else { tx.set(frac(v)); bx.set(frac(v)); }
-    label.innerHTML = o.fmt(value);
-    fitBubble("set");
-    if (changed) o.onInput?.(value);
+    if (o.fmt) { label.innerHTML = o.fmt(value); fitBubble("set"); }
+    if (changed && !quiet) o.onInput?.(value);
   }
   const fromX = (clientX) => o.min + Math.max(0, Math.min(1, (clientX - track.getBoundingClientRect().left) / W)) * span;
   function press(on) {
@@ -123,12 +134,29 @@ export function gooSlider(root, scope, opts) {
     else if (o.detach) away.set(1);                    // pinch off and float away…
     else rise.set(0);                                  // …or sink back into the thumb
     if (!on && o.pull) set(o.pull(value, false));
+    if (!on) o.onCommit?.(value);
     o.onPress?.(on);
   }
+  function setDisabled(on) {
+    disabled = !!on;
+    if (disabled && pressed) press(false);
+    root.setAttribute("tabindex", disabled ? "-1" : "0");
+    if (disabled) root.setAttribute("aria-disabled", "true");
+    else root.removeAttribute("aria-disabled");
+    root.toggleAttribute("data-disabled", disabled);
+  }
+
+  /* A press focuses the slider from script, and browsers treat script focus
+     as keyboard focus, so the ring would show under a finger or a mouse. Mark
+     focus that came from a press; the ring is only for focus by keyboard. */
+  const pointerFocus = (on) => root.toggleAttribute("data-pointer-focus", on);
+  scope.defer(() => pointerFocus(false));
+  scope.on(root, "blur", () => pointerFocus(false));
 
   scope.on(root, "pointerdown", (e) => {
-    if (e.button) return;
+    if (e.button || disabled) return;
     root.setPointerCapture(e.pointerId);
+    pointerFocus(true);
     root.focus({ preventScroll: true });
     press(true);
     set(o.round(fromX(e.clientX)));
@@ -141,22 +169,26 @@ export function gooSlider(root, scope, opts) {
   let keyTimer = 0;
   scope.defer(() => clearTimeout(keyTimer));
   scope.on(root, "keydown", (e) => {
+    pointerFocus(false);
     const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 10, PageDown: -10 }[e.key];
-    if (d === undefined && e.key !== "Home" && e.key !== "End") return;
+    if (disabled || (d === undefined && e.key !== "Home" && e.key !== "End")) return;
     e.preventDefault();
     rise.set(1);
     clearTimeout(keyTimer);
     keyTimer = setTimeout(() => rise.set(0), KEY_LINGER_MS);
-    if (e.key === "Home") return set(o.min);
-    if (e.key === "End") return set(o.max);
-    set(o.keyStep ? o.keyStep(value, d) : value + d * o.step);
+    if (e.key === "Home") set(o.min);
+    else if (e.key === "End") set(o.max);
+    else set(o.keyStep ? o.keyStep(value, d) : value + d * o.step);
+    o.onCommit?.(value);                               // a key press is a finished choice, as on a native range
   });
 
   scope.attr(root, "role", "slider");
-  scope.attr(root, "tabindex", "0");
+  scope.attr(root, "tabindex", disabled ? "-1" : "0");
   scope.attr(root, "aria-valuemin", String(o.min));
   scope.attr(root, "aria-valuemax", String(o.max));
-  label.innerHTML = o.fmt(value);
+  scope.attr(root, "data-mounted", "");             // the goo takes over from the server-rendered thumb
+  if (disabled) { scope.attr(root, "aria-disabled", "true"); scope.attr(root, "data-disabled", ""); }
+  if (o.fmt) label.innerHTML = o.fmt(value);
   measure();
   set(value, "jump");
   fitBubble("jump");
@@ -165,11 +197,16 @@ export function gooSlider(root, scope, opts) {
   document.fonts?.ready.then(() => { if (scope.alive()) { measure(); fitBubble("jump"); paint(); } });
 
   return {
-    set, press,
+    set, press, setDisabled,
+    /** the label changed from outside: ease the bubble to its new width */
+    refit: () => fitBubble("set"),
+    /** move to a value without telling onInput (a controlled value) */
+    sync: (v) => set(v, undefined, true),
     get value() { return value; },
     get pressed() { return pressed; },
     fromFrac: (f) => o.min + f * span,
     get reduced() { return reduced(); },
+    label,
   };
 }
 

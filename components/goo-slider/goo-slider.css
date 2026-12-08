@@ -1,6 +1,8 @@
 /*
-  Goo Slider. The engine builds the parts inside the root:
-  .gk-goo-slider-goo (thumb, neck and bubble as one blob), -track, -label, -ruler.
+  Goo Slider. The parts inside the root (server-rendered by the React shell, or
+  built by the engine): .gk-goo-slider-goo (thumb, neck and bubble as one blob),
+  -thumb-static (a plain dot in the thumb's place until the engine takes over),
+  -track, -label, -ruler.
 
   Colours come from the theme tokens; override the component's own custom
   properties to restyle one slider.
@@ -20,7 +22,8 @@
   outline: none;
   cursor: pointer;
 }
-.gk-goo-slider:focus-visible .gk-goo-slider-track {
+.gk-goo-slider[data-disabled] { opacity: .45; cursor: not-allowed; }
+.gk-goo-slider:focus-visible:not([data-pointer-focus]) .gk-goo-slider-track {
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--gk-goo-slider-ink) 18%, transparent);
 }
 
@@ -28,6 +31,13 @@
 .gk-goo-slider-track { position: relative; display: flex; gap: 3px; height: 4px; border-radius: 2px; }
 .gk-goo-slider-segment { position: relative; flex: var(--len) 1 0; height: 100%; border-radius: 2px; background: var(--gk-goo-slider-track); overflow: hidden; }
 .gk-goo-slider-segment i { position: absolute; inset: 0; background: var(--gk-goo-slider-ink); transform-origin: 0 50%; transform: scaleX(var(--f, 0)); }
+
+/* before the engine runs, a plain dot stands where the thumb will be, so the first paint is right */
+.gk-goo-slider-thumb-static {
+  position: absolute; top: 52px; left: calc(var(--p, 0) * 100%); width: 16px; height: 16px; margin-left: -8px;
+  border-radius: 50%; background: var(--gk-goo-slider-ink); pointer-events: none;
+}
+.gk-goo-slider[data-mounted] .gk-goo-slider-thumb-static { display: none; }
 
 /* the goo layer reaches 60px past each end, so the bubble isn't clipped at the extremes */
 .gk-goo-slider-goo { position: absolute; left: -60px; top: 0; width: calc(100% + 120px); height: 80px; overflow: visible; pointer-events: none; }
@@ -37,7 +47,7 @@
 /* text never goes inside the filter: the label rides on top and follows the bubble */
 .gk-goo-slider-label {
   position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: center; gap: 1px;
-  white-space: nowrap; pointer-events: none; color: var(--gk-goo-slider-on-ink);
+  white-space: nowrap; pointer-events: none; color: var(--gk-goo-slider-on-ink); opacity: 0;
   font-weight: 600; font-size: 12.5px; line-height: 1; font-variant-numeric: tabular-nums;
 }
 .gk-goo-slider-label small { font-size: 10px; font-weight: 500; opacity: .7; }
