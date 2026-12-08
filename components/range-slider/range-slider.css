@@ -1,0 +1,64 @@
+/*
+  Range Slider. The parts inside the root (server-rendered by the React shell,
+  or built by the engine): .gk-range-slider-goo (both thumbs, the neck between
+  them and the bubble, as one blob), -track with its -fill, a -thumb handle per
+  thumb (a plain dot until the engine takes over, then an invisible target that
+  holds focus and the ARIA), -label, -ruler.
+
+  Colours come from the theme tokens; override the component's own custom
+  properties to restyle one slider.
+*/
+
+.gk-range-slider {
+  --gk-range-slider-ink: var(--gk-color-ink);                     /* thumbs, neck, bubble, filled track */
+  --gk-range-slider-on-ink: var(--gk-color-ink-contrast);        /* the label on the bubble */
+  --gk-range-slider-track: color-mix(in srgb, var(--gk-color-fg) 14%, transparent);
+  --gk-range-slider-tick: color-mix(in srgb, var(--gk-color-fg) 20%, transparent);
+  --gk-range-slider-muted: var(--gk-color-muted);
+  position: relative;
+  width: var(--gk-range-slider-width, 300px);
+  padding-top: 58px;                                               /* room for the bubble to rise into */
+  touch-action: none;
+  user-select: none;
+  cursor: pointer;
+}
+.gk-range-slider[data-disabled] { opacity: .45; cursor: not-allowed; }
+
+.gk-range-slider-track { position: relative; height: 4px; border-radius: 2px; background: var(--gk-range-slider-track); }
+.gk-range-slider-fill {
+  position: absolute; top: 0; bottom: 0; border-radius: 2px; background: var(--gk-range-slider-ink);
+  left: calc(var(--a, 0) * 100%); right: calc((1 - var(--b, 1)) * 100%);
+}
+
+/* each thumb's handle: a dot before the engine runs, then a clear target over the goo that takes focus */
+.gk-range-slider-thumb {
+  position: absolute; top: 52px; left: calc(var(--p, 0) * 100%); width: 16px; height: 16px; margin-left: -8px;
+  border-radius: 50%; background: var(--gk-range-slider-ink); outline: none;
+}
+.gk-range-slider-thumb::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
+.gk-range-slider[data-mounted] .gk-range-slider-thumb { background: transparent; }
+.gk-range-slider:not([data-pointer-focus]) .gk-range-slider-thumb:focus-visible {
+  box-shadow: 0 0 0 3px var(--gk-color-bg, #fff), 0 0 0 6px color-mix(in srgb, var(--gk-range-slider-ink) 30%, transparent);
+}
+
+/* the goo layer reaches 60px past each end, so the bubble isn't clipped at the extremes */
+.gk-range-slider-goo { position: absolute; left: -60px; top: 0; width: calc(100% + 120px); height: 80px; overflow: visible; pointer-events: none; }
+.gk-range-slider-goo g { fill: var(--gk-range-slider-ink); stroke: var(--gk-range-slider-ink); }
+.gk-range-slider-neck, .gk-range-slider-bond { stroke-linecap: round; fill: none; }
+
+/* text never goes inside the filter: the label rides on top and follows the bubble */
+.gk-range-slider-label {
+  position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: center; gap: 1px;
+  white-space: nowrap; pointer-events: none; color: var(--gk-range-slider-on-ink); opacity: 0;
+  font-weight: 600; font-size: 12.5px; line-height: 1; font-variant-numeric: tabular-nums;
+}
+
+/* the ruler: ticks inside the range light up */
+.gk-range-slider-ruler { position: relative; height: 30px; margin-top: 12px; }
+.gk-range-slider-ruler:empty { height: 0; margin-top: 0; }
+.gk-range-slider-tick { position: absolute; top: 0; width: 1px; height: 4px; margin-left: -.5px; background: var(--gk-range-slider-tick); transition: background .2s ease; }
+.gk-range-slider-tick[data-major] { height: 8px; width: 1.5px; margin-left: -.75px; }
+.gk-range-slider-tick[data-on] { background: var(--gk-range-slider-ink); }
+.gk-range-slider-tick b { position: absolute; top: 13px; left: 50%; transform: translateX(-50%); font-weight: 400; font-size: 11px; color: var(--gk-range-slider-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) { .gk-range-slider-tick { transition: none; } }
