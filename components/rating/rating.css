@@ -1,5 +1,5 @@
 /*
-  Rating. A row of star outlines; the fill is a layer over them that grows
+  Rating. A row of star outlines; the fill is a layer over them, one star that travels
   from star to star (engines/rating.js): sharp stars on top, the goo necks
   between them underneath. Each star sits in a 32px button.
 */

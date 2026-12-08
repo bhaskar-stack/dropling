@@ -1,17 +1,19 @@
 /*
-  Rating: the score as growth, one star at a time.
+  Rating: the score as one star that travels, the way Pagination Dots' dot does.
 
-  Pick a higher score and the fill buds from star to star: each new star
-  starts as a small one inside the last filled star, slides out into its own
-  outline and swells to full size, held to the star behind it by a neck of
-  ink that thins and pinches off as it lands. A jump of several stars sends
-  them out one after another, each from the one before. Pick a lower score
-  and the stars past it slide back into their neighbours and shrink away, the
-  furthest first, so the fill drains back the way it came.
+  The top filled star is the one that moves. Pick a higher score and it
+  springs off towards it, stretched along the way it goes, and each star it
+  passes fills behind it with a small pop. A neck of ink holds it to the last
+  filled star and thins as it pulls away, then snaps as it passes the next
+  one, so a long jump reads as a run of stretch-and-snaps. Pick a lower score
+  and it travels back, and the stars it leaves melt away behind it, the way
+  the dot's old place melts. It lands with a squash. From no score it buds on
+  the first star and sets off from there; cleared, it goes back to the first
+  star and melts away.
 
   The stars stay sharp: they're drawn on their own layer, over the goo. Only
-  a small core inside each star and the necks between them go through the
-  filter, so the joins are soft and the points aren't.
+  a small core inside each star and the neck go through the filter, so the
+  join is soft and the points aren't.
 
   The engine is only the fill. React keeps the score, the keys and the ARIA:
   the engine reads the score from aria-checked (or opts.chosen) and update()
@@ -21,10 +23,9 @@
     api.update();
 */
 
-import { spring, SPRINGS, reduced } from "../core/spring.js";
+import { spring, SPRINGS } from "../core/spring.js";
 import { ensureGooFilter } from "../core/filter.js";
 import { neck } from "../core/neck.js";
-import { LIFE } from "../core/lifecycle.js";
 
 const NS = "http://www.w3.org/2000/svg";
 
@@ -32,19 +33,21 @@ const NS = "http://www.w3.org/2000/svg";
 export const STAR_PATH = "M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.5L12 17.5l-5.8 3.05 1.1-6.5-4.7-4.6 6.5-.95z";
 const STAR_BOX = 24;
 
-const CORE_R = 5;          // the goo inside each star that the necks join
+const CORE_R = 5;                                   // the goo inside each star that the neck joins
 const NECK_PX = 5;
-const STAGGER_MS = 60;     // several stars at once: each one waits for the one before to set off
-const DRAIN_MS = 40;       // and going down, the furthest goes first
+const PASS = 0.4;                                   // a star counts as passed once the travelling star is this far (of a star's pitch) beyond it
+const SQUASH_KICK = 4;
+const TRAVEL = { stiffness: 380, damping: 30 };     // the same travel as the Pagination Dots' dot
+const FILL = { stiffness: 520, damping: 20 };       // a passed star filling, with a little pop; a left one melting
+const SQUASH = { stiffness: 520, damping: 16 };     // stretched on the way, a wobble on landing
 /* small cores a star apart: a soft join that pinches off cleanly */
 const STAR_GOO = { blur: 2, alpha: 20, bias: -8, crisp: false, region: [10, 80] };
 
 /** @param {HTMLElement} root  @param {import("../core/mount.js").Scope} scope */
 export function rating(root, scope, { outline = ".gk-rating-outline", item = '[role="radio"]', prefix = "gk-rating", chosen } = {}) {
-  const outlines = () => [...root.querySelectorAll(outline)];
-  const count = outlines().length;
+  const count = root.querySelectorAll(outline).length;
 
-  /* the layer: goo (cores and necks) under the sharp fills */
+  /* the layer: goo (cores and the neck) under the sharp stars, the travelling one on top */
   let svg = root.querySelector(`:scope > .${prefix}-fill`);
   if (!svg) {
     svg = document.createElementNS(NS, "svg");
@@ -52,109 +55,121 @@ export function rating(root, scope, { outline = ".gk-rating-outline", item = '[r
     svg.setAttribute("aria-hidden", "true");
     scope.append(root, svg);
   }
-  svg.replaceChildren();   // the server draws the resting fill with CSS; the engine draws its own
+  svg.replaceChildren();
   const goo = document.createElementNS(NS, "g");
   const sharp = document.createElementNS(NS, "g");
   goo.setAttribute("filter", ensureGooFilter(`${prefix}-filter`, STAR_GOO));
-  const cores = [], necks = [], stars = [];
-  for (let i = 0; i < count; i++) {
-    const n = document.createElementNS(NS, "line");
-    n.setAttribute("class", `${prefix}-neck`);
-    const c = document.createElementNS(NS, "circle");
-    const s = document.createElementNS(NS, "path");
-    s.setAttribute("d", STAR_PATH);
-    s.setAttribute("class", `${prefix}-star`);
-    necks.push(n); cores.push(c); stars.push(s);
-  }
-  goo.append(...necks, ...cores);
+  const make = (tag, cls) => { const e = document.createElementNS(NS, tag); if (cls) e.setAttribute("class", cls); return e; };
+  const line = make("line", `${prefix}-neck`);
+  const cores = Array.from({ length: count + 1 }, () => make("circle"));   // one per star, and the travelling one's last
+  const stars = Array.from({ length: count + 1 }, () => { const s = make("path", `${prefix}-star`); s.setAttribute("d", STAR_PATH); return s; });
+  goo.append(line, ...cores);
   sharp.append(...stars);
   svg.append(goo, sharp);
 
   const pick = chosen ?? (() => [...root.querySelectorAll(item)].findIndex((el) => el.getAttribute("aria-checked") === "true") + 1);
-  let centres = [];
+  let centres = [], y = 0, pitch = 32;
   const measure = () => {
     const o = root.getBoundingClientRect();
-    centres = outlines().map((el) => { const r = el.getBoundingClientRect(); return { x: r.left - o.left + r.width / 2, y: r.top - o.top + r.height / 2 }; });
+    centres = [...root.querySelectorAll(outline)].map((el) => { const r = el.getBoundingClientRect(); return r.left - o.left + r.width / 2; });
+    const first = root.querySelector(outline)?.getBoundingClientRect();
+    y = first ? first.top - o.top + first.height / 2 : 0;
+    pitch = centres.length > 1 ? centres[1] - centres[0] : 32;
   };
   measure();
 
   let score = pick();
-  const home = (i) => centres[i] ?? { x: 0, y: 0 };
-  const units = centres.map((c, i) => ({
-    x: spring(i < score ? c.x : home(Math.max(0, score - 1)).x, SPRINGS.unit),
-    s: spring(i < score ? 1 : 0, SPRINGS.unitScale),
-  }));
-  const waiting = new Map();   // star index → the timer that sets it off
-  scope.defer(() => waiting.forEach(clearTimeout));
+  let from = score - 1;                              // stars up to here stay filled while the travelling star moves up from them
+  const at = (i) => centres[Math.max(0, i)] ?? 0;
+  const head = { x: spring(at(score - 1), TRAVEL), size: spring(score > 0 ? 1 : 0, SPRINGS.grow) };
+  const squash = spring(0, SQUASH);
+  const fills = centres.map((_, i) => spring(i < score - 1 ? 1 : 0, FILL));
+  const wants = fills.map((f) => f.target);
+
+  /* which stars are filled right now, from where the travelling star is */
+  function target(i, hx) {
+    const to = score - 1, passed = centres[i] <= hx - PASS * pitch;
+    if (i < to) return i <= from ? 1 : passed ? 1 : 0;
+    return i <= from && passed ? 1 : 0;              // going down: filled until the travelling star comes back over it
+  }
 
   function paint() {
-    const y = home(0).y;
-    units.forEach((u, i) => {
-      const k = Math.max(0, u.s.x), x = u.x.x;
-      stars[i].setAttribute("transform", `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${k.toFixed(3)}) translate(${-STAR_BOX / 2} ${-STAR_BOX / 2})`);
-      cores[i].setAttribute("cx", x.toFixed(2));
+    const hx = head.x.x;
+    fills.forEach((f, i) => {
+      const w = target(i, hx);
+      if (w !== wants[i]) { wants[i] = w; f.set(w); }
+    });
+    fills.forEach((f, i) => {
+      const k = wants[i] || f.x > 0.06 ? Math.max(0, f.x) : 0;   // a melted star doesn't bounce back as a speck
+      stars[i].setAttribute("transform", `translate(${centres[i].toFixed(2)} ${y.toFixed(2)}) scale(${k.toFixed(3)}) translate(${-STAR_BOX / 2} ${-STAR_BOX / 2})`);
+      cores[i].setAttribute("cx", centres[i].toFixed(2));
       cores[i].setAttribute("cy", y.toFixed(2));
       cores[i].setAttribute("r", (CORE_R * k).toFixed(2));
-      // the neck to the star behind: full as it sets off, gone by the time it's home
-      const prev = units[i - 1];
-      if (!prev) return neck(necks[i], { x, y }, { x, y }, 0);
-      const span = home(i).x - home(i - 1).x || 1;
-      const out = Math.min(1, Math.max(0, (x - prev.x.x) / span));
-      const w = NECK_PX * Math.min(k, Math.max(0, prev.s.x)) * (1 - out);
-      neck(necks[i], { x: prev.x.x, y }, { x, y }, w > .4 ? w : 0);
     });
+    // the travelling star, stretched along the row by the squash
+    const k = Math.max(0, head.size.x), s = squash.x;
+    stars[count].setAttribute("transform", `translate(${hx.toFixed(2)} ${y.toFixed(2)}) scale(${(k * (1 + s)).toFixed(3)} ${(k * (1 - s * 0.6)).toFixed(3)}) translate(${-STAR_BOX / 2} ${-STAR_BOX / 2})`);
+    cores[count].setAttribute("cx", hx.toFixed(2));
+    cores[count].setAttribute("cy", y.toFixed(2));
+    cores[count].setAttribute("r", (CORE_R * k).toFixed(2));
+    // the neck: to the nearest star behind it that's still there, while it moves; it thins as they part and snaps past a star
+    const back = head.x.target >= hx ? -1 : 1;
+    let j = -1;
+    for (let i = 0; i < count; i++) {
+      if (fills[i].x < 0.05 || Math.sign(centres[i] - hx) !== back) continue;
+      if (j < 0 || Math.abs(centres[i] - hx) < Math.abs(centres[j] - hx)) j = i;
+    }
+    const moving = Math.min(1, Math.abs(head.x.v) / (pitch * 6));
+    const d = j < 0 ? Infinity : Math.abs(centres[j] - hx);
+    // a star that's filling holds the neck at full width: the ink it leaves behind is what swells into it
+    const hold = j < 0 ? 0 : wants[j] ? 1 : Math.min(1, fills[j].x);
+    const w = NECK_PX * Math.min(hold, k) * moving * Math.max(0, 1 - (d - pitch * 0.5) / (pitch * 0.9));
+    neck(line, { x: j < 0 ? hx : centres[j], y }, { x: hx, y }, w > 0.4 ? w : 0);
   }
   scope.frame(paint);
   scope.attr(root, "data-mounted", "");
   paint();
 
-  function grow(i) {
-    const u = units[i];
-    if (u.s.x < 0.05) {
-      u.x.jump(i > 0 ? units[i - 1].x.x : home(0).x);
-      u.s.jump(i > 0 ? LIFE.BUD_FROM : 0);
-    }
-    u.x.set(home(i).x);
-    u.s.set(1);
-  }
-  function drain(i, into) {
-    units[i].x.set(home(into).x);
-    units[i].s.set(0);
-  }
-  const later = (i, ms, fn) => waiting.set(i, setTimeout(() => { waiting.delete(i); fn(); }, ms));
-
   /** Jump to the score, no motion (a resize, a reflow). */
   function place() {
     measure();
-    units.forEach((u, i) => {
-      u.x.jump(i < score ? home(i).x : home(Math.max(0, score - 1)).x);
-      u.s.jump(i < score ? 1 : 0);
-    });
+    from = score - 1;
+    head.x.jump(at(score - 1));
+    head.size.jump(score > 0 ? 1 : 0);
+    fills.forEach((f, i) => { wants[i] = i < score - 1 ? 1 : 0; f.jump(wants[i]); });
   }
   scope.resize(root, place);
   document.fonts?.ready.then(() => { if (scope.alive()) place(); });
 
   return {
-    /** The score changed: bud the new stars out, or drain the extra ones back. */
+    /** The score changed: the travelling star sets off for it. */
     update() {
       const next = Math.max(0, Math.min(count, pick()));
       if (next === score) return;
-      // stars still waiting to set off: send the ones that stay at once, drop the rest
-      waiting.forEach((t, i) => { clearTimeout(t); if (i < next) grow(i); });
-      waiting.clear();
-      const was = score;
+      const hx = head.x.x;
+      // the stars that stay filled behind it: every one it has already passed, mid-way included
+      from = -1;
+      for (let i = 0; i < count; i++) if (fills[i].x > 0.5 && centres[i] <= hx - PASS * pitch) from = i;
+      if (score === 0 || head.size.x < 0.05) {
+        // nothing to leave from: bud on the first star, then set off
+        head.x.jump(at(0));
+        head.size.jump(0.2);
+        head.size.set(1);
+        from = -1;
+      } else if (next > 0) {
+        // leaving its star: if it's going down, that star melts behind it
+        const leaving = fills.findIndex((_, i) => Math.abs(centres[i] - hx) < pitch * PASS);
+        if (next < score && leaving >= 0) { fills[leaving].jump(1); wants[leaving] = 1; }
+        // going up, the star it leaves stays filled
+        if (next > score && leaving >= 0) { fills[leaving].jump(1); wants[leaving] = 1; from = Math.max(from, leaving); }
+      }
       score = next;
-      if (next > was) {
-        for (let i = was; i < next; i++) {
-          const k = i - was;
-          if (!k || reduced()) grow(i); else later(i, k * STAGGER_MS, () => grow(i));
-        }
+      if (next === 0) {
+        head.x.set(at(0));
+        head.size.set(0);                              // back to the first star, and gone
       } else {
-        const into = Math.max(0, next - 1);
-        for (let i = was - 1; i >= next; i--) {
-          const k = was - 1 - i;
-          if (!k || reduced()) drain(i, into); else later(i, k * DRAIN_MS, () => drain(i, into));
-        }
+        head.x.set(at(next - 1));
+        squash.kick(SQUASH_KICK);
       }
     },
     place,

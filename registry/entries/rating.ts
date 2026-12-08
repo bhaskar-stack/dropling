@@ -5,13 +5,14 @@ export const ratingEntry: DocsEntry = {
   title: "Rating",
   category: "Inputs",
   relationships: ["Growth"],
-  summary: "The fill buds from one star to the next.",
+  summary: "One star travels to the score, filling the stars it passes.",
   description:
-    "Pick a higher score and the fill buds from star to star: each new star starts small inside the last filled one, " +
-    "slides out into its own outline and swells to full size, held to the star behind it by a neck of ink that pinches off as it lands. " +
-    "A jump of several stars sends them out one after another, each from the one before. " +
-    "Pick a lower score and the extra stars slide back into their neighbours and shrink away, the furthest first. " +
-    "The stars stay sharp: only the necks between them go soft.",
+    "The score is one star that travels, the way the Pagination Dots' dot does. " +
+    "Pick a higher score and the top star springs off towards it, stretched along the row, and each star it passes fills behind it with a small pop. " +
+    "A neck of ink holds it to the last filled star and snaps as it passes the next, so a long jump reads as a run of stretch-and-snaps. " +
+    "Pick a lower score and it travels back, and the stars it leaves melt away behind it. It lands with a squash. " +
+    "With no score yet it buds on the first star and sets off from there. " +
+    "The stars stay sharp: only the cores inside them and the neck go soft.",
   props: [
     { name: "value", type: "number", description: "Controlled score, 0 for none. Pair it with onValueChange." },
     { name: "defaultValue", type: "number", default: "0", description: "Starting score when uncontrolled." },
@@ -36,10 +37,10 @@ export const ratingEntry: DocsEntry = {
     "Hovering previews a score by tinting the outlines, for mouse pointers only; touch and keys never show a preview that isn't the score.",
     "The fill is aria-hidden; the score is announced through the stars themselves.",
   ],
-  reducedMotion: "The stars fill and empty at once, all together, with no budding, necks or stagger.",
+  reducedMotion: "The star moves straight to the new score and the stars fill or empty at once, with no stretch, neck or pops.",
   clip:
-    "6 s loop on a recipe card: a tap on the fourth star (the fill buds out star by star), " +
-    "then down to two (the extra stars drain back), then up to five.",
+    "6 s loop on a recipe card: a tap on the fourth star (the star buds, then travels, filling the stars it passes), " +
+    "then down to two (the stars it leaves melt), then up to five.",
   files: [
     "components/rating/rating.tsx",
     "components/rating/rating.css",
@@ -47,7 +48,6 @@ export const ratingEntry: DocsEntry = {
     "core/spring.js",
     "core/filter.js",
     "core/neck.js",
-    "core/lifecycle.js",
     "core/mount.js",
     "core/roving.js",
     "theme/tokens.css",
