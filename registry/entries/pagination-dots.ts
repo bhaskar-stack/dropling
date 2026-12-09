@@ -35,7 +35,7 @@ export const paginationDots: DocsEntry = {
   ],
   reducedMotion: "The ink dot moves straight to the new page, with no stretch, neck or squash.",
   clip:
-    "6 s loop on an onboarding card: Next, Next (the dot stretches over a page at a time and snaps), " +
+    "6 s loop on a workout card: Next, Next (the dot stretches over a page at a time and snaps), " +
     "then a click on the first dot so it leaves on a long neck back across the row.",
   files: [
     "components/pagination-dots/pagination-dots.tsx",
