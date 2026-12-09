@@ -109,9 +109,13 @@ A component makes the list only if its goo shows a relationship. Button, Input, 
 | | **Badge** | Origin | The badge buds out of its icon; the count pops when it changes. |
 | | **Popover** | Origin | The menu grows out of its button on a neck, and its items bud in. Covers tooltip. |
 | | **Action Button** | Growth | Actions bud out of a floating button. |
-| | **Avatar Group** | Belonging | Stacked faces are joined, and spread apart on necks on hover. |
+| | **Avatar Group** | Belonging | Stacked faces are joined, and spread apart on necks on hover; the one hovered pulls away a little. Takes photos or Blobs. |
+| Characters | **Blob** | Origin, Belonging | A little character made of the kit's goo: a body of one to four circles through the filter, two drops for eyes. A seed always gives the same one (shape, lobes, colour, an antenna drop on a neck or a sprout), so a whole family comes without drawing any. At rest it breathes, blinks and looks at the pointer, eyes first and body after. For agent and user avatars, empty states and placeholders. The base for Mascot, Blob avatars and the Pagination workout figure. |
+| | **Mascot** | Attraction, Commitment, Origin, Removal | A Blob that shows what an agent is doing, by how its goo behaves: idle breathes and blinks; listening leans in and reaches an arm toward the input; thinking buds a drop off the top that circles and melts back; speaking pulses its mouth drop with a `level` and pops little drops; done gulps, wobbles, smiles and buds a tick; error shudders and drips a drop in the danger colour; sleeping sags, shuts its eyes and buds bubbles that float off. Between states the face flows through the goo (eyes merge, split, reshape) rather than swapping. `role="img"` named by its state, with an optional live region. |
 
 Order: one component at a time, each finished and reviewed before the next. Switch first (it sets up the stretch, snap and land that Segmented Control, Tabs, Radio Group and Pagination Dots reuse), then Segmented Control and Tabs, then Range Slider; the rest after.
+
+Characters (added Dec 9): Blob first, since Mascot, Blob avatars and the workout figure all build on it; then Mascot; Avatar Group takes Blobs after that. They are the kit's own: faces of goo drops, not drawn or pixel faces, and every state is told by what the goo does. Reduced motion holds still poses and cuts between them.
 
 The Inputs added on Dec 8 are built in the order listed (Select, Search Field, File Upload, Checkbox List, then the trials). A trial stays only if, once built and tuned, its goo shows something a plain version can't.
 
