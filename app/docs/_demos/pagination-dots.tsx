@@ -3,10 +3,11 @@
 /* Live demos for Pagination Dots: carousels, where the dot stretching to the
    next page says which way you went and how far. */
 
-import { useEffect, useId, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { PaginationDots } from "../../../components/pagination-dots/pagination-dots";
 import { DemoStage } from "../_shell/demo-stage";
 import { GooWipe } from "./goo-wipe";
+import { reduced } from "../../../core/spring.js";
 
 const Chevron = ({ back }: { back?: boolean }) => (
   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -17,16 +18,40 @@ const ARROW = "grid size-8 place-items-center rounded-full text-muted transition
 
 /* a card of slides with the dots and arrows under it; the dots and slides are linked as tabs and panels */
 function Carousel({ label, slides, page, setPage, extra }: {
-  label: string; slides: { title: string; body: string }[]; page: number; setPage: (p: number) => void; extra?: ReactNode;
+  label: string; slides: { title: string; body: string; sets?: number; each?: string; foot?: string }[]; page: number; setPage: (p: number) => void; extra?: ReactNode;
 }) {
   const id = useId();
+  /* the new card drifts in from the side you're heading, so the change reads as paging on or back. The text stays out
+     of the goo (it would melt): the goo is the dot's */
+  const was = useRef(page);
+  useEffect(() => {
+    const from = was.current;
+    was.current = page;
+    if (from === page || reduced()) return;
+    document.getElementById(`${id}-${page}`)?.animate(
+      [{ opacity: 0, translate: `${page > from ? 16 : -16}px 0` }, { opacity: 1, translate: "0 0" }],
+      { duration: 260, easing: "cubic-bezier(.2, .7, .2, 1)" });
+  }, [page, id]);
   return (
     <div className="flex w-80 flex-col gap-4" role="group" aria-roledescription="carousel" aria-label={label}>
       {slides.map((s, i) => (
         <div key={i} id={`${id}-${i}`} role="tabpanel" aria-label={`${i + 1} of ${slides.length}`} hidden={i !== page}
-          className="flex h-28 flex-col justify-center gap-1.5 rounded-2xl border border-line bg-surface px-5">
-          <span className="font-semibold">{s.title}</span>
+          className={`flex flex-col justify-center gap-1.5 rounded-2xl border border-line bg-surface px-5 ${s.sets ? "h-36" : "h-28"}`}>
+          <span className="flex items-center justify-between gap-4">
+            <span className="font-semibold">{s.title}</span>
+            {s.sets && (
+              /* the sets as a tally, one mark each, so the size of the exercise reads at a glance */
+              <span className="flex items-center gap-2 text-sm">
+                <span className="sr-only">{s.sets} sets of</span>
+                <span className="flex gap-1" aria-hidden="true">
+                  {Array.from({ length: s.sets }, (_, k) => <span key={k} className="h-3.5 w-1 rounded-full bg-fg/60" />)}
+                </span>
+                <span className="font-semibold tabular-nums">{s.each}</span>
+              </span>
+            )}
+          </span>
           <span className="text-sm text-muted">{s.body}</span>
+          {s.foot && <span className="mt-1.5 text-xs text-muted">{s.foot}</span>}
         </div>
       ))}
       <div className="flex items-center justify-between">
@@ -40,20 +65,21 @@ function Carousel({ label, slides, page, setPage, extra }: {
   );
 }
 
-const ONBOARDING = [
-  { title: "Make a space", body: "Start a space for each project and invite the people on it." },
-  { title: "Drop things in", body: "Files, links and notes all live in the same place." },
-  { title: "Keep it moving", body: "Turn any note into a task and give it a date." },
-  { title: "You're set", body: "Everything you add is searchable from day one." },
+/* a workout, an exercise a page: you page on when you've done one, so the dots say how far through you are */
+const WORKOUT = [
+  { title: "Goblet squat", sets: 3, each: "12 reps", body: "Hold the weight at your chest and sit back until your thighs are level.", foot: "Rest 60 s" },
+  { title: "Reverse lunge", sets: 3, each: "10 reps", body: "Step back and lower the back knee, then push up through the front heel.", foot: "Each leg · Rest 45 s" },
+  { title: "Glute bridge", sets: 3, each: "15 reps", body: "Drive through your heels and squeeze at the top for a second.", foot: "Rest 45 s" },
+  { title: "Plank", sets: 3, each: "40 s", body: "Keep a straight line from shoulders to heels, hips level.", foot: "Last one · Rest 30 s" },
 ];
-function Onboarding() {
+function Workout() {
   const [page, setPage] = useState(0);
-  return <Carousel label="Getting started" slides={ONBOARDING} page={page} setPage={setPage} />;
+  return <Carousel label="Leg day" slides={WORKOUT} page={page} setPage={setPage} />;
 }
 
-/* the hero: an onboarding card */
+/* the hero: a workout, an exercise a page */
 export function Hero() {
-  return <Onboarding />;
+  return <Workout />;
 }
 
 /* a photo gallery: the next photo pours in from the side the dot is heading,
@@ -132,7 +158,7 @@ function Autoplay() {
 export function Demos() {
   return (
     <DemoStage scenes={[
-      { name: "Onboarding", note: "A page at a time, the dot stretches over and snaps. Try the arrows, or the arrow keys on the dots.", demo: <Onboarding /> },
+      { name: "Workout", note: "An exercise a page: the dot stretches over and snaps. Try the arrows, or the arrow keys on the dots.", demo: <Workout /> },
       { name: "Gallery", note: "Eight photos: click a dot across the row and the dot leaves on a long neck while the next photo pours in.", demo: <Gallery /> },
       { name: "Autoplay", note: "Turns every few seconds; it waits while you hover or focus it, and Pause stops it.", demo: <Autoplay /> },
     ]} />
