@@ -18,7 +18,7 @@ import { selectEntry } from "./select";
 import { searchFieldEntry } from "./search-field";
 import { fileUploadEntry } from "./file-upload";
 
-export const CATEGORIES: Category[] = ["Inputs", "Selection", "Drag and drop", "Navigation", "Feedback and overlays"];
+export const CATEGORIES: Category[] = ["Inputs", "Selection", "Drag and drop", "Navigation", "Feedback and overlays", "Characters"];
 
 /** In the order the story is told: being together, coming together, growing, and parting. */
 export const RELATIONSHIPS: { name: Relationship; meaning: string }[] = [
@@ -44,6 +44,7 @@ export const PLANNED: PlannedEntry[] = [
   { slug: "colour-swatches", title: "Colour Swatches", category: "Inputs", relationships: ["Letting go"], summary: "The ring travels to the picked swatch on a neck." },
   { slug: "dial", title: "Dial", category: "Inputs", relationships: ["Letting go"], summary: "The marker travels round the ring and lands on a stop with a squash." },
   { slug: "reaction-picker", title: "Reaction Picker", category: "Inputs", relationships: ["Origin", "Commitment"], summary: "Reactions bud out of the button, and the pick is swallowed back with a pop." },
+  { slug: "date-picker", title: "Date Picker", category: "Inputs", relationships: ["Origin", "Letting go", "Commitment"], summary: "The calendar buds out of its trigger; the pick stretches across the days and is drawn back into it." },
 
   { slug: "toggle-group", title: "Toggle Group", category: "Selection", relationships: ["Belonging"], summary: "Neighbouring picks fuse into one band, like Monday to Wednesday in a week." },
   { slug: "chip-group", title: "Chip Group", category: "Selection", relationships: ["Belonging"], summary: "Chips of a kind join. Pull one out and its neck snaps." },
@@ -61,7 +62,11 @@ export const PLANNED: PlannedEntry[] = [
   { slug: "badge", title: "Badge", category: "Feedback and overlays", relationships: ["Origin"], summary: "The badge buds out of its icon, and the count pops when it changes." },
   { slug: "popover", title: "Popover", category: "Feedback and overlays", relationships: ["Origin"], summary: "The menu grows out of its button on a neck, and its items bud in." },
   { slug: "action-button", title: "Action Button", category: "Feedback and overlays", relationships: ["Growth"], summary: "Actions bud out of a floating button." },
+  { slug: "photo-viewer", title: "Photo Viewer", category: "Feedback and overlays", relationships: ["Origin", "Letting go", "Commitment"], summary: "A photo opens out of its thumbnail on a neck, and is swallowed back into its slot." },
+  { slug: "expandable-card", title: "Expandable Card", category: "Feedback and overlays", relationships: ["Origin", "Letting go", "Commitment"], summary: "A card opens into its detail on a neck, and is drawn back into the list." },
   { slug: "avatar-group", title: "Avatar Group", category: "Feedback and overlays", relationships: ["Belonging"], summary: "Stacked faces are joined, and spread apart on necks when you hover." },
+  { slug: "blob", title: "Blob", category: "Characters", relationships: ["Origin", "Belonging"], summary: "A little character made of goo that breathes, blinks and watches the pointer." },
+  { slug: "mascot", title: "Mascot", category: "Characters", relationships: ["Attraction", "Commitment", "Origin", "Removal"], summary: "A Blob that shows what an agent is doing by how its goo behaves." },
 ];
 
 export const entryBySlug = (slug: string) => READY.find((e) => e.slug === slug);
