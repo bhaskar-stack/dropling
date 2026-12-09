@@ -91,13 +91,14 @@ A component makes the list only if its goo shows a relationship. Button, Input, 
 | | **Colour Swatches** (trial) | Letting go | The ring travels to the picked swatch on a neck, like the Radio Group's dot. |
 | | **Dial** (trial) | Letting go | The marker travels round the ring on a neck and lands on a stop with a squash. |
 | | **Reaction Picker** (trial) | Origin, Commitment | Reactions bud out of the button one after another; the picked one is swallowed back into it and the count pops. |
+| | **Date Picker** | Origin, Letting go, Commitment | The calendar buds out of the trigger on a neck (Select's engine); picking a day, the mark stretches across the grid from the old day on a neck and snaps over; the pick is drawn up into the trigger, which gulps and wobbles, and its label changes. Changing month, the grid slides and the pick goes with it. One date only: ranges are Range Calendar's, which shares its grid. |
 | Selection | **Segmented Control** (built, in review) | Letting go | The capsule stretches to the new option, snaps off the old one and lands with a squash. |
 | | **Tabs** (built, in review) | Letting go | The Segmented Control engine, as an underline. |
 | | **Radio Group** (built, in review) | Letting go | The dot travels on a neck from the old choice to the new. |
 | | **Toggle Group** | Belonging | Neighbouring picks fuse into one band (a weekday picker: Mon–Wed as one). |
 | | **Chip Group** | Belonging | Chips of a kind join; drag one out and its neck snaps; drop it in another group and it's swallowed. Tag Input puts the same goo in a field. |
 | | **Group Select** | Belonging, Growth | Seats or time slots side by side join and move as one; a seat buds when added and melts when removed. From Window Seat. |
-| | **Range Calendar** | Belonging | The days between start and end fuse into one band while you drag. |
+| | **Range Calendar** | Belonging | The days between start and end fuse into one band while you drag, wrapping from one week to the next on a neck. Shares its grid with Date Picker. |
 | Drag and drop | **Drop Target** | Attraction, Commitment | Targets reach for the carried item and swallow it on drop; it snaps if you pull away. From Window Seat sockets, Best Seat. |
 | | **Sortable List** | Attraction | Neighbours lean in as you lift an item, and the gap closes behind it. |
 | | **Add to Cart** | Commitment | The item flies into the cart, which swallows it, and the count pops. |
