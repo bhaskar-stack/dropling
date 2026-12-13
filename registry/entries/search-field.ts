@@ -6,10 +6,10 @@ export const searchFieldEntry: DocsEntry = {
   category: "Inputs",
   relationships: ["Removal", "Origin"],
   summary: "A clear button buds out as you type, and swallows the text when pressed.",
-  description:
-    "Start typing and the field's right end gives up a drop of itself: the pill pulls in as a round drop swells out of its end, stretches away on a neck, lets go and sits beside the field as the clear button. " +
-    "Press it, or Escape, and the text is swallowed: the words slide across into the button, squeezing up as they go, their letters running together into one blob that the button gulps down with a swell. " +
-    "Then the button rolls back into the field's end and the field grows back to its full width. Delete the text by hand and the button just goes back in.",
+  whenToUse: [
+    "Search boxes and list filters.",
+    "Anywhere people often clear and start again.",
+  ],
   props: [
     { name: "value", type: "string", description: "Controlled value. Pair it with onValueChange." },
     { name: "defaultValue", type: "string", default: "\"\"", description: "Starting value when uncontrolled." },

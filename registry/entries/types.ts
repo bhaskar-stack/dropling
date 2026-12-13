@@ -14,8 +14,12 @@ export interface DocsEntry {
   relationships: Relationship[];
   /** One line: what the goo means here. */
   summary: string;
-  /** A short paragraph on the feel. */
-  description: string;
+  /** Where it fits: two or three short points (the demo shows the feel, so these say when to reach for it). */
+  whenToUse: string[];
+  /** Where it doesn't, and what to use instead. */
+  notFor?: string;
+  /** For the characters: each state, its dot colour, and what it does in a few words. */
+  states?: { name: string; color: string; does: string }[];
   props: { name: string; type: string; default?: string; description: string }[];
   keyboard: { keys: string; action: string }[];
   accessibility: string[];

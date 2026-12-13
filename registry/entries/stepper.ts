@@ -6,11 +6,11 @@ export const stepperEntry: DocsEntry = {
   category: "Inputs",
   relationships: ["Growth", "Removal"],
   summary: "Each unit buds out of the last and fuses in; minus melts one back.",
-  description:
-    "Beside the number sits a strip of units, one per count, fused by the goo into one bar. " +
-    "Step up and a new unit buds out of the last: a small drop on the end that slides out into its place and swells, fusing into the bar. " +
-    "Step down and the last unit slides back into its neighbour and shrinks into it. A bigger step brings its units out one after another. " +
-    "Push past a limit and the end of the bar bumps out and springs back, so the stop is felt, not just greyed out.",
+  whenToUse: [
+    "Small counts changed one at a time: quantity, guests, seats.",
+    "When the limits should be felt, not just greyed out.",
+  ],
+  notFor: "Large or exact numbers: let people type them.",
   props: [
     { name: "value", type: "number", description: "Controlled value. Pair it with onValueChange." },
     { name: "defaultValue", type: "number", default: "min", description: "Starting value when uncontrolled." },

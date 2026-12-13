@@ -6,15 +6,11 @@ export const blobEntry: DocsEntry = {
   category: "Characters",
   relationships: ["Origin", "Belonging"],
   summary: "A little character made of goo that breathes, blinks and watches the pointer.",
-  description:
-    "A body of one to four lobes melted into one soft shape, and two drops for eyes. A seed always gives the same Blob, " +
-    "so a list of names becomes a whole family without drawing any: tall ones, wide ones, lumpy ones, some with an antenna drop " +
-    "on a thin neck or a sprout of two leaves, each a shade of the one accent. At rest it breathes on its own slow beat, blinks now " +
-    "and then, and watches the pointer: the eyes get there first and the body leans after, the antenna swinging a beat behind, the lobes " +
-    "swaying like jelly. Its eyes have moods that flow from one to the next: wide when the pointer rushes in, happy arcs while you hover, " +
-    "squeezed shut when you poke it, which squashes it flat and bounces two drops off its top. Left alone it fidgets: looks around, hops, " +
-    "bobs its antenna. A lighter sheen on its upper side and a soft glow on the floor under it give it a little depth. " +
-    "Give it a new seed and it doesn't swap: lobes it no longer has melt back into the body, new ones bud out, and the eyes slide over.",
+  whenToUse: [
+    "Avatars for agents, bots or people without a photo: a name always gives the same Blob.",
+    "Empty states and placeholders that should feel alive.",
+  ],
+  notFor: "Showing what an agent is doing: use Mascot.",
   props: [
     { name: "seed", type: "string | number", description: "Who it is: the same seed always gives the same Blob. A name, an id, a number." },
     { name: "size", type: "number", default: "48", description: "Width and height in px: 24–40 for avatars, 96 and up for empty states." },

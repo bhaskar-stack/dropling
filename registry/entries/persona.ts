@@ -6,20 +6,20 @@ export const personaEntry: DocsEntry = {
   category: "Characters",
   relationships: ["Origin", "Commitment", "Attraction", "Removal"],
   summary: "The agent's full figure: a goo bust that grows its body and glows in its state's colours.",
-  description:
-    "Mascot's big sibling, for the places an agent is the whole screen: an assistant's landing, a voice mode, onboarding. Idle, it's a " +
-    "lone head floating there, breathing, blinking and watching the pointer. Give it something to do and its body comes out of it: a " +
-    "drop swells from under its chin, runs down into a broad neck and spreads into shoulders, while the head rises and settles onto it " +
-    "with a bob; back to idle, the body draws back in. The head is a skull, broad in the crown and narrowing to a soft chin, and its " +
-    "face is light: oval eyes whose glow spills onto the cheeks below, lids that close over them from above and below to make each " +
-    "mood, and a thin, slightly lopsided mouth. The neck is lit from within, with the jaw's shadow across its top, and the shoulders " +
-    "deepen as they melt into the page. Pools of colour drift about inside it and a glow of the same colours spills round it. Each " +
-    "state has colours of its own that cross-fade as it changes, and a face and pose to match: idle is the head alone, turning toward " +
-    "you; listening leans in, eyes level and half-lidded, glowing with the voice; thinking turns its head side to side, glancing up, " +
-    "mouth pressed flat, the colours flowing faster; speaking opens its mouth with the voice; done grins with crescent eyes and nods as " +
-    "a wave of light runs down it; error scowls and its head swells into a crown of goo spikes, shuddering now and then; sleeping shuts " +
-    "its eyes, its head drooping on its neck, and goo z's rise off it, each a drop that unfolds into a Z and thins away. Poke it and it startles: eyes wide, mouth an O, spikes flicking out. It takes Mascot's " +
-    "states and props, so one can stand in for the other.",
+  whenToUse: [
+    "Screens where the agent is the whole page: an assistant's landing, voice mode, onboarding.",
+    "A large, expressive presence that grows a body when it gets to work.",
+  ],
+  notFor: "Small spots beside a chat or an input: use Mascot.",
+  states: [
+    { name: "Idle", color: "var(--gk-persona-idle)", does: "A lone head, breathing and watching you." },
+    { name: "Listening", color: "var(--gk-persona-listening)", does: "Its body comes out; it leans in, glowing with the voice." },
+    { name: "Thinking", color: "var(--gk-persona-thinking)", does: "Turns its head side to side, glancing up." },
+    { name: "Speaking", color: "var(--gk-persona-speaking)", does: "Its mouth opens with the voice." },
+    { name: "Done", color: "var(--gk-persona-done)", does: "Grins with crescent eyes and nods." },
+    { name: "Error", color: "var(--gk-persona-error)", does: "Scowls as its head swells into goo spikes." },
+    { name: "Sleeping", color: "var(--gk-persona-sleeping)", does: "Eyes shut, head drooping; goo z's rise off it." },
+  ],
   props: [
     { name: "state", type: "\"idle\" | \"listening\" | \"thinking\" | \"speaking\" | \"done\" | \"error\" | \"sleeping\"", default: "\"idle\"", description: "What the agent is doing." },
     { name: "intensity", type: "number", default: "0.5", description: "How hard it's working, 0 to 1: faster colours, a brighter glow, taller spikes." },
