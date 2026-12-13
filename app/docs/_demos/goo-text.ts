@@ -6,6 +6,9 @@
   crisp and antialiased again.
 
   For a few words only (a title, a count): longer text melting can't be read.
+  Small, light text (a grey 14px line) is too thin for the cut, which breaks it
+  into specks, so blurSwap trades it over through a soft blur on the same beat
+  instead.
   The element is an inline grid with the text in a child; the old text goes in
   an aria-hidden twin on the same grid cell for the length of the change, so
   screen readers only ever hear the new words.
@@ -47,6 +50,28 @@ export function gooSwap(el: HTMLElement, from: string) {
     outgoing.cancel();
     ghost.remove();
     el.style.filter = "";
+    running.delete(el);
+  };
+  running.set(el, end);
+  incoming.onfinish = end;
+}
+
+/** Cross-fade el's text in from `from` through a soft blur, for words too thin to take the goo. */
+export function blurSwap(el: HTMLElement, from: string) {
+  running.get(el)?.();
+  const now = el.firstElementChild as HTMLElement | null;
+  if (!now) return;
+  const ghost = now.cloneNode(false) as HTMLElement;
+  ghost.textContent = from;
+  ghost.setAttribute("aria-hidden", "true");
+  el.append(ghost);
+  const timing = { duration: MS * 0.75, easing: "cubic-bezier(.2, .7, .2, 1)" };
+  const incoming = now.animate([{ opacity: 0, filter: "blur(4px)" }, { opacity: 1, filter: "blur(0)" }], timing);
+  const outgoing = ghost.animate([{ opacity: 1, filter: "blur(0)" }, { opacity: 0, filter: "blur(4px)" }], { ...timing, fill: "forwards" });
+  const end = () => {
+    incoming.cancel();
+    outgoing.cancel();
+    ghost.remove();
     running.delete(el);
   };
   running.set(el, end);
