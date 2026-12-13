@@ -85,17 +85,18 @@ export function ThemeSwitch() {
   library's accent and ink tokens at the colour on <html>, so every demo on
   every page follows, and it sticks (localStorage, applied before the first
   paint by the head script, which also marks the choice in data-site-accent
-  so the picker is drawn right from the start). "Default" clears it and each
-  component goes back to its own look. Every colour here keeps white text at
+  so the picker is drawn right from the start). The first choice, black and
+  white, clears it: app/globals.css then points the accent at the text colour,
+  so nothing on the site is rose unless rose is picked. Every colour here keeps white text at
   4.5:1 or better on it, and has a lighter version for text in dark mode.
 */
 export const ACCENT_KEY = "gk-accent";
-const ACCENT_VARS = ["--gk-color-accent", "--gk-color-accent-text", "--gk-color-ink", "--gk-color-ink-contrast"] as const;
+const ACCENT_VARS = ["--gk-color-accent", "--gk-color-accent-text", "--gk-color-accent-contrast", "--gk-color-ink", "--gk-color-ink-contrast"] as const;
 const tone = (c: string, darkText: string) => ({
-  "--gk-color-accent": c, "--gk-color-accent-text": `light-dark(${c}, ${darkText})`, "--gk-color-ink": c, "--gk-color-ink-contrast": "#ffffff",
+  "--gk-color-accent": c, "--gk-color-accent-text": `light-dark(${c}, ${darkText})`, "--gk-color-accent-contrast": "#ffffff", "--gk-color-ink": c, "--gk-color-ink-contrast": "#ffffff",
 });
 const ACCENTS: { name: string; label: string; swatch?: string; vars?: Record<(typeof ACCENT_VARS)[number], string> }[] = [
-  { name: "default", label: "Each component's own colours" },
+  { name: "default", label: "Black and white" },
   { name: "rose", label: "Rose", swatch: "#cc385a", vars: tone("#cc385a", "#e8607e") },
   { name: "blue", label: "Blue", swatch: "#2563eb", vars: tone("#2563eb", "#6b9bff") },
   { name: "violet", label: "Violet", swatch: "#7c3aed", vars: tone("#7c3aed", "#a98bff") },
