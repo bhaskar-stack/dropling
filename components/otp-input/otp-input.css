@@ -1,0 +1,141 @@
+/*
+  OTP Input. Empty cells are quiet wells; a filled cell is a blob of the accent
+  that buds out of the one before, and a whole code is one pill
+  (engines/otp-input.js). The characters sit on top, out of the goo.
+*/
+
+.gk-otp-input {
+  --gk-otp-input-well: color-mix(in srgb, var(--gk-color-fg) 5%, transparent);
+  --gk-otp-input-edge: var(--gk-color-line);
+  --gk-otp-input-focus: var(--gk-color-accent);
+  --gk-otp-input-ink: var(--gk-color-accent);
+  --gk-otp-input-ink-text: var(--gk-color-accent-contrast);
+  --gk-otp-input-wrong: var(--gk-color-danger);
+  /* the danger red is light in dark mode, so the characters on it go dark there to stay readable */
+  --gk-otp-input-wrong-text: light-dark(#fff, var(--gk-color-bg));
+
+  display: inline-block;
+  vertical-align: middle;
+}
+.gk-otp-input[data-disabled] { opacity: .45; }
+
+.gk-otp-input-row { position: relative; }
+
+/* an empty cell: a well with a hairline edge. Once its ink arrives the well
+   steps back, a moment late, so it never shows round the blob's soft corners */
+.gk-otp-input-cell {
+  position: absolute;
+  top: 0;
+  width: 44px;
+  height: 52px;
+  box-sizing: border-box;
+  border: 1px solid var(--gk-otp-input-edge);
+  border-radius: 12px;
+  background: var(--gk-otp-input-well);
+  transition: opacity .12s ease .14s, border-color .15s ease, box-shadow .15s ease;
+}
+.gk-otp-input-cell[data-filled] { opacity: 0; transition-delay: .14s, 0s, 0s; }
+.gk-otp-input-cell[data-active] {
+  border-color: var(--gk-otp-input-focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gk-otp-input-focus) 18%, transparent);
+}
+
+.gk-otp-input-ink-layer { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.gk-otp-input-ink { fill: var(--gk-otp-input-ink); transition: fill .2s ease; }
+.gk-otp-input[data-invalid] .gk-otp-input-ink { fill: var(--gk-otp-input-wrong); }
+.gk-otp-input[data-invalid] .gk-otp-input-char { color: var(--gk-otp-input-wrong-text); }
+
+/* a character: in once its blob has budded into place, gone at once when it leaves */
+.gk-otp-input-char {
+  position: absolute;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 52px;
+  font-size: 22px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--gk-otp-input-ink-text);
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(.7);
+  transition: opacity .1s ease, transform .1s ease;
+}
+.gk-otp-input-char[data-on] { opacity: 1; transform: none; transition: opacity .18s ease .1s, transform .26s cubic-bezier(.3, 1.5, .5, 1) .1s; }
+
+/* the caret in the next empty cell, blinking like a text field's */
+.gk-otp-input-caret {
+  position: absolute;
+  width: 2px;
+  height: 22px;
+  border-radius: 1px;
+  background: var(--gk-color-fg);
+  animation: gk-otp-input-blink 1.1s step-end infinite;
+}
+@keyframes gk-otp-input-blink { 50% { opacity: 0; } }
+
+/* the one real field, over the whole row: it takes the focus, the keys, the paste and the autofill, and shows nothing */
+.gk-otp-input-field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: transparent;
+  caret-color: transparent;
+  font-size: 16px;   /* 16px or more, so phones don't zoom in on focus */
+  letter-spacing: 40px;
+  cursor: text;
+}
+.gk-otp-input-field::selection { background: transparent; }
+.gk-otp-input-field:disabled { cursor: not-allowed; }
+
+/* a whole code, focused from the keyboard. Nothing ever outlines cells that are
+   still apart, since a line round them would read as them joined: the ring goes
+   on the last cell, where Backspace works, and round the whole only once the
+   code has zipped into one pill. A click needs no ring: the caret is enough. */
+.gk-otp-input:has(.gk-otp-input-field:focus-visible) .gk-otp-input-char[data-last] {
+  border-radius: 12px;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gk-otp-input-focus) 30%, transparent);
+}
+.gk-otp-input[data-invalid]:has(.gk-otp-input-field:focus-visible) .gk-otp-input-char[data-last] {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gk-otp-input-wrong) 30%, transparent);
+}
+.gk-otp-input[data-valid]:has(.gk-otp-input-field:focus-visible) .gk-otp-input-row {
+  border-radius: 12px;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gk-otp-input-focus) 30%, transparent);
+}
+.gk-otp-input[data-invalid] .gk-otp-input-cell[data-active] {
+  border-color: var(--gk-otp-input-wrong);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gk-otp-input-wrong) 18%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gk-otp-input-cell, .gk-otp-input-char, .gk-otp-input-char[data-on], .gk-otp-input-ink { transition: none; }
+  .gk-otp-input-caret { animation: none; }
+}
+
+/* the characters and the message share one layer, so the goo can melt one into the other */
+.gk-otp-input-words, .gk-otp-input-chars { position: absolute; inset: 0; pointer-events: none; }
+.gk-otp-input[data-said] .gk-otp-input-chars { opacity: 0; }
+.gk-otp-input-chars { transition: opacity .2s ease; }
+.gk-otp-input[data-said] .gk-otp-input-chars { transition: none; }
+
+/* what the pill says once the code is in: a tick, then the words */
+.gk-otp-input-message {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--gk-otp-input-ink-text);
+}
+.gk-otp-input-message svg { flex: none; }
