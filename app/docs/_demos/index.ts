@@ -13,6 +13,7 @@ import * as stepper from "./stepper";
 import * as otpInput from "./otp-input";
 import * as checkboxList from "./checkbox-list";
 import * as passwordField from "./password-field";
+import * as tagInput from "./tag-input";
 import * as rating from "./rating";
 import * as swipeToConfirm from "./swipe-to-confirm";
 import * as selectDemos from "./select";
@@ -30,6 +31,7 @@ export const DEMOS: Record<string, { Hero: ComponentType; Demos: ComponentType }
   "otp-input": otpInput,
   "checkbox-list": checkboxList,
   "password-field": passwordField,
+  "tag-input": tagInput,
   rating,
   "swipe-to-confirm": swipeToConfirm,
   select: selectDemos,
