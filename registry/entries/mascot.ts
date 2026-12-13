@@ -6,18 +6,20 @@ export const mascotEntry: DocsEntry = {
   category: "Characters",
   relationships: ["Attraction", "Commitment", "Origin", "Removal"],
   summary: "A Blob that shows what an agent is doing by how its goo behaves.",
-  description:
-    "A Blob with a job: the face of an assistant or an AI feature, telling the user what the agent is doing by what its goo does. " +
-    "Idle, it's a Blob: it breathes, blinks, watches the pointer and fidgets. Listening, it leans toward the input with wide eyes and " +
-    "reaches a lobe out on a neck like an arm, pulsing with the voice. Thinking, it glances up while a drop buds off its head, circles it " +
-    "and melts back in. Speaking, a mouth opens and closes with the voice and little drops pop off its sides. Done, it gulps, wobbles, " +
-    "smiles and a tick of goo draws itself beside it. Error, it shudders, its eyes go worried and a red drop drips off its side. " +
-    "Sleeping, it sags, shuts its eyes, breathes slowly and blows bubbles that float away. Nothing swaps between states: the eyes bend " +
-    "from one shape to the next and each state's goo grows in or draws back. By default its colour stays the accent, shifting a step brighter " +
-    "when done and dimmer asleep, and the only other colour is the danger red of the error drop. Turn on colors and each state wears its own " +
-    "(blue idle, teal listening, purple thinking, amber speaking, green done, red error, slate asleep), easing from one to the next; the same " +
-    "colours are there as CSS variables for a dot or a badge beside it. Intensity says how hard it's working: more drops, " +
-    "moving faster, and quicker breathing.",
+  whenToUse: [
+    "The face of an assistant or AI feature, beside a chat or an input.",
+    "Showing what an agent is doing at a glance.",
+  ],
+  notFor: "Screens where the agent is the whole page: use Persona.",
+  states: [
+    { name: "Idle", color: "var(--gk-mascot-idle)", does: "Breathes, blinks and watches the pointer." },
+    { name: "Listening", color: "var(--gk-mascot-listening)", does: "Leans in and reaches an arm toward the input." },
+    { name: "Thinking", color: "var(--gk-mascot-thinking)", does: "Glances up as a drop buds off and circles its head." },
+    { name: "Speaking", color: "var(--gk-mascot-speaking)", does: "Its mouth moves with the voice; little drops pop off." },
+    { name: "Done", color: "var(--gk-mascot-done)", does: "Gulps, wobbles and smiles; a goo tick draws itself." },
+    { name: "Error", color: "var(--gk-mascot-error)", does: "Shudders, looks worried and drips a red drop." },
+    { name: "Sleeping", color: "var(--gk-mascot-sleeping)", does: "Sags, shuts its eyes and blows bubbles." },
+  ],
   props: [
     { name: "state", type: "\"idle\" | \"listening\" | \"thinking\" | \"speaking\" | \"done\" | \"error\" | \"sleeping\"", default: "\"idle\"", description: "What the agent is doing." },
     { name: "intensity", type: "number", default: "0.5", description: "How hard it's working, 0 to 1: more drops, faster, and quicker breathing." },

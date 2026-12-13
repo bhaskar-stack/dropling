@@ -6,10 +6,11 @@ export const switchEntry: DocsEntry = {
   category: "Inputs",
   relationships: ["Letting go"],
   summary: "The knob stretches across, pinches off one side and lands on the other.",
-  description:
-    "Flip it and the knob springs to the other side, but a share of it stays behind and melts back. " +
-    "For a moment the two are one stretched blob; then a waist forms, thins and pinches off, and the knob lands with a small squash. " +
-    "It reads as the knob leaving one side for the other, not just sliding.",
+  whenToUse: [
+    "On and off settings that take effect straight away.",
+    "Preferences and feature toggles in a settings list.",
+  ],
+  notFor: "Choices that wait for a Save button: use a checkbox.",
   props: [
     { name: "checked", type: "boolean", description: "Controlled state. Pair it with onCheckedChange." },
     { name: "defaultChecked", type: "boolean", default: "false", description: "Starting state when uncontrolled." },

@@ -6,12 +6,10 @@ export const fileUploadEntry: DocsEntry = {
   category: "Inputs",
   relationships: ["Attraction", "Commitment", "Growth"],
   summary: "The drop zone reaches for the file and swallows it, then the file buds into the list.",
-  description:
-    "Drag a file over the page and the zone wakes: it lifts a shade of grey and puts out an arm toward the file, longer and thicker the nearer it comes, wavering while it's far, like a feeler. " +
-    "Bring the file over the zone and the arm folds back in as the zone swells to take it; drop it and the zone gulps. " +
-    "It's all one window, the zone a panel inset in a card: the card grows down to fit each file, and the file's icon buds out of the zone's bottom edge and slides into its place on a neck that lets go on the way. " +
-    "While it uploads, a bead of ink runs along under the file's name, its head fizzing with little drops that break off and run back in. " +
-    "When it's done, the bar runs back into the file's icon and gathers there into one round drop, which becomes the tick. If it fails, the bar runs back to nothing and a retry button appears.",
+  whenToUse: [
+    "Adding files to a form or a message: attachments, photos, documents.",
+    "Several files at once, each with its own progress.",
+  ],
   props: [
     { name: "files", type: "FileUploadItem[]", description: "The files to list, newest first: { id, name, size?, type?, progress?, error? }. progress runs 0 to 1; leave it out for a file that's already there." },
     { name: "onFilesAdded", type: "(files: File[]) => void", description: "Files dropped or picked that match accept. Add them to files and start uploading; this component doesn't upload." },
