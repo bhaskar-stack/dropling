@@ -17,6 +17,7 @@ import { swipeToConfirm } from "./swipe-to-confirm";
 import { selectEntry } from "./select";
 import { searchFieldEntry } from "./search-field";
 import { fileUploadEntry } from "./file-upload";
+import { blobEntry } from "./blob";
 
 export const CATEGORIES: Category[] = ["Inputs", "Selection", "Drag and drop", "Navigation", "Feedback and overlays", "Characters"];
 
@@ -31,7 +32,7 @@ export const RELATIONSHIPS: { name: Relationship; meaning: string }[] = [
   { name: "Letting go", meaning: "No longer together." },
 ];
 
-export const READY: DocsEntry[] = [gooSlider, switchEntry, rangeSlider, stepperEntry, ratingEntry, swipeToConfirm, selectEntry, searchFieldEntry, fileUploadEntry, segmentedControl, tabs, radioGroup, paginationDots];
+export const READY: DocsEntry[] = [gooSlider, switchEntry, rangeSlider, stepperEntry, ratingEntry, swipeToConfirm, selectEntry, searchFieldEntry, fileUploadEntry, segmentedControl, tabs, radioGroup, paginationDots, blobEntry];
 
 export type PlannedEntry = Pick<DocsEntry, "slug" | "title" | "category" | "relationships" | "summary">;
 
@@ -65,7 +66,6 @@ export const PLANNED: PlannedEntry[] = [
   { slug: "photo-viewer", title: "Photo Viewer", category: "Feedback and overlays", relationships: ["Origin", "Letting go", "Commitment"], summary: "A photo opens out of its thumbnail on a neck, and is swallowed back into its slot." },
   { slug: "expandable-card", title: "Expandable Card", category: "Feedback and overlays", relationships: ["Origin", "Letting go", "Commitment"], summary: "A card opens into its detail on a neck, and is drawn back into the list." },
   { slug: "avatar-group", title: "Avatar Group", category: "Feedback and overlays", relationships: ["Belonging"], summary: "Stacked faces are joined, and spread apart on necks when you hover." },
-  { slug: "blob", title: "Blob", category: "Characters", relationships: ["Origin", "Belonging"], summary: "A little character made of goo that breathes, blinks and watches the pointer." },
   { slug: "mascot", title: "Mascot", category: "Characters", relationships: ["Attraction", "Commitment", "Origin", "Removal"], summary: "A Blob that shows what an agent is doing by how its goo behaves." },
 ];
 

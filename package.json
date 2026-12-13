@@ -8,7 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test core/"
+    "test": "node --test core/ engines/"
   },
   "dependencies": {
     "next": "16.5.1",
