@@ -236,3 +236,13 @@ html[data-site-accent="green"] .accent-picker[data-static] [data-accent-option="
 @keyframes demo-caption-in { from { opacity: 0; transform: translateY(4px); } }
 .demo-caption-in:not([hidden]) { animation: demo-caption-in .32s .14s both cubic-bezier(.2, .7, .2, 1); }
 @media (prefers-reduced-motion: reduce) { .demo-caption-in:not([hidden]) { animation: none; } }
+
+/* the colour picker's first choice, and the site's own default: black and white. The kit's tokens say rose; on the
+   site nothing is coloured until a colour is picked, so the accent is the text colour and what sits on it the page's */
+:root:not([data-site-accent]) {
+  --gk-color-accent: var(--gk-color-fg);
+  --gk-color-accent-text: var(--gk-color-fg);
+  --gk-color-accent-contrast: var(--gk-color-bg);
+  --gk-color-ink: var(--gk-color-fg);
+  --gk-color-ink-contrast: var(--gk-color-bg);
+}
