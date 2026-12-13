@@ -11,6 +11,7 @@ import * as radioGroup from "./radio-group";
 import * as paginationDots from "./pagination-dots";
 import * as stepper from "./stepper";
 import * as otpInput from "./otp-input";
+import * as checkboxList from "./checkbox-list";
 import * as rating from "./rating";
 import * as swipeToConfirm from "./swipe-to-confirm";
 import * as selectDemos from "./select";
@@ -26,6 +27,7 @@ export const DEMOS: Record<string, { Hero: ComponentType; Demos: ComponentType }
   "range-slider": rangeSlider,
   stepper,
   "otp-input": otpInput,
+  "checkbox-list": checkboxList,
   rating,
   "swipe-to-confirm": swipeToConfirm,
   select: selectDemos,
