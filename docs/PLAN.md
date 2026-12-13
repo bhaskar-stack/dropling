@@ -88,7 +88,7 @@ A component makes the list only if its goo shows a relationship. Button, Input, 
 | | **Checkbox List** (built, in review) | Belonging | Ticked neighbours fuse their boxes into one ribbon down the side; select all ripples down; unticking one pinches the ribbon in two. Shares its engine with Toggle Group. |
 | | **Password Field** (built, in review) | Growth, Removal | Strength segments bud and fuse into one bar as the password gets stronger, and melt back as it weakens. |
 | | **Tag Input** (built, in review) | Growth, Removal | Press Enter and the tag buds out of the text; Backspace on an empty field melts the last tag back into it. Chip Group's goo, in a field. |
-| | **Colour Swatches** (trial) | Letting go | The ring travels to the picked swatch on a neck, like the Radio Group's dot. |
+| | **Colour Swatches** (built, in review) | Origin | The picked colour pours out of its swatch into what it colours (a T-shirt, a card) and floods it from where it lands. |
 | | **Dial** (trial) | Letting go | The marker travels round the ring on a neck and lands on a stop with a squash. |
 | | **Reaction Picker** (trial) | Origin, Commitment | Reactions bud out of the button one after another; the picked one is swallowed back into it and the count pops. |
 | | **Date Picker** | Origin, Letting go, Commitment | The calendar buds out of the trigger on a neck (Select's engine); picking a day, the mark stretches across the grid from the old day on a neck and snaps over; the pick is drawn up into the trigger, which gulps and wobbles, and its label changes. Changing month, the grid slides and the pick goes with it. One date only: ranges are Range Calendar's, which shares its grid. |
