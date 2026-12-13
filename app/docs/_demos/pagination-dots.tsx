@@ -7,6 +7,9 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { PaginationDots } from "../../../components/pagination-dots/pagination-dots";
 import { DemoStage } from "../_shell/demo-stage";
 import { GooWipe } from "./goo-wipe";
+import { WorkoutFigure, type MoveName } from "./workout-figure";
+import { MOVES } from "./workout-moves";
+import { gooSwap } from "./goo-text";
 import { reduced } from "../../../core/spring.js";
 
 const Chevron = ({ back }: { back?: boolean }) => (
@@ -16,44 +19,59 @@ const Chevron = ({ back }: { back?: boolean }) => (
 );
 const ARROW = "grid size-8 place-items-center rounded-full text-muted transition-colors hover:bg-fg/5 hover:text-fg disabled:opacity-30 disabled:hover:bg-transparent";
 
-/* a card of slides with the dots and arrows under it; the dots and slides are linked as tabs and panels */
-function Carousel({ label, slides, page, setPage, extra }: {
-  label: string; slides: { title: string; body: string; sets?: number; each?: string; foot?: string }[]; page: number; setPage: (p: number) => void; extra?: ReactNode;
+/* a card of slides with the dots and arrows under it; the dots and slides are linked as tabs and panels. art sits
+   across the top of the card, shared by every slide. With gooText the title and the count morph through goo on a
+   change (goo-text.ts) and only the rest of the text drifts */
+function Carousel({ label, slides, page, setPage, extra, art, gooText }: {
+  label: string; slides: { title: string; body: string; sets?: number; each?: string; foot?: string; works?: string }[]; page: number; setPage: (p: number) => void;
+  extra?: ReactNode; art?: ReactNode; gooText?: boolean;
 }) {
   const id = useId();
-  /* the new card drifts in from the side you're heading, so the change reads as paging on or back. The text stays out
-     of the goo (it would melt): the goo is the dot's */
+  /* the new card drifts in from the side you're heading, so the change reads as paging on or back. Long text stays
+     out of the goo (melting, it can't be read) */
   const was = useRef(page);
   useEffect(() => {
     const from = was.current;
     was.current = page;
     if (from === page || reduced()) return;
-    document.getElementById(`${id}-${page}`)?.animate(
-      [{ opacity: 0, translate: `${page > from ? 16 : -16}px 0` }, { opacity: 1, translate: "0 0" }],
-      { duration: 260, easing: "cubic-bezier(.2, .7, .2, 1)" });
-  }, [page, id]);
+    const panel = document.getElementById(`${id}-${page}`), old = document.getElementById(`${id}-${from}`);
+    const drift = [{ opacity: 0, translate: `${page > from ? 16 : -16}px 0` }, { opacity: 1, translate: "0 0" }];
+    const timing = { duration: 260, easing: "cubic-bezier(.2, .7, .2, 1)" };
+    if (!gooText) { panel?.animate(drift, timing); return; }
+    panel?.querySelectorAll<HTMLElement>("[data-drift]").forEach((el) => el.animate(drift, timing));
+    panel?.querySelectorAll<HTMLElement>("[data-goo-text]").forEach((el) => {
+      const before = old?.querySelector(`[data-goo-text="${el.dataset.gooText}"] > :first-child`)?.textContent;
+      if (before != null && before !== el.firstElementChild?.textContent) gooSwap(el, before);
+    });
+  }, [page, id, gooText]);
+  /* the text sits in a one-cell grid, so a goo swap can lay the old words over the new */
+  const swappable = "inline-grid [&>*]:[grid-area:1/1]";
   return (
     <div className="flex w-80 flex-col gap-4" role="group" aria-roledescription="carousel" aria-label={label}>
-      {slides.map((s, i) => (
-        <div key={i} id={`${id}-${i}`} role="tabpanel" aria-label={`${i + 1} of ${slides.length}`} hidden={i !== page}
-          className={`flex flex-col justify-center gap-1.5 rounded-2xl border border-line bg-surface px-5 ${s.sets ? "h-36" : "h-28"}`}>
-          <span className="flex items-center justify-between gap-4">
-            <span className="font-semibold">{s.title}</span>
-            {s.sets && (
-              /* the sets as a tally, one mark each, so the size of the exercise reads at a glance */
-              <span className="flex items-center gap-2 text-sm">
-                <span className="sr-only">{s.sets} sets of</span>
-                <span className="flex gap-1" aria-hidden="true">
-                  {Array.from({ length: s.sets }, (_, k) => <span key={k} className="h-3.5 w-1 rounded-full bg-fg/60" />)}
+      <div className="overflow-hidden rounded-2xl border border-line bg-surface">
+        {art}
+        {slides.map((s, i) => (
+          <div key={i} id={`${id}-${i}`} role="tabpanel" aria-label={`${i + 1} of ${slides.length}`} hidden={i !== page}
+            className={`flex flex-col justify-center gap-1.5 px-5 ${art ? "h-32 pb-2" : s.sets ? "h-36" : "h-28"}`}>
+            <span className="flex items-center justify-between gap-4">
+              <span className={`font-semibold ${swappable}`} data-goo-text="title"><span>{s.title}</span></span>
+              {s.sets && (
+                /* the sets as a tally, one mark each, so the size of the exercise reads at a glance */
+                <span className="flex items-center gap-2 text-sm">
+                  <span className="sr-only">{s.sets} sets of</span>
+                  <span className="flex gap-1" aria-hidden="true">
+                    {Array.from({ length: s.sets }, (_, k) => <span key={k} className="h-3.5 w-1 rounded-full bg-fg/60" />)}
+                  </span>
+                  <span className={`font-semibold tabular-nums justify-items-end ${swappable}`} data-goo-text="each"><span>{s.each}</span></span>
                 </span>
-                <span className="font-semibold tabular-nums">{s.each}</span>
-              </span>
-            )}
-          </span>
-          <span className="text-sm text-muted">{s.body}</span>
-          {s.foot && <span className="mt-1.5 text-xs text-muted">{s.foot}</span>}
-        </div>
-      ))}
+              )}
+            </span>
+            <span className="text-sm text-muted" data-drift>{s.body}</span>
+            {s.works && <span className="sr-only">{s.works}</span>}
+            {s.foot && <span className="mt-1.5 text-xs text-muted" data-drift>{s.foot}</span>}
+          </div>
+        ))}
+      </div>
       <div className="flex items-center justify-between">
         <button type="button" className={ARROW} aria-label="Previous" disabled={page === 0} onClick={() => setPage(page - 1)}><Chevron back /></button>
         <PaginationDots aria-label={`${label} pages`} count={slides.length} value={page} onValueChange={setPage}
@@ -65,16 +83,20 @@ function Carousel({ label, slides, page, setPage, extra }: {
   );
 }
 
-/* a workout, an exercise a page: you page on when you've done one, so the dots say how far through you are */
-const WORKOUT = [
-  { title: "Goblet squat", sets: 3, each: "12 reps", body: "Hold the weight at your chest and sit back until your thighs are level.", foot: "Rest 60 s" },
-  { title: "Reverse lunge", sets: 3, each: "10 reps", body: "Step back and lower the back knee, then push up through the front heel.", foot: "Each leg · Rest 45 s" },
-  { title: "Glute bridge", sets: 3, each: "15 reps", body: "Drive through your heels and squeeze at the top for a second.", foot: "Rest 45 s" },
-  { title: "Plank", sets: 3, each: "40 s", body: "Keep a straight line from shoulders to heels, hips level.", foot: "Last one · Rest 30 s" },
+/* a workout, an exercise a page: you page on when you've done one, so the dots say how far through you are. A goo
+   figure across the top of the card does the exercise, and flows into the next one as you page */
+const WORKOUT: { title: string; sets: number; each: string; body: string; foot: string; move: MoveName }[] = [
+  { move: "squat", title: "Goblet squat", sets: 3, each: "12 reps", body: "Hold the weight at your chest and sit back until your thighs are level.", foot: "Rest 60 s" },
+  { move: "lunge", title: "Reverse lunge", sets: 3, each: "10 reps", body: "Step back and lower the back knee, then push up through the front heel.", foot: "Each leg · Rest 45 s" },
+  { move: "bridge", title: "Glute bridge", sets: 3, each: "15 reps", body: "Drive through your heels and squeeze at the top for a second.", foot: "Rest 45 s" },
+  { move: "plank", title: "Plank", sets: 3, each: "40 s", body: "Keep a straight line from shoulders to heels, hips level.", foot: "Last one · Rest 30 s" },
 ];
+/* the muscles the figure picks out, said in words for screen readers */
+const SLIDES = WORKOUT.map((w) => ({ ...w, works: `Works the ${MOVES[w.move].muscles.label.replace(" · ", " and ").toLowerCase()}.` }));
 function Workout() {
   const [page, setPage] = useState(0);
-  return <Carousel label="Leg day" slides={WORKOUT} page={page} setPage={setPage} />;
+  return <Carousel label="Leg day" slides={SLIDES} page={page} setPage={setPage} gooText
+    art={<WorkoutFigure move={WORKOUT[page].move} className="h-[121px] w-full" />} />;
 }
 
 /* the hero: a workout, an exercise a page */
