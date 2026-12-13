@@ -16,6 +16,8 @@ import * as selectDemos from "./select";
 import * as searchFieldDemos from "./search-field";
 import * as fileUploadDemos from "./file-upload";
 import * as blobDemos from "./blob";
+import * as mascotDemos from "./mascot";
+import * as personaDemos from "./persona";
 
 export const DEMOS: Record<string, { Hero: ComponentType; Demos: ComponentType }> = {
   "goo-slider": gooSlider,
@@ -32,4 +34,6 @@ export const DEMOS: Record<string, { Hero: ComponentType; Demos: ComponentType }
   "radio-group": radioGroup,
   "pagination-dots": paginationDots,
   blob: blobDemos,
+  mascot: mascotDemos,
+  persona: personaDemos,
 };
