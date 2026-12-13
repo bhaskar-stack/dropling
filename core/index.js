@@ -6,3 +6,4 @@ export { reach, fadeLife, bridge, REACH, BRIDGE } from "./reach.js";
 export { bud, melt, pop, growIn, swallowScale, pulse, letGoShare, LIFE, LET_GO_CUT } from "./lifecycle.js";
 export { mount } from "./mount.js";
 export { rovingIndex } from "./roving.js";
+export { body, skeleton, blend, rhythm, morph, buds, poseDistance, easeInOut, BODY } from "./body.js";
