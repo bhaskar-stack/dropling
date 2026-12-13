@@ -15,6 +15,7 @@ import * as swipeToConfirm from "./swipe-to-confirm";
 import * as selectDemos from "./select";
 import * as searchFieldDemos from "./search-field";
 import * as fileUploadDemos from "./file-upload";
+import * as blobDemos from "./blob";
 
 export const DEMOS: Record<string, { Hero: ComponentType; Demos: ComponentType }> = {
   "goo-slider": gooSlider,
@@ -30,4 +31,5 @@ export const DEMOS: Record<string, { Hero: ComponentType; Demos: ComponentType }
   tabs,
   "radio-group": radioGroup,
   "pagination-dots": paginationDots,
+  blob: blobDemos,
 };
