@@ -22,6 +22,7 @@
  */
 
 /* the tuned settings, by what's being drawn */
+/** @type {Readonly<Record<"slider" | "seats" | "map" | "body", GooOptions>>} */
 export const GOO = Object.freeze({
   /* a slider's thumb, neck and bubble: small shapes, soft all over */
   slider: { blur: 3.2, alpha: 20, bias: -8, crisp: false, region: [50, 50] },
@@ -29,6 +30,9 @@ export const GOO = Object.freeze({
   seats: { blur: 4.4, alpha: 20, bias: -8.6, crisp: true, region: [30, 40] },
   /* a zoomed-out seat map: smaller seats, a tighter join */
   map: { blur: 3.4, alpha: 20, bias: -8.6, crisp: true, region: [30, 40] },
+  /* a goo body (core/body.js): soft all over, so beads read as limbs, but tight
+     enough that a limb lying a few px from another keeps its own line */
+  body: { blur: 2.4, alpha: 20, bias: -8.2, crisp: false, region: [20, 30] },
 });
 
 /**

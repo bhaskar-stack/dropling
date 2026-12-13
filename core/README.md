@@ -9,7 +9,8 @@ Plain JS, no framework: the pieces every component shares. The numbers are the o
 | `neck.js` | `neck()` joins two shapes into one group; `fitNecks()` keeps one line per neighbouring pair |
 | `reach.js` | `reach()`, the chain a target stretches toward what you carry; `bridge()`, the single neck that snaps; `fadeLife()` |
 | `lifecycle.js` | `bud`, `melt`, `pop`, `growIn`, `swallowScale`, `pulse`, with their numbers in `LIFE` |
+| `body.js` | A character of goo: `body()` is named circles with position and size springs, joined by beads into limbs and necks; `skeleton()` writes poses as bone angles; `rhythm()` loops between two key poses on a beat; `morph()` flows into another pose, melting on the way; `buds()` puts drops or spikes along an edge |
 | `mount.js` | `mount(root, engine, options)` runs an engine through a scope that records what it attaches, so `unmount()` removes it all (safe under React Strict Mode) |
 | `index.js` | All of the above |
 
-`npm test` checks the springs, the loop going to sleep, reduced motion and mount's cleanup. The playground (`/playground` on the dev server) has a tuning page for each primitive.
+`npm test` checks the springs, the loop going to sleep, reduced motion, mount's cleanup and the body's poses, loops and morphs. The playground (`/playground` on the dev server) has a tuning page for each primitive.
