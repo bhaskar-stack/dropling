@@ -6,10 +6,11 @@ export const segmentedControl: DocsEntry = {
   category: "Selection",
   relationships: ["Letting go"],
   summary: "The capsule stretches to the new option, snaps off the old one and lands with a squash.",
-  description:
-    "Pick another option and the capsule springs over to it, but a share of it stays behind on the old one and melts back. " +
-    "For a moment the two are one stretched blob; then a waist forms, thins and pinches off, and the capsule lands with a small squash. " +
-    "The further it goes, the longer the stretch, so the choice reads as leaving one option for another, not a highlight sliding along.",
+  whenToUse: [
+    "Switching between two to five views or modes of the same thing.",
+    "Short labels that fit on one row.",
+  ],
+  notFor: "Moving between pages or sections: use Tabs.",
   props: [
     { name: "options", type: "{ value: string; label: ReactNode; disabled?: boolean; \"aria-label\"?: string }[]", description: "The choices, in order. Give an aria-label when the label is an icon." },
     { name: "value", type: "string", description: "Controlled value. Pair it with onValueChange." },

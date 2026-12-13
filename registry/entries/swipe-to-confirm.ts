@@ -6,12 +6,11 @@ export const swipeToConfirm: DocsEntry = {
   category: "Inputs",
   relationships: ["Commitment"],
   summary: "Carry the thumb to the end and the end swallows it.",
-  description:
-    "The thumb waits at the start of the track and the end waits at the other, a small drop of ink. " +
-    "Carry the thumb along and, past half-way, the end notices: it swells and reaches out an arm, longer and thicker the nearer the thumb comes, until the two melt together. " +
-    "Let go there and the end swallows the thumb: it swells over it, the thumb shrinks away inside, and the end pops into a full circle with a tick. " +
-    "Let go too early and the thumb springs home, and the arm stretches after it and snaps back. " +
-    "Undo buds the thumb back out of the end and sends it home.",
+  whenToUse: [
+    "Actions that should take deliberate effort: paying, deleting, sending.",
+    "Touch screens, where a stray tap is easy.",
+  ],
+  notFor: "Everyday actions: a button is quicker.",
   props: [
     { name: "label", type: "string", default: "\"Swipe to confirm\"", description: "What the track says: the action (\"Swipe to pay €24.90\"). It's the button's accessible name." },
     { name: "confirmedLabel", type: "string", default: "\"Confirmed\"", description: "What it says once confirmed (\"Paid\"). It's announced too." },

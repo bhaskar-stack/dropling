@@ -6,13 +6,10 @@ export const ratingEntry: DocsEntry = {
   category: "Inputs",
   relationships: ["Growth"],
   summary: "One star travels to the score, filling the stars it passes.",
-  description:
-    "The score is one star that travels, the way the Pagination Dots' dot does. " +
-    "Pick a higher score and the top star springs off towards it, stretched along the row, and each star it passes fills behind it with a small pop. " +
-    "A neck of ink holds it to the last filled star and snaps as it passes the next, so a long jump reads as a run of stretch-and-snaps. " +
-    "Pick a lower score and it travels back, and the stars it leaves melt away behind it. It lands with a squash. " +
-    "With no score yet it buds on the first star and sets off from there. " +
-    "The stars stay sharp: only the cores inside them and the neck go soft.",
+  whenToUse: [
+    "Giving a score out of five: reviews, feedback, a quick reaction.",
+  ],
+  notFor: "Showing an average nobody can change: show the number.",
   props: [
     { name: "value", type: "number", description: "Controlled score, 0 for none. Pair it with onValueChange." },
     { name: "defaultValue", type: "number", default: "0", description: "Starting score when uncontrolled." },

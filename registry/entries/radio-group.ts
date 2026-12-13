@@ -6,11 +6,11 @@ export const radioGroup: DocsEntry = {
   category: "Selection",
   relationships: ["Letting go"],
   summary: "The dot travels on a neck from the old choice to the new.",
-  description:
-    "Pick another option and the dot springs out of its ring towards the new one, but a share of it stays behind and melts back. " +
-    "For a moment the two are joined by a neck, so the dot reads as travelling from one choice to the next on a string of goo; " +
-    "then the neck thins and pinches off, and the dot lands in its new ring with a small squash. " +
-    "With nothing chosen there's no dot: the first pick buds one in its ring, and clearing the choice melts it away.",
+  whenToUse: [
+    "One choice from a few options that each need a line of detail: shipping, plans.",
+    "Forms, where every option should stay in view.",
+  ],
+  notFor: "Long lists: use Select.",
   props: [
     { name: "options", type: "{ value: string; label: ReactNode; description?: ReactNode; disabled?: boolean }[]", description: "The choices, in order. A description adds a quieter second line." },
     { name: "value", type: "string | null", description: "Controlled value; null for no choice yet. Pair it with onValueChange." },

@@ -6,10 +6,10 @@ export const tabs: DocsEntry = {
   category: "Selection",
   relationships: ["Letting go"],
   summary: "The underline stretches to the new tab and snaps off the old one.",
-  description:
-    "Open another tab and the bar under the old one reaches across to it. For a moment it spans both; then the old end thins, " +
-    "pinches off and melts back, and the bar settles under the new tab. It's the same letting go as Segmented Control, " +
-    "drawn as a line, so a row of tabs feels like one piece rather than a highlight hopping along.",
+  whenToUse: [
+    "Switching between panels of related content on one page.",
+  ],
+  notFor: "Two or three modes of one view: Segmented Control reads better.",
   props: [
     { name: "items", type: "{ value: string; label: ReactNode; content: ReactNode; disabled?: boolean }[]", description: "The tabs and their panels, in order." },
     { name: "value", type: "string", description: "Controlled open tab. Pair it with onValueChange." },
