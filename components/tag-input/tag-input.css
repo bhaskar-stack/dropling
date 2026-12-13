@@ -1,0 +1,108 @@
+/*
+  Tag Input. A quiet field with the tags and the text flowing in rows. Each
+  tag's colour is a blob of ink under its label (engines/tag-input.js), so a
+  tag can bud out of the text and melt back into it; the labels sit on top.
+*/
+
+.gk-tag-input {
+  --gk-tag-input-surface: light-dark(#ffffff, #1c1c1c);
+  --gk-tag-input-edge: light-dark(rgb(0 0 0 / .26), rgb(255 255 255 / .24));
+  --gk-tag-input-focus: var(--gk-color-accent);
+  --gk-tag-input-ink: color-mix(in srgb, var(--gk-color-accent) 15%, var(--gk-tag-input-surface));
+  --gk-tag-input-text: var(--gk-color-accent-text);
+
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 6px;
+  border-radius: 22px;
+  background: var(--gk-tag-input-surface);
+  box-shadow: 0 0 0 1px var(--gk-tag-input-edge);
+  color: var(--gk-color-fg);
+  cursor: text;
+  transition: box-shadow .18s ease;
+}
+.gk-tag-input:focus-within {
+  box-shadow: 0 0 0 1px var(--gk-tag-input-focus), 0 0 0 4px color-mix(in srgb, var(--gk-tag-input-focus) 18%, transparent);
+}
+.gk-tag-input[data-disabled] { opacity: .45; cursor: not-allowed; }
+
+/* the list is only for assistive tech: its tags flow in the field's rows with the text */
+.gk-tag-input-tags { display: contents; }
+
+.gk-tag-input-tag {
+  position: relative;
+  z-index: 1;   /* over the ink */
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 30px;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 0 4px 0 12px;
+  border-radius: 15px;
+  color: var(--gk-tag-input-text);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: default;
+}
+/* before the engine runs, a tag paints its own ink */
+.gk-tag-input:not([data-mounted]) .gk-tag-input-tag { background: var(--gk-tag-input-ink); }
+.gk-tag-input-label { overflow: hidden; text-overflow: ellipsis; }
+/* a new tag's words settle in once its ink has budded under them */
+.gk-tag-input-tag[data-budding] { animation: gk-tag-input-in .2s ease calc(var(--gk-tag-input-wait, 0ms) + 80ms) both; }
+@keyframes gk-tag-input-in { from { opacity: 0; scale: .85; } }
+
+.gk-tag-input-remove {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  opacity: .7;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .15s ease, opacity .15s ease;
+}
+.gk-tag-input-remove:hover:not(:disabled) { opacity: 1; background: color-mix(in srgb, currentColor 14%, transparent); }
+.gk-tag-input-remove:focus-visible { outline: none; opacity: 1; box-shadow: 0 0 0 2px color-mix(in srgb, var(--gk-tag-input-focus) 45%, transparent); }
+
+.gk-tag-input-input {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 80px;
+  min-width: 80px;
+  height: 30px;
+  margin: 0;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+  outline: none;
+}
+.gk-tag-input-input::placeholder { color: var(--gk-color-muted); opacity: 1; }
+
+/* the ink layer covers the field, under the tags */
+.gk-tag-input-goo { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.gk-tag-input-goo g { fill: var(--gk-tag-input-ink); }
+
+.gk-tag-input-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gk-tag-input, .gk-tag-input-remove { transition: none; }
+  .gk-tag-input-tag[data-budding] { animation: none; }
+}
