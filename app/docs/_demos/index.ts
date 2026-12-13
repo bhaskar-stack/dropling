@@ -12,6 +12,7 @@ import * as paginationDots from "./pagination-dots";
 import * as stepper from "./stepper";
 import * as otpInput from "./otp-input";
 import * as checkboxList from "./checkbox-list";
+import * as passwordField from "./password-field";
 import * as rating from "./rating";
 import * as swipeToConfirm from "./swipe-to-confirm";
 import * as selectDemos from "./select";
@@ -28,6 +29,7 @@ export const DEMOS: Record<string, { Hero: ComponentType; Demos: ComponentType }
   stepper,
   "otp-input": otpInput,
   "checkbox-list": checkboxList,
+  "password-field": passwordField,
   rating,
   "swipe-to-confirm": swipeToConfirm,
   select: selectDemos,
