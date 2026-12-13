@@ -12,6 +12,7 @@ import { rangeSlider } from "./range-slider";
 import { radioGroup } from "./radio-group";
 import { paginationDots } from "./pagination-dots";
 import { stepperEntry } from "./stepper";
+import { otpInputEntry } from "./otp-input";
 import { ratingEntry } from "./rating";
 import { swipeToConfirm } from "./swipe-to-confirm";
 import { selectEntry } from "./select";
@@ -34,13 +35,12 @@ export const RELATIONSHIPS: { name: Relationship; meaning: string }[] = [
   { name: "Letting go", meaning: "No longer together." },
 ];
 
-export const READY: DocsEntry[] = [gooSlider, switchEntry, rangeSlider, stepperEntry, ratingEntry, swipeToConfirm, selectEntry, searchFieldEntry, fileUploadEntry, segmentedControl, tabs, radioGroup, paginationDots, blobEntry, mascotEntry, personaEntry];
+export const READY: DocsEntry[] = [gooSlider, switchEntry, rangeSlider, stepperEntry, otpInputEntry, ratingEntry, swipeToConfirm, selectEntry, searchFieldEntry, fileUploadEntry, segmentedControl, tabs, radioGroup, paginationDots, blobEntry, mascotEntry, personaEntry];
 
 export type PlannedEntry = Pick<DocsEntry, "slug" | "title" | "category" | "relationships" | "summary">;
 
 /* in build order within each kind; the sidebar keeps this order */
 export const PLANNED: PlannedEntry[] = [
-  { slug: "otp-input", title: "OTP Input", category: "Inputs", relationships: ["Growth"], summary: "Each digit buds from the last, and a complete code fuses into one." },
   { slug: "checkbox-list", title: "Checkbox List", category: "Inputs", relationships: ["Belonging"], summary: "Ticked neighbours fuse into one ribbon. Untick one and it pinches in two." },
   { slug: "password-field", title: "Password Field", category: "Inputs", relationships: ["Growth", "Removal"], summary: "Strength segments bud and fuse into one bar as the password gets stronger." },
   { slug: "tag-input", title: "Tag Input", category: "Inputs", relationships: ["Growth", "Removal"], summary: "Each tag buds out of the text, and Backspace melts the last one back." },
