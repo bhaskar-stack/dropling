@@ -7,9 +7,9 @@
   the keys. The buttons are for the pointer, and repeat while held.
 */
 
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { mount } from "../../core/mount.js";
-import { stepper, slotX, stripWidth, UNITS } from "../../engines/stepper.js";
+import { stepper, UNITS } from "../../engines/stepper.js";
 import "./stepper.css";
 
 export interface StepperProps {
@@ -28,6 +28,13 @@ export interface StepperProps {
   getAriaValueText?: (value: number) => string;
   /** Show the strip of units. On by default when max is 12 or less. */
   units?: boolean;
+  /** How the units sit: a row (default), in twos, or round a table, a seat each. */
+  unitLayout?: "row" | "pairs" | "ring";
+  /** A small picture on each unit, so it reads as what it counts (a person, a glass): SVG content in a 16 × 16 box.
+      It fades in once the unit has budded into place, and stays out of the goo so it never melts. */
+  unitIcon?: ReactNode;
+  /** Show every place up to max, faintly, so the count reads against what it could be ("2 at a table for 8"). */
+  showSlots?: boolean;
   disabled?: boolean;
   /** Submits the value with a form. */
   name?: string;
@@ -39,6 +46,24 @@ export interface StepperProps {
 }
 
 const PREFIX = "gk-stepper";
+
+/* where each unit sits, and how big: a row of small squares by default; with a picture on them they're bigger, in twos
+   there's a gap after each pair, and round a table they're round seats evenly spaced from the top */
+function geometry(layout: "row" | "pairs" | "ring", slots: number, icon: boolean) {
+  const size = layout === "ring" || icon ? 20 : UNITS.SIZE_PX;
+  const radius = layout === "ring" ? size / 2 : icon ? 6 : UNITS.RADIUS_PX;
+  if (layout === "ring") {
+    const table = Math.max(16, slots * 3.2), ring = table + size / 2 + 5, half = ring + size / 2 + 5;
+    const at = (i: number) => {
+      const a = -Math.PI / 2 + (i * 2 * Math.PI) / slots;
+      return { x: half + ring * Math.cos(a), y: half + ring * Math.sin(a) };
+    };
+    return { size, radius, w: half * 2, h: half * 2, table, at };
+  }
+  const split = layout === "pairs" ? 8 : 0, h = size + 10;
+  const x = (i: number) => size / 2 + i * (size + UNITS.GAP_PX) + Math.floor(i / 2) * split;
+  return { size, radius, w: x(slots - 1) + size / 2, h, table: 0, at: (i: number) => ({ x: x(i), y: h / 2 }) };
+}
 const REPEAT_AFTER_MS = 420;   // hold a button this long and it starts repeating…
 const REPEAT_EVERY_MS = 110;   // …at this pace
 
@@ -47,7 +72,7 @@ const Plus = () => <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="
 
 export function Stepper({
   value, defaultValue, min = 0, max = 10, step = 1, onValueChange, formatValue, getAriaValueText,
-  units = max <= 12, disabled = false, name, id, className = "", style, ...aria
+  units = max <= 12, unitLayout = "row", unitIcon, showSlots = false, disabled = false, name, id, className = "", style, ...aria
 }: StepperProps) {
   const clamp = (v: number) => Math.min(max, Math.max(min, v));
   const [inner, setInner] = useState(() => clamp(defaultValue ?? min));
@@ -57,13 +82,16 @@ export function Stepper({
   const latest = useRef(current);
   latest.current = current;
   const [first] = useState(current);   // what the server drew; the engine moves things after that
+  const hasIcon = unitIcon !== undefined;
+  const geo = useMemo(() => geometry(unitLayout, max, hasIcon), [unitLayout, max, hasIcon]);
 
   useEffect(() => {
     if (!units || !strip.current) return;
-    const { api: engine, unmount } = mount(strip.current, stepper, { slots: max, value: latest.current, prefix: PREFIX });
+    const { api: engine, unmount } = mount(strip.current, stepper,
+      { slots: max, value: latest.current, prefix: PREFIX, size: geo.size, radius: geo.radius, at: geo.at });
     api.current = engine;
     return () => { unmount(); api.current = null; };
-  }, [units, max]);
+  }, [units, max, geo]);
   useEffect(() => { api.current?.set(current); }, [current]);
 
   /** Move by d steps, or bump the strip if it's already at that end. */
@@ -124,13 +152,23 @@ export function Stepper({
         {button(1, "Increase", <Plus />, current >= max)}
       </div>
       {units && (
-        <svg ref={strip} className={`${PREFIX}-units`} width={stripWidth(max)} height={UNITS.HEIGHT_PX} aria-hidden="true">
-          <g>
+        <svg ref={strip} className={`${PREFIX}-units`} width={geo.w} height={geo.h} aria-hidden="true" data-layout={unitLayout}>
+          {geo.table > 0 && <circle className={`${PREFIX}-table`} cx={geo.w / 2} cy={geo.h / 2} r={geo.table} />}
+          {showSlots && Array.from({ length: max }, (_, i) => {
+            const p = geo.at(i);
+            return <rect key={i} className={`${PREFIX}-slot`} x={p.x - geo.size / 2} y={p.y - geo.size / 2} width={geo.size} height={geo.size} rx={geo.radius} />;
+          })}
+          <g className={`${PREFIX}-goo`}>
             {Array.from({ length: max }, (_, i) => {
-              const w = i < first ? UNITS.SIZE_PX : 0;
-              return <rect key={i} className={`${PREFIX}-unit`} x={slotX(i) - w / 2} y={(UNITS.HEIGHT_PX - w) / 2} width={w} height={w} rx={i < first ? UNITS.RADIUS_PX : 0} />;
+              const w = i < first ? geo.size : 0, p = geo.at(i);
+              return <rect key={i} className={`${PREFIX}-unit`} x={p.x - w / 2} y={p.y - w / 2} width={w} height={w} rx={i < first ? geo.radius : 0} />;
             })}
           </g>
+          {hasIcon && Array.from({ length: max }, (_, i) => {
+            const p = geo.at(i), s = Math.round(geo.size * 0.7);
+            return <svg key={i} className={`${PREFIX}-icon`} x={p.x - s / 2} y={p.y - s / 2} width={s} height={s} viewBox="0 0 16 16"
+              fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" data-on={i < current ? "" : undefined}>{unitIcon}</svg>;
+          })}
         </svg>
       )}
       {name && <input type="hidden" name={name} value={current} />}
