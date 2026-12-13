@@ -27,9 +27,11 @@ export async function generateMetadata({ params }: PageProps<"/docs/[slug]">): P
   return entry ? { title: entry.title, description: entry.summary } : {};
 }
 
-const SECTIONS: TocItem[] = [
+/* the page's sections, in order; States only where there are states to list */
+const sections = (hasStates: boolean): TocItem[] => [
   { id: "demo", title: "Demo" },
-  { id: "how-it-feels", title: "How it feels" },
+  { id: "when-to-use", title: "When to use" },
+  ...(hasStates ? [{ id: "states", title: "States" }] : []),
   { id: "installation", title: "Installation" },
   { id: "props", title: "Props" },
   { id: "keyboard", title: "Keyboard" },
@@ -39,12 +41,17 @@ const SECTIONS: TocItem[] = [
 
 export default function ComponentDocs({ params }: PageProps<"/docs/[slug]">) {
   return (
-    <Page aside={<TickToc items={SECTIONS} />}>
+    <Page aside={<Suspense fallback={null}><Toc params={params} /></Suspense>}>
       <Suspense fallback={<Skeleton />}>
         <Entry params={params} />
       </Suspense>
     </Page>
   );
+}
+
+async function Toc({ params }: { params: PageProps<"/docs/[slug]">["params"] }) {
+  const entry = entryBySlug((await params).slug);
+  return entry ? <TickToc items={sections(!!entry.states)} /> : null;
 }
 
 function Skeleton() {
@@ -79,9 +86,27 @@ async function Entry({ params }: { params: PageProps<"/docs/[slug]">["params"] }
         </section>
       </div>
 
-      <Section id="how-it-feels" title="How it feels">
-        <p className="text-pretty">{entry.description}</p>
+      {/* the demo shows how it feels; this says when to reach for it, and when not to */}
+      <Section id="when-to-use" title="When to use">
+        <ul className="list-disc space-y-1.5 pl-5 text-pretty marker:text-muted">{entry.whenToUse.map((u) => <li key={u}>{u}</li>)}</ul>
+        {entry.notFor && <p className="text-pretty text-muted"><span className="font-medium text-fg">Not for: </span>{entry.notFor}</p>}
       </Section>
+
+      {entry.states && (
+        <Section id="states" title="States">
+          <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2.5 text-sm">
+            {entry.states.map((st) => (
+              <Fragment key={st.name}>
+                <dt className="flex items-center gap-2 font-medium">
+                  <span aria-hidden="true" className="size-2 shrink-0 rounded-full" style={{ background: st.color }} />
+                  {st.name}
+                </dt>
+                <dd>{st.does}</dd>
+              </Fragment>
+            ))}
+          </dl>
+        </Section>
+      )}
 
       <Section id="installation" title="Installation">
         <p className="text-sm text-muted">

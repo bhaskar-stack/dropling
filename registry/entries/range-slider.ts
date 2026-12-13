@@ -6,11 +6,11 @@ export const rangeSlider: DocsEntry = {
   category: "Inputs",
   relationships: ["Belonging", "Letting go"],
   summary: "Two thumbs join on a neck when they're close, and snap apart when pulled.",
-  description:
-    "Bring the two thumbs near each other and a goo neck grows between them, with a small pop, so the pair reads as one range rather than two dots. " +
-    "Pull them apart and the neck stretches thinner the further they go, until it snaps: the last of it melts back and both thumbs pop as they let go of each other. " +
-    "They join closer in than they snap, so a range resting near the edge doesn't flicker between the two. " +
-    "Hold a thumb and its value rises out of it in a bubble; move to the other thumb and the bubble glides across.",
+  whenToUse: [
+    "Filtering by a range: price, dates, duration.",
+    "When the gap between the two ends matters as much as the ends.",
+  ],
+  notFor: "A single value: use Goo Slider.",
   props: [
     { name: "value", type: "[number, number]", description: "Controlled values, low then high. Pair it with onValueChange." },
     { name: "defaultValue", type: "[number, number]", default: "[min, max]", description: "Starting values when uncontrolled." },

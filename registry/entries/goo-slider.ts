@@ -6,10 +6,11 @@ export const gooSlider: DocsEntry = {
   category: "Inputs",
   relationships: ["Origin"],
   summary: "The value grows out of the thumb, so you see where it comes from.",
-  description:
-    "Press and the reading rises out of the thumb on a gooey neck, in the same ink, trailing it a little as you drag. " +
-    "Magnetic stops pull the thumb onto common values, with a squash as it lands. Let go and the bubble sinks back into the thumb, " +
-    "or, with detach, the neck pinches off and the bubble floats away toward wherever the value is used.",
+  whenToUse: [
+    "Values you tune by feel while you watch them: volume, price, size.",
+    "A value that's used somewhere else on the page: with detach, it floats off toward it.",
+  ],
+  notFor: "Choosing from a few fixed options: use Segmented Control.",
   props: [
     { name: "value", type: "number", description: "Controlled value. Pair it with onValueChange." },
     { name: "defaultValue", type: "number", default: "min", description: "Starting value when uncontrolled." },

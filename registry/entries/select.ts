@@ -6,10 +6,11 @@ export const selectEntry: DocsEntry = {
   category: "Inputs",
   relationships: ["Origin", "Commitment"],
   summary: "The menu drips out of the trigger, and your pick is drawn back into it.",
-  description:
-    "Open it and the menu drips out of the bottom of the trigger: a small drop that swells and widens as it falls into place, held by a neck that lets go just as it lands, and then wobbles like jelly for a moment before it settles. " +
-    "The options come in one after another, and a tinted ink sits under the one you're on, travelling with the pointer or the arrow keys and leaving a share behind that melts back when it goes far. " +
-    "Pick one and the ink lifts off, rounds into a drop and is drawn up into the trigger, which takes it with a small pop, and the old value melts into the new one as it lands, while the menu goes back up where it came from.",
+  whenToUse: [
+    "Picking one option from a list too long to show at once.",
+    "Forms, filters and sort orders.",
+  ],
+  notFor: "Two to five options: show them all with Segmented Control or Radio Group.",
   props: [
     { name: "options", type: "{ value: string; label: string; disabled?: boolean }[]", description: "The choices, in order. Disabled ones are shown but skipped." },
     { name: "value", type: "string | null", description: "Controlled value. Pair it with onValueChange; null for nothing chosen." },

@@ -6,11 +6,11 @@ export const paginationDots: DocsEntry = {
   category: "Navigation",
   relationships: ["Letting go"],
   summary: "The current dot stretches to the next and snaps over.",
-  description:
-    "Turn the page and the current dot stretches towards the next one: a share of it stays behind and melts back while a neck holds the two together, " +
-    "then the neck pinches off and the dot lands with a small squash along the row. " +
-    "A page away, the dots are close enough that it reads as one dot stretching over; a jump across the row leaves on a longer neck. " +
-    "It's the Radio Group engine with a smaller dot.",
+  whenToUse: [
+    "Carousels, galleries and onboarding steps.",
+    "Showing where you are in a short sequence.",
+  ],
+  notFor: "Many pages: use numbered pagination.",
   props: [
     { name: "count", type: "number", description: "How many pages." },
     { name: "value", type: "number", description: "Controlled page, from 0. Pair it with onValueChange." },
