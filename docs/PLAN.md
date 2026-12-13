@@ -86,7 +86,7 @@ A component makes the list only if its goo shows a relationship. Button, Input, 
 | | **Search Field** (built, in review) | Removal, Origin | A clear button buds out of the field's end as you type; press it and the text is swallowed into it, then it melts back into the field. |
 | | **File Upload** (built, in review) | Attraction, Commitment, Growth | The drop zone reaches for a file dragged over the page and swallows it on drop; the file buds into the list below and its progress fills and fuses. Built on `reach.js`; Drop Target follows from it. |
 | | **Checkbox List** (built, in review) | Belonging | Ticked neighbours fuse their boxes into one ribbon down the side; select all ripples down; unticking one pinches the ribbon in two. Shares its engine with Toggle Group. |
-| | **Password Field** (trial) | Growth, Removal | Strength segments bud and fuse into one bar as the password gets stronger, and melt back as it weakens. |
+| | **Password Field** (built, in review) | Growth, Removal | Strength segments bud and fuse into one bar as the password gets stronger, and melt back as it weakens. |
 | | **Tag Input** (trial) | Growth, Removal | Press Enter and the tag buds out of the text; Backspace on an empty field melts the last tag back into it. Chip Group's goo, in a field. |
 | | **Colour Swatches** (trial) | Letting go | The ring travels to the picked swatch on a neck, like the Radio Group's dot. |
 | | **Dial** (trial) | Letting go | The marker travels round the ring on a neck and lands on a stop with a squash. |

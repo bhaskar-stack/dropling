@@ -14,6 +14,7 @@ import { paginationDots } from "./pagination-dots";
 import { stepperEntry } from "./stepper";
 import { otpInputEntry } from "./otp-input";
 import { checkboxListEntry } from "./checkbox-list";
+import { passwordFieldEntry } from "./password-field";
 import { ratingEntry } from "./rating";
 import { swipeToConfirm } from "./swipe-to-confirm";
 import { selectEntry } from "./select";
@@ -36,13 +37,12 @@ export const RELATIONSHIPS: { name: Relationship; meaning: string }[] = [
   { name: "Letting go", meaning: "No longer together." },
 ];
 
-export const READY: DocsEntry[] = [gooSlider, switchEntry, rangeSlider, stepperEntry, otpInputEntry, ratingEntry, swipeToConfirm, selectEntry, searchFieldEntry, fileUploadEntry, checkboxListEntry, segmentedControl, tabs, radioGroup, paginationDots, blobEntry, mascotEntry, personaEntry];
+export const READY: DocsEntry[] = [gooSlider, switchEntry, rangeSlider, stepperEntry, otpInputEntry, ratingEntry, swipeToConfirm, selectEntry, searchFieldEntry, fileUploadEntry, checkboxListEntry, passwordFieldEntry, segmentedControl, tabs, radioGroup, paginationDots, blobEntry, mascotEntry, personaEntry];
 
 export type PlannedEntry = Pick<DocsEntry, "slug" | "title" | "category" | "relationships" | "summary">;
 
 /* in build order within each kind; the sidebar keeps this order */
 export const PLANNED: PlannedEntry[] = [
-  { slug: "password-field", title: "Password Field", category: "Inputs", relationships: ["Growth", "Removal"], summary: "Strength segments bud and fuse into one bar as the password gets stronger." },
   { slug: "tag-input", title: "Tag Input", category: "Inputs", relationships: ["Growth", "Removal"], summary: "Each tag buds out of the text, and Backspace melts the last one back." },
   { slug: "colour-swatches", title: "Colour Swatches", category: "Inputs", relationships: ["Letting go"], summary: "The ring travels to the picked swatch on a neck." },
   { slug: "dial", title: "Dial", category: "Inputs", relationships: ["Letting go"], summary: "The marker travels round the ring and lands on a stop with a squash." },
