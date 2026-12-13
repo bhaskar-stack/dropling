@@ -1,0 +1,503 @@
+/*
+  Blob: a little character made of the kit's goo.
+
+  A body of one to four lobes run through the goo filter, so they melt into one
+  soft shape, and two drops for eyes. A seed always gives the same Blob: how
+  many lobes and where, the eyes' size and spacing, a topper (nothing, an
+  antenna drop on a thin neck, or a sprout of two buds) and a shade of the
+  accent. A whole family comes from a list of names without drawing any.
+
+  At rest it breathes (the lobes swell and rise a little, on its own slow
+  beat), blinks now and then (each Blob on its own clock, so a row never blinks
+  together) and watches the pointer: the eyes get there first and the body
+  leans after them, with the antenna swinging a beat behind that. Its lobes
+  sway after the body like jelly, the higher ones furthest.
+
+  It has a face and moods. The eyes are short thick strokes, so an open eye, a
+  happy arc and a squeezed chevron are one shape bending, and a mood flows in
+  rather than swapping: a pointer rushing in makes them go wide, hovering makes
+  them happy, and a poke (a click or a tap) squashes the whole Blob flat,
+  squeezes its eyes shut and bounces two drops off its top that fall back in.
+  Left alone it fidgets: looks around, hops, bobs its antenna.
+
+  It has a little depth, still in goo: a lighter sheen drop on its upper side
+  that slides against the lean, and a soft glow on the floor under it that
+  squashes when it lands and shrinks when it hops. No gradient across the body.
+
+  Change the seed and it morphs: lobes it no longer has melt back into the
+  body, new ones bud out, and the eyes slide to their new places.
+
+  It's built on the goo body (core/body.js). Every Blob has the same parts;
+  the ones its seed doesn't use sit at size 0 inside the main lobe, which is
+  what lets any Blob morph into any other.
+
+    const { api } = mount(svg, gooBlob, { seed: "Ada", watch: true });
+    api.setSeed("Bea");
+
+  Under reduced motion it holds still: no breathing, blinking, fidgeting or
+  reacting, eyes ahead, and a new seed cuts to the new shape. The sheen and
+  the glow stay.
+*/
+
+import { spring, reduced, SPRINGS } from "../core/spring.js";
+import { ensureGooFilter } from "../core/filter.js";
+import { body, rhythm, morph, BODY } from "../core/body.js";
+
+const NS = "http://www.w3.org/2000/svg";
+
+/** The drawing box: a Blob is drawn in 100 × 100 and scaled to its size. */
+export const BLOB = Object.freeze({ VIEW: 100, SHADES: [0, 10, 20, 30] });
+
+/* big round shapes: a wide blur so lobes melt with deep, soft joins */
+const BLOB_GOO = { blur: 4.2, alpha: 20, bias: -8.4, crisp: false, region: [30, 30] };
+const LOBES = ["lobe0", "lobe1", "lobe2", "lobe3"];
+const TOPPER = ["stem", "tip", "budL", "budR"];
+const JOINS = [
+  { from: "stem", to: "tip", beads: 3, taper: 0.55 },    // the antenna: a thin neck up to a drop
+  { from: "stem", to: "budL", beads: 2, taper: 0.5 },    // the sprout: two leaves on short stalks
+  { from: "stem", to: "budR", beads: 2, taper: 0.5 },
+];
+const EYE_TRAVEL = 3.4;      // how far the eyes look within the face
+const LEAN_BODY = 2.2;       // how far the body leans after them
+const LEAN_TOP = 4;          // and the topper, which swings furthest
+const LOOK_REACH_PX = 180;   // a pointer this far away (screen px) gets the full look
+const EYES = { stiffness: 320, damping: 26 };    // the eyes: quick, they lead
+const LEAN = { stiffness: 70, damping: 12 };     // the body: slow and a little wobbly, it follows
+const EYE_SHAPE = { stiffness: 900, damping: 44 };   // a mood or a blink: quick, no wobble
+const BLINK_SHUT_MS = 90;
+const MORPH_MS = 620;
+const SQUASH_X = 0.16, SQUASH_Y = 0.2;               // how much a squash of 1 widens and flattens it
+const POKE_KICK = 9;                                  // a poke: flat, then a few wobbles back
+const HOP = { stiffness: 240, damping: 15 };
+const DROP = { stiffness: 110, damping: 9 };          // a drop bounced off the top: up, and back in
+const STARTLE_PX_PER_MS = 1.4;                        // a pointer coming in this fast makes the eyes go wide
+const IDLE_AFTER_MS = 3000;                           // a still pointer this long and it starts to fidget
+const GLOW_OPACITY = 0.55;
+
+/* ---- the seed ---- */
+
+/** A string or number to 32 bits (FNV-1a), then a small fast generator (mulberry32). */
+function random(seed) {
+  let h = 2166136261;
+  for (const ch of String(seed)) { h ^= ch.codePointAt(0) ?? 0; h = Math.imul(h, 16777619); }
+  let a = h >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/**
+ * @typedef {{ x: number, y: number, r: number }} Circle
+ * @typedef {object} BlobShape
+ * @property {Record<string, Circle>} parts  every part, unused ones at r 0 inside the main lobe
+ * @property {[Circle, Circle]} eyes
+ * @property {number} shade  how much of the muted grey is mixed into the accent, %
+ * @property {"none" | "antenna" | "sprout"} topper
+ * @property {number} lobes
+ * @property {number} breathMs  one breath, in and out
+ * @property {number} blinkSeed
+ */
+
+/**
+ * The Blob a seed gives: the same one every time, on the server and in the
+ * browser alike.
+ * @param {string | number} seed
+ * @returns {BlobShape}
+ */
+export function blobShape(seed) {
+  const rnd = random(seed);
+  const pick = rnd();
+  const lobes = pick < 0.2 ? 1 : pick < 0.55 ? 2 : pick < 0.85 ? 3 : 4;
+  /** @type {Record<string, Circle>} */
+  const parts = {};
+  const main = { x: 50, y: 58, r: 27 + rnd() * 5 };
+  parts.lobe0 = main;
+  /* the other lobes sit round the top and sides of the main one, so a Blob is
+     tall, wide or lumpy but always sits on its bottom */
+  for (let i = 1; i < 4; i++) {
+    if (i >= lobes) { parts[LOBES[i]] = { x: main.x, y: main.y, r: 0 }; continue; }
+    const a = ((-90 + (rnd() * 2 - 1) * 78) * Math.PI) / 180;
+    const d = main.r * (0.62 + rnd() * 0.3);
+    parts[LOBES[i]] = { x: main.x + Math.cos(a) * d, y: main.y + Math.sin(a) * d, r: main.r * (0.42 + rnd() * 0.24) };
+  }
+  const used = LOBES.slice(0, lobes).map((n) => parts[n]);
+  const top = used.reduce((t, c) => (c.y - c.r < t.y - t.r ? c : t));
+
+  /* the face: on the body's middle by weight, a little above */
+  const mass = used.reduce((m, c) => ({ w: m.w + c.r * c.r, x: m.x + c.x * c.r * c.r, y: m.y + c.y * c.r * c.r }), { w: 0, x: 0, y: 0 });
+  const fx = mass.x / mass.w, fy = mass.y / mass.w - main.r * 0.12 + (rnd() * 2 - 1) * 3;
+  const gap = 11 + rnd() * 6, er = 4.2 + rnd() * 1.6;
+
+  const t = rnd();
+  const topper = t < 0.4 ? "none" : t < 0.75 ? "antenna" : "sprout";
+  const stem = { x: top.x, y: top.y - top.r + 4, r: topper === "none" ? 0 : 5 };
+  parts.stem = stem;
+  const off = (deg, len, r) => {
+    const a = (deg * Math.PI) / 180;
+    return { x: stem.x + Math.cos(a) * len, y: stem.y + Math.sin(a) * len, r };
+  };
+  parts.tip = topper === "antenna" ? off(-90 + (rnd() * 2 - 1) * 25, 15 + rnd() * 4, 4.6 + rnd()) : { ...stem, r: 0 };
+  parts.budL = topper === "sprout" ? off(-128 + (rnd() * 2 - 1) * 10, 15, 6) : { ...stem, r: 0 };
+  parts.budR = topper === "sprout" ? off(-52 + (rnd() * 2 - 1) * 10, 14, 5.4) : { ...stem, r: 0 };
+  if (topper === "none") parts.stem = { ...main, r: 0 };
+
+  /** @type {[Circle, Circle]} */
+  let eyes = [{ x: fx - gap / 2, y: fy, r: er }, { x: fx + gap / 2, y: fy, r: er }];
+
+  /* fit it in the box: centred across, sitting on y = 92, scaled down only if it's too big */
+  const all = Object.values(parts).filter((c) => c.r > 0);
+  const minX = Math.min(...all.map((c) => c.x - c.r)), maxX = Math.max(...all.map((c) => c.x + c.r));
+  const minY = Math.min(...all.map((c) => c.y - c.r)), maxY = Math.max(...all.map((c) => c.y + c.r));
+  const k = Math.min(1, 86 / (maxX - minX), 84 / (maxY - minY));
+  const cx = (minX + maxX) / 2;
+  const place = (c) => ({ x: 50 + (c.x - cx) * k, y: 92 - (maxY - c.y) * k, r: c.r * k });
+  for (const n in parts) parts[n] = place(parts[n]);
+  eyes = [place(eyes[0]), place(eyes[1])];
+
+  return {
+    parts, eyes, topper, lobes,
+    shade: BLOB.SHADES[Math.floor(rnd() * BLOB.SHADES.length)],
+    breathMs: 2600 + rnd() * 1200,
+    blinkSeed: Math.floor(rnd() * 1e9),
+  };
+}
+
+/**
+ * The Blob at rest as plain circles (its lobes, topper and the beads between),
+ * for the server to draw before the engine takes over, so the first paint is
+ * already this Blob.
+ * @param {BlobShape} shape
+ * @returns {Circle[]}
+ */
+export function blobCircles(shape) {
+  const out = [];
+  for (const j of JOINS) {
+    const a = shape.parts[j.from], c = shape.parts[j.to];
+    if (!a.r || !c.r) continue;
+    for (let i = 1; i <= j.beads; i++) {
+      const t = i / (j.beads + 1);
+      out.push({ x: a.x + (c.x - a.x) * t, y: a.y + (c.y - a.y) * t, r: (a.r + (c.r - a.r) * t) * j.taper });
+    }
+  }
+  for (const n of [...LOBES, ...TOPPER]) if (shape.parts[n].r > 0) out.push(shape.parts[n]);
+  return out;
+}
+
+/* ---- the face, the sheen and the glow ---- */
+
+/** @typedef {"open" | "wide" | "shut" | "happy" | "squeeze"} Mood */
+
+/**
+ * An eye as a short, thick stroke through three points, round at its ends and
+ * bend: a tall capsule reads as an open eye, a thin arc as a happy one, a
+ * chevron as a squeezed one, so a mood is the same shape bending and can flow
+ * from one to the next. side is -1 for the left eye and 1 for the right, so a
+ * squeeze points both chevrons inward.
+ * @param {Mood} mood
+ * @param {number} r  the eye's size
+ * @param {-1 | 1} side
+ * @returns {{ pts: number[], w: number }}  pts: x0, y0, x1, y1, x2, y2 from the eye's centre; w: the stroke's width
+ */
+export function eyeShape(mood, r, side) {
+  const k = -side;
+  switch (mood) {
+    case "wide": return { pts: [0, -0.42 * r, 0, 0, 0, 0.42 * r], w: 2.25 * r };
+    case "shut": return { pts: [-0.8 * r, 0, 0, 0.14 * r, 0.8 * r, 0], w: 0.75 * r };
+    case "happy": return { pts: [-0.85 * r, 0.32 * r, 0, -0.4 * r, 0.85 * r, 0.32 * r], w: 0.85 * r };
+    case "squeeze": return { pts: [-0.55 * r * k, -0.62 * r, 0.5 * r * k, 0, -0.55 * r * k, 0.62 * r], w: 0.8 * r };
+    default: return { pts: [0, -0.25 * r, 0, 0, 0, 0.25 * r], w: 2 * r };
+  }
+}
+
+/** The points of an eye's stroke at a place, for a <polyline>. */
+export const eyePoints = (x, y, pts) =>
+  `${(x + pts[0]).toFixed(2)},${(y + pts[1]).toFixed(2)} ${(x + pts[2]).toFixed(2)},${(y + pts[3]).toFixed(2)} ${(x + pts[4]).toFixed(2)},${(y + pts[5]).toFixed(2)}`;
+
+/**
+ * The sheen: two small drops on the main lobe's upper side that the goo joins
+ * into one soft highlight, kept clear of the eyes.
+ * @param {BlobShape} shape
+ * @returns {Circle[]}
+ */
+export function blobSheen(shape) {
+  const m = shape.parts.lobe0;
+  return [
+    { x: m.x - 0.52 * m.r, y: m.y - 0.5 * m.r, r: 0.18 * m.r },
+    { x: m.x - 0.32 * m.r, y: m.y - 0.67 * m.r, r: 0.14 * m.r },
+  ];
+}
+
+/**
+ * The glow on the floor: an ellipse under the body, as wide as most of it.
+ * @param {BlobShape} shape
+ */
+export function blobGlow(shape) {
+  const lobes = LOBES.map((n) => shape.parts[n]).filter((c) => c.r > 0);
+  const minX = Math.min(...lobes.map((c) => c.x - c.r)), maxX = Math.max(...lobes.map((c) => c.x + c.r));
+  return { cx: (minX + maxX) / 2, cy: 95, rx: (maxX - minX) * 0.5, ry: 5 };
+}
+
+/* ---- one pointer listener for every Blob on the page ---- */
+
+/** @type {Set<(p: { x: number, y: number } | null) => void>} */
+const watchers = new Set();
+const onMove = (e) => { for (const fn of watchers) fn({ x: e.clientX, y: e.clientY }); };
+const onLeave = () => { for (const fn of watchers) fn(null); };
+function watchPointer(fn) {
+  if (!watchers.size) {
+    addEventListener("pointermove", onMove, { passive: true });
+    document.documentElement.addEventListener("pointerleave", onLeave);
+  }
+  watchers.add(fn);
+  return () => {
+    watchers.delete(fn);
+    if (watchers.size) return;
+    removeEventListener("pointermove", onMove);
+    document.documentElement.removeEventListener("pointerleave", onLeave);
+  };
+}
+
+/* ---- the engine ---- */
+
+/**
+ * @param {SVGSVGElement} svg  the Blob's svg; a server-drawn still copy inside it (.gk-blob-still) is hidden once this takes over
+ * @param {import("../core/mount.js").Scope} scope
+ * @param {{ seed: string | number, watch?: boolean }} options
+ */
+export function gooBlob(svg, scope, { seed, watch = true }) {
+  let shape = blobShape(seed);
+  const still = svg.querySelector(".gk-blob-still");
+  if (still) scope.attr(still, "visibility", "hidden");
+  const glowFilter = svg.querySelector(".gk-blob-glow")?.getAttribute("filter");
+
+  /* the live drawing: the glow on the floor, then everything that hops and squashes */
+  const add = (parent, tag, cls) => {
+    const el = parent.appendChild(document.createElementNS(NS, tag));
+    if (cls) el.setAttribute("class", cls);
+    return el;
+  };
+  const live = scope.append(svg, document.createElementNS(NS, "g"));
+  const glow = add(live, "ellipse", "gk-blob-glow");
+  if (glowFilter) glow.setAttribute("filter", glowFilter);
+  const hopper = add(live, "g");
+  const goo = ensureGooFilter("gk-blob-filter", BLOB_GOO);
+  const layer = add(hopper, "g", "gk-blob-body");
+  layer.setAttribute("filter", goo);
+  const sheenLayer = add(hopper, "g", "gk-blob-sheen");
+  sheenLayer.setAttribute("filter", goo);
+  const sheenEls = [add(sheenLayer, "circle"), add(sheenLayer, "circle")];
+  const eyeLayer = add(hopper, "g", "gk-blob-eyes");
+  const eyeEls = [add(eyeLayer, "polyline"), add(eyeLayer, "polyline")];
+
+  /* the body: the main lobe at the joint feel; the others and the topper loose, so they sway after it like jelly */
+  const fig = body(Object.fromEntries([...LOBES, ...TOPPER].map((n) => [n, {
+    ...shape.parts[n], r: 1, move: n === "lobe0" ? BODY.move : BODY.loose,
+  }])), { joins: JOINS });
+  /* radii go in as sizes over a unit radius, so a part can grow from nothing */
+  const restPose = (s) => Object.fromEntries(Object.entries(s.parts).map(([n, c]) => [n, [c.x, c.y, c.r]]));
+  fig.set(restPose(shape), { jump: true });
+
+  /* where it looks (-1 to 1 each way): the eyes spring to it, the body leans after */
+  const lookX = spring(0, EYES), lookY = spring(0, EYES);
+  const leanX = spring(0, LEAN), leanY = spring(0, LEAN);
+  const squash = spring(0, SPRINGS.squash), hop = spring(0, HOP);
+  const trio = (c) => ({ x: spring(c.x, BODY.move), y: spring(c.y, BODY.move), r: spring(c.r, BODY.move) });
+  const eyes = shape.eyes.map(trio);
+  const sheen = blobSheen(shape).map(trio);
+  let glowAt = blobGlow(shape);
+  /* each eye's stroke: three points and a width, all on springs, so moods and blinks flow */
+  const lids = [0, 1].map(() => ({ pts: Array.from({ length: 6 }, () => spring(0, EYE_SHAPE)), w: spring(0, EYE_SHAPE) }));
+  /** @param {Mood} m @param {boolean} [jump] */
+  const setEyes = (m, jump = false) => lids.forEach((lid, i) => {
+    const { pts, w } = eyeShape(m, shape.eyes[i].r, i ? 1 : -1);
+    const go = jump ? "jump" : "set";
+    pts.forEach((v, k) => lid.pts[k][go](v));
+    lid.w[go](w);
+  });
+  setEyes("open", true);
+
+  /* the mood: hovered is happy, a rush of the pointer is wide-eyed, otherwise open */
+  let hovered = false, startled = false;
+  const mood = () => (hovered ? "happy" : startled ? "wide" : "open");
+  const calm = () => reduced();
+
+  /* a breath: the lobes swell a little and rise, the topper rises with them */
+  const inhale = (s) => {
+    const p = restPose(s);
+    for (const n of LOBES) p[n] = [p[n][0], p[n][1] - 0.9, p[n][2] * 1.04];
+    for (const n of TOPPER) p[n] = [p[n][0], p[n][1] - 1.6, p[n][2]];
+    return p;
+  };
+  /* the lean: higher parts lean further, so the body sways like jelly on its bottom */
+  const lean = (p) => {
+    const out = {};
+    for (const n in p) {
+      const k = TOPPER.includes(n) ? LEAN_TOP : LEAN_BODY * (0.6 + (92 - p[n][1]) / 55);
+      out[n] = [p[n][0] + leanX.x * k, p[n][1] + leanY.x * k * 0.6, p[n][2]];
+    }
+    return out;
+  };
+  const breath = (s) => {
+    const half = s.breathMs / 2;
+    return rhythm(fig, { keys: [restPose(s), inhale(s)], beats: [half * 0.9, half * 0.1, half * 0.9, half * 0.1], resolve: lean });
+  };
+  let breathing = breath(shape), moving = false, seen = true;
+  let cancelMorph = () => {};
+  const rest = () => (moving || !seen ? breathing.pause() : breathing.play());
+  rest();
+  scope.defer(() => { breathing.pause(); cancelMorph(); });
+
+  /* blinking, on the Blob's own clock: now and then, and once in a while twice */
+  let clock = random(shape.blinkSeed);
+  const blinkOnce = (after = 0) => scope.timeout(() => {
+    if (mood() !== "open") return;
+    setEyes("shut");
+    scope.timeout(() => setEyes(mood()), BLINK_SHUT_MS);
+  }, after);
+  const nextBlink = () => scope.timeout(() => {
+    if (seen && !calm()) {
+      blinkOnce();
+      if (clock() < 0.18) blinkOnce(BLINK_SHUT_MS + 150);
+    }
+    nextBlink();
+  }, 2200 + clock() * 3800);
+  nextBlink();
+
+  /* drops bounced off the top by a poke: they fly up and fall back into the body */
+  /** @type {{ x: import("../core/spring.js").Spring, y: import("../core/spring.js").Spring, r: number }[]} */
+  let drops = [];
+  const top = () => {
+    const now = fig.now();
+    const t = LOBES.map((n) => now[n]).filter((c) => c.r > 0.5).reduce((a, c) => (c.y - c.r < a.y - a.r ? c : a));
+    return { x: t.x, y: t.y - t.r };
+  };
+  const poke = (e) => {
+    if (calm() || (e.pointerType === "mouse" && e.button !== 0)) return;
+    squash.kick(POKE_KICK);
+    setEyes("squeeze");
+    scope.timeout(() => setEyes(mood()), 420);
+    const t = top();
+    const pair = [-1, 1].map((side) => {
+      const d = { x: spring(t.x + side * 2, DROP), y: spring(t.y + 4, DROP), r: 3.4 };
+      d.x.set(t.x + side * 9);
+      d.y.kick(-150 - clock() * 40);
+      scope.timeout(() => d.x.set(t.x + side * 3), 260);
+      return d;
+    });
+    drops = [...drops, ...pair];
+    scope.timeout(() => { drops = drops.filter((d) => !pair.includes(d)); }, 1100);
+  };
+  scope.on(svg, "pointerdown", poke);
+  scope.on(svg, "pointerenter", () => {
+    if (calm()) return;
+    hovered = true;
+    squash.kick(-4);          // a little stretch up, glad to see you
+    setEyes(mood());
+  });
+  scope.on(svg, "pointerleave", () => { hovered = false; setEyes(mood()); });
+
+  /* watching: the direction to the pointer from the Blob's middle, full at LOOK_REACH_PX */
+  let lastMove = 0, last = /** @type {{ x: number, y: number, t: number, d: number } | null} */ (null);
+  const lookAt = (x, y) => { lookX.set(x); lookY.set(y); leanX.set(x); leanY.set(y); };
+  const look = (p) => {
+    if (!p || calm() || !seen) { last = null; lookAt(0, 0); return; }
+    const box = svg.getBoundingClientRect();
+    const dx = p.x - (box.left + box.width / 2), dy = p.y - (box.top + box.height / 2);
+    const d = Math.hypot(dx, dy) || 1, reach = Math.min(1, d / LOOK_REACH_PX);
+    lookAt((dx / d) * reach, (dy / d) * reach * 0.8);
+    /* a pointer rushing in from close by: eyes wide for a moment */
+    const now = performance.now();
+    if (last && !startled && !hovered && d < LOOK_REACH_PX * 1.5 && (last.d - d) / Math.max(1, now - last.t) > STARTLE_PX_PER_MS) {
+      startled = true;
+      setEyes(mood());
+      scope.timeout(() => { startled = false; setEyes(mood()); }, 650);
+    }
+    last = { x: p.x, y: p.y, t: now, d };
+    lastMove = now;
+  };
+  let watching = watch, unwatch = () => {};
+  const setWatch = (on) => {
+    watching = on;
+    unwatch();
+    unwatch = on ? watchPointer(look) : () => {};
+    if (!on) look(null);
+  };
+  setWatch(watch);
+  scope.defer(() => unwatch());
+
+  /* left alone, it fidgets: looks around, hops, or bobs its antenna */
+  const fidget = () => {
+    const pick = clock();
+    if (pick < 0.45) {
+      const a = clock() * Math.PI * 2;
+      lookAt(Math.cos(a) * 0.8, Math.sin(a) * 0.5);
+      scope.timeout(() => { if (performance.now() - lastMove > IDLE_AFTER_MS) lookAt(0, 0); }, 900 + clock() * 600);
+    } else if (pick < 0.8 || shape.topper === "none") {
+      squash.kick(5);                                   // crouch…
+      scope.timeout(() => hop.kick(-75), 110);          // …spring up…
+      scope.timeout(() => squash.kick(7), 520);         // …and land with a wobble
+    } else {
+      for (const n of ["tip", "budL", "budR"]) fig.parts[n].y.kick(-45);
+      squash.kick(-2);
+    }
+  };
+  const nextFidget = () => scope.timeout(() => {
+    if (watching && seen && !calm() && !hovered && !moving && performance.now() - lastMove > IDLE_AFTER_MS) fidget();
+    nextFidget();
+  }, 2500 + clock() * 3500);
+  nextFidget();
+
+  scope.observe(new IntersectionObserver(([e]) => { seen = e.isIntersecting; rest(); })).observe(svg);
+
+  scope.frame(() => {
+    const sx = 1 + squash.x * SQUASH_X, sy = 1 - squash.x * SQUASH_Y;
+    hopper.setAttribute("transform", `translate(0 ${hop.x.toFixed(2)}) translate(50 92) scale(${sx.toFixed(3)} ${sy.toFixed(3)}) translate(-50 -92)`);
+    fig.draw(layer, { extra: { circles: drops.map((d) => ({ x: d.x.x, y: d.y.x, r: d.r })) } });
+
+    const ox = leanX.x * LEAN_BODY, oy = leanY.x * LEAN_BODY * 0.6;
+    sheen.forEach((c, i) => {
+      sheenEls[i].setAttribute("cx", (c.x.x - ox * 0.8).toFixed(2));     // the light stays put as the body leans under it
+      sheenEls[i].setAttribute("cy", (c.y.x - oy * 0.8).toFixed(2));
+      sheenEls[i].setAttribute("r", Math.max(0, c.r.x).toFixed(2));
+    });
+    eyes.forEach((e, i) => {
+      const x = e.x.x + lookX.x * EYE_TRAVEL + ox * 1.4, y = e.y.x + lookY.x * EYE_TRAVEL * 0.8 + oy * 1.4;
+      eyeEls[i].setAttribute("points", eyePoints(x, y, lids[i].pts.map((s) => s.x)));
+      eyeEls[i].setAttribute("stroke-width", Math.max(0, lids[i].w.x).toFixed(2));
+    });
+    /* the glow: wider as it squashes, smaller and fainter the higher it hops */
+    const lift = Math.max(0, Math.min(1, -hop.x / 40));
+    glow.setAttribute("cx", (glowAt.cx + ox * 0.5).toFixed(2));
+    glow.setAttribute("cy", glowAt.cy.toFixed(2));
+    glow.setAttribute("rx", (glowAt.rx * (1 + squash.x * SQUASH_X) * (1 - lift * 0.35)).toFixed(2));
+    glow.setAttribute("ry", glowAt.ry.toFixed(2));
+    glow.setAttribute("opacity", (GLOW_OPACITY * (1 - lift * 0.5)).toFixed(3));
+  });
+
+  return {
+    /** Become the Blob for another seed: lobes melt or bud, the eyes and the sheen slide over. */
+    setSeed(next) {
+      const s = blobShape(next);
+      shape = s;
+      clock = random(s.blinkSeed);
+      glowAt = blobGlow(s);
+      breathing.pause();
+      cancelMorph();
+      moving = true;
+      const go = (springs, c) => { springs.x.set(c.x); springs.y.set(c.y); springs.r.set(c.r); };
+      s.eyes.forEach((e, i) => go(eyes[i], e));
+      blobSheen(s).forEach((c, i) => go(sheen[i], c));
+      setEyes(mood());
+      cancelMorph = morph(fig, lean(restPose(s)), {
+        ms: MORPH_MS, melt: 0.35,
+        done: () => { moving = false; breathing = breath(s); rest(); },
+      });
+    },
+    /** Follow the pointer and fidget when left alone, or look ahead and keep still. */
+    setWatch,
+  };
+}

@@ -1,0 +1,37 @@
+/*
+  Blob. A square that scales its 100 × 100 drawing to the size given. The body
+  is goo in the accent, darkened toward the muted grey by the seed's shade, so
+  a family varies without leaving the kit's one colour (and follows it, black
+  and white included), with a lighter sheen on its upper side and a faint glow
+  on the floor under it. The eyes take the colour that sits on the accent.
+*/
+
+.gk-blob {
+  --gk-blob-ink: color-mix(in oklab, var(--gk-color-accent), var(--gk-color-muted) var(--gk-blob-shade, 0%));
+  --gk-blob-eye: var(--gk-color-accent-contrast);
+
+  display: inline-block;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;   /* a poke squashes it; no grey flash on top */
+  vertical-align: middle;
+  line-height: 0;
+}
+.gk-blob svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;       /* the antenna's swing and a breath can reach past the box */
+}
+.gk-blob-body {
+  color: var(--gk-blob-ink);
+  fill: currentColor;
+  transition: color .3s;   /* a new seed's shade eases in as the shape morphs */
+}
+/* the eyes are thick round strokes, so a mood is the same stroke bending */
+.gk-blob-eyes { fill: none; stroke: var(--gk-blob-eye); stroke-linecap: round; stroke-linejoin: round; }
+/* the sheen: a lighter drop of the body's own colour, light on jelly without a gradient */
+.gk-blob-sheen { fill: color-mix(in oklab, var(--gk-blob-ink), white 38%); transition: fill .3s; }
+/* the floor glow: the body's colour, soft and faint, so it reads as a glow in the dark and a shadow in the light */
+.gk-blob-glow { fill: var(--gk-blob-ink); }
+
+@media (prefers-reduced-motion: reduce) { .gk-blob-body, .gk-blob-sheen { transition: none; } }
