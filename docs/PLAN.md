@@ -79,7 +79,7 @@ A component makes the list only if its goo shows a relationship. Button, Input, 
 | | **Switch** (built, in review) | Letting go | The knob stretches across, pinches off one side and lands on the other. |
 | | **Range Slider** (built, in review) | Belonging, Letting go | Two thumbs join on a neck when they're close, and snap apart when pulled. |
 | | **Stepper** (built, in review) | Growth, Removal | Each unit buds out of the last and fuses in; minus melts one back. From Table for N. |
-| | **OTP Input** | Growth | Each digit buds from the last; a complete code fuses into one pill. |
+| | **OTP Input** (built, in review) | Growth, Commitment | Each digit buds from the last; a code zips into one pill once it's accepted, and a wrong one never joins. |
 | | **Rating** (built, in review) | Growth | One star travels to the score, filling the stars it passes. |
 | | **Swipe to Confirm** (built, in review) | Commitment | Carry the thumb to the end and the end swallows it. |
 | | **Select** (built, in review) | Origin, Commitment | The menu drips out of the trigger on a neck and its options bud in; one blob of ink follows the pointer down the list; the pick is drawn back up into the trigger and the menu melts away. Popover reuses its engine. |
