@@ -1,0 +1,116 @@
+/*
+  Persona. A square that scales its 200 × 200 drawing to the size given.
+
+  Its colour is a gradient that's alive: the head brightest up by the crown
+  and deepening to its rim, the neck lit from within and the shoulders
+  deepening as they fade out, pools of colour drifting about inside both,
+  and a glow of the same colour round it. Each
+  state has its four colours, and they cross-fade as the state changes. They
+  sit on the root, so a dot or a badge beside it can use the same ones:
+  var(--gk-persona-thinking) is thinking's brightest.
+
+  With palette="accent" the four come from the accent instead, so it matches
+  a brand: deeper, itself, lighter, lightest. An error still runs red, and
+  done and asleep shift a step brighter and greyer, as on Mascot.
+
+  This is the one character with gradients; Blob and Mascot stay flat goo.
+*/
+
+:root {
+  /* each state: its deep base, its brightest (the one to match), a second pool, and the light near the top */
+  --gk-persona-idle-deep: #1e3a8a;      --gk-persona-idle: #3b82f6;      --gk-persona-idle-alt: #6366f1;      --gk-persona-idle-light: #e0f2fe;
+  --gk-persona-listening-deep: #115e59; --gk-persona-listening: #2dd4bf; --gk-persona-listening-alt: #38bdf8; --gk-persona-listening-light: #ccfbf1;
+  --gk-persona-thinking-deep: #4c1d95;  --gk-persona-thinking: #a855f7;  --gk-persona-thinking-alt: #ec4899;  --gk-persona-thinking-light: #f5d0fe;
+  --gk-persona-speaking-deep: #9a3412;  --gk-persona-speaking: #f59e0b;  --gk-persona-speaking-alt: #fb7185;  --gk-persona-speaking-light: #fef3c7;
+  --gk-persona-done-deep: #14532d;      --gk-persona-done: #22c55e;      --gk-persona-done-alt: #a3e635;      --gk-persona-done-light: #dcfce7;
+  --gk-persona-error-deep: #7f1d1d;     --gk-persona-error: #f97316;     --gk-persona-error-alt: #ef4444;     --gk-persona-error-light: #fef08a;
+  --gk-persona-sleeping-deep: #1e293b;  --gk-persona-sleeping: #64748b;  --gk-persona-sleeping-alt: #6b6f8e;  --gk-persona-sleeping-light: #e2e8f0;
+}
+
+.gk-persona {
+  display: inline-block;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;   /* a poke startles it; no grey flash on top */
+  vertical-align: middle;
+  line-height: 0;
+}
+.gk-persona svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;       /* the glow and the spikes reach past the box */
+}
+
+/* the state's four colours */
+.gk-persona[data-state="idle"] { --p0: var(--gk-persona-idle-deep); --p1: var(--gk-persona-idle); --p2: var(--gk-persona-idle-alt); --p3: var(--gk-persona-idle-light); }
+.gk-persona[data-state="listening"] { --p0: var(--gk-persona-listening-deep); --p1: var(--gk-persona-listening); --p2: var(--gk-persona-listening-alt); --p3: var(--gk-persona-listening-light); }
+.gk-persona[data-state="thinking"] { --p0: var(--gk-persona-thinking-deep); --p1: var(--gk-persona-thinking); --p2: var(--gk-persona-thinking-alt); --p3: var(--gk-persona-thinking-light); }
+.gk-persona[data-state="speaking"] { --p0: var(--gk-persona-speaking-deep); --p1: var(--gk-persona-speaking); --p2: var(--gk-persona-speaking-alt); --p3: var(--gk-persona-speaking-light); }
+.gk-persona[data-state="done"] { --p0: var(--gk-persona-done-deep); --p1: var(--gk-persona-done); --p2: var(--gk-persona-done-alt); --p3: var(--gk-persona-done-light); }
+.gk-persona[data-state="error"] { --p0: var(--gk-persona-error-deep); --p1: var(--gk-persona-error); --p2: var(--gk-persona-error-alt); --p3: var(--gk-persona-error-light); }
+.gk-persona[data-state="sleeping"] { --p0: var(--gk-persona-sleeping-deep); --p1: var(--gk-persona-sleeping); --p2: var(--gk-persona-sleeping-alt); --p3: var(--gk-persona-sleeping-light); }
+
+/* or the accent's: deeper, itself, lighter, lightest */
+.gk-persona[data-palette="accent"]:not([data-state="error"]) {
+  --gk-persona-hue: var(--gk-color-accent);
+  --p0: color-mix(in oklab, var(--gk-persona-hue), black 30%);
+  --p1: var(--gk-persona-hue);
+  --p2: color-mix(in oklab, var(--gk-persona-hue), white 30%);
+  --p3: color-mix(in oklab, var(--gk-persona-hue), white 65%);
+}
+.gk-persona[data-palette="accent"][data-state="done"] { --gk-persona-hue: color-mix(in oklab, var(--gk-color-accent), white 18%); }
+.gk-persona[data-palette="accent"][data-state="sleeping"] { --gk-persona-hue: color-mix(in oklab, var(--gk-color-accent), var(--gk-color-muted) 55%); }
+
+/* the gradients' stops take the state's colours, and cross-fade when it changes */
+.gk-persona-s0 { stop-color: var(--p0); transition: stop-color .9s; }
+.gk-persona-s1 { stop-color: var(--p1); transition: stop-color .9s; }
+.gk-persona-s2 { stop-color: var(--p2); transition: stop-color .9s; }
+.gk-persona-s3 { stop-color: var(--p3); transition: stop-color .9s; }
+/* the colour flowing about inside it: soft, so it stirs the gradient rather than spotting it */
+.gk-persona-pool { opacity: .5; transition: fill .9s; }
+.gk-persona-pool-head-0 { fill: var(--p3); opacity: .35; }
+.gk-persona-pool-head-1 { fill: var(--p2); }
+.gk-persona-pool-body-0 { fill: var(--p2); }
+.gk-persona-pool-body-1 { fill: var(--p1); }
+/* the head's rim runs deeper, so it reads as round; a light catches its crown */
+.gk-persona-rim { fill: #fff; opacity: .4; }
+.gk-persona-rim-ink { flood-color: var(--p0); transition: flood-color .9s; }
+.gk-persona-light { fill: #fff; opacity: .35; }
+/* depth: a cool light from behind, catching the far edge so the head and body turn away from you */
+.gk-persona-back { fill: #fff; opacity: .75; }
+.gk-persona-back-ink { flood-color: var(--p3); transition: flood-color .9s; }
+/* the eyes throw their light on the cheeks below them */
+.gk-persona-under { fill: #fff; }
+/* the head sits on its neck: the neck lit from within, the jaw's shadow across its top */
+.gk-persona-neck { fill: #fff; opacity: .5; }
+.gk-persona-chin { fill: var(--p0); opacity: .55; transition: fill .9s; }
+.gk-persona-mask { fill: #fff; }
+.gk-persona-wave { fill: #fff; }
+/* the z's of sleep, in its palest colour on a dark page and a deeper one on a light page, where pale would vanish */
+.gk-persona-z {
+  fill: none;
+  stroke: light-dark(color-mix(in oklab, var(--p1), var(--p0) 25%), var(--p3));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* the glow: the brightest colour, fainter on a light page where a full glow would read as a smudge */
+.gk-persona-glow {
+  fill: light-dark(color-mix(in oklab, var(--p1) 55%, transparent), var(--p1));
+  transition: fill .9s;
+}
+/* the face is light: filled, with a hairline round it so lids that meet still leave a line */
+.gk-persona-face { fill: #fff; stroke: #fff; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+
+.gk-persona-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gk-persona-s0, .gk-persona-s1, .gk-persona-s2, .gk-persona-s3, .gk-persona-pool, .gk-persona-rim-ink, .gk-persona-back-ink, .gk-persona-chin, .gk-persona-glow { transition: none; }
+}

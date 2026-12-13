@@ -144,6 +144,14 @@ html[data-site-accent="green"] .accent-picker[data-static] [data-accent-option="
 /* and small: it picks the scene, it isn't the thing to look at */
 .demo-stage .demo-stage-scenes .gk-segmented-control-item { padding: 4px 11px; font-size: 13px; }
 
+/* the Mascot and Persona effort picker, stacked in the stage's corner: compact rows, labels on one left edge, and the
+   track's corners its pill's radius plus its padding, so the two curves run parallel */
+.demo-effort .gk-segmented-control[data-orientation="vertical"] { border-radius: 16px; }
+.demo-effort .gk-segmented-control-item { padding: 5px 14px 5px 10px; font-size: 13px; line-height: 16px; text-align: left; }
+
+/* and their seven states, a touch tighter than the control's own spacing so all of them fit along the stage's bottom */
+.demo-states .gk-segmented-control-item { padding: 6px 11px; }
+
 /* the demo total's bump as a let-go tip arrives */
 .demo-bump { animation: demo-bump .42s cubic-bezier(.3, 1.6, .5, 1); }
 @keyframes demo-bump { 35% { transform: translateY(-2px) scale(1.08); } }
