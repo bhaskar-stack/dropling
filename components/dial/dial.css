@@ -1,0 +1,84 @@
+/*
+  Dial. A round face with a groove near its edge, a pip in the groove at each
+  stop and the stops' labels round the outside. The marker is a goo layer over
+  it all (engines/dial.js): one drop of ink in the groove, stretching along it
+  on a neck as it lets go of one stop for the next, and the fill behind it
+  when it's on. Everything is a share of
+  --gk-dial-size, so the one variable sizes it.
+*/
+
+.gk-dial {
+  --gk-dial-size: 200px;
+  --gk-dial-ink: var(--gk-color-fg);
+  --gk-dial-groove: color-mix(in srgb, var(--gk-color-fg) 8%, var(--gk-color-bg));
+  --gk-dial-pip: color-mix(in srgb, var(--gk-color-fg) 30%, transparent);
+  --gk-dial-face-inset: 14%;   /* the face's edge in from the dial's: raise it for a knob that sits inside the groove */
+  --gk-dial-label-at: .445;    /* the labels' distance from the centre, as a share of the size */
+
+  position: relative;
+  flex: none;
+  width: var(--gk-dial-size);
+  height: var(--gk-dial-size);
+  touch-action: none;          /* a turn is a drag in a circle: it never scrolls the page */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: grab;
+  color: var(--gk-color-fg);
+}
+.gk-dial[data-dragging] { cursor: grabbing; }
+.gk-dial[data-disabled] { opacity: .45; cursor: not-allowed; }
+
+/* the face: a raised disc the groove is cut into */
+.gk-dial-face {
+  position: absolute;
+  inset: var(--gk-dial-face-inset);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--gk-color-surface);
+  box-shadow: inset 0 0 0 1px var(--gk-color-line), 0 1px 2px rgb(0 0 0 / .06), 0 6px 16px -6px rgb(0 0 0 / .14);
+  outline: none;
+}
+.gk-dial:not([data-pointer]) .gk-dial-face:focus-visible { box-shadow: inset 0 0 0 1px var(--gk-color-line), 0 0 0 3px color-mix(in srgb, var(--gk-dial-ink) 28%, transparent); }
+.gk-dial-centre {
+  max-width: 54%;
+  text-align: center;
+  font-size: calc(var(--gk-dial-size) * .085);
+  font-weight: 600;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+/* the track sits over the face: the groove, the pips, and the marker before the engine runs */
+.gk-dial-track, .gk-dial-goo { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 1; }
+.gk-dial-groove { fill: none; stroke: var(--gk-dial-groove); stroke-linecap: round; }
+.gk-dial-pip { fill: var(--gk-dial-pip); }
+.gk-dial-static-marker { fill: var(--gk-dial-ink); }
+.gk-dial-static-fill { fill: none; stroke: var(--gk-dial-ink); stroke-linecap: round; }
+.gk-dial[data-mounted] :is(.gk-dial-static-marker, .gk-dial-static-fill) { display: none; }
+
+.gk-dial-goo { z-index: 2; }
+.gk-dial-goo g { fill: var(--gk-dial-ink); stroke: var(--gk-dial-ink); transition: fill .35s ease, stroke .35s ease; }   /* an ink that follows the value eases over */
+.gk-dial-neck, .gk-dial-fill { fill: none; stroke-linecap: round; }
+.gk-dial-goo circle, .gk-dial-goo ellipse { stroke: none; }
+
+/* the labels round the outside, each at its stop's angle */
+.gk-dial-label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(var(--gk-dial-angle)) translateY(calc(var(--gk-dial-size) * var(--gk-dial-label-at) * -1)) rotate(calc(-1 * var(--gk-dial-angle)));
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--gk-color-muted);
+  transition: color .2s ease;
+}
+.gk-dial-label[data-active] { color: var(--gk-color-fg); font-weight: 600; }
+.gk-dial-label svg { display: block; }
+
+/* a knob drawn on the face can turn with the marker: rotate it by this */
+.gk-dial-knob { rotate: var(--gk-dial-turn, var(--gk-dial-at)); }
+
+@media (prefers-reduced-motion: reduce) { .gk-dial-label, .gk-dial-goo g { transition: none; } }
