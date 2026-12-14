@@ -29,7 +29,7 @@ export const switchEntry: DocsEntry = {
     "It's a native <button> with role=\"switch\" and aria-checked, so screen readers announce it as a switch that's on or off.",
     "Name it with a <label htmlFor> pointing at its id, or with aria-label or aria-labelledby.",
     "The knob is drawn in an aria-hidden layer; the state is announced through the button itself.",
-    "The focus ring shows only for keyboard focus (:focus-visible).",
+    "Keyboard focus (only :focus-visible) deepens the track and shows kit's focus bead (a drop of ink hanging from it, stretching to the next on a neck), never a ring.",
   ],
   reducedMotion:
     "The knob moves straight to its new side, with no stretch, pinch or squash. The track still changes colour, without fading.",

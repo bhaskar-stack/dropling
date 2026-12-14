@@ -25,6 +25,10 @@ Units go at the end of a name when it holds one: `_MS`, `_PX`, as in `MELT_MS`.
 
 "Goo Kit", `goo-kit` and the `gk` prefix are placeholders until the name is chosen. Renaming means replacing those three.
 
+## Focus
+
+- No ring, outline or glow round a focused or selected component. Keyboard focus, and the option under the pointer, is shown by the focus bead (`core/focus-bead.js`), which every mounted component gets from `mount()`; a component may add a tint or colour change on top. To show focus some other way, set `--gk-focus-bead: none` on the element; rows in a column set `--gk-focus-bead-place: side`, so the drop sits at the end of the row nearer the pointer.
+
 ## Writing
 
 - Code comments are plain prose that explain the *feel*, not just the mechanics: what the motion should read as, and why a number is what it is.

@@ -1,0 +1,53 @@
+/*
+  Group Select. The seats are real buttons; the chosen ones' ink is a goo
+  layer between the seats' own quiet surfaces and their labels, so the
+  block reads as one piece. A taken seat is struck through; keyboard focus
+  is the kit's focus bead, never a ring.
+*/
+
+.gk-group-select {
+  --gk-group-select-ink: var(--gk-color-accent);
+  --gk-group-select-idle: light-dark(rgb(0 0 0 / .06), rgb(255 255 255 / .07));
+  --gk-group-select-seat: 30px;
+
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.gk-group-select[data-disabled] { opacity: .45; }
+.gk-group-select-goo { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
+.gk-group-select-goo g { fill: var(--gk-group-select-ink); stroke: var(--gk-group-select-ink); }
+
+.gk-group-select-row { display: flex; align-items: center; gap: 5px; }
+.gk-group-select-row-label { width: 16px; font-size: 11px; font-weight: 600; color: var(--gk-color-muted); }
+.gk-group-select-gap { width: calc(var(--gk-group-select-seat) * .6); }
+
+/* the seat's own surface sits under the ink; its label over it */
+.gk-group-select-seat {
+  display: grid;
+  place-items: center;
+  min-width: var(--gk-group-select-seat);
+  height: var(--gk-group-select-seat);
+  padding: 0 6px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--gk-group-select-idle);
+  color: var(--gk-color-fg);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.gk-group-select-label { position: relative; z-index: 1; transition: color .15s; }
+.gk-group-select-seat[data-on] .gk-group-select-label { color: var(--gk-color-accent-contrast); }
+.gk-group-select-seat:hover:not(:disabled):not([data-on]) { background: light-dark(rgb(0 0 0 / .1), rgb(255 255 255 / .12)); }
+.gk-group-select-seat:disabled { cursor: not-allowed; background: transparent; color: var(--gk-color-muted); }
+.gk-group-select-seat:disabled .gk-group-select-label { text-decoration: line-through; opacity: .6; }
+/* before the engine runs, a chosen seat paints its own ink */
+.gk-group-select:not([data-mounted]) .gk-group-select-seat[data-on] { background: var(--gk-group-select-ink); }
+
+.gk-group-select-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

@@ -41,7 +41,8 @@
   outline: none;
   -webkit-tap-highlight-color: transparent;
 }
-.gk-select-trigger:focus-visible { box-shadow: 0 0 0 2px var(--gk-color-bg), 0 0 0 4px var(--gk-color-accent); }
+/* keyboard focus: a tint over the field, never a ring */
+.gk-select-trigger:focus-visible { background: color-mix(in srgb, var(--gk-color-accent) 10%, transparent); }
 .gk-select-trigger:disabled { cursor: not-allowed; }
 .gk-select[data-disabled] { opacity: .45; }
 /* before the engine runs, the trigger paints its own surface */

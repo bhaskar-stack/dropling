@@ -21,6 +21,8 @@
 }
 /* stacked: the capsule travels up and down instead (the engine reads the layout) */
 .gk-segmented-control[data-orientation="vertical"] { flex-direction: column; }
+/* stacked, the focus bead sits at the end of an option nearer the pointer, not under it */
+.gk-segmented-control[data-orientation="vertical"] .gk-segmented-control-item { --gk-focus-bead-place: side; }
 
 .gk-segmented-control-goo {
   position: absolute;
@@ -57,7 +59,6 @@
 .gk-segmented-control-item:not(:disabled):hover { color: var(--gk-color-fg); }
 .gk-segmented-control-item[aria-checked="true"],
 .gk-segmented-control-item[aria-checked="true"]:not(:disabled):hover { color: var(--gk-segmented-control-on-ink); }
-.gk-segmented-control-item:focus-visible { box-shadow: 0 0 0 2px var(--gk-color-bg), 0 0 0 4px var(--gk-color-accent); }
 .gk-segmented-control-item:disabled { opacity: .4; cursor: not-allowed; }
 
 /* before the engine starts: the chosen option paints its own capsule */

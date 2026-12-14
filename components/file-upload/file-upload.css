@@ -91,8 +91,9 @@
   text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
   text-underline-offset: 3px;
 }
-.gk-file-upload-browse:hover { color: var(--gk-color-accent-text); text-decoration-color: currentColor; }
-.gk-file-upload-browse:focus-visible { outline: 2px solid var(--gk-color-accent); outline-offset: 2px; }
+/* keyboard focus looks like hover (and the zone's goo answers it below), never a ring */
+.gk-file-upload-browse:hover,
+.gk-file-upload-browse:focus-visible { color: var(--gk-color-accent-text); text-decoration-color: currentColor; outline: none; }
 .gk-file-upload-browse:disabled { cursor: not-allowed; }
 .gk-file-upload-input { display: none; }
 
@@ -121,8 +122,8 @@
   font: inherit;
   cursor: pointer;
 }
-.gk-file-upload-clear:hover { color: var(--gk-color-fg); }
-.gk-file-upload-clear:focus-visible { outline: 2px solid var(--gk-color-accent); }
+.gk-file-upload-clear:hover,
+.gk-file-upload-clear:focus-visible { color: var(--gk-color-fg); outline: none; }
 
 /* ---- the files ---- */
 .gk-file-upload-list {
@@ -236,7 +237,7 @@
 .gk-file-upload-remove:hover,
 .gk-file-upload-retry:hover { color: var(--gk-color-fg); background: color-mix(in oklab, var(--gk-color-fg) 6%, transparent); }
 .gk-file-upload-remove:focus-visible,
-.gk-file-upload-retry:focus-visible { outline: 2px solid var(--gk-color-accent); outline-offset: 1px; }
+.gk-file-upload-retry:focus-visible { outline: none; color: var(--gk-color-fg); background: color-mix(in oklab, var(--gk-color-fg) 10%, transparent); }
 
 .gk-file-upload-sr {
   position: absolute;

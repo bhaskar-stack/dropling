@@ -20,6 +20,7 @@
 .gk-radio-group[data-orientation="horizontal"] { flex-direction: row; flex-wrap: wrap; gap: 4px 22px; }
 
 .gk-radio-group-item {
+  --gk-focus-bead-place: side;   /* a row in a column: the focus bead sits at the end nearer the pointer */
   display: flex;
   align-items: flex-start;
   gap: 10px;

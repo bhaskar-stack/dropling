@@ -8,7 +8,6 @@
 .gk-colour-swatches {
   --gk-colour-swatches-tile: color-mix(in srgb, var(--gk-color-fg) 14%, var(--gk-color-bg));
   --gk-colour-swatches-edge: color-mix(in srgb, var(--gk-color-fg) 14%, transparent);
-  --gk-colour-swatches-focus: var(--gk-color-fg);
   --gk-colour-swatches-size: 28px;
   --gk-colour-swatches-pad: 6px;   /* the tile round the colour */
 
@@ -33,7 +32,6 @@
   outline: none;
   -webkit-tap-highlight-color: transparent;
 }
-.gk-colour-swatches-swatch:focus-visible { outline: 2px dotted var(--gk-colour-swatches-focus); outline-offset: 2px; }
 .gk-colour-swatches-colour {
   display: block;
   width: var(--gk-colour-swatches-size);
@@ -43,7 +41,9 @@
   box-shadow: inset 0 0 0 1px var(--gk-colour-swatches-edge);
   transition: scale .25s cubic-bezier(.3, 1.6, .5, 1);
 }
-.gk-colour-swatches-swatch:hover:not(:disabled) .gk-colour-swatches-colour { scale: 1.08; }
+/* keyboard focus swells the colour, as hover does, never a ring */
+.gk-colour-swatches-swatch:hover:not(:disabled) .gk-colour-swatches-colour,
+.gk-colour-swatches-swatch:focus-visible .gk-colour-swatches-colour { scale: 1.08; }
 .gk-colour-swatches-swatch:active:not(:disabled) .gk-colour-swatches-colour { scale: .94; }
 /* an unavailable colour: struck through, and it can't be picked */
 .gk-colour-swatches-swatch:disabled { cursor: not-allowed; }

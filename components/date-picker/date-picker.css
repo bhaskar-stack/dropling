@@ -191,3 +191,8 @@
   .gk-date-picker-turn,
   .gk-date-picker-icon { transition: none; }
 }
+
+/* inline (Range Calendar): no field; the calendar is simply on the page, open */
+.gk-date-picker[data-inline] { display: block; width: 100%; max-width: 320px; }
+.gk-date-picker[data-inline] .gk-date-picker-calendar { position: relative; top: auto; --gk-date-picker-open: 1; }
+.gk-date-picker[data-inline]:not([data-mounted]) .gk-date-picker-calendar { background: var(--gk-date-picker-surface); border-radius: 18px; }
