@@ -23,6 +23,12 @@
   --gk-color-fg: light-dark(#0a0a0a, #f5f5f5);
   --gk-color-muted: light-dark(#6b6b6b, #a1a1a1);
   --gk-color-line: light-dark(#e8e8e8, #262626);
+  /* the edge of a control, where the edge is how you see it's there or what
+     state it's in (an empty box, a radio, a field's border, a switch that's
+     off): at least 3:1 on the page and on a surface, light and dark (WCAG 1.4.11).
+     --gk-color-line is for rules that only divide. */
+  --gk-color-edge: color-mix(in srgb, var(--gk-color-fg) 46%, transparent);
+  --gk-color-edge-hover: color-mix(in srgb, var(--gk-color-fg) 62%, transparent);
 
   /* the one accent: Best Seat's rose */
   --gk-color-accent: #cc385a;

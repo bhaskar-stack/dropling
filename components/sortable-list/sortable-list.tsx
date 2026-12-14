@@ -8,9 +8,12 @@
   By keyboard: the list is one Tab stop and ↑ ↓ walk it. Space or Enter
   picks a row up; ↑ ↓ (Home, End) move it; Space or Enter puts it down, and
   Escape puts it back where it was. Every move is announced.
+
+  Without dragging (WCAG 2.5.7): click a row to pick it up, then click the
+  row whose place it should take; click it again to put it down.
 */
 
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 import { mount } from "../../core/mount.js";
 import { sortableList } from "../../engines/sortable-list.js";
 import { rovingIndex } from "../../core/roving.js";
@@ -125,6 +128,21 @@ export function SortableList({ value, defaultValue = [], onValueChange, disabled
     focusRow(to);
   };
 
+  /* the pointer without a drag: a click picks a row up, a click on another row moves it to that row's place */
+  const onClick = (e: MouseEvent, i: number) => {
+    if (disabled || e.detail === 0) return;
+    const row = rows[i];
+    if (!lifted) { setLifted({ id: row.id, was: rows }); tell(rows, row.id, "picked up. Choose its place"); return; }
+    const from = rows.findIndex((r) => r.id === lifted.id);
+    setLifted(null);
+    if (from === i) { tell(rows, row.id, "put down"); return; }
+    const next = moved(rows, from, i);
+    set(next);
+    setFocus(i);
+    tell(next, lifted.id, "moved");
+    requestAnimationFrame(() => focusRow(i));
+  };
+
   return (
     <div className={`${PREFIX} ${className}`.trim()} style={style} data-disabled={disabled ? "" : undefined}>
       <ul ref={root} className={`${PREFIX}-list`} {...aria}>
@@ -135,14 +153,15 @@ export function SortableList({ value, defaultValue = [], onValueChange, disabled
               aria-label={`${r.name}, ${i + 1} of ${rows.length}`}
               tabIndex={i === at ? 0 : -1} onFocus={() => setFocus(i)}
               onBlur={() => { if (lifted?.id === r.id) setLifted(null); }}
-              onKeyDown={(e) => onKeyDown(e, i)}>
+              onKeyDown={(e) => onKeyDown(e, i)} onClick={(e) => onClick(e, i)}
+              onMouseDown={(e) => { if (lifted && lifted.id !== r.id) e.preventDefault(); }}>
               <Grip />
               <span className={`${PREFIX}-content`}>{r.content ?? r.name}</span>
             </button>
           </li>
         ))}
       </ul>
-      <span id={`${PREFIX}-how`} hidden>Space to pick up; up and down arrows to move; Space to put down; Escape to put back.</span>
+      <span id={`${PREFIX}-how`} hidden>Space or click to pick up; up and down arrows to move, or click the row whose place it takes; Space to put down; Escape to put back.</span>
       <span className={`${PREFIX}-said`} aria-live="assertive">{said}</span>
     </div>
   );

@@ -24,7 +24,7 @@
   align-items: center;
   height: 36px;
   padding: 2px;
-  border-radius: 999px;
+  border-radius: 16px;
   background: var(--gk-stepper-track);
 }
 
@@ -35,7 +35,7 @@
   height: 32px;
   padding: 0;
   border: 0;
-  border-radius: 50%;
+  border-radius: 14px;               /* the track's 16px less the 2px it sits in */
   background: none;
   color: var(--gk-stepper-text);
   cursor: pointer;

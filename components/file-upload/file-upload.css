@@ -26,7 +26,7 @@
   width: 100%;
   min-width: 0;
   padding: 2px;                        /* the zone sits 2px in from the card's top and sides */
-  border-radius: 20px;                 /* ZONE_R + 2 */
+  border-radius: 16px;                 /* ZONE_R + 2 */
   color: var(--gk-color-fg);
 }
 .gk-file-upload[data-disabled] { opacity: .45; }
@@ -44,7 +44,7 @@
   gap: 2px;
   height: 116px;
   padding: 0 16px;
-  border-radius: 18px;                 /* ZONE_R in the engine */
+  border-radius: 14px;                 /* ZONE_R in the engine */
   color: var(--gk-color-muted);
   font-size: 14px;
   line-height: 20px;
@@ -167,7 +167,7 @@
 .gk-file-upload:not([data-mounted]) .gk-file-upload-row[data-done] { --gk-file-upload-done: 1; }
 .gk-file-upload:not([data-mounted]) .gk-file-upload-row[data-done] .gk-file-upload-kind { background: none; }
 .gk-file-upload:not([data-mounted]) .gk-file-upload-row[data-done] .gk-file-upload-check {
-  width: 24px; height: 24px; padding: 5px; border-radius: 50%; background: var(--gk-color-accent);
+  width: 24px; height: 24px; padding: 5px; border-radius: 8px; background: var(--gk-color-accent);
 }
 .gk-file-upload-row[data-error] .gk-file-upload-kind {
   background: color-mix(in oklab, var(--gk-color-danger) 16%, transparent);
@@ -229,7 +229,7 @@
   height: 28px;
   padding: 0;
   border: 0;
-  border-radius: 50%;
+  border-radius: 10px;               /* CHIP_R, like the kind chip beside it */
   background: transparent;
   color: var(--gk-color-muted);
   cursor: pointer;
@@ -266,10 +266,10 @@
   pointer-events: none;
 }
 .gk-file-upload-card rect { fill: var(--gk-file-upload-card); stroke: var(--gk-file-upload-edge); stroke-width: 1; }
-.gk-file-upload-surfaces { filter: drop-shadow(0 0 .6px var(--gk-file-upload-edge)) drop-shadow(0 1px 2px rgb(0 0 0 / .08)); }
+.gk-file-upload-surfaces { filter: drop-shadow(0 0 .6px var(--gk-file-upload-edge)); }
 .gk-file-upload-surfaces g { fill: var(--gk-file-upload-panel); stroke: var(--gk-file-upload-panel); }
 /* woken by a dragged file: the zone and its edge lift a shade of grey */
-.gk-file-upload-zone-goo { filter: drop-shadow(0 0 .7px var(--gk-file-upload-woken)) drop-shadow(0 1px 3px rgb(0 0 0 / .1)); }
+.gk-file-upload-zone-goo { filter: drop-shadow(0 0 .7px var(--gk-file-upload-woken)); }
 .gk-file-upload-zone-goo g {
   fill: color-mix(in oklab, var(--gk-color-fg) calc(var(--gk-file-upload-wake, 0) * 5%), var(--gk-file-upload-panel));
 }
@@ -279,5 +279,5 @@
 .gk-file-upload-ink circle { stroke: none; }
 /* the zone, focused from the keyboard, rings in the accent */
 .gk-file-upload:has(.gk-file-upload-browse:focus-visible) .gk-file-upload-zone-goo {
-  filter: drop-shadow(0 0 .8px var(--gk-color-accent)) drop-shadow(0 0 .8px var(--gk-color-accent)) drop-shadow(0 1px 3px rgb(0 0 0 / .1));
+  filter: drop-shadow(0 0 .8px var(--gk-color-accent)) drop-shadow(0 0 .8px var(--gk-color-accent));
 }

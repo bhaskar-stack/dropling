@@ -18,7 +18,7 @@ function Field({ label, children }: { label: string; children: (id: string) => R
   );
 }
 const Button = ({ on, children }: { on: boolean; children: ReactNode }) => (
-  <button type="button" disabled={!on} className="h-10 rounded-full bg-fg text-sm font-medium text-bg transition-opacity duration-200 disabled:opacity-30">{children}</button>
+  <button type="button" disabled={!on} className="h-10 rounded-2xl bg-fg text-sm font-medium text-bg transition-opacity duration-200 disabled:opacity-30">{children}</button>
 );
 
 /* sign-up: the account can be made once the password is good */
@@ -26,7 +26,7 @@ function SignUp() {
   const [pw, setPw] = useState("");
   return (
     <div className="flex w-80 flex-col gap-4">
-      <Field label="Email">{(id) => <input id={id} type="email" defaultValue="sam@studio.co" className="h-11 rounded-full bg-surface px-[18px] text-[15px] shadow-[0_0_0_1px_var(--color-line)] outline-none" />}</Field>
+      <Field label="Email">{(id) => <input id={id} type="email" defaultValue="sam@studio.co" className="h-11 rounded-2xl bg-surface px-[18px] text-[15px] shadow-[0_0_0_1px_var(--color-line)] outline-none" />}</Field>
       <Field label="Password">{(id) => <PasswordField id={id} value={pw} onValueChange={setPw} placeholder="At least 10 characters" />}</Field>
       <Button on={guessStrength(pw) >= 3}>Create account</Button>
     </div>

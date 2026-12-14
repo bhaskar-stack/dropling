@@ -18,7 +18,7 @@ function Message() {
   return (
     <div className="flex w-80 flex-col gap-2 pt-24">
       <div className="flex gap-2.5">
-        <Avatar initials="MA" tone="bg-[#7c6cf2]" />
+        <Avatar initials="MA" tone="bg-[#6a5ae0]" />
         <div className="flex min-w-0 flex-col gap-1">
           <span className="text-xs text-muted"><span className="font-semibold text-fg">Maya</span> · 9:41</span>
           <p className="rounded-2xl rounded-tl-md border border-line bg-surface px-3.5 py-2.5 text-sm text-fg">

@@ -10,7 +10,7 @@ export interface DocsEntry {
   slug: string;
   title: string;
   category: Category;
-  /** The relationships the goo shows, the main one first: the labels on its card and page. */
+  /** The relationships the goo shows, the main one first (for planning; not shown on the site). */
   relationships: Relationship[];
   /** One line: what the goo means here. */
   summary: string;

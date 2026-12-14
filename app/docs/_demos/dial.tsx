@@ -85,7 +85,7 @@ function Timer() {
           : minutes ? <>{minutes}<span className="block text-xs font-normal text-muted">min</span></> : <span className="text-muted">Off</span>}
       </Dial>
       <button type="button" disabled={!minutes} onClick={() => setRun(run ? null : { from: minutes, t0: Date.now() })}
-        className="h-8 rounded-full bg-fg px-4 text-sm font-medium text-bg disabled:opacity-40">{run ? "Stop" : "Start"}</button>
+        className="h-8 rounded-lg bg-fg px-4 text-sm font-medium text-bg disabled:opacity-40">{run ? "Stop" : "Start"}</button>
     </div>
   );
 }

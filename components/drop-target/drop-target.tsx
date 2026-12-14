@@ -6,13 +6,16 @@
   (engines/drop-target.js). onDrop hears which item went where once the
   swallow is done: take the item out of the list there.
 
+  Without dragging (a single click or tap each, WCAG 2.5.7): click an item to
+  pick it up, then click the place it goes; click it again to put it back.
+
   By keyboard: the items are one Tab stop and the arrows walk them. Space or
   Enter picks one up and the first target reaches for it; ← → (or ↑ ↓) pass
   the reach from target to target; Space or Enter drops it there, and Escape
   puts it back. Every step is announced.
 */
 
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 import { mount } from "../../core/mount.js";
 import { dropTarget } from "../../engines/drop-target.js";
 import { rovingIndex } from "../../core/roving.js";
@@ -91,6 +94,8 @@ export function DropTarget({ items, targets, onDrop, empty = "All sorted", layou
         setSaid(`Over ${targets[aim].label}.`);
       } else if (e.key === " " || e.key === "Enter") {
         e.preventDefault();
+        // picked up by a click, nothing is aimed at yet: Space aims at the first place rather than dropping blind
+        if (lifted.aim < 0) { setLifted({ ...lifted, aim: 0 }); setSaid(`Over ${targets[0].label}.`); return; }
         api.current?.drop(lifted.item, targets[lifted.aim].id);
       } else if (e.key === "Escape") {
         e.preventDefault();
@@ -113,13 +118,27 @@ export function DropTarget({ items, targets, onDrop, empty = "All sorted", layou
     focusItem(to);
   };
 
+  /* the pointer without a drag: a click picks up, a click on a place drops; the keys' own clicks are left to onKeyDown */
+  const onItemClick = (e: MouseEvent, item: DropItem) => {
+    if (disabled || e.detail === 0 || !targets.length) return;
+    if (lifted?.item === item.id) { setLifted(null); setSaid(`${item.name} put back.`); return; }
+    setLifted({ item: item.id, aim: -1 });
+    setSaid(`${item.name} picked up. Choose where it goes.`);
+  };
+  // while something's picked up, pressing a place mustn't take focus off it (its blur would put it back)
+  const hold = (e: MouseEvent) => { if (lifted) e.preventDefault(); };
+
   return (
     <div ref={root} className={`${PREFIX} ${className}`.trim()} style={style} data-layout={layout} role="group" {...aria}
+      data-holding={lifted ? "" : undefined}
       data-disabled={disabled ? "" : undefined} aria-disabled={disabled || undefined}>
       <div className={`${PREFIX}-targets`} role="list">
         {targets.map((t, i) => (
           <div key={t.id} role="listitem" data-target="" data-key={t.id} className={`${PREFIX}-target`}
-            data-aimed={lifted && lifted.aim === i ? "" : undefined}>
+            data-aimed={lifted && lifted.aim === i ? "" : undefined}
+            onMouseDown={hold} onClick={() => { if (lifted && !disabled) api.current?.drop(lifted.item, t.id); }}
+            onPointerEnter={(e) => { if (lifted && e.pointerType !== "touch") setLifted({ ...lifted, aim: i }); }}
+            onPointerLeave={() => { if (lifted && lifted.aim === i) setLifted({ ...lifted, aim: -1 }); }}>
             {t.icon && <span className={`${PREFIX}-icon`} aria-hidden="true">{t.icon}</span>}
             <span className={`${PREFIX}-name`}>{t.label}</span>
             {t.count !== undefined && <span key={t.count} className={`${PREFIX}-count`}>{t.count}</span>}
@@ -141,7 +160,8 @@ export function DropTarget({ items, targets, onDrop, empty = "All sorted", layou
             aria-roledescription="draggable item" aria-label={it.name} aria-describedby={`${PREFIX}-how`}
             tabIndex={i === at ? 0 : -1} onFocus={() => setFocus(i)}
             onBlur={() => { if (lifted?.item === it.id) setLifted(null); }}
-            onKeyDown={(e) => onKeyDown(e, i)}>
+            onKeyDown={(e) => onKeyDown(e, i)} onMouseDown={(e) => { if (lifted && lifted.item !== it.id) e.preventDefault(); }}
+            onClick={(e) => onItemClick(e, it)}>
             {it.icon && <span className={`${PREFIX}-mark`} aria-hidden="true">{it.icon}</span>}
             <span className={`${PREFIX}-text`}>
               <span className={`${PREFIX}-label`}>{it.label}</span>
@@ -152,7 +172,7 @@ export function DropTarget({ items, targets, onDrop, empty = "All sorted", layou
         {!items.length && <p className={`${PREFIX}-empty`}>{empty}</p>}
       </div>
       </div>
-      <span id={`${PREFIX}-how`} hidden>Space to pick up; arrows to choose where; Space to drop; Escape to put back.</span>
+      <span id={`${PREFIX}-how`} hidden>Space or click to pick up; arrows to choose where, or click a place; Space to drop; Escape to put back.</span>
       <span className={`${PREFIX}-said`} aria-live="assertive">{said}</span>
     </div>
   );

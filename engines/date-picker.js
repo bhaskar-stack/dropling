@@ -48,7 +48,8 @@ import { letGoShare } from "../core/lifecycle.js";
 const NS = "http://www.w3.org/2000/svg";
 
 const TRIGGER_R = 12;                // the field's corner radius, shared with date-picker.css
-const PANEL_R = 18;
+const PANEL_R = 16;
+const DAY_R = 10;                   // a day's corners (date-picker.css): its ink, a range's ends and band are rounded squares too
 const OVERLAP_PX = 8;                // the drop starts this far up inside the field
 const NECK_PX = 18;                  // the neck between field and calendar at its thickest
 const SHRINK_BELOW = 0.2;            // under this much open, the drop shrinks to nothing rather than blinking out
@@ -208,7 +209,7 @@ export function datePicker(root, scope, { prefix = "gk-date-picker" } = {}) {
     // the ink on your day, and the share it leaves on the old one as it stretches across
     if (cells[marked]) {
       const c = cells[marked], k = Math.max(0, inkSize.x), w = c.w * k, h = c.h * k;
-      rect(inkRect, inkX.x - w / 2, inkY.x - h / 2, w, h, Math.min(c.w, c.h) / 2);
+      rect(inkRect, inkX.x - w / 2, inkY.x - h / 2, w, h, DAY_R);
       const share = letGoShare(tail.x), ts = c.w * share;
       rect(tailRect, tailX - ts / 2, tailY - ts / 2, ts, ts, ts / 2);
       neck(inkNeck, { x: tailX, y: tailY }, { x: inkX.x, y: inkY.x }, share > 0.05 ? c.h * 0.5 * share * k : 0);
@@ -222,7 +223,7 @@ export function datePicker(root, scope, { prefix = "gk-date-picker" } = {}) {
     // band fills the week, then buds into the next one's first day as hi passes the gap between them
     if (cells[ended] && endSize.x > 0.01) {
       const c = cells[ended], k = endSize.x, w = c.w * k, h = c.h * k;
-      rect(endRect, c.x + (c.w - w) / 2, c.y + (c.h - h) / 2, w, h, Math.min(w, h) / 2);
+      rect(endRect, c.x + (c.w - w) / 2, c.y + (c.h - h) / 2, w, h, DAY_R);
     } else rect(endRect, 0, 0, 0, 0, 0);
     const lo = Math.min(bandLo.x, bandHi.x), hi = Math.max(bandLo.x, bandHi.x), on = Math.max(0, bandOn.x);
     const step = cells.length > 1 ? cells[1].x - cells[0].x : 0;
@@ -236,7 +237,7 @@ export function datePicker(root, scope, { prefix = "gk-date-picker" } = {}) {
         if (hi < first) { k = hi - (first - 1); a = b = first; } else { k = last + 1 - lo; a = b = last; }
       }
       const xa = x0 + (a - first) * step, xb = x0 + (b - first) * step, hk = h * clamp01(k);
-      rect(el, xa - hk / 2, cy - hk / 2, xb - xa + hk, hk, hk / 2);
+      rect(el, xa - hk / 2, cy - hk / 2, xb - xa + hk, hk, DAY_R);
     });
 
     // the months sliding past: the new one in from one side, the old one out the other

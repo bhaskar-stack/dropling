@@ -1,7 +1,6 @@
 /* The pieces every docs page is made of, so each page reads the same way. */
 
 import type { ReactNode } from "react";
-import type { Relationship } from "../../../registry/entries/types";
 
 /* The page reads down the middle of everything right of the sidebar. The
    contents rail is pinned to the window's right edge and takes no width, so
@@ -17,20 +16,11 @@ export function Page({ children, aside }: { children: ReactNode; aside?: ReactNo
   );
 }
 
-/* the relationships a component's goo shows, the main one first */
-export function RelationshipTags({ names }: { names: Relationship[] }) {
-  return (
-    <div className="flex flex-wrap gap-1.5">
-      {names.map((n) => <span key={n} className="w-fit rounded-full border border-line px-2.5 py-0.5 text-xs font-medium text-fg">{n}</span>)}
-    </div>
-  );
-}
-
 export function Section({ id, title, action, children }: { id: string; title: string; action?: ReactNode; children: ReactNode }) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="flex scroll-mt-24 flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id={`${id}-title`} className="text-xl font-semibold tracking-tight">{title}</h2>
+        <h2 id={`${id}-title`} className="text-lg font-semibold tracking-tight">{title}</h2>
         {action}
       </div>
       {children}

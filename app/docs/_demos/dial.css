@@ -7,7 +7,7 @@
   gap: 18px;
   width: min(100%, 460px);
   padding: 16px;
-  border-radius: 18px;
+  border-radius: 16px;
   /* brushed stainless: fine vertical grain over a soft top-lit sheen */
   background:
     repeating-linear-gradient(90deg, rgb(255 255 255 / .22) 0 1px, rgb(0 0 0 / .025) 1px 2px, transparent 2px 4px),
@@ -39,7 +39,7 @@
 
 .oven-knobs { display: flex; justify-content: space-around; }
 .oven-knob-cell { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-.oven-caption { font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: color-mix(in srgb, var(--steel-ink) 75%, transparent); }
+.oven-caption { font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--steel-ink); }
 
 /* the dial on the panel: a dark channel round the knob, lit by the marker */
 .oven .gk-dial {
