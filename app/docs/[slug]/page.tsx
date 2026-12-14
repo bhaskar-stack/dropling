@@ -88,7 +88,7 @@ async function Entry({ params }: { params: PageProps<"/docs/[slug]">["params"] }
       {/* the demo shows how it feels; this says when to reach for it, and when not to */}
       <Section id="when-to-use" title="When to use">
         <ul className="list-disc space-y-1.5 pl-5 text-sm text-pretty marker:text-muted">{entry.whenToUse.map((u) => <li key={u}>{u}</li>)}</ul>
-        {entry.notFor && <p className="text-pretty text-muted"><span className="font-medium text-fg">Not for: </span>{entry.notFor}</p>}
+        {entry.notFor && <p className="text-pretty text-sm text-muted"><span className="font-medium text-fg">Not for: </span>{entry.notFor}</p>}
       </Section>
 
       {entry.states && (
