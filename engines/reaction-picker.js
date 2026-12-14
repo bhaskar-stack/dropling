@@ -52,19 +52,20 @@ const POP_KICK = 22;              // the button taking the pick in
 const COUNT_KICK = 5;             // and the count, a beat later
 const COUNT_DELAY_MS = 90;
 const RISE = { stiffness: 210, damping: 24 };      // the tray rising out of the button, the slightest overshoot
-const PICK_GATHER_MS = 380;       // picking: the row gathering into the pick before it's thrown
+const PICK_GATHER_MS = 260;       // picking: the row gathering into the pick before it's thrown
+const TOSS_AT = 0.85;             // and the throw starts this far into it: by then the tray is all but the pick's drop, so there's no pause between
 const GATHER_MS = 640;            // closing, end to end: the row running back and sinking in, on one ease, no bounce
 const SHRINK_STEPS = 1.5;         // a reaction shrinks into the one before over this many reactions' worth of the row's run
 const BUD = { stiffness: 300, damping: 22 };       // a reaction travelling out along the row
 const SIZE = { stiffness: 380, damping: 24 };      // swelling and shrinking
 const HOVER = { stiffness: 420, damping: 24 };     // the active one lifting
-const CARRY = { stiffness: 150, damping: 22 };     // the pick tossed into the button, unhurried
+const CARRY = { stiffness: 230, damping: 27 };     // the pick tossed into the button: brisk, but it still reads as an arc
 const ARC_PX = 26;                // the toss: how far it rises before it comes down
 const SWALLOW_FROM = 0.4;         // how far into the toss the old emoji starts to sink
 const SINK_PX = 5;                // and how far it sinks as it goes
 const ARRIVE_FROM = 0.3;          // the new emoji lands this small, from this far up,
 const ARRIVE_DROP_PX = 7;
-const ARRIVE = { stiffness: 340, damping: 11 };    // and bounces into place
+const ARRIVE = { stiffness: 420, damping: 13 };    // and bounces into place, settling a little sooner
 const POP = { stiffness: 520, damping: 14 };
 /* big flat surfaces, kept sharp: only where they join goes soft */
 const PANEL_GOO = { blur: 4, alpha: 22, bias: -9, crisp: true, region: [30, 60] };
@@ -335,11 +336,8 @@ export function reactionPicker(root, scope, { prefix = "gk-reaction-picker" } = 
         ms += dt * 1000;
         const p = Math.min(1, ms / length);
         gather = 1 - easeInOut(p);
-        if (p >= 1) {
-          gathering = false;
-          if (toss && carried === toss) drops[toss.i].fall.set(1);   // gathered: now it's thrown
-          return false;
-        }
+        if (toss && carried === toss && p >= TOSS_AT && drops[toss.i].fall.target !== 1) drops[toss.i].fall.set(1);   // all but gathered: thrown
+        if (p >= 1) { gathering = false; return false; }
       });
     },
     /** The count changed some other way (a pick taken back, others reacting): it pops. */
