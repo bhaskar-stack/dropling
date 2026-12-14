@@ -16,6 +16,7 @@ import * as passwordField from "./password-field";
 import * as tagInput from "./tag-input";
 import * as dial from "./dial";
 import * as colourSwatches from "./colour-swatches";
+import * as reactionPicker from "./reaction-picker";
 import * as rating from "./rating";
 import * as swipeToConfirm from "./swipe-to-confirm";
 import * as selectDemos from "./select";
@@ -36,6 +37,7 @@ export const DEMOS: Record<string, { Hero: ComponentType; Demos: ComponentType }
   "tag-input": tagInput,
   dial,
   "colour-swatches": colourSwatches,
+  "reaction-picker": reactionPicker,
   rating,
   "swipe-to-confirm": swipeToConfirm,
   select: selectDemos,
