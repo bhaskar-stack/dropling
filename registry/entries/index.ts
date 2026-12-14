@@ -16,6 +16,7 @@ import { otpInputEntry } from "./otp-input";
 import { checkboxListEntry } from "./checkbox-list";
 import { passwordFieldEntry } from "./password-field";
 import { tagInputEntry } from "./tag-input";
+import { dialEntry } from "./dial";
 import { colourSwatchesEntry } from "./colour-swatches";
 import { ratingEntry } from "./rating";
 import { swipeToConfirm } from "./swipe-to-confirm";
@@ -39,13 +40,12 @@ export const RELATIONSHIPS: { name: Relationship; meaning: string }[] = [
   { name: "Letting go", meaning: "No longer together." },
 ];
 
-export const READY: DocsEntry[] = [gooSlider, switchEntry, rangeSlider, stepperEntry, otpInputEntry, ratingEntry, swipeToConfirm, selectEntry, searchFieldEntry, fileUploadEntry, checkboxListEntry, passwordFieldEntry, tagInputEntry, colourSwatchesEntry, segmentedControl, tabs, radioGroup, paginationDots, blobEntry, mascotEntry, personaEntry];
+export const READY: DocsEntry[] = [gooSlider, switchEntry, rangeSlider, stepperEntry, otpInputEntry, ratingEntry, swipeToConfirm, selectEntry, searchFieldEntry, fileUploadEntry, checkboxListEntry, passwordFieldEntry, tagInputEntry, colourSwatchesEntry, dialEntry, segmentedControl, tabs, radioGroup, paginationDots, blobEntry, mascotEntry, personaEntry];
 
 export type PlannedEntry = Pick<DocsEntry, "slug" | "title" | "category" | "relationships" | "summary">;
 
 /* in build order within each kind; the sidebar keeps this order */
 export const PLANNED: PlannedEntry[] = [
-  { slug: "dial", title: "Dial", category: "Inputs", relationships: ["Letting go"], summary: "The marker travels round the ring and lands on a stop with a squash." },
   { slug: "reaction-picker", title: "Reaction Picker", category: "Inputs", relationships: ["Origin", "Commitment"], summary: "Reactions bud out of the button, and the pick is swallowed back with a pop." },
   { slug: "date-picker", title: "Date Picker", category: "Inputs", relationships: ["Origin", "Letting go", "Commitment"], summary: "The calendar buds out of its trigger; the pick stretches across the days and is drawn back into it." },
 
