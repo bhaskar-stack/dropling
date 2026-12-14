@@ -2,7 +2,7 @@
 
 /* Live demos for File Upload: attachments, a form that only takes PDFs, and
    a disabled one. The uploads are pretend: each file's progress is ticked
-   along at a pace that goes with its size, and the pitch deck fails the
+   along at a pace that goes with its size, and the brand assets fail the
    first time so there's something to retry. Under each one, sample files
    you can carry in (or click), for anyone without a file to hand. */
 
@@ -17,12 +17,12 @@ let next = 0;
 const newId = () => `f${++next}`;
 
 interface Sample { name: string; size: number; type: string }
-const MOODBOARD: Sample = { name: "Moodboard.png", size: 3.2 * MB, type: "image/png" };
-const PITCH: Sample = { name: "Pitch deck.pdf", size: 8.6 * MB, type: "application/pdf" };
-const FOOTAGE: Sample = { name: "Raw footage.mov", size: 48 * MB, type: "video/quicktime" };
+const PHOTO: Sample = { name: "Hero shot.jpg", size: 2.4 * MB, type: "image/jpeg" };
+const ASSETS: Sample = { name: "Brand assets.zip", size: 7.9 * MB, type: "application/zip" };
+const DEMO_CUT: Sample = { name: "Product demo.mp4", size: 52 * MB, type: "video/mp4" };
 const INVOICE: Sample = { name: "Invoice 0412.pdf", size: 0.8 * MB, type: "application/pdf" };
 const SCAN: Sample = { name: "Scan full res.pdf", size: 14.6 * MB, type: "application/pdf" };
-const SAMPLES = [MOODBOARD, PITCH, FOOTAGE, INVOICE, SCAN];
+const SAMPLES = [PHOTO, ASSETS, DEMO_CUT, INVOICE, SCAN];
 /* a sample dragged in arrives as a tiny file; it's listed at the size it says */
 const sizeOf = (f: File) => SAMPLES.find((s) => s.name === f.name)?.size ?? f.size;
 
@@ -48,8 +48,8 @@ function useUploads(limit: number) {
 
   const start = (f: { name: string; size: number; type?: string }): Upload => {
     const tooBig = f.size > limit;
-    // the first pitch deck fails partway, so there's something to retry
-    const fails = f.name === PITCH.name && !failedOnce.current.has(f.name);
+    // the first brand assets zip fails partway, so there's something to retry
+    const fails = f.name === ASSETS.name && !failedOnce.current.has(f.name);
     if (fails) failedOnce.current.add(f.name);
     return {
       id: newId(), name: f.name, size: f.size, type: f.type, progress: tooBig ? undefined : 0,
@@ -147,7 +147,7 @@ function Attachments() {
         <FileUpload ref={up} files={files} onRemove={remove} onRetry={retry} onClear={clear} hint="Images, PDFs and ZIPs, up to 20 MB each"
           onFilesAdded={(list) => add(list.map((f) => ({ name: f.name, size: sizeOf(f), type: f.type })))} />
       </div>
-      <Samples samples={[MOODBOARD, PITCH, FOOTAGE]} target={up} onPick={(s) => add([s])} />
+      <Samples samples={[PHOTO, ASSETS, DEMO_CUT]} target={up} onPick={(s) => add([s])} />
     </div>
   );
 }
@@ -173,7 +173,7 @@ function Limits() {
         {/* why a file was turned away, right under the card it was turned away from */}
         <p className="mt-2 h-4 px-3.5 text-xs text-[var(--gk-color-danger)]" aria-live="polite">{note}</p>
       </div>
-      <Samples samples={[INVOICE, SCAN, MOODBOARD]} target={up}
+      <Samples samples={[INVOICE, SCAN, PHOTO]} target={up}
         onPick={(s) => { if (s.type === "application/pdf") { setNote(""); add([s]); } else turnAway([s.name]); }} />
     </div>
   );
