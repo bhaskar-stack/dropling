@@ -8,18 +8,26 @@
   digits sit on top, out of the ink's goo, so they never melt with it.
 
   The code is typed and deleted from its end, which is how a code is entered:
-  the caret stays after the last digit, so each new one buds off the one before.
+  the caret (the engine's bead) waits after the last digit, so each new one
+  grows out of the code. To change one digit, point at it or step back with
+  ←: the bead hangs under it, the next key replaces it, and the caret goes
+  back to the end.
+
+  While the code is checked (checking) the cells reach for each other without
+  joining. A wrong one (invalid) drips into a line under the row, the error is
+  written under the line, and the field clears itself for another try. With
+  mask, each character melts into a dot a moment after it's typed.
 
   Once the code is accepted and the pill has closed, the characters melt into
   the message (a tick and a few words) through a goo of their own, so the code
   becomes the answer rather than being covered by it.
 */
 
-import { useEffect, useLayoutEffect, useRef, useState, type ChangeEvent, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ChangeEvent, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { mount } from "../../core/mount.js";
 import { ensureGooFilter } from "../../core/filter.js";
 import { reduced } from "../../core/spring.js";
-import { otpInput, CELL, cellX, rowWidth } from "../../engines/otp-input.js";
+import { otpInput, CELL, cellX, rowWidth, FLOOR_PX, DRIP_LANDED_MS } from "../../engines/otp-input.js";
 import "./otp-input.css";
 
 export interface OtpInputProps {
@@ -39,8 +47,15 @@ export interface OtpInputProps {
   valid?: boolean;
   /** What the pill says once the code is accepted, beside a tick. */
   validLabel?: ReactNode;
-  /** The code was wrong: the ink turns to the danger colour and the row shakes once. It never joins. */
+  /** The code is being checked: the cells reach for each other, never touching, and it can't be typed in. */
+  checking?: boolean;
+  /** The code was wrong: the ink turns to the danger colour and drips into a line under the row, and the field
+      clears itself (onValueChange("")) for another try. It never joins. */
   invalid?: boolean;
+  /** What's written under the line when the code is wrong. Giving one keeps room for it under the row. */
+  invalidLabel?: ReactNode;
+  /** A PIN: each character melts into a dot a moment after it's typed, and the field is a password field. */
+  mask?: boolean;
   disabled?: boolean;
   autoFocus?: boolean;
   /** Submits the code with a form. */
@@ -54,6 +69,7 @@ export interface OtpInputProps {
 }
 
 const PREFIX = "gk-otp-input";
+const pitch = CELL.WIDTH_PX + CELL.GAP_PX;
 const KEEP = { numeric: /\D/g, alphanumeric: /[^a-z0-9]/gi };
 
 /* the code melting into the message: the same goo the kit's text uses, a touch
@@ -70,6 +86,9 @@ const look = (f: number) => ({
   filter: `blur(${Math.min(MAX_BLUR_PX, BLUR_AT_HALF_PX / Math.max(f, 1e-3) - BLUR_AT_HALF_PX).toFixed(2)}px)`,
 });
 const STEPS = [0, 0.12, 0.25, 0.4, 0.55, 0.7, 0.85, 1];
+/* a PIN: the newest character shows this long, then melts into a dot through the same goo, a little quicker */
+const MASK_AFTER_MS = 700;
+const MASK_MS = 360;
 
 const Tick = () => (
   <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
@@ -78,8 +97,8 @@ const Tick = () => (
 );
 
 export function OtpInput({
-  length = 6, value, defaultValue = "", onValueChange, onComplete, mode = "numeric", valid = false, validLabel = "Verified", invalid = false,
-  disabled = false, autoFocus, name, id, className = "", style, ...aria
+  length = 6, value, defaultValue = "", onValueChange, onComplete, mode = "numeric", valid = false, validLabel = "Verified", checking = false,
+  invalid = false, invalidLabel, mask = false, disabled = false, autoFocus, name, id, className = "", style, ...aria
 }: OtpInputProps) {
   const clean = (v: string) => {
     const kept = v.replace(KEEP[mode], "");
@@ -100,6 +119,10 @@ export function OtpInput({
   const [closedOn, setClosedOn] = useState<string | null>(null);
   const said = zipped && closedOn === code;
   const words = useRef<HTMLSpanElement>(null), chars = useRef<HTMLSpanElement>(null), message = useRef<HTMLSpanElement>(null);
+  const [editAt, setEditAt] = useState(-1);   // the digit being changed, or -1: typing goes on the end
+  const [reveal, setReveal] = useState(-1);   // with mask, the one character still showing
+  const revealTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(revealTimer.current), []);
 
   useEffect(() => {
     if (!ink.current) return;
@@ -127,11 +150,73 @@ export function OtpInput({
     incoming.onfinish = end;
     return end;
   }, [said]);
-  // a wrong code shakes once, when it's first marked wrong
-  useEffect(() => { if (invalid) api.current?.shake(); }, [invalid]);
+  /* checking: the cells reach for each other; only a whole code that's not yet answered */
+  const isChecking = checking && complete && !zipped && !invalid;
+  useEffect(() => { api.current?.check(isChecking); }, [isChecking]);
+  /* the caret: shown while focused and typing is possible, after the last digit or under the one being changed */
+  useEffect(() => { api.current?.caret(focused && !disabled && !isChecking, editAt); }, [focused, disabled, isChecking, editAt, code]);
+  /* a wrong code drips into a line, then clears itself for another try; the line dries once it's no longer wrong */
+  const clearRef = useRef(() => {});
+  useEffect(() => { clearRef.current = () => { if (value === undefined) setInner(""); onValueChange?.(""); }; });
+  useEffect(() => {
+    if (!invalid) { api.current?.dry(); return; }
+    const ms = api.current?.drip() ?? 0;
+    const t = setTimeout(() => clearRef.current(), ms + 120);
+    return () => clearTimeout(t);
+  }, [invalid]);
 
-  /* the caret always sits after the last character: the code grows and shrinks from its end */
-  const pin = () => requestAnimationFrame(() => { const el = field.current; if (el) el.setSelectionRange(el.value.length, el.value.length); });
+  /* a PIN: the characters that turn into dots melt into them through goo */
+  const masked = (i: number) => mask && i < code.length && i !== reveal;
+  const wasMasked = useRef<boolean[]>([]);
+  useLayoutEffect(() => {
+    const now = Array.from({ length }, (_, i) => masked(i));
+    const els = chars.current?.querySelectorAll<HTMLElement>(`.${PREFIX}-char`);
+    if (els && !reduced()) now.forEach((m, i) => {
+      if (!m || wasMasked.current[i]) return;
+      const el = els[i], glyph = el.querySelector<HTMLElement>(`.${PREFIX}-glyph`), dot = el.querySelector<HTMLElement>(`.${PREFIX}-dot`);
+      if (!glyph || !dot) return;
+      el.style.filter = ensureGooFilter(`${PREFIX}-say`, SAY_GOO);
+      glyph.animate(STEPS.map((f) => ({ ...look(1 - f), offset: f })), { duration: MASK_MS });
+      const into = dot.animate(STEPS.map((f) => ({ ...look(f), offset: f })), { duration: MASK_MS });
+      into.onfinish = () => { el.style.filter = ""; };
+    });
+    wasMasked.current = now;
+  });
+
+  /* the caret sits after the last character, so the code grows and shrinks from its end, unless one digit is
+     picked to change: then that one character is selected, and the next key replaces it */
+  const want = useRef(-1);   // the digit picked to change (-1: the end); the input's selection follows it
+  const follow = () => {
+    const el = field.current;
+    if (!el) return;
+    const i = want.current, len = el.value.length;
+    const [a, b] = i >= 0 && i < len ? [i, i + 1] : [len, len];
+    if (el.selectionStart !== a || el.selectionEnd !== b) el.setSelectionRange(a, b);
+  };
+  const pin = () => {
+    want.current = -1;
+    setEditAt(-1);
+    follow();
+    requestAnimationFrame(follow);   // and again once React has written a new value in
+  };
+  const pick = (i: number) => {
+    if (i < 0 || i >= code.length || zipped) return pin();
+    want.current = i;
+    setEditAt(i);
+    follow();
+    requestAnimationFrame(follow);
+  };
+  /* whatever moves the selection (a drag, a double-click), it goes back to the picked digit or the end */
+  const onSelect = follow;
+  const onPointerUp = (e: { clientX: number; currentTarget: HTMLInputElement }) => {
+    const left = e.currentTarget.getBoundingClientRect().left;
+    pick(Math.floor((e.clientX - left + CELL.GAP_PX / 2) / pitch));
+  };
+  const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "ArrowLeft") { e.preventDefault(); pick(editAt >= 0 ? Math.max(0, editAt - 1) : code.length - 1); }
+    else if (e.key === "ArrowRight" && editAt >= 0) { e.preventDefault(); if (editAt + 1 < code.length) pick(editAt + 1); else pin(); }
+    else if (e.key === "Escape" && editAt >= 0) { e.preventDefault(); pin(); }
+  };
 
   const onChange = (e: ChangeEvent<HTMLInputElement>) => {
     const next = clean(e.target.value);
@@ -139,14 +224,19 @@ export function OtpInput({
     if (value === undefined) setInner(next);
     onValueChange?.(next);
     if (next.length === length) onComplete?.(next);
+    if (mask && next.length === code.length + 1) {
+      // the newest character shows for a moment, then melts into a dot
+      setReveal(next.length - 1);
+      clearTimeout(revealTimer.current);
+      revealTimer.current = setTimeout(() => setReveal(-1), MASK_AFTER_MS);
+    } else if (mask) setReveal(-1);
     pin();
   };
 
-  const active = focused && !complete ? code.length : -1;
-  const pitch = CELL.WIDTH_PX + CELL.GAP_PX;
+  const active = focused && !complete && editAt < 0 ? code.length : -1;
   return (
     <div className={`${PREFIX} ${className}`.trim()} style={style} data-complete={complete ? "" : undefined} data-valid={zipped ? "" : undefined}
-      data-said={said ? "" : undefined}
+      data-said={said ? "" : undefined} data-checking={isChecking ? "" : undefined}
       data-invalid={invalid ? "" : undefined} data-disabled={disabled ? "" : undefined} data-focused={focused ? "" : undefined}>
       <div className={`${PREFIX}-row`} style={{ width: rowWidth(length), height: CELL.HEIGHT_PX }}>
         {Array.from({ length }, (_, i) => (
@@ -166,21 +256,28 @@ export function OtpInput({
           <span ref={chars} className={`${PREFIX}-chars`} aria-hidden="true">
             {Array.from({ length }, (_, i) => (
               <span key={i} className={`${PREFIX}-char`} style={{ left: i * pitch }} data-on={i < code.length ? "" : undefined}
-                data-last={complete && !zipped && i === length - 1 ? "" : undefined}>
-                {code[i] ?? ""}
-                {i === active && <span className={`${PREFIX}-caret`} />}
+                data-last={complete && !zipped && editAt < 0 && i === length - 1 ? "" : undefined}
+                data-editing={i === editAt ? "" : undefined} data-masked={masked(i) ? "" : undefined}>
+                <span className={`${PREFIX}-glyph`}>{code[i] ?? ""}</span>
+                {mask && <span className={`${PREFIX}-dot`} />}
               </span>
             ))}
           </span>
           <span ref={message} className={`${PREFIX}-message`} role="status">{said && <><Tick />{validLabel}</>}</span>
         </span>
         <input ref={field} id={id} className={`${PREFIX}-field`} value={code} onChange={onChange}
-          onFocus={() => { setFocused(true); pin(); }} onBlur={() => setFocused(false)} onSelect={pin} onPointerUp={pin}
-          type="text" inputMode={mode === "numeric" ? "numeric" : "text"} autoComplete="one-time-code"
+          onFocus={() => { setFocused(true); pin(); }} onBlur={() => { setFocused(false); want.current = -1; setEditAt(-1); }} onSelect={onSelect}
+          onPointerUp={onPointerUp} onKeyDown={onKeyDown} readOnly={isChecking}
+          type={mask ? "password" : "text"} inputMode={mode === "numeric" ? "numeric" : "text"} autoComplete={mask ? "off" : "one-time-code"}
+          title=""   /* no "Please match the requested format" tooltip while a code is half typed; a form still checks the pattern on submit */
           pattern={mode === "numeric" ? `\\d{${length}}` : `[A-Za-z0-9]{${length}}`} maxLength={length}
           autoCapitalize={mode === "alphanumeric" ? "characters" : "off"} autoCorrect="off" spellCheck={false}
           autoFocus={autoFocus} disabled={disabled} aria-invalid={invalid || undefined} {...aria} />
       </div>
+      {invalidLabel != null && (
+        <div className={`${PREFIX}-error`} role="alert"
+          style={{ marginTop: FLOOR_PX - CELL.HEIGHT_PX + 6, "--gk-otp-input-drip": `${DRIP_LANDED_MS}ms` } as CSSProperties}>{invalid ? invalidLabel : null}</div>
+      )}
       {name && <input type="hidden" name={name} value={code} />}
     </div>
   );
