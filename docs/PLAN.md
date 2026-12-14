@@ -95,13 +95,13 @@ A component makes the list only if its goo shows a relationship. Button, Input, 
 | Selection | **Segmented Control** (built, in review) | Letting go | The capsule stretches to the new option, snaps off the old one and lands with a squash. |
 | | **Tabs** (built, in review) | Letting go | The Segmented Control engine, as an underline. |
 | | **Radio Group** (built, in review) | Letting go | The dot travels on a neck from the old choice to the new. |
-| | **Toggle Group** | Belonging | Neighbouring picks fuse into one band (a weekday picker: Mon–Wed as one). |
-| | **Chip Group** | Belonging | Chips of a kind join; drag one out and its neck snaps; drop it in another group and it's swallowed. Tag Input puts the same goo in a field. |
-| | **Group Select** | Belonging, Growth | Seats or time slots side by side join and move as one; a seat buds when added and melts when removed. From Window Seat. |
-| | **Range Calendar** | Belonging | The days between start and end fuse into one band while you drag, wrapping from one week to the next on a neck. Shares its grid with Date Picker. |
-| Drag and drop | **Drop Target** | Attraction, Commitment | Targets reach for the carried item and swallow it on drop; it snaps if you pull away. From Window Seat sockets, Best Seat. |
-| | **Sortable List** | Attraction | Neighbours lean in as you lift an item, and the gap closes behind it. |
-| | **Add to Cart** | Commitment | The item flies into the cart, which swallows it, and the count pops. |
+| | **Toggle Group** (built, in review) | Belonging | Neighbouring picks fuse into one band (a weekday picker: Mon–Wed as one); releasing one in the middle pinches the band in two. Checkbox List's engine run along a row, with the band as thick as the buttons. |
+| | **Chip Group** (built, in review) | Belonging | Chips of a kind join; drag one out and its neck snaps; drop it in another group and it's swallowed. Tag Input puts the same goo in a field. |
+| | **Group Select** (built, in review) | Belonging, Growth | Seats or time slots side by side join and move as one; a seat buds when added and melts when removed. From Window Seat. |
+| | **Range Calendar** (built, in review) | Belonging | The days between start and end fuse into one band while you drag, wrapping from one week to the next on a neck. It is Date Picker's range mode with inline set: no field, the calendar always on the page. |
+| Drag and drop | **Drop Target** (built, in review) | Attraction, Commitment | Targets reach for the carried item and swallow it on drop; it snaps if you pull away. From Window Seat sockets, Best Seat. |
+| | **Sortable List** (built, in review) | Attraction | Neighbours lean in as you lift an item, and the gap closes behind it. |
+| | **Add to Cart** (built, in review) | Commitment | The item flies into the cart, which swallows it, and the count pops. |
 | Navigation | **Pagination Dots** (built, in review) | Letting go | The current dot stretches to the next and snaps over. |
 | | **Progress Steps** | Growth | Finished steps fuse into one bar. |
 | | **Pull to Refresh** | Origin | A drop stretches out of the top edge, then snaps back. |

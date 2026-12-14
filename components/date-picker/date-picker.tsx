@@ -39,6 +39,8 @@ interface DatePickerBase {
   /** Shown while no date is chosen. */
   placeholder?: string;
   disabled?: boolean;
+  /** No field: the calendar sits on the page, always open (Range Calendar is this). */
+  inline?: boolean;
   /** Submits the date with a form, as YYYY-MM-DD (a range as YYYY-MM-DD/YYYY-MM-DD). */
   name?: string;
   id?: string;
@@ -99,7 +101,7 @@ const asRange = (v: Date | DateRange | null | undefined): DateRange | null => {
 
 export function DatePicker(props: DatePickerProps) {
   const {
-    min, max, isDateUnavailable, weekStartsOn = 1, locale = "en-GB", disabled = false, name, id, className = "", style,
+    min, max, isDateUnavailable, weekStartsOn = 1, locale = "en-GB", disabled = false, inline = false, name, id, className = "", style,
     "aria-label": ariaLabel, "aria-labelledby": ariaLabelledby,
   } = props;
   const range = props.mode === "range";
@@ -112,7 +114,7 @@ export function DatePicker(props: DatePickerProps) {
   };
   const [pending, setPending] = useState<Date | null>(null);     // a range's start, picked, waiting for its end
   const [hover, setHover] = useState<Date | null>(null);         // where the band reaches to while it waits
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(inline);
   const [view, setView] = useState<Date | null>(null);           // the month on show: its first day
   const [focus, setFocus] = useState<Date | null>(null);         // the day the keys are on
   const [today, setToday] = useState<Date | null>(null);
@@ -184,6 +186,7 @@ export function DatePicker(props: DatePickerProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [range, markedCell, startCell, endCell, spanCells.lo, spanCells.hi, view]);
   useEffect(() => {
+    if (inline) return;
     if (open) api.current?.open();
     else if (view) { api.current?.close(picked.current); picked.current = false; }
     // view is only read to skip the first render
@@ -200,27 +203,42 @@ export function DatePicker(props: DatePickerProps) {
 
   // a press anywhere else closes it
   useEffect(() => {
-    if (!open) return;
+    if (!open || inline) return;
     const away = (e: PointerEvent) => { if (!root.current?.contains(e.target as Node)) setOpen(false); };
     document.addEventListener("pointerdown", away);
     return () => document.removeEventListener("pointerdown", away);
-  }, [open]);
+  }, [open, inline]);
 
-  const show = () => {
-    if (disabled) return;
-    clearTimeout(closeTimer.current);
+  /** The month and the day the keys start on: your dates, or today. */
+  const setUp = () => {
     const now = day(new Date());
     const at = current?.start ?? clamp(now);
     setToday(now);
     setPending(null); setHover(null);
     setView(new Date(at.getFullYear(), at.getMonth(), 1));
     setFocus(at);
+  };
+  // inline, the calendar is on the page from the start, on your month
+  useEffect(() => {
+    if (!inline) return;
+    // today comes from the clock, which only the browser knows, so the month is set up once it's here
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setUp();
+    api.current?.open(true);
+    // only once, as it mounts
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const show = () => {
+    if (disabled) return;
+    clearTimeout(closeTimer.current);
+    setUp();
     focusDay.current = true;
     setOpen(true);
   };
   const hide = (back = true) => {
     clearTimeout(closeTimer.current);
     if (pending) { markHow.current = "start"; setPending(null); setHover(null); }   // a range left without its end goes back to what it was
+    if (inline) return;                // on the page, Escape only lets go of a half-picked range
     setOpen(false);
     if (back) triggerRef.current?.focus({ preventScroll: true });
   };
@@ -256,6 +274,7 @@ export function DatePicker(props: DatePickerProps) {
       markHow.current = "pick";
       emit({ start: d, end: d });
     }
+    if (inline) return;
     clearTimeout(closeTimer.current);
     closeTimer.current = window.setTimeout(() => hide(), PICK_CLOSE_MS);
   };
@@ -293,7 +312,7 @@ export function DatePicker(props: DatePickerProps) {
   const onDialogKey = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key === "Escape") { e.preventDefault(); hide(); return; }
     // Tab goes round the calendar: the month buttons, then the grid, and back
-    if (e.key !== "Tab") return;
+    if (e.key !== "Tab" || inline) return;   // inline, Tab moves on through the page
     const stops = [prevRef.current, nextRef.current, focus && document.getElementById(cellId(focus))].filter((el): el is HTMLElement => !!el && !(el as HTMLButtonElement).disabled);
     const at = stops.indexOf(document.activeElement as HTMLElement);
     e.preventDefault();
@@ -315,8 +334,8 @@ export function DatePicker(props: DatePickerProps) {
   const selected = (d: Date) => (range ? (pending ? same(d, pending) : !!current && d >= current.start && d <= current.end) : same(d, current?.start));
 
   return (
-    <div ref={root} className={`${PREFIX} ${className}`.trim()} style={style} data-open={open ? "" : undefined} data-disabled={disabled ? "" : undefined}>
-      <button ref={triggerRef} type="button" id={id} className={`${PREFIX}-trigger`} disabled={disabled}
+    <div ref={root} className={`${PREFIX} ${className}`.trim()} style={style} data-open={open ? "" : undefined} data-inline={inline ? "" : undefined} data-disabled={disabled ? "" : undefined}>
+      {!inline && <button ref={triggerRef} type="button" id={id} className={`${PREFIX}-trigger`} disabled={disabled}
         aria-haspopup="dialog" aria-expanded={open} {...named}
         onClick={() => (open ? hide(false) : show())}
         onKeyDown={(e) => { if (!open && (e.key === "ArrowDown" || e.key === "ArrowUp")) { e.preventDefault(); show(); } }}>
@@ -325,9 +344,11 @@ export function DatePicker(props: DatePickerProps) {
           <span id={valueId} className={`${PREFIX}-value`} data-placeholder={current ? undefined : ""}>{label}</span>
         </span>
         <CalendarIcon />
-      </button>
+      </button>}
       {/* hidden until opened; the engine shows it and hides it again once it's back in the field */}
-      <div role="dialog" aria-modal="false" aria-labelledby={monthId} className={`${PREFIX}-calendar`} hidden onKeyDown={onDialogKey}>
+      <div {...(inline ? { role: "group", "aria-label": ariaLabel, "aria-labelledby": ariaLabel ? undefined : ariaLabelledby ?? monthId, "aria-disabled": disabled || undefined, inert: disabled || undefined }
+          : { role: "dialog", "aria-modal": false, "aria-labelledby": monthId, hidden: true })}
+        className={`${PREFIX}-calendar`} onKeyDown={onDialogKey}>
         <div className={`${PREFIX}-head`} style={{ ["--r" as string]: 0 }}>
           <button ref={prevRef} type="button" className={`${PREFIX}-turn`} aria-label="Previous month" disabled={!canTurn(-1)} onClick={() => turn(-1)}><Arrow back /></button>
           <span id={monthId} className={`${PREFIX}-month`} aria-live="polite">{view ? fmt({ month: "long", year: "numeric" }).format(view) : ""}</span>

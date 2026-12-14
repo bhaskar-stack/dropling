@@ -60,7 +60,8 @@
   outline: none;
   cursor: default;
 }
-.gk-stepper-value:focus-visible { box-shadow: 0 0 0 2px color-mix(in srgb, var(--gk-stepper-text) 35%, transparent); }
+/* keyboard focus: a tint behind the number, never a ring */
+.gk-stepper-value:focus-visible { background: color-mix(in srgb, var(--gk-stepper-text) 12%, transparent); }
 
 /* the strip of units; it may grow past its box a little as units bud and bump */
 .gk-stepper-units { flex: none; overflow: visible; }

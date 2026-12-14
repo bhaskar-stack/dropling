@@ -106,9 +106,10 @@ export function datePicker(root, scope, { prefix = "gk-date-picker" } = {}) {
   const band = scope.append(grid, layer(`${prefix}-band`, `${prefix}-ink-filter`, INK_GOO, "<rect/>".repeat(6)), grid.firstChild);
   const bandRects = [...band.firstElementChild.children];
   // the old date, shown over the new one while it melts away
-  const ghost = scope.append(words, document.createElement("span"));
-  ghost.className = `${prefix}-value ${prefix}-ghost`;
-  ghost.setAttribute("aria-hidden", "true");
+  // inline (Range Calendar) there's no field: the calendar is simply on the page, and no date melts
+  const inline = !trigger;
+  const ghost = inline ? null : scope.append(words, document.createElement("span"));
+  if (ghost) { ghost.className = `${prefix}-value ${prefix}-ghost`; ghost.setAttribute("aria-hidden", "true"); }
   calNeck.setAttribute("stroke-linecap", "round");
   inkNeck.setAttribute("stroke-linecap", "round");
 
@@ -116,7 +117,7 @@ export function datePicker(root, scope, { prefix = "gk-date-picker" } = {}) {
   /** @type {{x: number, y: number, w: number, h: number}[]} */
   let cells = [];
   function measure() {
-    tW = trigger.offsetWidth; tH = trigger.offsetHeight;
+    tW = trigger?.offsetWidth ?? 0; tH = trigger?.offsetHeight ?? 0;
     cLeft = cal.offsetLeft; cTop = cal.offsetTop; cW = cal.offsetWidth; chrome = cal.offsetHeight - view.offsetHeight;
     // offsets add up to the grid: the weeks fade in on a transform, which makes each its days' offset parent
     cells = [...grid.querySelectorAll('[role="gridcell"]')].map((c) => {
@@ -147,7 +148,7 @@ export function datePicker(root, scope, { prefix = "gk-date-picker" } = {}) {
   let slideDir = 0, slideFrom = 0;
   /** @type {HTMLElement | null} */
   let leaving = null;                // the month sliding out
-  let words0 = value.textContent ?? "";
+  let words0 = value?.textContent ?? "";
   let melting = false, waiting = false, waitGulp = false;
 
   const rect = (el, x, y, w, h, r) => {
@@ -272,12 +273,13 @@ export function datePicker(root, scope, { prefix = "gk-date-picker" } = {}) {
   }
   function settleWords() {
     melting = waiting = false;
+    if (inline) return;
     words.style.filter = "";
     soften(value, 1);
     ghost.style.visibility = "";
     ghost.style.filter = ghost.style.opacity = "";
   }
-  scope.observe(new MutationObserver(() => {
+  if (!inline) scope.observe(new MutationObserver(() => {
     const now = value.textContent ?? "";
     if (now === words0) return;
     const was = words0;
@@ -293,6 +295,7 @@ export function datePicker(root, scope, { prefix = "gk-date-picker" } = {}) {
     morph.jump(0);                     // wakes the frame loop: the next paint decides when to start
   })).observe(value, { characterData: true, childList: true, subtree: true });
   function paintWords() {
+    if (inline) return;
     // a change that isn't a pick on its way in (a parent setting the value) melts at once
     if (waiting && !waitGulp) melt();
     if (!melting) return;
@@ -336,8 +339,8 @@ export function datePicker(root, scope, { prefix = "gk-date-picker" } = {}) {
   }
 
   return {
-    /** Open the calendar out of the field. */
-    open() {
+    /** Open the calendar out of the field; now: it's simply there (inline, on the page from the start). */
+    open(now = false) {
       cal.hidden = false;
       root.setAttribute("data-shown", "");
       shown = true; closing = false; picking = false;
@@ -345,8 +348,9 @@ export function datePicker(root, scope, { prefix = "gk-date-picker" } = {}) {
       weeksH.jump(grid.offsetHeight);
       jumpInk();
       tail.jump(0);
-      wob.jump(0); wobbled = false;
+      wob.jump(0); wobbled = !!now;
       drive(opener, 1);
+      if (now) { opener.jump(1); paint(); }
     },
     /** Draw it back up into the field; on a pick, the field gulps it down and the date melts. */
     close(picked) {

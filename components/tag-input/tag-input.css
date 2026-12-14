@@ -28,9 +28,8 @@
   cursor: text;
   transition: box-shadow .18s ease;
 }
-.gk-tag-input:focus-within {
-  box-shadow: 0 0 0 1px var(--gk-tag-input-focus), 0 0 0 4px color-mix(in srgb, var(--gk-tag-input-focus) 18%, transparent);
-}
+/* focus: the field's own edge takes the accent, with no halo round it */
+.gk-tag-input:focus-within { box-shadow: 0 0 0 1px var(--gk-tag-input-focus); }
 .gk-tag-input[data-disabled] { opacity: .45; cursor: not-allowed; }
 
 /* the list is only for assistive tech: its tags flow in the field's rows with the text */
@@ -76,8 +75,8 @@
   -webkit-tap-highlight-color: transparent;
   transition: background-color .15s ease, opacity .15s ease;
 }
-.gk-tag-input-remove:hover:not(:disabled) { opacity: 1; background: color-mix(in srgb, currentColor 14%, transparent); }
-.gk-tag-input-remove:focus-visible { outline: none; opacity: 1; box-shadow: 0 0 0 2px color-mix(in srgb, var(--gk-tag-input-focus) 45%, transparent); }
+.gk-tag-input-remove:hover:not(:disabled),
+.gk-tag-input-remove:focus-visible { outline: none; opacity: 1; background: color-mix(in srgb, currentColor 14%, transparent); }
 
 .gk-tag-input-input {
   position: relative;
