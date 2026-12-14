@@ -14,6 +14,7 @@ import * as otpInput from "./otp-input";
 import * as checkboxList from "./checkbox-list";
 import * as passwordField from "./password-field";
 import * as tagInput from "./tag-input";
+import * as dial from "./dial";
 import * as colourSwatches from "./colour-swatches";
 import * as rating from "./rating";
 import * as swipeToConfirm from "./swipe-to-confirm";
@@ -33,6 +34,7 @@ export const DEMOS: Record<string, { Hero: ComponentType; Demos: ComponentType }
   "checkbox-list": checkboxList,
   "password-field": passwordField,
   "tag-input": tagInput,
+  dial,
   "colour-swatches": colourSwatches,
   rating,
   "swipe-to-confirm": swipeToConfirm,
