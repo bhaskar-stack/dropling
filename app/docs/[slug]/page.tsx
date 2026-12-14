@@ -16,7 +16,7 @@ import { READY, entryBySlug } from "../../../registry/entries";
 import { DEMOS } from "../_demos";
 import { CodeBlock } from "../_shell/code-block";
 import { TickToc, type TocItem } from "../_shell/tick-toc";
-import { Page, RelationshipTags, Section } from "../_shell/page-parts";
+import { Page, Section } from "../_shell/page-parts";
 
 export function generateStaticParams() {
   return READY.map(({ slug }) => ({ slug }));
@@ -77,9 +77,8 @@ async function Entry({ params }: { params: PageProps<"/docs/[slug]">["params"] }
     <>
       <div className="flex flex-col gap-8">
         <header className="flex flex-col gap-3">
-          <RelationshipTags names={entry.relationships} />
-          <h1 className="text-4xl font-semibold tracking-tight">{entry.title}</h1>
-          <p className="text-lg text-balance text-muted">{entry.summary}</p>
+          <h1 className="text-2xl font-semibold tracking-tight">{entry.title}</h1>
+          <p className="text-base text-balance text-muted">{entry.summary}</p>
         </header>
         <section id="demo" aria-label="Demo" className="scroll-mt-24">
           <Demos />
@@ -88,7 +87,7 @@ async function Entry({ params }: { params: PageProps<"/docs/[slug]">["params"] }
 
       {/* the demo shows how it feels; this says when to reach for it, and when not to */}
       <Section id="when-to-use" title="When to use">
-        <ul className="list-disc space-y-1.5 pl-5 text-pretty marker:text-muted">{entry.whenToUse.map((u) => <li key={u}>{u}</li>)}</ul>
+        <ul className="list-disc space-y-1.5 pl-5 text-sm text-pretty marker:text-muted">{entry.whenToUse.map((u) => <li key={u}>{u}</li>)}</ul>
         {entry.notFor && <p className="text-pretty text-muted"><span className="font-medium text-fg">Not for: </span>{entry.notFor}</p>}
       </Section>
 

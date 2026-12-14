@@ -26,6 +26,7 @@ import { spring, SPRINGS, reduced } from "../core/spring.js";
 import { ensureGooFilter } from "../core/filter.js";
 import { neck } from "../core/neck.js";
 
+const CHIP_R = 10;           // a chip's corners, shared with chip-group.css
 const NS = "http://www.w3.org/2000/svg";
 
 const DRAG_FROM_PX = 4;       // a press that moves less than this is a click, not a drag
@@ -126,7 +127,7 @@ export function chipGroup(root, scope, { onDrop, prefix = "gk-chip-group" } = {}
       c.rect.setAttribute("y", (c.y.x - h / 2).toFixed(2));
       c.rect.setAttribute("width", w.toFixed(2));
       c.rect.setAttribute("height", h.toFixed(2));
-      c.rect.setAttribute("rx", (h / 2).toFixed(2));
+      c.rect.setAttribute("rx", Math.min(CHIP_R, h / 2).toFixed(2));   // a drop while it buds, a rounded chip once it's whole
       c.rect.setAttribute("fill", c.fill || "currentColor");
       // the label rides on its blob
       const dx = c.x.x - c.hx, dy = c.y.x - c.hy;

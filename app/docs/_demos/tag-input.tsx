@@ -66,7 +66,7 @@ function Labels() {
           <div className="flex min-h-7 flex-wrap gap-1.5 px-1">
             {left.map((s) => (
               <button key={s} type="button" onClick={() => setLabels([...labels, s])}
-                className="h-7 rounded-full border border-line px-2.5 text-xs text-muted hover:text-fg">+ {s}</button>
+                className="h-7 rounded-lg border border-line px-2.5 text-xs text-muted hover:text-fg">+ {s}</button>
             ))}
           </div>
         </>

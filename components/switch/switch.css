@@ -5,8 +5,8 @@
 */
 
 .gk-switch {
-  --gk-switch-track: color-mix(in srgb, var(--gk-color-fg) 16%, transparent);
-  --gk-switch-track-hover: color-mix(in srgb, var(--gk-color-fg) 22%, transparent);
+  --gk-switch-track: var(--gk-color-edge);
+  --gk-switch-track-hover: var(--gk-color-edge-hover);
   --gk-switch-track-on: var(--gk-color-accent);
   --gk-switch-knob: #ffffff;
   /* on, the knob sits on the accent, so it takes what reads on the accent: white on a colour, dark on a white accent */
@@ -46,7 +46,6 @@
   height: 100%;
   overflow: visible;
   pointer-events: none;
-  filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / .2));
 }
 .gk-switch-goo g { fill: var(--gk-switch-knob); stroke: var(--gk-switch-knob); transition: fill .22s ease, stroke .22s ease; }
 .gk-switch[aria-checked="true"] .gk-switch-goo g { fill: var(--gk-switch-knob-on); stroke: var(--gk-switch-knob-on); }

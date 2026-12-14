@@ -25,7 +25,7 @@
   height: 56px;
   padding: 0;
   border: 0;
-  border-radius: 999px;
+  border-radius: 16px;
   background: var(--gk-swipe-track);
   font: inherit;
   cursor: grab;
@@ -56,7 +56,7 @@
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-.gk-swipe-label { color: var(--gk-color-muted); opacity: calc(1 - var(--gk-swipe-progress, 0) * 1.8); }
+.gk-swipe-label { color: color-mix(in srgb, var(--gk-color-fg) 70%, transparent);   /* 4.5:1 or more on the track */ opacity: calc(1 - var(--gk-swipe-progress, 0) * 1.8); }
 .gk-swipe-done {
   color: var(--gk-color-accent-text);
   font-weight: 600;
@@ -75,7 +75,6 @@
   height: 100%;
   overflow: visible;
   pointer-events: none;
-  filter: drop-shadow(0 1px 2px rgb(0 0 0 / .16));
 }
 .gk-swipe-ink { fill: var(--gk-swipe-ink); }
 .gk-swipe-arm { stroke: var(--gk-swipe-ink); stroke-linecap: round; }
@@ -89,7 +88,7 @@
   left: 4px;
   width: 48px;
   height: 48px;
-  border-radius: 50%;
+  border-radius: 12px;                 /* THUMB_CORNER in the engine */
   background: var(--gk-swipe-ink);
 }
 .gk-swipe[data-state="confirmed"] .gk-swipe-track:not([data-mounted])::before { left: auto; right: 4px; }

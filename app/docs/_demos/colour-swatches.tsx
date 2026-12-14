@@ -66,7 +66,7 @@ function Note() {
   const id = useId();
   return (
     <div className="flex w-72 flex-col items-center gap-5">
-      <div ref={note} className="gk-colour-swatches-target h-40 w-52 rotate-[-2deg] rounded-md p-4 text-[15px] leading-snug text-[#111] shadow-sm"
+      <div ref={note} className="gk-colour-swatches-target h-40 w-52 rotate-[-2deg] rounded-md p-4 text-[15px] leading-snug text-[#111]"
         style={{ ["--gk-colour-swatches-from" as string]: "#fde68a" }}>
         Ship the pour demo.<br />Then the Dial.
       </div>

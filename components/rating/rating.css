@@ -5,7 +5,7 @@
 */
 
 .gk-rating {
-  --gk-rating-outline: color-mix(in srgb, var(--gk-color-fg) 28%, transparent);
+  --gk-rating-outline: var(--gk-color-edge);
   --gk-rating-preview: color-mix(in srgb, var(--gk-rating-ink) 70%, transparent);
   --gk-rating-ink: var(--gk-color-accent);
 

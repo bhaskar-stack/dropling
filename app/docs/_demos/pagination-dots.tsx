@@ -127,18 +127,18 @@ function Gallery() {
         <GooWipe srcs={PHOTOS.map((p) => `/demos/lisbon/${p.file}.webp`)} page={page} className="absolute inset-0 size-full" />
         {/* under the caption: a frosted band that fades in from the bottom, then a light shade, so the text reads on any photo */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 backdrop-blur-md [mask-image:linear-gradient(to_top,black_40%,transparent)]" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-black/55 via-black/20 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-black/75 via-black/40 to-transparent" />
         {PHOTOS.map((p, i) => (
           <div key={p.file} id={`${id}-${i}`} role="tabpanel" aria-label={`${p.place}, ${i + 1} of ${PHOTOS.length}`} hidden={i !== page}
             className="demo-caption-in absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 px-4 pb-3.5 text-white">
             <span role="img" aria-label={p.alt} className="sr-only" />
             <span className="flex min-w-0 flex-col gap-0.5">
               <span className="truncate text-[15px] font-semibold leading-5">{p.place}</span>
-              <span className="truncate text-xs leading-4 text-white/80">{p.area}, Lisbon</span>
+              <span className="truncate text-xs leading-4 text-white/90">{p.area}, Lisbon</span>
             </span>
             <a href={`https://unsplash.com/photos/${p.id}`} target="_blank" rel="noopener noreferrer"
               aria-label={`Photo by ${p.by} on Unsplash`}
-              className="shrink-0 whitespace-nowrap text-[10px] leading-4 text-white/65 underline-offset-2 hover:text-white hover:underline">Photo: {p.by}</a>
+              className="shrink-0 whitespace-nowrap text-[11px] leading-4 text-white/85 underline-offset-2 hover:text-white hover:underline">Photo: {p.by}</a>
           </div>
         ))}
       </div>

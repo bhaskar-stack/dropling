@@ -5,8 +5,8 @@
 */
 
 .gk-checkbox-list {
-  --gk-checkbox-list-edge: color-mix(in srgb, var(--gk-color-fg) 28%, transparent);
-  --gk-checkbox-list-edge-hover: color-mix(in srgb, var(--gk-color-fg) 45%, transparent);
+  --gk-checkbox-list-edge: var(--gk-color-edge);
+  --gk-checkbox-list-edge-hover: var(--gk-color-edge-hover);
   --gk-checkbox-list-ink: var(--gk-color-accent);
   --gk-checkbox-list-mark: var(--gk-color-accent-contrast);
   --gk-checkbox-list-text: var(--gk-color-fg);
@@ -51,14 +51,11 @@
   box-sizing: border-box;
   border: 1.5px solid var(--gk-checkbox-list-edge);
   border-radius: 5px;
-  transition: border-color .18s ease, box-shadow .18s ease;
+  transition: border-color .18s ease;
 }
 .gk-checkbox-list-item:hover:not(:disabled) .gk-checkbox-list-box { border-color: var(--gk-checkbox-list-edge-hover); }
 .gk-checkbox-list-item[aria-checked="true"] .gk-checkbox-list-box,
 .gk-checkbox-list-item[aria-checked="mixed"] .gk-checkbox-list-box { border-color: var(--gk-checkbox-list-ink); }
-.gk-checkbox-list-item:focus-visible .gk-checkbox-list-box {
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gk-checkbox-list-ink) 25%, transparent);
-}
 /* before the engine runs, a ticked box paints its own ink, so the first paint is right */
 .gk-checkbox-list:not([data-mounted]) .gk-checkbox-list-item[aria-checked="true"] .gk-checkbox-list-box { background: var(--gk-checkbox-list-ink); }
 

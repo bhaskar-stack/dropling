@@ -37,9 +37,6 @@
 }
 .gk-range-slider-thumb::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
 .gk-range-slider[data-mounted] .gk-range-slider-thumb { background: transparent; }
-.gk-range-slider:not([data-pointer-focus]) .gk-range-slider-thumb:focus-visible {
-  box-shadow: 0 0 0 3px var(--gk-color-bg, #fff), 0 0 0 6px color-mix(in srgb, var(--gk-range-slider-ink) 30%, transparent);
-}
 
 /* the goo layer reaches 60px past each end, so the bubble isn't clipped at the extremes */
 .gk-range-slider-goo { position: absolute; left: -60px; top: 0; width: calc(100% + 120px); height: 80px; overflow: visible; pointer-events: none; }

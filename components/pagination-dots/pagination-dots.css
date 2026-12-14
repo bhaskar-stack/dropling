@@ -6,8 +6,8 @@
 */
 
 .gk-pagination-dots {
-  --gk-pagination-dots-dot: color-mix(in srgb, var(--gk-color-fg) 22%, transparent);
-  --gk-pagination-dots-dot-hover: color-mix(in srgb, var(--gk-color-fg) 40%, transparent);
+  --gk-pagination-dots-dot: var(--gk-color-edge);
+  --gk-pagination-dots-dot-hover: var(--gk-color-edge-hover);
   --gk-pagination-dots-ink: var(--gk-color-ink);
 
   position: relative;
@@ -20,7 +20,7 @@
 .gk-pagination-dots-item {
   display: grid;
   place-items: center;
-  width: 20px;
+  width: 24px;               /* the smallest target WCAG 2.2 allows (2.5.8) */
   height: 24px;
   padding: 0;
   border: 0;
@@ -37,12 +37,9 @@
   height: 8px;
   border-radius: 50%;
   background: var(--gk-pagination-dots-dot);
-  transition: background-color .18s ease, box-shadow .18s ease;
+  transition: background-color .18s ease;
 }
 .gk-pagination-dots-item:hover:not(:disabled) .gk-pagination-dots-dot { background: var(--gk-pagination-dots-dot-hover); }
-.gk-pagination-dots-item:focus-visible .gk-pagination-dots-dot {
-  box-shadow: 0 0 0 3px var(--gk-color-bg), 0 0 0 5px color-mix(in srgb, var(--gk-pagination-dots-ink) 35%, transparent);
-}
 /* before the engine runs, the current dot fills itself, so the first paint is right */
 .gk-pagination-dots:not([data-mounted]) .gk-pagination-dots-item[aria-selected="true"] .gk-pagination-dots-dot { background: var(--gk-pagination-dots-ink); }
 

@@ -12,7 +12,7 @@
 
 .gk-date-picker {
   --gk-date-picker-surface: light-dark(#ffffff, #1c1c1c);
-  --gk-date-picker-edge: light-dark(rgb(0 0 0 / .14), rgb(255 255 255 / .14));
+  --gk-date-picker-edge: var(--gk-color-edge);
   --gk-date-picker-tint: color-mix(in srgb, var(--gk-color-accent) 13%, var(--gk-date-picker-surface));
   --gk-date-picker-ink: var(--gk-color-accent);
   --gk-date-picker-band: color-mix(in srgb, var(--gk-color-accent) 24%, var(--gk-date-picker-surface));
@@ -95,7 +95,7 @@
   width: 32px;
   height: 32px;
   border: 0;
-  border-radius: 50%;
+  border-radius: 10px;
   background: transparent;
   color: var(--gk-color-muted);
   cursor: pointer;
@@ -126,7 +126,7 @@
   width: 100%;
   max-width: var(--gk-date-picker-day);   /* as big as the column allows, up to this */
   aspect-ratio: 1;
-  border-radius: 50%;
+  border-radius: 10px;               /* DAY_R in the engine */
   color: var(--gk-color-fg);
   font-size: 14px;
   font-variant-numeric: tabular-nums;
@@ -174,7 +174,7 @@
 .gk-date-picker-panel {
   z-index: 0;
   /* two shadows: an edge and a lift (the filter runs every frame the calendar moves) */
-  filter: drop-shadow(0 0 .7px light-dark(rgb(0 0 0 / .26), rgb(255 255 255 / .24))) drop-shadow(0 10px 22px rgb(0 0 0 / .14));
+  filter: drop-shadow(0 0 .7px light-dark(rgb(0 0 0 / .26), rgb(255 255 255 / .24)));
 }
 .gk-date-picker-panel g { fill: var(--gk-date-picker-surface); stroke: var(--gk-date-picker-surface); }
 .gk-date-picker-ink,
@@ -195,4 +195,4 @@
 /* inline (Range Calendar): no field; the calendar is simply on the page, open */
 .gk-date-picker[data-inline] { display: block; width: 100%; max-width: 320px; }
 .gk-date-picker[data-inline] .gk-date-picker-calendar { position: relative; top: auto; --gk-date-picker-open: 1; }
-.gk-date-picker[data-inline]:not([data-mounted]) .gk-date-picker-calendar { background: var(--gk-date-picker-surface); border-radius: 18px; }
+.gk-date-picker[data-inline]:not([data-mounted]) .gk-date-picker-calendar { background: var(--gk-date-picker-surface); border-radius: 16px; }
