@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CATEGORIES, PLANNED, READY } from "../../registry/entries";
 import { DEMOS } from "./_demos";
-import { Page, RelationshipTags } from "./_shell/page-parts";
+import { Page } from "./_shell/page-parts";
 
 export const metadata: Metadata = { title: "Overview" };
 
@@ -34,8 +34,7 @@ export default function Overview() {
             <article key={e.slug} className="flex flex-col overflow-hidden rounded-2xl border border-line bg-surface">
               {Hero && <div className="flex justify-center border-b border-line px-6 pt-10 pb-8"><Hero /></div>}
               <div className="flex flex-col gap-1.5 p-5">
-                <RelationshipTags names={e.relationships} />
-                <h2 className="pt-1 text-lg font-semibold">
+                <h2 className="text-lg font-semibold">
                   <Link href={`/docs/${e.slug}`} className="underline-offset-4 hover:underline">{e.title} <span aria-hidden>→</span></Link>
                 </h2>
                 <p className="text-sm text-muted">{e.summary}</p>
@@ -54,10 +53,7 @@ export default function Overview() {
               <ul className="grid gap-3 sm:grid-cols-2">
                 {planned.map((e) => (
                   <li key={e.slug} className="flex flex-col gap-1.5 rounded-2xl border border-dashed border-line p-5">
-                    <div className="flex items-start justify-between gap-2">
-                      <RelationshipTags names={e.relationships} />
-                      <span className="text-xs text-muted">Soon</span>
-                    </div>
+                    <span className="text-xs text-muted">Soon</span>
                     <h4 className="pt-1 font-semibold">{e.title}</h4>
                     <p className="text-sm text-muted">{e.summary}</p>
                   </li>

@@ -8,7 +8,7 @@
 
 .gk-select {
   --gk-select-surface: light-dark(#ffffff, #1c1c1c);
-  --gk-select-edge: light-dark(rgb(0 0 0 / .14), rgb(255 255 255 / .14));
+  --gk-select-edge: var(--gk-color-edge);
   --gk-select-ink: color-mix(in srgb, var(--gk-color-accent) 14%, var(--gk-select-surface));
 
   position: relative;
@@ -113,7 +113,7 @@
 .gk-select-panel {
   z-index: 0;
   /* two shadows, not three: an edge and a lift (the filter runs every frame the menu moves) */
-  filter: drop-shadow(0 0 .7px light-dark(rgb(0 0 0 / .26), rgb(255 255 255 / .24))) drop-shadow(0 8px 18px rgb(0 0 0 / .12));
+  filter: drop-shadow(0 0 .7px light-dark(rgb(0 0 0 / .26), rgb(255 255 255 / .24)));
 }
 .gk-select-panel g { fill: var(--gk-select-surface); stroke: var(--gk-select-surface); }
 .gk-select-lift { z-index: 2; }

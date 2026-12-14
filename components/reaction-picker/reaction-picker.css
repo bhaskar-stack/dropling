@@ -28,7 +28,7 @@
   min-width: 36px;
   padding: 0 12px 0 9px;
   border: 0;
-  border-radius: 18px;
+  border-radius: 16px;
   background: transparent;
   color: var(--gk-color-muted);
   font: inherit;
@@ -65,7 +65,7 @@
   pointer-events: none;
   z-index: 0;
   /* an edge and a lift, two shadows only: the filter runs every frame the row moves */
-  filter: drop-shadow(0 0 .7px light-dark(rgb(0 0 0 / .26), rgb(255 255 255 / .26))) drop-shadow(0 6px 14px rgb(0 0 0 / .12));
+  filter: drop-shadow(0 0 .7px light-dark(rgb(0 0 0 / .26), rgb(255 255 255 / .26)));
 }
 .gk-reaction-picker-panel g { fill: var(--gk-reaction-picker-surface); stroke: var(--gk-reaction-picker-surface); }
 .gk-reaction-picker-panel :is(rect, circle) { stroke: none; }
@@ -117,7 +117,7 @@
   left: calc(6px + (var(--at) + .5) * var(--gk-reaction-picker-slot));
   translate: -50% 4px;
   padding: 3px 8px;
-  border-radius: 999px;
+  border-radius: 6px;
   background: var(--gk-color-fg);
   color: var(--gk-color-bg);
   font-size: 12px;

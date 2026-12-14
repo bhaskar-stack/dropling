@@ -28,6 +28,7 @@ import { spring, SPRINGS, reduced } from "../core/spring.js";
 import { ensureGooFilter } from "../core/filter.js";
 import { LIFE } from "../core/lifecycle.js";
 
+const TAG_R = 10;            // a tag's corners, shared with tag-input.css: rounded rects, like the box they sit in
 const NS = "http://www.w3.org/2000/svg";
 
 const STAGGER_MS = 60;        // several tags at once (a paste): each a beat after the last
@@ -91,7 +92,7 @@ export function tagInput(root, scope, { tag = ".gk-tag-input-tag", field = ".gk-
       r.setAttribute("y", (cy - h / 2).toFixed(2));
       r.setAttribute("width", Math.max(0, w).toFixed(2));
       r.setAttribute("height", (k < 0.02 ? 0 : h).toFixed(2));
-      r.setAttribute("rx", (h / 2).toFixed(2));
+      r.setAttribute("rx", Math.min(TAG_R, h / 2).toFixed(2));   // a drop while it buds, a rounded tag once it's in
       if (it.gone && it.s.x <= 0.02 && it.s.target === 0) { r.remove(); items.delete(key); }
     }
   }

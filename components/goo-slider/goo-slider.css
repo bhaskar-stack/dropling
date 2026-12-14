@@ -23,9 +23,6 @@
   cursor: pointer;
 }
 .gk-goo-slider[data-disabled] { opacity: .45; cursor: not-allowed; }
-.gk-goo-slider:focus-visible:not([data-pointer-focus]) .gk-goo-slider-track {
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gk-goo-slider-ink) 18%, transparent);
-}
 
 /* the track: one bar, or a bar per chapter with a gap between */
 .gk-goo-slider-track { position: relative; display: flex; gap: 3px; height: 4px; border-radius: 2px; }

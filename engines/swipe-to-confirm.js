@@ -35,6 +35,9 @@ const NS = "http://www.w3.org/2000/svg";
 export const SWIPE = Object.freeze({ PAD_PX: 4 });
 
 const SOCKET_R = 5;                  // the end, waiting: a small drop of ink
+/* the thumb (and the end, once it's grown to the thumb's size) is a rounded square, its corners parallel to the
+   track's 16px ones less the 4px inset; small, the same shape is a drop, since its corners can't be rounder than it */
+const THUMB_CORNER = 12;
 const REACH_FROM = 0.55;             // share of the travel left at which the end starts to reach
 const JOIN_R = 1.4;                  // in thumb radii: this close, the end has hold of it
 const COMMIT_AT = 0.82;              // let go past this share of the way and it's in
@@ -70,7 +73,7 @@ export function swipeToConfirm(root, scope, { confirmed: startConfirmed = false,
   svg.setAttribute("class", `${prefix}-goo`);
   svg.setAttribute("aria-hidden", "true");
   svg.innerHTML =
-    `<g class="${prefix}-ink"><line class="${prefix}-arm"/><circle class="${prefix}-tip"/><circle class="${prefix}-end"/><ellipse class="${prefix}-thumb"/></g>` +
+    `<g class="${prefix}-ink"><line class="${prefix}-arm"/><circle class="${prefix}-tip"/><rect class="${prefix}-end"/><rect class="${prefix}-thumb"/></g>` +
     `<g class="${prefix}-icons"><path class="${prefix}-arrow" d="${ARROW}"/><path class="${prefix}-tick" d="${TICK}"/></g>`;
   scope.append(root, svg);
   const ink = svg.querySelector("g");
@@ -79,6 +82,13 @@ export function swipeToConfirm(root, scope, { confirmed: startConfirmed = false,
   const [arrow, tick] = svg.querySelector(`.${prefix}-icons`).children;
 
   let W = 0, H = 0, R = 0, x0 = 0, x1 = 0;
+  /** A rounded square (or oblong, stretched) at its centre, by its half sizes. */
+  const square = (el, cx, cy, hw, hh) => {
+    hw = Math.max(0, hw); hh = Math.max(0, hh);
+    el.setAttribute("x", (cx - hw).toFixed(2)); el.setAttribute("y", (cy - hh).toFixed(2));
+    el.setAttribute("width", (hw * 2).toFixed(2)); el.setAttribute("height", (hh * 2).toFixed(2));
+    el.setAttribute("rx", Math.min(THUMB_CORNER, hw, hh).toFixed(2));
+  };
   const measure = () => {
     W = root.clientWidth;
     H = root.clientHeight;
@@ -124,13 +134,9 @@ export function swipeToConfirm(root, scope, { confirmed: startConfirmed = false,
     if (Math.abs(stretch.target - want) > 5e-3) stretch.set(want);
 
     const s = Math.max(0, stretch.x), rc = clamp01(reach.x);
-    thumb.setAttribute("cx", tx.toFixed(2));
-    thumb.setAttribute("cy", cy.toFixed(2));
-    thumb.setAttribute("rx", (R * k * (1 + s)).toFixed(2));
-    thumb.setAttribute("ry", (R * k * (1 - s * 0.5)).toFixed(2));
-    end.setAttribute("cx", x1.toFixed(2));
-    end.setAttribute("cy", cy.toFixed(2));
-    end.setAttribute("r", Math.max(0, sock.x, SOCKET_R + (R * 0.8 - SOCKET_R) * rc).toFixed(2));   // reaching or swallowing, whichever is bigger
+    square(thumb, tx, cy, R * k * (1 + s), R * k * (1 - s * 0.5));
+    const er = Math.max(0, sock.x, SOCKET_R + (R * 0.8 - SOCKET_R) * rc);   // reaching or swallowing, whichever is bigger
+    square(end, x1, cy, er, er);
     // the arm: out of the end towards the thumb, reaching it as the two join
     const len = Math.max(0, d) * smooth(rc), tipX = x1 - len;
     tip.setAttribute("cx", tipX.toFixed(2));

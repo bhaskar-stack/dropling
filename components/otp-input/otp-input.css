@@ -7,7 +7,7 @@
 
 .gk-otp-input {
   --gk-otp-input-well: color-mix(in srgb, var(--gk-color-fg) 5%, var(--gk-color-bg));   /* solid, so nothing behind the field shows through an empty cell */
-  --gk-otp-input-edge: var(--gk-color-line);
+  --gk-otp-input-edge: var(--gk-color-edge);
   --gk-otp-input-focus: var(--gk-color-accent);
   --gk-otp-input-ink: var(--gk-color-accent);
   --gk-otp-input-ink-text: var(--gk-color-accent-contrast);
@@ -33,7 +33,7 @@
   border: 1px solid var(--gk-otp-input-edge);
   border-radius: 12px;
   background: var(--gk-otp-input-well);
-  transition: opacity .12s ease .14s, border-color .15s ease, box-shadow .15s ease;
+  transition: opacity .12s ease .14s, border-color .15s ease;
 }
 .gk-otp-input-cell[data-filled] { opacity: 0; transition-delay: .14s, 0s, 0s; }
 .gk-otp-input-cell[data-active] { border-color: var(--gk-otp-input-focus); }
@@ -103,17 +103,6 @@
 .gk-otp-input-field::selection { background: transparent; }
 .gk-otp-input-field:disabled { cursor: not-allowed; }
 
-/* a whole code, focused from the keyboard. Nothing ever outlines cells that are
-   still apart, since a line round them would read as them joined: the ring goes
-   on the last cell, where Backspace works. An accepted code's pill has none:
-   it's done, and a ring round it reads as a stroke on the pill. */
-.gk-otp-input:has(.gk-otp-input-field:focus-visible) .gk-otp-input-char[data-last] {
-  border-radius: 12px;
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gk-otp-input-focus) 30%, transparent);
-}
-.gk-otp-input[data-invalid]:has(.gk-otp-input-field:focus-visible) .gk-otp-input-char[data-last] {
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gk-otp-input-wrong) 30%, transparent);
-}
 .gk-otp-input[data-invalid] .gk-otp-input-cell[data-active] { border-color: var(--gk-otp-input-wrong); }
 
 @media (prefers-reduced-motion: reduce) {

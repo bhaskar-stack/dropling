@@ -9,9 +9,13 @@
   or Enter picks a chip up; then ← → move it along its group and ↑ ↓ to the
   group before or after; Space or Enter puts it down, and Escape puts it back
   where it was. Every move is announced.
+
+  Without dragging (WCAG 2.5.7): click a chip to pick it up, then click a
+  chip to put it in that chip's place, or a group's free space to add it at
+  the end there; click it again to put it down.
 */
 
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent } from "react";
 import { mount } from "../../core/mount.js";
 import { chipGroup } from "../../engines/chip-group.js";
 import { rovingIndex } from "../../core/roving.js";
@@ -132,14 +136,35 @@ export function ChipGroup({ value, defaultValue = [], onValueChange, disabled = 
     focusChip(chips[to].id);
   };
 
+  /* the pointer without a drag: a click picks a chip up; a click on another chip, or on a group's free space, puts it there */
+  const place = (to: number, index: number) => {
+    if (!lifted) return;
+    const key = lifted.key, next = moved(sets, key, to, index);
+    setLifted(null);
+    set(next);
+    tell(next, key, "moved");
+    requestAnimationFrame(() => focusChip(key));
+  };
+  const onChipClick = (e: MouseEvent, key: string) => {
+    if (disabled || e.detail === 0) return;
+    e.stopPropagation();
+    if (!lifted) { setLifted({ key, was: sets }); tell(sets, key, "picked up. Choose where it goes"); return; }
+    if (lifted.key === key) { setLifted(null); tell(sets, key, "put down"); return; }
+    const { g, i } = where(sets, key);
+    place(g, i);
+  };
+  const hold = (e: MouseEvent) => { if (lifted) e.preventDefault(); };
+
   return (
     <div ref={root} className={`${PREFIX} ${className}`.trim()} style={style} role="group" {...aria}
+      data-holding={lifted ? "" : undefined}
       data-disabled={disabled ? "" : undefined} aria-disabled={disabled || undefined}>
       {sets.map((s, g) => {
         const stop = s.chips.find((c) => c.id === focus[g])?.id ?? s.chips[0]?.id;
         return (
           <div key={s.id} className={`${PREFIX}-set`} data-group={g} role="group" aria-label={s.label}
-            style={s.color ? { [`--${PREFIX}-ink` as string]: s.color } : undefined}>
+            style={s.color ? { [`--${PREFIX}-ink` as string]: s.color } : undefined}
+            onMouseDown={hold} onClick={() => { if (lifted && !disabled) place(g, sets[g].chips.filter((c) => c.id !== lifted.key).length); }}>
             <span className={`${PREFIX}-label`} aria-hidden="true">{s.label}</span>
             <div className={`${PREFIX}-chips`}>
               {s.chips.map((c) => (
@@ -149,7 +174,7 @@ export function ChipGroup({ value, defaultValue = [], onValueChange, disabled = 
                   tabIndex={c.id === stop ? 0 : -1}
                   onFocus={() => setFocus((f) => { const n = [...f]; n[g] = c.id; return n; })}
                   onBlur={() => { if (lifted?.key === c.id) { setLifted(null); } }}
-                  onKeyDown={(e) => onKeyDown(e, c.id)}>
+                  onKeyDown={(e) => onKeyDown(e, c.id)} onClick={(e) => onChipClick(e, c.id)}>
                   {c.label}
                 </button>
               ))}
@@ -158,7 +183,7 @@ export function ChipGroup({ value, defaultValue = [], onValueChange, disabled = 
           </div>
         );
       })}
-      <span id={`${PREFIX}-how`} hidden>Space to pick up; arrows to move; Space to put down; Escape to put back.</span>
+      <span id={`${PREFIX}-how`} hidden>Space or click to pick up; arrows to move, or click where it goes; Space to put down; Escape to put back.</span>
       <span className={`${PREFIX}-said`} aria-live="assertive">{said}</span>
     </div>
   );

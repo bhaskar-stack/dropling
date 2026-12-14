@@ -57,7 +57,7 @@ import { LIFE } from "../core/lifecycle.js";
 
 const NS = "http://www.w3.org/2000/svg";
 
-const ZONE_R = 18;                   // corner radii, shared with file-upload.css
+const ZONE_R = 14;                   // corner radii, shared with file-upload.css
 const CHIP_R = 10;                   // the icon's corner radius (file-upload.css)
 const ARM = 4;                       // circles in the arm
 const ARM_RADIUS = 15;               // its thickest, where it leaves the zone

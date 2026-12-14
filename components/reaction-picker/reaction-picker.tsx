@@ -111,8 +111,11 @@ export function ReactionPicker({
   useEffect(() => {
     if (!open) return;
     const away = (e: PointerEvent) => { if (!root.current?.contains(e.target as Node)) setOpen(false); };
+    // opened by hover, it closes on Escape wherever focus is, without moving the pointer (WCAG 1.4.13)
+    const esc = (e: globalThis.KeyboardEvent) => { if (e.key === "Escape" && !root.current?.contains(document.activeElement)) setOpen(false); };
     document.addEventListener("pointerdown", away);
-    return () => document.removeEventListener("pointerdown", away);
+    document.addEventListener("keydown", esc);
+    return () => { document.removeEventListener("pointerdown", away); document.removeEventListener("keydown", esc); };
   }, [open]);
   useEffect(() => () => clearTimeout(hover.current), []);
 

@@ -7,6 +7,7 @@ const swatches = [
   { token: "--gk-color-fg", label: "fg" },
   { token: "--gk-color-muted", label: "muted" },
   { token: "--gk-color-line", label: "line" },
+  { token: "--gk-color-edge", label: "edge" },
   { token: "--gk-color-surface", label: "surface" },
 ];
 

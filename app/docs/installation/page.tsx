@@ -26,8 +26,8 @@ export default function Installation() {
   return (
     <Page aside={<TickToc items={SECTIONS} />}>
       <header className="flex flex-col gap-3">
-        <h1 className="text-4xl font-semibold tracking-tight">Installation</h1>
-        <p className="text-lg text-muted text-pretty">
+        <h1 className="text-2xl font-semibold tracking-tight">Installation</h1>
+        <p className="text-base text-muted text-pretty">
           The components are source you own, not a package. Copy them in once and change anything you like.
         </p>
       </header>

@@ -6,7 +6,7 @@
 
 .gk-tag-input {
   --gk-tag-input-surface: light-dark(#ffffff, #1c1c1c);
-  --gk-tag-input-edge: light-dark(rgb(0 0 0 / .26), rgb(255 255 255 / .24));
+  --gk-tag-input-edge: var(--gk-color-edge);
   --gk-tag-input-focus: var(--gk-color-accent);
   --gk-tag-input-ink: color-mix(in srgb, var(--gk-color-accent) 15%, var(--gk-tag-input-surface));
   --gk-tag-input-text: var(--gk-color-accent-text);
@@ -21,7 +21,7 @@
   min-height: 44px;
   box-sizing: border-box;
   padding: 6px;
-  border-radius: 22px;
+  border-radius: 16px;
   background: var(--gk-tag-input-surface);
   box-shadow: 0 0 0 1px var(--gk-tag-input-edge);
   color: var(--gk-color-fg);
@@ -45,7 +45,7 @@
   max-width: 100%;
   box-sizing: border-box;
   padding: 0 4px 0 12px;
-  border-radius: 15px;
+  border-radius: 10px;               /* TAG_R in the engine */
   color: var(--gk-tag-input-text);
   font-size: 14px;
   font-weight: 500;
@@ -67,7 +67,7 @@
   height: 22px;
   padding: 0;
   border: 0;
-  border-radius: 50%;
+  border-radius: 6px;                /* the tag's 10px less the 4px it sits in */
   background: none;
   color: inherit;
   opacity: .7;
