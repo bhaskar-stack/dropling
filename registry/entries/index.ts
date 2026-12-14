@@ -35,6 +35,7 @@ import { fileUploadEntry } from "./file-upload";
 import { blobEntry } from "./blob";
 import { mascotEntry } from "./mascot";
 import { personaEntry } from "./persona";
+import { avatarGroupEntry } from "./avatar-group";
 
 export const CATEGORIES: Category[] = ["Inputs", "Selection", "Drag and drop", "Navigation", "Feedback and overlays", "Characters"];
 
@@ -49,7 +50,7 @@ export const RELATIONSHIPS: { name: Relationship; meaning: string }[] = [
   { name: "Letting go", meaning: "No longer together." },
 ];
 
-export const READY: DocsEntry[] = [gooSlider, switchEntry, rangeSlider, stepperEntry, otpInputEntry, ratingEntry, swipeToConfirm, selectEntry, searchFieldEntry, fileUploadEntry, checkboxListEntry, passwordFieldEntry, tagInputEntry, colourSwatchesEntry, dialEntry, reactionPickerEntry, datePickerEntry, toggleGroupEntry, rangeCalendarEntry, chipGroupEntry, dropTargetEntry, sortableListEntry, groupSelectEntry, addToCartEntry, segmentedControl, tabs, radioGroup, paginationDots, blobEntry, mascotEntry, personaEntry];
+export const READY: DocsEntry[] = [gooSlider, switchEntry, rangeSlider, stepperEntry, otpInputEntry, ratingEntry, swipeToConfirm, selectEntry, searchFieldEntry, fileUploadEntry, checkboxListEntry, passwordFieldEntry, tagInputEntry, colourSwatchesEntry, dialEntry, reactionPickerEntry, datePickerEntry, toggleGroupEntry, rangeCalendarEntry, chipGroupEntry, dropTargetEntry, sortableListEntry, groupSelectEntry, addToCartEntry, avatarGroupEntry, segmentedControl, tabs, radioGroup, paginationDots, blobEntry, mascotEntry, personaEntry];
 
 export type PlannedEntry = Pick<DocsEntry, "slug" | "title" | "category" | "relationships" | "summary">;
 
@@ -67,7 +68,6 @@ export const PLANNED: PlannedEntry[] = [
   { slug: "action-button", title: "Action Button", category: "Feedback and overlays", relationships: ["Growth"], summary: "Actions bud out of a floating button." },
   { slug: "photo-viewer", title: "Photo Viewer", category: "Feedback and overlays", relationships: ["Origin", "Letting go", "Commitment"], summary: "A photo opens out of its thumbnail on a neck, and is swallowed back into its slot." },
   { slug: "expandable-card", title: "Expandable Card", category: "Feedback and overlays", relationships: ["Origin", "Letting go", "Commitment"], summary: "A card opens into its detail on a neck, and is drawn back into the list." },
-  { slug: "avatar-group", title: "Avatar Group", category: "Feedback and overlays", relationships: ["Belonging"], summary: "Stacked faces are joined, and spread apart on necks when you hover." },
 ];
 
 export const entryBySlug = (slug: string) => READY.find((e) => e.slug === slug);
