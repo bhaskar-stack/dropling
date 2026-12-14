@@ -1,0 +1,61 @@
+/*
+  Sortable List. The rows are real; their surfaces are a goo layer under
+  them, so the rows either side of the gap can lean in and bridge to the one
+  you carry. Keyboard focus darkens the grip and underlines nothing else,
+  never a ring; a row picked up rises a little.
+*/
+
+.gk-sortable-list {
+  --gk-sortable-list-ink: light-dark(#ececef, #242424);
+  position: relative;
+}
+.gk-sortable-list[data-disabled] { opacity: .45; }
+
+.gk-sortable-list-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.gk-sortable-list-goo { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
+.gk-sortable-list-goo g { fill: var(--gk-sortable-list-ink); stroke: var(--gk-sortable-list-ink); }
+.gk-sortable-list-goo line { fill: none; stroke-linecap: round; }
+
+.gk-sortable-list-row { position: relative; z-index: 1; border-radius: 14px; }
+.gk-sortable-list-row:has([data-dragging]), .gk-sortable-list-row[data-dragging] { z-index: 3; }
+.gk-sortable-list-row[data-lifted] { z-index: 2; }
+
+.gk-sortable-list-item {
+  --gk-focus-bead-place: side;   /* a row in a column: the focus bead sits at the end nearer the pointer */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 14px 8px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--gk-color-fg);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: grab;
+  outline: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.gk-sortable-list-row[data-dragging] .gk-sortable-list-item { cursor: grabbing; }
+.gk-sortable-list-item:disabled { cursor: not-allowed; }
+.gk-sortable-list-grip { flex: none; color: var(--gk-color-muted); opacity: .6; transition: opacity .15s, color .15s; }
+.gk-sortable-list-item:hover .gk-sortable-list-grip,
+.gk-sortable-list-item:focus-visible .gk-sortable-list-grip,
+.gk-sortable-list-row[data-lifted] .gk-sortable-list-grip { opacity: 1; color: var(--gk-color-accent); }
+.gk-sortable-list-content { flex: 1; min-width: 0; }
+/* before the engine runs, each row paints its own surface */
+.gk-sortable-list-list:not([data-mounted]) .gk-sortable-list-row { background: var(--gk-sortable-list-ink); }
+
+.gk-sortable-list-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

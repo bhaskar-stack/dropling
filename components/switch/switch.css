@@ -33,7 +33,9 @@
 .gk-switch:not(:disabled):hover { background: var(--gk-switch-track-hover); }
 .gk-switch[aria-checked="true"],
 .gk-switch[aria-checked="true"]:not(:disabled):hover { background: var(--gk-switch-track-on); }
-.gk-switch:focus-visible { box-shadow: 0 0 0 2px var(--gk-color-bg), 0 0 0 4px var(--gk-color-accent); }
+/* keyboard focus: the track deepens, as on hover, never a ring */
+.gk-switch:focus-visible { background: var(--gk-switch-track-hover); }
+.gk-switch[aria-checked="true"]:focus-visible { background: color-mix(in srgb, var(--gk-switch-track-on) 82%, var(--gk-color-fg)); }
 .gk-switch:disabled { opacity: .45; cursor: not-allowed; }
 
 /* the knob: one ink, with a soft shadow laid over the goo's outline */

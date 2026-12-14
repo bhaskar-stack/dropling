@@ -29,7 +29,8 @@
   -webkit-tap-highlight-color: transparent;
 }
 .gk-rating-star-button:disabled { cursor: not-allowed; }
-.gk-rating-star-button:focus-visible { box-shadow: 0 0 0 2px color-mix(in srgb, var(--gk-rating-ink) 40%, transparent); }
+/* keyboard focus: a tint behind the star, never a ring */
+.gk-rating-star-button:focus-visible { background: color-mix(in srgb, var(--gk-rating-ink) 16%, transparent); }
 
 .gk-rating-outline { display: block; overflow: visible; }
 .gk-rating-outline path {

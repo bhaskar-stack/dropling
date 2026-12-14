@@ -38,7 +38,8 @@
 }
 .gk-swipe-track[data-dragging] { cursor: grabbing; }
 .gk-swipe[data-state="confirmed"] .gk-swipe-track { background: var(--gk-swipe-track-done); cursor: default; }
-.gk-swipe-track:focus-visible { box-shadow: 0 0 0 2px var(--gk-color-bg), 0 0 0 4px var(--gk-swipe-ink); }
+/* keyboard focus: the track takes a tint of the ink, never a ring */
+.gk-swipe-track:focus-visible { background: color-mix(in srgb, var(--gk-swipe-ink) 14%, var(--gk-swipe-track)); }
 .gk-swipe-track:disabled { opacity: .45; cursor: not-allowed; }
 
 /* the two labels share the middle, clear of the thumb and the end */

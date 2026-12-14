@@ -1,0 +1,56 @@
+/*
+  Add to Cart. The button is a plain filled button; the drop's flight is a
+  goo layer fixed over the page, in the button's own colour. The count on
+  the cart pops as it changes. Keyboard focus deepens the button, never a
+  ring.
+*/
+
+.gk-add-to-cart {
+  height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--gk-color-accent);
+  color: var(--gk-color-accent-contrast);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  transition: filter .15s, transform .15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.gk-add-to-cart:hover:not(:disabled),
+.gk-add-to-cart:focus-visible { filter: brightness(.9); }
+.gk-add-to-cart:active:not(:disabled) { transform: scale(.97); }
+.gk-add-to-cart:disabled { cursor: not-allowed; opacity: .45; }
+
+.gk-add-to-cart-flight {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 50;
+  overflow: visible;
+  pointer-events: none;
+}
+.gk-add-to-cart-flight g { fill: var(--gk-add-to-cart-flight, var(--gk-color-accent)); stroke: var(--gk-add-to-cart-flight, var(--gk-color-accent)); }
+
+.gk-add-to-cart-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--gk-color-accent);
+  color: var(--gk-color-accent-contrast);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  animation: gk-add-to-cart-pop .45s cubic-bezier(.3, 1.9, .5, 1);
+}
+@keyframes gk-add-to-cart-pop { from { transform: scale(.4); } }
+
+.gk-add-to-cart-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .gk-add-to-cart, .gk-add-to-cart-count { transition: none; animation: none; } }

@@ -23,6 +23,13 @@ import { swipeToConfirm } from "./swipe-to-confirm";
 import { selectEntry } from "./select";
 import { reactionPickerEntry } from "./reaction-picker";
 import { datePickerEntry } from "./date-picker";
+import { toggleGroupEntry } from "./toggle-group";
+import { rangeCalendarEntry } from "./range-calendar";
+import { chipGroupEntry } from "./chip-group";
+import { dropTargetEntry } from "./drop-target";
+import { sortableListEntry } from "./sortable-list";
+import { groupSelectEntry } from "./group-select";
+import { addToCartEntry } from "./add-to-cart";
 import { searchFieldEntry } from "./search-field";
 import { fileUploadEntry } from "./file-upload";
 import { blobEntry } from "./blob";
@@ -42,21 +49,14 @@ export const RELATIONSHIPS: { name: Relationship; meaning: string }[] = [
   { name: "Letting go", meaning: "No longer together." },
 ];
 
-export const READY: DocsEntry[] = [gooSlider, switchEntry, rangeSlider, stepperEntry, otpInputEntry, ratingEntry, swipeToConfirm, selectEntry, searchFieldEntry, fileUploadEntry, checkboxListEntry, passwordFieldEntry, tagInputEntry, colourSwatchesEntry, dialEntry, reactionPickerEntry, datePickerEntry, segmentedControl, tabs, radioGroup, paginationDots, blobEntry, mascotEntry, personaEntry];
+export const READY: DocsEntry[] = [gooSlider, switchEntry, rangeSlider, stepperEntry, otpInputEntry, ratingEntry, swipeToConfirm, selectEntry, searchFieldEntry, fileUploadEntry, checkboxListEntry, passwordFieldEntry, tagInputEntry, colourSwatchesEntry, dialEntry, reactionPickerEntry, datePickerEntry, toggleGroupEntry, rangeCalendarEntry, chipGroupEntry, dropTargetEntry, sortableListEntry, groupSelectEntry, addToCartEntry, segmentedControl, tabs, radioGroup, paginationDots, blobEntry, mascotEntry, personaEntry];
 
 export type PlannedEntry = Pick<DocsEntry, "slug" | "title" | "category" | "relationships" | "summary">;
 
 /* in build order within each kind; the sidebar keeps this order */
 export const PLANNED: PlannedEntry[] = [
 
-  { slug: "toggle-group", title: "Toggle Group", category: "Selection", relationships: ["Belonging"], summary: "Neighbouring picks fuse into one band, like Monday to Wednesday in a week." },
-  { slug: "chip-group", title: "Chip Group", category: "Selection", relationships: ["Belonging"], summary: "Chips of a kind join. Pull one out and its neck snaps." },
-  { slug: "group-select", title: "Group Select", category: "Selection", relationships: ["Belonging", "Growth"], summary: "Seats or slots side by side join on a neck and move as one." },
-  { slug: "range-calendar", title: "Range Calendar", category: "Selection", relationships: ["Belonging"], summary: "The days in a range fuse into one band as you drag." },
 
-  { slug: "drop-target", title: "Drop Target", category: "Drag and drop", relationships: ["Attraction", "Commitment"], summary: "Targets reach for what you carry, and swallow it on drop." },
-  { slug: "sortable-list", title: "Sortable List", category: "Drag and drop", relationships: ["Attraction"], summary: "Neighbours lean in as you lift an item, and the gap closes behind it." },
-  { slug: "add-to-cart", title: "Add to Cart", category: "Drag and drop", relationships: ["Commitment"], summary: "The item flies into the cart, which swallows it, and the count pops." },
 
   { slug: "progress-steps", title: "Progress Steps", category: "Navigation", relationships: ["Growth"], summary: "Finished steps fuse into one bar." },
   { slug: "pull-to-refresh", title: "Pull to Refresh", category: "Navigation", relationships: ["Origin"], summary: "A drop stretches out of the top edge, then snaps back." },
