@@ -18,7 +18,7 @@ import { dropTarget } from "../../engines/drop-target.js";
 import { rovingIndex } from "../../core/roving.js";
 import "./drop-target.css";
 
-export interface DropItem { id: string; label: ReactNode; description?: ReactNode; /** Read out for the item. */ name: string }
+export interface DropItem { id: string; label: ReactNode; description?: ReactNode; /** A small mark before the label, such as a status. */ icon?: ReactNode; /** The colours it crumbles into when grabbed, instead of the accent: one, or two for a gradient corner to corner. */ colors?: [string] | [string, string]; /** Read out for the item. */ name: string }
 export interface DropZone { id: string; label: string; icon?: ReactNode; /** A count shown on the target, such as what's in it. */ count?: number }
 
 export interface DropTargetProps {
@@ -28,6 +28,12 @@ export interface DropTargetProps {
   onDrop: (item: string, target: string) => void;
   /** Shown when there are no items left. */
   empty?: ReactNode;
+  /** The items as a list of rows on one surface (the default), or a grid of tiles such as photos. */
+  layout?: "list" | "grid";
+  /** A title over the items, such as "Inbox". */
+  heading?: ReactNode;
+  /** A short status across from the heading, such as "4 to sort". */
+  status?: ReactNode;
   disabled?: boolean;
   className?: string;
   style?: CSSProperties;
@@ -36,7 +42,7 @@ export interface DropTargetProps {
 
 const PREFIX = "gk-drop-target";
 
-export function DropTarget({ items, targets, onDrop, empty = "All sorted", disabled = false, className = "", style, ...aria }: DropTargetProps) {
+export function DropTarget({ items, targets, onDrop, empty = "All sorted", layout = "list", heading, status, disabled = false, className = "", style, ...aria }: DropTargetProps) {
   const root = useRef<HTMLDivElement>(null);
   const api = useRef<ReturnType<typeof dropTarget> | null>(null);
   const [focus, setFocus] = useState(0);
@@ -108,7 +114,7 @@ export function DropTarget({ items, targets, onDrop, empty = "All sorted", disab
   };
 
   return (
-    <div ref={root} className={`${PREFIX} ${className}`.trim()} style={style} role="group" {...aria}
+    <div ref={root} className={`${PREFIX} ${className}`.trim()} style={style} data-layout={layout} role="group" {...aria}
       data-disabled={disabled ? "" : undefined} aria-disabled={disabled || undefined}>
       <div className={`${PREFIX}-targets`} role="list">
         {targets.map((t, i) => (
@@ -120,19 +126,31 @@ export function DropTarget({ items, targets, onDrop, empty = "All sorted", disab
           </div>
         ))}
       </div>
-      <div className={`${PREFIX}-items`}>
+      <div className={`${PREFIX}-list`}>
+      {(heading || status) && (
+        <div className={`${PREFIX}-head`}>
+          <span className={`${PREFIX}-heading`}>{heading}</span>
+          {status && <span className={`${PREFIX}-status`}>{status}</span>}
+        </div>
+      )}
+      <div className={`${PREFIX}-items`} data-panel={layout === "list" ? "" : undefined}>
         {items.map((it, i) => (
           <button key={it.id} type="button" data-item="" data-key={it.id} className={`${PREFIX}-item`} disabled={disabled}
+            style={it.colors && ({ "--gk-drop-target-carry": it.colors[0], "--gk-drop-target-carry-2": it.colors[1] ?? it.colors[0] } as CSSProperties)}
             data-lifted={lifted?.item === it.id ? "" : undefined} aria-pressed={lifted?.item === it.id}
             aria-roledescription="draggable item" aria-label={it.name} aria-describedby={`${PREFIX}-how`}
             tabIndex={i === at ? 0 : -1} onFocus={() => setFocus(i)}
             onBlur={() => { if (lifted?.item === it.id) setLifted(null); }}
             onKeyDown={(e) => onKeyDown(e, i)}>
-            <span className={`${PREFIX}-label`}>{it.label}</span>
-            {it.description && <span className={`${PREFIX}-description`}>{it.description}</span>}
+            {it.icon && <span className={`${PREFIX}-mark`} aria-hidden="true">{it.icon}</span>}
+            <span className={`${PREFIX}-text`}>
+              <span className={`${PREFIX}-label`}>{it.label}</span>
+              {it.description && <span className={`${PREFIX}-description`}>{it.description}</span>}
+            </span>
           </button>
         ))}
         {!items.length && <p className={`${PREFIX}-empty`}>{empty}</p>}
+      </div>
       </div>
       <span id={`${PREFIX}-how`} hidden>Space to pick up; arrows to choose where; Space to drop; Escape to put back.</span>
       <span className={`${PREFIX}-said`} aria-live="assertive">{said}</span>
