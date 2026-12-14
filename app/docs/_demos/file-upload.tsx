@@ -116,7 +116,7 @@ function Samples({ samples, target, onPick }: { samples: Sample[]; target: RefOb
             onLostPointerCapture={(e) => end(e.clientX, e.clientY)}
             onClick={() => { if (dragged.current) { dragged.current = false; return; } onPick(s); }}
             style={held?.s.name === s.name ? undefined : { background: PILL }}
-            className={`flex h-7 shrink-0 cursor-grab touch-none items-center gap-1.5 rounded-full border px-2.5 text-xs whitespace-nowrap select-none ${
+            className={`flex h-7 shrink-0 cursor-grab touch-none items-center gap-1.5 rounded-lg border px-2.5 text-xs whitespace-nowrap select-none ${
               held?.s.name === s.name ? "cursor-grabbing border-dashed border-line opacity-40" : "border-line"}`}>
             <SampleLabel s={s} />
           </button>
@@ -124,8 +124,8 @@ function Samples({ samples, target, onPick }: { samples: Sample[]; target: RefOb
       </div>
       {/* the carried pill's words, over its goo */}
       {held && (
-        <div aria-hidden="true" className={`pointer-events-none fixed z-50 flex items-center gap-1.5 rounded-full border px-2.5 text-xs whitespace-nowrap transition-[border-color,box-shadow,background-color] duration-150 ${
-          held.over ? "border-line shadow-[0_6px_16px_rgb(0_0_0/.18)]" : "border-transparent"}`}
+        <div aria-hidden="true" className={`pointer-events-none fixed z-50 flex items-center gap-1.5 rounded-lg border px-2.5 text-xs whitespace-nowrap transition-[border-color,background-color] duration-150 ${
+          held.over ? "border-line" : "border-transparent"}`}
           style={{ left: held.px - held.dx, top: held.py - held.dy, width: held.w, height: held.h, background: held.over ? PILL : "transparent" }}>
           <SampleLabel s={held.s} />
         </div>

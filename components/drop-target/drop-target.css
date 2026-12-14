@@ -58,7 +58,7 @@
 /* the list: a frame with a heading, holding one surface (drawn in the goo layer) with a rule between rows */
 .gk-drop-target-list:has(.gk-drop-target-head) {
   border: 1px solid var(--gk-drop-target-rule);
-  border-radius: 18px;
+  border-radius: 16px;
   background: var(--gk-drop-target-frame);
 }
 .gk-drop-target-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 11px 16px 10px; }
@@ -86,6 +86,8 @@
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
+/* something picked up by a click: the places are what to click next */
+.gk-drop-target[data-holding] .gk-drop-target-target { cursor: pointer; }
 .gk-drop-target-item[data-dragging] { z-index: 3; cursor: grabbing; }
 .gk-drop-target-item[data-lifted] { z-index: 2; }
 .gk-drop-target-item:disabled { cursor: not-allowed; }

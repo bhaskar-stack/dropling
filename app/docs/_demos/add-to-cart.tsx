@@ -21,7 +21,7 @@ function Shop({ soldOut = false }: { soldOut?: boolean }) {
     <div className="flex w-72 flex-col gap-6">
       <div className="flex items-center justify-between">
         <span className="text-sm font-semibold">Fieldhouse</span>
-        <button ref={cart} type="button" aria-label={`Cart, ${count} item${count === 1 ? "" : "s"}`} className="relative grid size-10 place-items-center rounded-full bg-black/5 dark:bg-white/10">
+        <button ref={cart} type="button" aria-label={`Cart, ${count} item${count === 1 ? "" : "s"}`} className="relative grid size-10 place-items-center rounded-xl bg-black/5 dark:bg-white/10">
           <Bag />
           <CartCount count={count} className="absolute -right-1 -top-1" />
         </button>
@@ -52,7 +52,7 @@ function AddOns() {
           <AddToCart cart={cart} onAdd={() => setCount((c) => c + 1)} addedLabel={`${n.split(" ·")[0]} added`} className="!h-8 !px-3 !text-xs">Add</AddToCart>
         </div>
       ))}
-      <button ref={cart} type="button" aria-label={`Basket, ${count} items`} className="mt-2 flex items-center gap-2 self-end rounded-full bg-black/5 px-3 py-2 text-sm dark:bg-white/10">
+      <button ref={cart} type="button" aria-label={`Basket, ${count} items`} className="mt-2 flex items-center gap-2 self-end rounded-2xl bg-black/5 px-3 py-2 text-sm dark:bg-white/10">
         <Bag /> Basket <CartCount count={count} />
       </button>
     </div>

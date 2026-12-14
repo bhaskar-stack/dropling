@@ -30,9 +30,11 @@ import { ensureGooFilter } from "../core/filter.js";
 import { neck } from "../core/neck.js";
 import { LIFE } from "../core/lifecycle.js";
 
+const FIELD_R = 16;           // the field's corner radius, shared with search-field.css (the kit keeps corners at 16px or less)
 const NS = "http://www.w3.org/2000/svg";
 
-const BUTTON_PX = 40;                // the clear button, round
+const BUTTON_PX = 40;                // the clear button
+const BUTTON_R = 14;                 // its corners: the field's 16px, scaled to its size (search-field.css)
 const GAP_PX = 8;                    // between the field and the button once it's let go
 const NECK_PX = 16;                  // the neck at its thickest, as the button leaves
 const LET_GO_PX = 7;                 // the neck has gone by this much gap
@@ -60,7 +62,7 @@ export function searchField(root, scope, { prefix = "gk-search-field" } = {}) {
   const panel = document.createElementNS(NS, "svg");
   panel.setAttribute("class", `${prefix}-panel`);
   panel.setAttribute("aria-hidden", "true");
-  panel.innerHTML = "<g><rect/><line/><circle/></g>";
+  panel.innerHTML = "<g><rect/><line/><rect/></g>";
   const g = /** @type {SVGGElement} */ (panel.firstElementChild);
   g.setAttribute("filter", ensureGooFilter(`${prefix}-filter`, PANEL_GOO));
   const [fieldRect, buttonNeck, buttonDot] = /** @type {SVGElement[]} */ ([...g.children]);
@@ -96,17 +98,15 @@ export function searchField(root, scope, { prefix = "gk-search-field" } = {}) {
     el.setAttribute("width", w.toFixed(2)); el.setAttribute("height", h.toFixed(2));
     el.setAttribute("rx", Math.min(r, w / 2, h / 2).toFixed(2));
   };
-  const dot = (cx, cy, r) => {
-    buttonDot.setAttribute("cx", cx.toFixed(2)); buttonDot.setAttribute("cy", cy.toFixed(2));
-    buttonDot.setAttribute("r", Math.max(0, r).toFixed(2));
-  };
+  // the button: a drop while it buds (its corners can't be rounder than it), a rounded square once it's out
+  const dot = (cx, cy, r) => { r = Math.max(0, r); rect(buttonDot, cx - r, cy - r, r * 2, r * 2, BUTTON_R); };
 
   function paint() {
     const R = BUTTON_PX / 2, give = BUTTON_PX + GAP_PX;
     const u = Math.max(0, o.x), k = Math.min(1, u);
     // the field pulls in as the button comes out of it, and grows back as it goes in
     const fieldW = W - give * k;
-    rect(fieldRect, 0, 0, fieldW, H, H / 2);
+    rect(fieldRect, 0, 0, fieldW, H, FIELD_R);
     if (u > 0.003) {
       // from inside the field's round end to its own seat; the spring's give carries it a touch past
       const cx = lerp(W - H / 2, W - R, u);

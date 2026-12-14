@@ -6,8 +6,8 @@
 */
 
 .gk-radio-group {
-  --gk-radio-group-ring: color-mix(in srgb, var(--gk-color-fg) 28%, transparent);
-  --gk-radio-group-ring-hover: color-mix(in srgb, var(--gk-color-fg) 45%, transparent);
+  --gk-radio-group-ring: var(--gk-color-edge);
+  --gk-radio-group-ring-hover: var(--gk-color-edge-hover);
   --gk-radio-group-ink: var(--gk-color-accent);
   --gk-radio-group-text: var(--gk-color-fg);
   --gk-radio-group-muted: var(--gk-color-muted);
@@ -45,13 +45,10 @@
   margin-top: 1px;
   border: 1.5px solid var(--gk-radio-group-ring);
   border-radius: 50%;
-  transition: border-color .18s ease, box-shadow .18s ease;
+  transition: border-color .18s ease;
 }
 .gk-radio-group-item:hover:not(:disabled) .gk-radio-group-ring { border-color: var(--gk-radio-group-ring-hover); }
 .gk-radio-group-item[aria-checked="true"] .gk-radio-group-ring { border-color: var(--gk-radio-group-ink); }
-.gk-radio-group-item:focus-visible .gk-radio-group-ring {
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gk-radio-group-ink) 25%, transparent);
-}
 /* before the engine runs, the chosen ring paints its own dot, so the first paint is right */
 .gk-radio-group:not([data-mounted]) .gk-radio-group-item[aria-checked="true"] .gk-radio-group-ring::after {
   content: ""; position: absolute; inset: 2.5px; border-radius: 50%; background: var(--gk-radio-group-ink);

@@ -32,6 +32,7 @@ import { ensureGooFilter } from "../core/filter.js";
 import { neck } from "../core/neck.js";
 import { letGoShare } from "../core/lifecycle.js";
 
+const THUMB_R_MAX = 13;      // the thumb's corner radius at most, so it runs parallel to the track's (segmented-control.css)
 const NS = "http://www.w3.org/2000/svg";
 
 const TRAVEL = { stiffness: 380, damping: 30 };   // quick, a hint of overshoot
@@ -109,7 +110,8 @@ export function segmentedControl(root, scope, { variant = "pill", item, prefix, 
     el.setAttribute("y", y.toFixed(2));
     el.setAttribute("width", Math.max(0, width).toFixed(2));
     el.setAttribute("height", Math.max(0, height).toFixed(2));
-    el.setAttribute("rx", (Math.max(0, Math.min(width, height)) / 2).toFixed(2));
+    // a capsule, but never rounder than the track allows: its 16px corners less the 3px it sits in from them
+    el.setAttribute("rx", Math.min(THUMB_R_MAX, Math.max(0, Math.min(width, height)) / 2).toFixed(2));
   }
 
   /* a shape centred at m along the axis and c across it, ms long and cs thick */
