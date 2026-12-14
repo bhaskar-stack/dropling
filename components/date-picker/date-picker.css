@@ -1,0 +1,193 @@
+/*
+  Date Picker. The field's surface and the calendar's are one goo layer drawn
+  under the real text (engines/date-picker.js), so the calendar can drip out
+  of the field and be drawn back into it. The month, the weekdays and the
+  weeks come in one after another as it opens (the engine sets
+  --gk-date-picker-open on the calendar, 0 to 1), and your day wears a drop
+  of accent ink that the grid carries when it slides.
+
+  No rings anywhere: the day the keys are on is tinted, the way a pointer's
+  is, and the field shows focus by its icon going to full ink.
+*/
+
+.gk-date-picker {
+  --gk-date-picker-surface: light-dark(#ffffff, #1c1c1c);
+  --gk-date-picker-edge: light-dark(rgb(0 0 0 / .14), rgb(255 255 255 / .14));
+  --gk-date-picker-tint: color-mix(in srgb, var(--gk-color-accent) 13%, var(--gk-date-picker-surface));
+  --gk-date-picker-ink: var(--gk-color-accent);
+  --gk-date-picker-band: color-mix(in srgb, var(--gk-color-accent) 24%, var(--gk-date-picker-surface));
+  --gk-date-picker-day: 36px;
+
+  position: relative;
+  display: inline-block;
+  width: 100%;                       /* it fills what it's put in, like a field; size it with its container */
+  min-width: 0;
+  vertical-align: middle;
+}
+.gk-date-picker[data-open],
+.gk-date-picker[data-shown] { z-index: 20; }
+
+.gk-date-picker-trigger {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  height: 44px;
+  padding: 0 13px 0 16px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--gk-color-fg);
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.gk-date-picker-trigger:disabled { cursor: not-allowed; }
+.gk-date-picker[data-disabled] { opacity: .45; }
+/* before the engine runs, the field paints its own surface */
+.gk-date-picker:not([data-mounted]) .gk-date-picker-trigger { background: var(--gk-date-picker-surface); box-shadow: 0 0 0 1px var(--gk-date-picker-edge); }
+
+/* the date, and the old one over it while it melts into the new one (engines/date-picker.js) */
+.gk-date-picker-text { display: grid; flex: 1; min-width: 0; }
+.gk-date-picker-text > * { grid-area: 1 / 1; }
+.gk-date-picker-value { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.gk-date-picker-ghost { visibility: hidden; pointer-events: none; }
+.gk-date-picker-value[data-placeholder] { color: var(--gk-color-muted); }
+.gk-date-picker-icon { flex: none; color: var(--gk-color-muted); transition: color .15s; }
+/* keyboard focus on the field: its icon and placeholder go to full ink, no ring */
+.gk-date-picker-trigger:focus-visible .gk-date-picker-icon,
+.gk-date-picker-trigger:focus-visible .gk-date-picker-value[data-placeholder],
+.gk-date-picker[data-open] .gk-date-picker-icon { color: var(--gk-color-fg); }
+
+.gk-date-picker-calendar {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 10px);
+  left: 0;
+  right: 0;                          /* exactly the field's width, so their edges line up; the days fit inside */
+  min-width: calc(28px * 7 + 4px * 6 + 24px);
+  padding: 10px 12px 12px;
+  outline: none;
+}
+.gk-date-picker-calendar[hidden] { display: none; }
+.gk-date-picker:not([data-open]) .gk-date-picker-calendar { pointer-events: none; }
+
+/* the month, the weekdays and each week come in a beat after the one above */
+.gk-date-picker-head,
+.gk-date-picker-weekdays,
+.gk-date-picker-week {
+  --gk-date-picker-in: clamp(0, calc(var(--gk-date-picker-open, 0) * 2.2 - .6 - var(--r, 0) * .07), 1);
+  opacity: var(--gk-date-picker-in);
+  transform: translateY(calc((1 - var(--gk-date-picker-in)) * -5px));
+}
+
+.gk-date-picker-head { display: flex; align-items: center; justify-content: space-between; height: 36px; margin-bottom: 4px; }
+.gk-date-picker-month { font-size: 14px; font-weight: 600; color: var(--gk-color-fg); }
+.gk-date-picker-turn {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--gk-color-muted);
+  cursor: pointer;
+  outline: none;
+  transition: background-color .15s, color .15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.gk-date-picker-turn:hover:not(:disabled),
+.gk-date-picker-turn:focus-visible { background: var(--gk-date-picker-tint); color: var(--gk-color-fg); }
+.gk-date-picker-turn:disabled { opacity: .35; cursor: not-allowed; }
+
+.gk-date-picker-weekdays,
+.gk-date-picker-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.gk-date-picker-weekdays { height: 26px; align-items: center; justify-items: center; font-size: 12px; color: var(--gk-color-muted); }
+.gk-date-picker-week + .gk-date-picker-week { margin-top: 4px; }
+
+/* the days slide inside this; it clips the month going out and the one coming in */
+.gk-date-picker-view { position: relative; overflow: hidden; margin: 0 -4px; padding: 0 4px; }
+.gk-date-picker-grid { position: relative; outline: none; }
+.gk-date-picker-leaving { position: absolute; pointer-events: none; }
+
+.gk-date-picker-day {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: 100%;
+  max-width: var(--gk-date-picker-day);   /* as big as the column allows, up to this */
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: var(--gk-color-fg);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  outline: none;
+  transition: background-color .15s, color .18s;
+  -webkit-tap-highlight-color: transparent;
+}
+.gk-date-picker-blank { pointer-events: none; }
+/* the day under the pointer or the keys: a tint, never a ring */
+.gk-date-picker-day:not(.gk-date-picker-blank):not([aria-disabled]):not([aria-selected="true"]):not([data-range]):hover,
+.gk-date-picker-day:not([aria-selected="true"]):not([data-range]):focus-visible { background: var(--gk-date-picker-tint); }
+/* your day (a range's ends): the ink under it is the engine's, the number turns to sit on it */
+.gk-date-picker-day[aria-selected="true"]:not([data-range="middle"]),
+.gk-date-picker-day[data-range="edge"] { color: var(--gk-color-accent-contrast); font-weight: 600; }
+/* the days between sit on the band in plain ink; the one the keys are on is a shade bolder */
+.gk-date-picker-day[data-range="middle"] { color: var(--gk-color-fg); }
+.gk-date-picker-day[data-range="middle"]:focus-visible { font-weight: 600; }
+.gk-date-picker:not([data-mounted]) .gk-date-picker-day[aria-selected="true"] { background: var(--gk-date-picker-ink); }
+.gk-date-picker-day[aria-disabled] { color: var(--gk-color-muted); opacity: .45; cursor: not-allowed; }
+/* today: a small dot under its number */
+.gk-date-picker-day[aria-current="date"]::after {
+  content: "";
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--gk-color-accent-text);
+}
+.gk-date-picker-day[aria-current="date"][aria-selected="true"]::after { background: currentColor; }
+
+/* the goo layers: surfaces under everything, the ink under the days */
+.gk-date-picker-panel,
+.gk-date-picker-ink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.gk-date-picker-panel {
+  z-index: 0;
+  /* two shadows: an edge and a lift (the filter runs every frame the calendar moves) */
+  filter: drop-shadow(0 0 .7px light-dark(rgb(0 0 0 / .26), rgb(255 255 255 / .24))) drop-shadow(0 10px 22px rgb(0 0 0 / .14));
+}
+.gk-date-picker-panel g { fill: var(--gk-date-picker-surface); stroke: var(--gk-date-picker-surface); }
+.gk-date-picker-ink,
+.gk-date-picker-band { z-index: 0; }
+.gk-date-picker-band { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.gk-date-picker-band g { fill: var(--gk-date-picker-band); }
+.gk-date-picker-ink g { fill: var(--gk-date-picker-ink); stroke: var(--gk-date-picker-ink); }
+.gk-date-picker-panel rect,
+.gk-date-picker-ink rect,
+.gk-date-picker-band rect { stroke: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gk-date-picker-day,
+  .gk-date-picker-turn,
+  .gk-date-picker-icon { transition: none; }
+}
