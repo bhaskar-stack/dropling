@@ -57,8 +57,12 @@ function useUploads(limit: number) {
       failAt: fails ? 0.55 : undefined, step: 0.16 / (1.4 + (f.size / MB) * 0.25),
     };
   };
-  const add = (list: { name: string; size: number; type?: string }[]) =>
-    setFiles((all) => [...list.map(start).reverse(), ...all].slice(0, ROOM));
+  // each upload is made here, once, not inside the state update: React may run an update twice, and the second run
+  // would find the first failure already used up, so the zip would sail through
+  const add = (list: { name: string; size: number; type?: string }[]) => {
+    const made = list.map(start).reverse();
+    setFiles((all) => [...made, ...all].slice(0, ROOM));
+  };
   const retry = (id: string) =>
     setFiles((all) => all.map((f) => (f.id === id ? { ...f, error: undefined, progress: 0, failAt: undefined } : f)));
   const remove = (id: string) => setFiles((all) => all.filter((f) => f.id !== id));
