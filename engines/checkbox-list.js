@@ -25,7 +25,8 @@
   Options: box (selector for the boxes), item (selector for the options, in
   the same order), prefix (class prefix of the goo parts), size and radius of
   the blobs (defaults to each box's own), band (how thick the ribbon is between
-  two ticked boxes).
+  two ticked boxes), state (the attribute that says an option is on: aria-checked,
+  or aria-pressed for Toggle Group's buttons).
 */
 
 import { spring, SPRINGS, reduced } from "../core/spring.js";
@@ -46,10 +47,10 @@ const LIST_GOO = { blur: 1.8, alpha: 20, bias: -8, crisp: false, region: [20, 10
 
 /**
  * @param {HTMLElement} root  @param {import("../core/mount.js").Scope} scope
- * @param {{ box?: string, item?: string, prefix?: string, band?: number }} [options]
+ * @param {{ box?: string, item?: string, prefix?: string, band?: number, state?: string }} [options]
  */
 export function checkboxList(root, scope, {
-  box = ".gk-checkbox-list-box", item = '[role="checkbox"]', prefix = "gk-checkbox-list", band = BAND_PX,
+  box = ".gk-checkbox-list-box", item = '[role="checkbox"]', prefix = "gk-checkbox-list", band = BAND_PX, state = "aria-checked",
 } = {}) {
   const goo = root.querySelector(`:scope > .${prefix}-goo`) || scope.append(root, (() => {
     const svg = document.createElementNS(NS, "svg");
@@ -62,7 +63,7 @@ export function checkboxList(root, scope, {
   scope.attr(ink, "filter", ensureGooFilter(`${prefix}-filter`, LIST_GOO));
 
   const items = () => [...root.querySelectorAll(item)];
-  const ticked = () => items().map((el) => el.getAttribute("aria-checked") === "true");
+  const ticked = () => items().map((el) => el.getAttribute(state) === "true");   // aria-checked, or aria-pressed for Toggle Group
 
   /* the shapes: a blob per box, a band per neighbouring pair; rebuilt if the number of options changes */
   let blobs = [], bands = [], boxes = [];

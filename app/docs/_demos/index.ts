@@ -18,6 +18,13 @@ import * as dial from "./dial";
 import * as colourSwatches from "./colour-swatches";
 import * as reactionPicker from "./reaction-picker";
 import * as datePicker from "./date-picker";
+import * as toggleGroup from "./toggle-group";
+import * as rangeCalendar from "./range-calendar";
+import * as chipGroup from "./chip-group";
+import * as dropTarget from "./drop-target";
+import * as sortableList from "./sortable-list";
+import * as groupSelect from "./group-select";
+import * as addToCart from "./add-to-cart";
 import * as rating from "./rating";
 import * as swipeToConfirm from "./swipe-to-confirm";
 import * as selectDemos from "./select";
@@ -40,6 +47,13 @@ export const DEMOS: Record<string, { Hero: ComponentType; Demos: ComponentType }
   "colour-swatches": colourSwatches,
   "reaction-picker": reactionPicker,
   "date-picker": datePicker,
+  "toggle-group": toggleGroup,
+  "range-calendar": rangeCalendar,
+  "chip-group": chipGroup,
+  "drop-target": dropTarget,
+  "sortable-list": sortableList,
+  "group-select": groupSelect,
+  "add-to-cart": addToCart,
   rating,
   "swipe-to-confirm": swipeToConfirm,
   select: selectDemos,

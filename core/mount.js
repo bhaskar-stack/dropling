@@ -12,10 +12,12 @@
   // in React: useEffect(() => mount(ref.current, engine, opts).unmount, []);
 
   The scope also says whether the engine is still alive, for anything that
-  resolves later (fonts loading, an image decoding).
+  resolves later (fonts loading, an image decoding). While any component is
+  mounted, the focus bead (core/focus-bead.js) shows where keyboard focus is.
 */
 
 import { onFrame, animate } from "./spring.js";
+import { holdFocusBead } from "./focus-bead.js";
 
 /**
  * @typedef {object} Scope
@@ -86,6 +88,8 @@ export function mount(root, engine, options) {
     alive: () => alive,
   };
 
+  // every component shows keyboard focus as a drop of ink, never a ring (core/focus-bead.js)
+  defer(holdFocusBead());
   const api = engine(root, scope, /** @type {O} */ (options));
 
   return {

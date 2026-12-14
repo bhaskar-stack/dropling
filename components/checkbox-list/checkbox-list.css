@@ -19,6 +19,7 @@
 .gk-checkbox-list-options { display: flex; flex-direction: column; }
 
 .gk-checkbox-list-item {
+  --gk-focus-bead-place: side;   /* a row in a column: the focus bead sits at the end nearer the pointer */
   position: relative;
   z-index: 1;   /* over the ink, so the ticks stay crisp on it */
   display: flex;

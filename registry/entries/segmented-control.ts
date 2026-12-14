@@ -31,7 +31,7 @@ export const segmentedControl: DocsEntry = {
     "Name the group with aria-label or aria-labelledby; options whose label is an icon need their own aria-label.",
     "Only the chosen option is in the tab order (a roving tabindex); the arrows choose as they move, the way native radios do.",
     "The capsule is drawn in an aria-hidden layer behind the labels; the choice is announced through the options themselves.",
-    "The focus ring shows only for keyboard focus (:focus-visible).",
+    "Keyboard focus (only :focus-visible) is the kit's focus bead (a drop of ink hanging from it, stretching to the next on a neck), never a ring.",
   ],
   reducedMotion:
     "The capsule moves straight to the new option, with no stretch, pinch or squash, and the labels change colour without fading.",

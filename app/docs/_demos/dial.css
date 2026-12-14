@@ -63,7 +63,7 @@
     conic-gradient(from 10deg, #dfe2e5, #f7f8f9 10%, #b7bbc0 24%, #eef0f2 37%, #c6cace 50%, #f8f9fa 61%, #b3b8bd 75%, #e8eaec 88%, #dfe2e5);
   box-shadow: var(--knob-shadow);
 }
-.oven .gk-dial:not([data-pointer]) .gk-dial-face:focus-visible { box-shadow: var(--knob-shadow), 0 0 0 3px rgb(255 122 26 / .5); }
+.oven .gk-dial:not([data-pointer]) .gk-dial-face:focus-visible { box-shadow: var(--knob-shadow); filter: brightness(1.12); }
 .oven-grip { position: absolute; inset: 0; display: grid; place-items: center; }
 /* the grip: a raised bar across the knob, its pointer at the top end */
 .oven-grip > span {
