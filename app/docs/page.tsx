@@ -14,10 +14,10 @@ export default function Overview() {
   return (
     <Page>
       <header className="flex flex-col gap-4">
-        <h1 className="text-4xl font-semibold tracking-tight text-balance">
+        <h1 className="text-2xl font-semibold tracking-tight text-balance">
           Things that belong together <span className="text-muted">stick together</span>.
         </h1>
-        <p className="max-w-2xl text-lg text-muted text-pretty">
+        <p className="max-w-2xl text-base text-muted text-pretty">
           Each component here uses goo to show one relationship: a group that moves as one, a target reaching for what you carry,
           a value growing out of the control that set it. Things that come apart stretch, thin and snap.
         </p>
@@ -32,7 +32,7 @@ export default function Overview() {
           const Hero = DEMOS[e.slug]?.Hero;
           return (
             <article key={e.slug} className="flex flex-col overflow-hidden rounded-2xl border border-line bg-surface">
-              {Hero && <div className="flex justify-center border-b border-line px-6 pt-10 pb-8"><Hero /></div>}
+              {Hero && <div className="relative flex justify-center border-b border-line px-6 pt-10 pb-8"><Hero /></div>}
               <div className="flex flex-col gap-1.5 p-5">
                 <h2 className="text-lg font-semibold">
                   <Link href={`/docs/${e.slug}`} className="underline-offset-4 hover:underline">{e.title} <span aria-hidden>→</span></Link>
