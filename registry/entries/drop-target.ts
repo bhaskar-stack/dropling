@@ -5,7 +5,7 @@ export const dropTargetEntry: DocsEntry = {
   title: "Drop Target",
   category: "Drag and drop",
   relationships: ["Attraction", "Commitment"],
-  summary: "Targets reach for what you carry, and swallow it on drop.",
+  summary: "Grab an item and it crumbles into a drop; targets reach for it, and the one you let go on swallows it.",
   whenToUse: [
     "Filing things into a few places: emails into folders, photos into albums, tasks onto people.",
     "When the places stay put and the things go into them, rather than being reordered.",
@@ -15,6 +15,9 @@ export const dropTargetEntry: DocsEntry = {
     { name: "items", type: "{ id: string; name: string; label: ReactNode; description?: ReactNode }[]", description: "What can be carried. name is read out." },
     { name: "targets", type: "{ id: string; label: string; icon?: ReactNode; count?: number }[]", description: "Where it can go. A count pops when it changes." },
     { name: "onDrop", type: "(item: string, target: string) => void", description: "After the swallow: take the item out of items (and bump the count)." },
+    { name: "layout", type: "\"list\" | \"grid\"", default: "\"list\"", description: "Rows, or a grid of square tiles such as photos." },
+    { name: "heading", type: "ReactNode", description: "A title over the items; with it, the items sit in a frame." },
+    { name: "status", type: "ReactNode", description: "A short status across from the heading, such as \"4 to sort\"." },
     { name: "empty", type: "ReactNode", default: "\"All sorted\"", description: "Shown when no items are left." },
     { name: "disabled", type: "boolean", default: "false", description: "Nothing can be carried." },
     { name: "aria-label", type: "string", description: "Names the whole." },
@@ -32,7 +35,7 @@ export const dropTargetEntry: DocsEntry = {
     "The target being aimed at takes the accent; keyboard focus is the kit's focus bead (a drop of ink hanging from it, stretching to the next on a neck), never a ring.",
   ],
   reducedMotion: "No arm and no wobble; a dropped item is simply gone and the count changes.",
-  clip: "5 s loop: an email is carried up, the three places reach for it, it's pulled toward Trash and away (the arm snaps), then let go on Archive, which swallows it and its count pops.",
+  clip: "5 s loop: an email is grabbed and crumbles into a drop, the three places reach for it, it's pulled toward Trash and away (the arm snaps), then let go on Archive, which swallows it and its count pops.",
   files: [
     "components/drop-target/drop-target.tsx",
     "components/drop-target/drop-target.css",
