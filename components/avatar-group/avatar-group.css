@@ -1,0 +1,97 @@
+/*
+  Avatar Group. Faces overlap by 30% of their size, on as many rows as it takes; each has a rim in the
+  group's ink, so a face separates itself from the one under it, and the goo
+  layer under them all (the plates and necks) is the same ink, so the rims and
+  the body are one surface. Flat: no shadows. Every shape is round, the name
+  pill included, so nothing square sits beside a face.
+*/
+
+.gk-avatar-group {
+  --gk-avatar-group-size: 36px;
+  /* plain colours, not color-mix: the goo layer paints them under a filter */
+  --gk-avatar-group-ink: light-dark(#e4e4e7, #2e2e31);
+  --gk-avatar-group-disc: light-dark(#f4f4f5, #1d1d1f);
+  --gk-avatar-group-rim: 3px;
+
+  position: relative;
+  display: inline-grid;                /* columns 70% of a face wide (set inline), so faces overlap and rows wrap */
+  align-items: center;
+  justify-items: start;
+  row-gap: 4px;                        /* close enough that a row's plates fuse with the row above */
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+}
+.gk-avatar-group-goo { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: -1; }
+.gk-avatar-group-goo g { fill: var(--gk-avatar-group-ink); stroke: var(--gk-avatar-group-ink); }
+
+.gk-avatar-group-face {
+  position: relative;
+  display: block;
+  flex: none;
+  width: var(--gk-avatar-group-size);
+  height: var(--gk-avatar-group-size);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+button.gk-avatar-group-face { cursor: pointer; }
+button.gk-avatar-group-face:focus-visible { outline: none; }   /* focus shows as the fan, the lift and the name, never a ring */
+/* the face you're on sits over its neighbours */
+.gk-avatar-group-face[data-active] { z-index: 2; }
+
+.gk-avatar-group-disc {
+  transform-origin: 50% 60%;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: var(--gk-avatar-group-rim) solid var(--gk-avatar-group-ink);
+  border-radius: 50%;
+  background: var(--gk-avatar-group-disc);
+}
+.gk-avatar-group-disc img { width: 100%; height: 100%; object-fit: cover; user-select: none; }
+.gk-avatar-group-count {
+  color: var(--gk-color-fg);
+  font-size: calc(var(--gk-avatar-group-size) * .33);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* the name pill over the face you're on; it's inside the face, so the pointer can rest on it */
+.gk-avatar-group-name {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  translate: calc(-50% + var(--gk-avatar-group-shift, 0px)) 4px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 12px;
+  background: var(--gk-color-fg);
+  color: var(--gk-color-bg);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 24px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-sizing: border-box;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .15s, translate .2s;
+}
+.gk-avatar-group-name::after { content: ""; position: absolute; inset: 100% 0 -10px; }   /* bridges the gap, so the pointer can cross to it (hidden by the clip, but it still takes the pointer) */
+.gk-avatar-group-face[data-active] .gk-avatar-group-name[data-placed] { opacity: 1; translate: calc(-50% + var(--gk-avatar-group-shift, 0px)) 0; pointer-events: auto; }
+/* no room above in its frame: under the face instead */
+.gk-avatar-group-name[data-below] { top: calc(100% + 8px); bottom: auto; }
+.gk-avatar-group-name[data-below]::after { inset: -10px 0 100%; }
+/* no room above or below: beside the row, level with the face (placed by the shell, from the face's own left edge) */
+.gk-avatar-group-name[data-side] { top: calc(50% - 12px); bottom: auto; left: var(--gk-avatar-group-side); translate: 0 0; }
+.gk-avatar-group-face[data-active] .gk-avatar-group-name[data-side][data-placed] { translate: 0 0; }
+.gk-avatar-group-name[data-side]::after { display: none; }
+
+@media (prefers-reduced-motion: reduce) { .gk-avatar-group-name { transition: none; } }

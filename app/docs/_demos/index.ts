@@ -33,6 +33,7 @@ import * as fileUploadDemos from "./file-upload";
 import * as blobDemos from "./blob";
 import * as mascotDemos from "./mascot";
 import * as personaDemos from "./persona";
+import * as avatarGroupDemos from "./avatar-group";
 
 export const DEMOS: Record<string, { Hero: ComponentType; Demos: ComponentType }> = {
   "goo-slider": gooSlider,
@@ -54,6 +55,7 @@ export const DEMOS: Record<string, { Hero: ComponentType; Demos: ComponentType }
   "sortable-list": sortableList,
   "group-select": groupSelect,
   "add-to-cart": addToCart,
+  "avatar-group": avatarGroupDemos,
   rating,
   "swipe-to-confirm": swipeToConfirm,
   select: selectDemos,
