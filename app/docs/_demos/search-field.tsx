@@ -63,10 +63,10 @@ function Toolbar() {
 export function Demos() {
   return (
     <DemoStage scenes={[
-      { name: "Directory", note: "Type and the clear button buds out of the field. Press it, or Escape, to swallow the text.", demo: <Directory /> },
-      { name: "Shop", note: "Already filled in. Clear it and the text slides into the button, which gulps it down.", demo: <Shop /> },
-      { name: "Toolbar", note: "It fills the room it's given, here beside a title.", demo: <Toolbar /> },
-      { name: "Disabled", note: "Can't be typed in or focused.", demo: <div className="w-72"><SearchField aria-label="Search" defaultValue="Spring collection" disabled /></div> },
+      { name: "Directory", demo: <Directory /> },
+      { name: "Shop", demo: <Shop /> },
+      { name: "Toolbar", demo: <Toolbar /> },
+      { name: "Disabled", demo: <div className="w-72"><SearchField aria-label="Search" defaultValue="Spring collection" disabled /></div> },
     ]} />
   );
 }

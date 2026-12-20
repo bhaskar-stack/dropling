@@ -102,11 +102,11 @@ function Hashtags() {
 export function Demos() {
   return (
     <DemoStage scenes={[
-      { name: "Recipients", note: "Type an address and press Enter: it buds out of the text. Backspace in the empty field melts the last one back to edit.", demo: <Recipients /> },
-      { name: "Skills", note: "Up to eight; add one that's there already and that tag pops instead of doubling.", demo: <Skills /> },
-      { name: "Labels", note: "Pick from the suggestions: each buds into the field, and the text glides along to make room.", demo: <Labels /> },
-      { name: "Pantry", note: "A pasted list comes in a tag at a time; press a tag's × and it melts into its neighbour.", demo: <Pantry /> },
-      { name: "Hashtags", note: "Tidied as they go in: type Goo Kit and press Enter to get #gookit.", demo: <Hashtags /> },
+      { name: "Recipients", demo: <Recipients /> },
+      { name: "Skills", demo: <Skills /> },
+      { name: "Labels", demo: <Labels /> },
+      { name: "Pantry", demo: <Pantry /> },
+      { name: "Hashtags", demo: <Hashtags /> },
     ]} />
   );
 }

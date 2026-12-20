@@ -30,9 +30,9 @@ export function Hero() {
 export function Demos() {
   return (
     <DemoStage scenes={[
-      { name: "Trip", note: "Carry a stop: the others glide aside, and the two either side of the gap lean in to meet it.", demo: <Trip /> },
-      { name: "Wishlist", note: "Rows with more in them. By keyboard: Space picks one up, ↑ ↓ move it, Space puts it down.", demo: <div className="w-72"><SortableList aria-label="Wishlist, most wanted first" defaultValue={PICKS} /></div> },
-      { name: "Disabled", note: "Shows the order; can't be changed.", demo: <div className="w-72"><SortableList aria-label="Stops" defaultValue={STOPS.slice(0, 3).map((s) => ({ id: s, name: s }))} disabled /></div> },
+      { name: "Trip", demo: <Trip /> },
+      { name: "Wishlist", demo: <div className="w-72"><SortableList aria-label="Wishlist, most wanted first" defaultValue={PICKS} /></div> },
+      { name: "Disabled", demo: <div className="w-72"><SortableList aria-label="Stops" defaultValue={STOPS.slice(0, 3).map((s) => ({ id: s, name: s }))} disabled /></div> },
     ]} />
   );
 }

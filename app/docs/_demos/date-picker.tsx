@@ -84,10 +84,10 @@ export function Hero() {
 export function Demos() {
   return (
     <DemoStage tall scenes={[
-      { name: "Stay", note: "A range: pick the check-in, and the band follows you to the check-out. Pick it and the calendar is drawn back in.", demo: <Stay /> },
-      { name: "Table", note: "One day, from today to two months ahead. Mondays are closed. The ink snaps onto your day and the field gulps it down.", demo: <Table /> },
-      { name: "Birthday", note: "Years back: Page Up turns a month, Shift + Page Up a year. The grid slides and your day goes with it.", demo: <Profile /> },
-      { name: "Disabled", note: "Shows its dates; can't be opened or focused.", demo: <div className="w-72"><DatePicker mode="range" aria-label="Stay" defaultValue={{ start: new Date(2026, 11, 19), end: new Date(2026, 11, 22) }} disabled /></div> },
+      { name: "Stay", demo: <Stay /> },
+      { name: "Table", demo: <Table /> },
+      { name: "Birthday", demo: <Profile /> },
+      { name: "Disabled", demo: <div className="w-72"><DatePicker mode="range" aria-label="Stay" defaultValue={{ start: new Date(2026, 11, 19), end: new Date(2026, 11, 22) }} disabled /></div> },
     ]} />
   );
 }

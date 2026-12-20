@@ -57,22 +57,22 @@ function Controlled() {
 export function Demos() {
   return (
     <DemoStage scenes={[
-      { name: "Settings", note: "Flip one, then flip it back before it lands: it turns around mid-way.", demo: (
+      { name: "Settings", demo: (
         <div className="flex w-full max-w-sm flex-col divide-y divide-line">
           <Row label="Notifications" hint="When someone replies to you" />
           <Row label="Auto-save" hint="Every few seconds while you type" defaultChecked />
           <Row label="Weekly digest" hint="A summary every Monday" />
         </div>
       ) },
-      { name: "Controlled", note: "The state lives outside, in the page.", demo: <Controlled /> },
-      { name: "Sizes", note: "md beside a label with a hint under it, sm beside a single line.", demo: (
+      { name: "Controlled", demo: <Controlled /> },
+      { name: "Sizes", demo: (
         <div className="flex w-full max-w-sm flex-col divide-y divide-line">
           <Row label="Notifications" hint="When someone replies to you" defaultChecked />
           <SmallRow label="Show previews" />
           <SmallRow label="Play a sound" defaultChecked />
         </div>
       ) },
-      { name: "Disabled", note: "Not focusable, can't be flipped.", demo: (
+      { name: "Disabled", demo: (
         <div className="flex gap-4">
           <Switch aria-label="Locked off" disabled />
           <Switch aria-label="Locked on" defaultChecked disabled />

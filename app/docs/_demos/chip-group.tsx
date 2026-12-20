@@ -26,9 +26,9 @@ export function Hero() {
 export function Demos() {
   return (
     <DemoStage tall scenes={[
-      { name: "Guests", note: "Drag a guest to another answer: the necks stretch and snap, and the group you drop them on swallows them.", demo: <ChipGroup aria-label="Guests" defaultValue={GUESTS} className="w-80" /> },
-      { name: "Sprint", note: "By keyboard: Space picks a chip up, the arrows move it, Space puts it down, Escape puts it back.", demo: <ChipGroup aria-label="Sprint" defaultValue={SPRINT} className="w-80" /> },
-      { name: "Disabled", note: "Shows the groups; can't be changed.", demo: <ChipGroup aria-label="Guests" defaultValue={GUESTS} className="w-80" disabled /> },
+      { name: "Guests", demo: <ChipGroup aria-label="Guests" defaultValue={GUESTS} className="w-80" /> },
+      { name: "Sprint", demo: <ChipGroup aria-label="Sprint" defaultValue={SPRINT} className="w-80" /> },
+      { name: "Disabled", demo: <ChipGroup aria-label="Guests" defaultValue={GUESTS} className="w-80" disabled /> },
     ]} />
   );
 }

@@ -56,9 +56,9 @@ export function Hero() {
 export function Demos() {
   return (
     <DemoStage tall scenes={[
-      { name: "Cinema", note: "Press a seat and the whole party glides there as one. Change the size and a seat buds onto the block, or melts off its end.", demo: <Cinema /> },
-      { name: "Meeting", note: "Time slots; the arrows move the block along, skipping busy ones, and ↑ ↓ to the afternoon.", demo: <Meeting /> },
-      { name: "Disabled", note: "Shows what's chosen; can't be changed.", demo: <GroupSelect aria-label="Seats" rows={seats.slice(0, 2)} rowLabels={ROWS} size={2} defaultValue="D6" disabled /> },
+      { name: "Cinema", demo: <Cinema /> },
+      { name: "Meeting", demo: <Meeting /> },
+      { name: "Disabled", demo: <GroupSelect aria-label="Seats" rows={seats.slice(0, 2)} rowLabels={ROWS} size={2} defaultValue="D6" disabled /> },
     ]} />
   );
 }

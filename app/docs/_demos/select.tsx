@@ -77,10 +77,10 @@ function Product() {
 export function Demos() {
   return (
     <DemoStage scenes={[
-      { name: "Delivery", note: "The menu drips out of the field. Pick one and it's drawn back up into it.", demo: <Delivery /> },
-      { name: "Country", note: "A long list scrolls. Open it and type a letter or two to jump to a country.", demo: <Country /> },
-      { name: "Product", note: "Two side by side; XL is sold out, so the keys and the pointer skip it.", demo: <Product /> },
-      { name: "Disabled", note: "Shows its value; can't be opened or focused.", demo: <div className="w-64"><Select aria-label="Delivery" options={DELIVERY} defaultValue="express" disabled /></div> },
+      { name: "Delivery", demo: <Delivery /> },
+      { name: "Country", demo: <Country /> },
+      { name: "Product", demo: <Product /> },
+      { name: "Disabled", demo: <div className="w-64"><Select aria-label="Delivery" options={DELIVERY} defaultValue="express" disabled /></div> },
     ]} />
   );
 }

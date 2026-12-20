@@ -186,9 +186,9 @@ function Limits() {
 export function Demos() {
   return (
     <DemoStage tall scenes={[
-      { name: "Attachments", note: "Drag a file over the page and the zone reaches for it. Drop it in and the file buds out below.", demo: <Attachments /> },
-      { name: "Limits", note: "PDFs under 10 MB. Other kinds are turned away, and a PDF over the limit is listed with why.", demo: <Limits /> },
-      { name: "Disabled", note: "Takes no files, and doesn't reach for them.", demo: (
+      { name: "Attachments", demo: <Attachments /> },
+      { name: "Limits", demo: <Limits /> },
+      { name: "Disabled", demo: (
         <div className="w-96"><FileUpload files={[{ id: "d1", name: "Contract signed.pdf", size: 412_000 }]} onFilesAdded={() => {}} disabled /></div>
       ) },
     ]} />

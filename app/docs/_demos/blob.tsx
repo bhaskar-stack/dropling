@@ -74,10 +74,10 @@ function NameIt() {
 export function Demos() {
   return (
     <DemoStage scenes={[
-      { name: "Family", note: "Six names, six Blobs. Move the pointer around: the eyes look first, then the bodies lean after.", demo: <Family /> },
-      { name: "Thread", note: "32px avatars beside comments. The names are written out, so the Blobs are decoration.", demo: <Thread /> },
-      { name: "Empty", note: "One big Blob keeps an empty inbox company.", demo: <Empty /> },
-      { name: "Name it", note: "Type a name: the Blob morphs into that name's, lobes budding and melting as you go.", demo: <NameIt /> },
+      { name: "Family", demo: <Family /> },
+      { name: "Thread", demo: <Thread /> },
+      { name: "Empty", demo: <Empty /> },
+      { name: "Name it", demo: <NameIt /> },
     ]} />
   );
 }

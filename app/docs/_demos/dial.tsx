@@ -134,11 +134,11 @@ function Mixer() {
 export function Demos() {
   return (
     <DemoStage tall scenes={[
-      { name: "Oven", note: "Two steel knobs that turn with the marker: one picks a mode (no fill: further round isn't more), one a temperature. Drag a knob round, or tap an icon.", demo: <Oven /> },
-      { name: "Timer", note: "Set it and press Start (the demo runs a minute a second): the dial lets go of each stop by itself as the time runs down.", demo: <Timer /> },
-      { name: "Thermostat", note: "Thirteen fine stops, labelled at the ends and the middle; the ink runs cool to warm.", demo: <Thermostat /> },
-      { name: "Mixer", note: "Small dials that fill both ways from the middle (fillFrom), with no labels round them.", demo: <Mixer /> },
-      { name: "Disabled", note: "Shows the setting; can't be turned or focused.", demo: <Dial aria-label="Fan speed" stops={["Off", "1", "2", "3"].map((l) => ({ value: l, label: l }))} defaultValue="2" disabled /> },
+      { name: "Oven", demo: <Oven /> },
+      { name: "Timer", demo: <Timer /> },
+      { name: "Thermostat", demo: <Thermostat /> },
+      { name: "Mixer", demo: <Mixer /> },
+      { name: "Disabled", demo: <Dial aria-label="Fan speed" stops={["Off", "1", "2", "3"].map((l) => ({ value: l, label: l }))} defaultValue="2" disabled /> },
     ]} />
   );
 }
