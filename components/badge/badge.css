@@ -1,0 +1,56 @@
+/* Badge. The goo is the accent; the number on it the accent's contrast, so it
+   reads past 4.5:1 in both themes. The goo layer reaches past the child on
+   every side so the badge can sit over its corner. */
+.gk-badge {
+  --gk-badge-color: var(--gk-color-accent);
+  --gk-badge-text: var(--gk-color-accent-contrast);
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  isolation: isolate;
+}
+.gk-badge-goo {
+  position: absolute;
+  inset: -12px;
+  width: calc(100% + 24px);
+  height: calc(100% + 24px);
+  overflow: visible;
+  pointer-events: none;
+  fill: var(--gk-badge-color);
+  stroke: var(--gk-badge-color);
+  z-index: 1;
+}
+.gk-badge-goo .gk-badge-neck { stroke-linecap: round; }
+.gk-badge-goo rect, .gk-badge-goo circle { stroke: none; }
+.gk-badge-mark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--gk-badge-text);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+}
+.gk-badge-mark:empty { display: none; }
+
+/* before the engine mounts (or with no script): a plain badge, already in place */
+.gk-badge:not([data-mounted])[data-count]:not([data-count=""]) .gk-badge-mark {
+  opacity: 1;
+  border-radius: 9px;
+  background: var(--gk-badge-color);
+  inset: 3px 3px auto auto;
+  left: auto;
+  transform: translate(50%, -50%);
+}

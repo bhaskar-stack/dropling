@@ -70,7 +70,11 @@ html::-webkit-scrollbar, .no-scrollbar::-webkit-scrollbar { display: none; }
   gap: 2px;
 }
 /* a column down the stage's right edge, from where there's room beside the demos */
-@media (min-width: 40rem) { .gk-segmented-control.accent-picker { flex-direction: column; } }
+@media (min-width: 40rem) {
+  .gk-segmented-control.accent-picker { flex-direction: column; }
+  /* a column: the focus bead sits beside the swatch it marks, at the end nearer the pointer, not under the column */
+  .gk-segmented-control.accent-picker .gk-segmented-control-item { --gk-focus-bead-place: side; }
+}
 .accent-picker .gk-segmented-control-goo { filter: var(--stage-tool-lift); }
 .gk-segmented-control.accent-picker .gk-segmented-control-item { display: grid; place-items: center; padding: 7px; }
 /* the bead: the colour, a highlight up and to the left, a touch of shade underneath */
