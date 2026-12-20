@@ -106,7 +106,7 @@ A component makes the list only if its goo shows a relationship. Button, Input, 
 | | **Progress Steps** (built, in review) | Growth | Finished steps fuse into one bar. |
 | | **Pull to Refresh** (built, in review) | Origin, Growth | New items wait as a pill hanging from the top edge; a tap or a pull pours them in, a row growing out of each bud. With nothing waiting, the pulled drop fetches and pours into what came back. |
 | Feedback and overlays | **Toast Stack** (built, in review) | Growth, Belonging | Toasts of a kind merge into one with a count, and pull apart on hover or focus. |
-| | **Badge** | Origin | The badge buds out of its icon; the count pops when it changes. |
+| | **Badge** (built, in review) | Origin | The badge buds out of its icon; the count pops when it changes. |
 | | **Popover** | Origin | The menu grows out of its button on a neck, and its items bud in. Covers tooltip. |
 | | **Action Button** | Growth | Actions bud out of a floating button. |
 | | **Photo Viewer** | Origin, Letting go, Commitment | A photo opens out of its thumbnail, joined to the slot on a neck while it travels, which lets go as it lands; the slot keeps a small drop so you can see where it goes back to. Closed, it's drawn back to the drop and swallowed with a gulp. Picking another thumbnail with one open, the open one pours back into its slot as the new one pours out. Only the shape that reveals the photo is goo, never the photo (as in the Pagination Gallery's pour), so photos stay sharp. |
