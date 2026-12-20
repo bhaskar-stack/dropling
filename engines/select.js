@@ -27,7 +27,7 @@
     api.open(2); api.highlight(3); api.close(true);
 */
 
-import { spring, reduced } from "../core/spring.js";
+import { spring, reduced, requestPaint } from "../core/spring.js";
 import { ensureGooFilter } from "../core/filter.js";
 import { neck } from "../core/neck.js";
 import { letGoShare } from "../core/lifecycle.js";
@@ -38,6 +38,9 @@ const TRIGGER_R = 12;                // the trigger's corner radius, shared with
 const MENU_R = 14;
 const OVERLAP_PX = 8;                // the drop starts this far up inside the trigger
 const NECK_PX = 16;                  // the neck between trigger and menu at its thickest
+const SUB_GAP = 6;                   // between a menu and its submenu: the goo bridges it
+const SUB_NECK_PX = 14;              // the bridge from an item to its submenu
+const HOLD_PX = 9;                   // a bare trigger's menu stays joined to it by a stem this thick while it's open
 const PICK_R = 6;                    // the picked ink, rounded into a drop on its way up
 const POP_KICK = 26;
 const SHRINK_BELOW = 0.2;            // under this much open, the drop shrinks to nothing rather than blinking out
@@ -65,12 +68,17 @@ const smooth = (t) => t * t * (3 - 2 * t);
 const lerp = (a, b, t) => a + (b - a) * t;
 
 /** @param {HTMLElement} root  @param {import("../core/mount.js").Scope} scope */
-export function select(root, scope, { prefix = "gk-select" } = {}) {
+/**
+ * Popover reuses this: its items are menu items (or a panel of its own), and its trigger has no value to melt.
+ * @param {{ prefix?: string, item?: string, bare?: boolean }} [opts]  item: what counts as an option in the list;
+ *   bare: the trigger has no surface at rest (an icon button), and the goo fills it only as the menu grows out
+ */
+export function select(root, scope, { prefix = "gk-select", item = '[role="option"]', bare = false } = {}) {
   const trigger = /** @type {HTMLElement} */ (root.querySelector(`.${prefix}-trigger`));
   const list = /** @type {HTMLElement} */ (root.querySelector(`.${prefix}-list`));
   const chevron = /** @type {HTMLElement | null} */ (root.querySelector(`.${prefix}-chevron`));
-  const words = /** @type {HTMLElement} */ (root.querySelector(`.${prefix}-text`));
-  const value = /** @type {HTMLElement} */ (root.querySelector(`.${prefix}-value`));
+  const words = /** @type {HTMLElement | null} */ (root.querySelector(`.${prefix}-text`));
+  const value = /** @type {HTMLElement | null} */ (root.querySelector(`.${prefix}-value`));
 
   const layer = (cls, filterId, goo, inner) => {
     const svg = document.createElementNS(NS, "svg");
@@ -81,8 +89,11 @@ export function select(root, scope, { prefix = "gk-select" } = {}) {
     return svg;
   };
   // under everything: the trigger's surface, the neck and the menu's
-  const panel = scope.append(root, layer(`${prefix}-panel`, `${prefix}-panel-filter`, PANEL_GOO, "<rect/><line/><rect/>"), root.firstChild);
-  const [trigRect, menuNeck, menuRect] = panel.firstElementChild.children;
+  const panel = scope.append(root, layer(`${prefix}-panel`, `${prefix}-panel-filter`, PANEL_GOO, "<rect/><line/><rect/><line/><rect/>"), root.firstChild);
+  const [trigRect, menuNeck, menuRect, subNeck, subRect] = panel.firstElementChild.children;
+  subNeck.setAttribute("stroke-linecap", "round");
+  // a submenu (Popover's nested menus), if there is one: beside the menu, out from behind its edge
+  const subList = /** @type {HTMLElement | null} */ (root.querySelector(`:scope > .${prefix}-sub`));
   // over the options: the pick on its way up
   const lift = scope.append(root, layer(`${prefix}-lift`, `${prefix}-ink-filter`, INK_GOO, "<rect/>"));
   const drop = lift.firstElementChild.firstElementChild;
@@ -90,9 +101,11 @@ export function select(root, scope, { prefix = "gk-select" } = {}) {
   const glow = scope.append(list, layer(`${prefix}-glow`, `${prefix}-ink-filter`, INK_GOO, "<line/><rect/><rect/>"), list.firstChild);
   const [inkNeck, tailRect, inkRect] = glow.firstElementChild.children;
   // the old value, shown over the new one while it melts away
-  const ghost = scope.append(words, document.createElement("span"));
-  ghost.className = `${prefix}-value ${prefix}-ghost`;
-  ghost.setAttribute("aria-hidden", "true");
+  const ghost = words && value ? scope.append(words, document.createElement("span")) : null;
+  if (ghost) {
+    ghost.className = `${prefix}-value ${prefix}-ghost`;
+    ghost.setAttribute("aria-hidden", "true");
+  }
   menuNeck.setAttribute("stroke-linecap", "round");
   inkNeck.setAttribute("stroke-linecap", "round");
 
@@ -102,7 +115,7 @@ export function select(root, scope, { prefix = "gk-select" } = {}) {
   function measure() {
     tW = trigger.offsetWidth; tH = trigger.offsetHeight;
     lLeft = list.offsetLeft; lTop = list.offsetTop; lW = list.offsetWidth; lH = list.offsetHeight;
-    opts = [...list.querySelectorAll('[role="option"]')].map((o) => {
+    opts = [...list.querySelectorAll(item)].map((o) => {
       const el = /** @type {HTMLElement} */ (o);
       return { x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight };
     });
@@ -120,7 +133,7 @@ export function select(root, scope, { prefix = "gk-select" } = {}) {
   const pop = spring(0, POP);
   const wob = spring(0, WOBBLE);
   const morph = spring(1, MORPH);
-  let words0 = { text: value.textContent ?? "", placeholder: value.hasAttribute("data-placeholder") };
+  let words0 = { text: value?.textContent ?? "", placeholder: !!value?.hasAttribute("data-placeholder") };
   let melting = false, waiting = false;
   let wobbled = false;
   const inkY = spring(0, TRAVEL), inkSize = spring(0, SIZE), tail = spring(0, LET_GO);
@@ -140,7 +153,11 @@ export function select(root, scope, { prefix = "gk-select" } = {}) {
   function paint() {
     // the trigger, with a pop when it takes the pick in
     const p = pop.x;
-    rect(trigRect, -p * 2, -p * 3, tW + p * 4, tH + p * 6, TRIGGER_R);
+    if (bare) {
+      // a bare button fills with goo from its middle as the menu comes out, and empties as it goes back in
+      const k = smooth(clamp01((shown ? Math.max(0, o.x) : 0) * 3)) + Math.max(0, p) * 0.04;
+      rect(trigRect, tW * (1 - k) / 2 - p * 2, tH * (1 - k) / 2 - p * 3, tW * k + p * 4, tH * k + p * 6, TRIGGER_R);
+    } else rect(trigRect, -p * 2, -p * 3, tW + p * 4, tH + p * 6, TRIGGER_R);
 
     // the menu: a drop out of the trigger's bottom that swells, widens and falls into place,
     // all on the one spring, so it lands as one. As it lands it wobbles like jelly, hanging
@@ -149,19 +166,28 @@ export function select(root, scope, { prefix = "gk-select" } = {}) {
     const t = Math.max(0, o.x), u = Math.min(1, t);
     if (shown && t > 0.002) {
       const size = smooth(clamp01(t / SHRINK_BELOW));
-      const top = lerp(tH - OVERLAP_PX, lTop, u);
+      // a menu placed above its trigger (no room below) drips up out of it: the same drop, mirrored about the
+      // trigger's middle, so it hangs from its trigger's side either way. Worked out as if below, then turned over.
+      const up = lTop + lH <= tH;
+      const mTop = up ? tH - lTop - lH : lTop;
+      const top = lerp(tH - OVERLAP_PX, mTop, u);
       // jelly keeps its area: as much narrower, proportionally, as it is taller
       const w = (lerp(tW * 0.3, lW, u) * (1 - wob.x) - Math.max(0, t - 1) * lW * 1.5) * size;
       const h = lH * (t + wob.x);
       const cx = lLeft + lW / 2;
-      rect(menuRect, cx - w / 2, top, w, h, MENU_R);
+      const y = up ? tH - top - h : top;
+      rect(menuRect, cx - w / 2, y, w, h, MENU_R);
       // the options only show inside the drop as it grows, and the clip comes off once it's whole
       const whole = t >= 0.999 && o === opener && o.settled && wob.settled;
       const cut = (v) => Math.max(0, v).toFixed(1);
-      list.style.clipPath = whole ? "" : `inset(${cut(top - lTop)}px ${cut(lLeft + lW - (cx + w / 2))}px ${cut(lTop + lH - (top + h))}px ${cut(cx - w / 2 - lLeft)}px round ${Math.max(0, Math.min(MENU_R, w / 2, h / 2)).toFixed(1)}px)`;
+      list.style.clipPath = whole ? "" : `inset(${cut(y - lTop)}px ${cut(lLeft + lW - (cx + w / 2))}px ${cut(lTop + lH - (y + h))}px ${cut(cx - w / 2 - lLeft)}px round ${Math.max(0, Math.min(MENU_R, w / 2, h / 2)).toFixed(1)}px)`;
       // the neck holds the drop to the trigger while it's close, and lets go as the menu settles
-      const gap = top - tH, full = Math.max(1, lTop - tH - 2);
-      neck(menuNeck, { x: tW / 2, y: tH - 4 }, { x: cx, y: top + 4 }, NECK_PX * clamp01(1 - gap / full) * size);
+      const gap = top - tH, full = Math.max(1, mTop - tH - 2);
+      // a bare trigger's menu stays joined to it: a stem straight down from the button, wherever the menu lines up
+      const nx = bare ? Math.min(Math.max(tW / 2, cx - w / 2 + MENU_R), cx + w / 2 - MENU_R) : cx;
+      const thick = NECK_PX * clamp01(1 - gap / full);
+      const flipY = (v) => (up ? tH - v : v);
+      neck(menuNeck, { x: tW / 2, y: flipY(tH - 4) }, { x: nx, y: flipY(top + 4) }, (bare ? Math.max(HOLD_PX * u, thick) : thick) * size);
     } else {
       rect(menuRect, 0, 0, 0, 0, 0);
       neck(menuNeck, { x: 0, y: 0 }, { x: 0, y: 0 }, 0);
@@ -221,6 +247,7 @@ export function select(root, scope, { prefix = "gk-select" } = {}) {
     el.style.opacity = f >= 1 ? "" : Math.pow(Math.max(0, f), 0.4).toFixed(3);
   };
   function melt() {
+    if (!words || !value || !ghost) { waiting = false; return; }
     waiting = false; melting = true;
     words.style.filter = ensureGooFilter(`${prefix}-text-filter`, TEXT_GOO);
     morph.jump(0);
@@ -228,12 +255,13 @@ export function select(root, scope, { prefix = "gk-select" } = {}) {
   }
   function settleWords() {
     melting = waiting = false;
+    if (!words || !value || !ghost) return;
     words.style.filter = "";
     soften(value, 1);
     ghost.style.visibility = "";
     ghost.style.filter = ghost.style.opacity = "";
   }
-  scope.observe(new MutationObserver(() => {
+  if (words && value && ghost) scope.observe(new MutationObserver(() => {
     const now = { text: value.textContent ?? "", placeholder: value.hasAttribute("data-placeholder") };
     if (now.text === words0.text) return;
     const was = words0;
@@ -251,6 +279,7 @@ export function select(root, scope, { prefix = "gk-select" } = {}) {
   })).observe(value, { characterData: true, childList: true, subtree: true, attributes: true, attributeFilter: ["data-placeholder"] });
 
   function paintWords() {
+    if (!value || !ghost) return;
     // a change that isn't a pick on its way up (a parent setting the value) melts at once
     if (waiting && !(carried && !carried.landed)) melt();
     if (!melting) return;
@@ -271,7 +300,68 @@ export function select(root, scope, { prefix = "gk-select" } = {}) {
   scope.resize(root, () => { if (shown) measure(); });
   paint();
 
+  /* ---- the submenu ----
+     It's tucked behind the menu's edge, level with the item it belongs to. Out, it slides from behind the
+     edge and grows from that corner, joined to its item by a bridge of goo across the gap; with one already
+     out, pointing at another item glides it up or down to that one rather than closing it and opening again.
+     Let go, it slides back in behind the menu and the goo takes it in. */
+  const subOut = spring(0, OPEN), subY = spring(0, TRAVEL);
+  let subOn = false, subRow = -1, subLeftSide = false, sW = 0, sH = 0;
+  function paintSub() {
+    if (!subList) return;
+    const t = Math.max(0, subOut.x), u = Math.min(1, t);
+    if (t < 0.002 && !subOn) {
+      rect(subRect, 0, 0, 0, 0, 0); neck(subNeck, { x: 0, y: 0 }, { x: 0, y: 0 }, 0);
+      if (subOut.settled && !subList.hidden) subList.hidden = true;
+      return;
+    }
+    const w = sW * (0.4 + 0.6 * u), h = sH * (0.3 + 0.7 * u);
+    const edge = subLeftSide ? lLeft : lLeft + lW;
+    // tucked: wholly behind the menu; out: a gap's width off its edge
+    const left = subLeftSide ? lerp(edge, edge - SUB_GAP - w, u) : lerp(edge - w, edge + SUB_GAP, u);
+    const top = subY.x;
+    rect(subRect, left, top, w, h, MENU_R);
+    const row = opts[subRow];
+    const cy = row ? lTop + row.y - list.scrollTop + row.h / 2 : top + 18;
+    neck(subNeck, { x: subLeftSide ? edge + 8 : edge - 8, y: cy }, { x: subLeftSide ? left + w - 8 : left + 8, y: Math.max(top + 12, Math.min(top + h - 12, cy)) }, SUB_NECK_PX * u);
+    // the items ride in the panel, and never show in front of the menu while it's behind it
+    const hidden = subLeftSide ? Math.max(0, left + w - edge) : Math.max(0, edge - left);
+    subList.style.transform = `translate(${left.toFixed(2)}px, ${top.toFixed(2)}px) scale(${(w / sW).toFixed(4)}, ${(h / sH).toFixed(4)})`;
+    subList.style.clipPath = subLeftSide ? `inset(0 ${(hidden * sW / w).toFixed(1)}px 0 0)` : `inset(0 0 0 ${(hidden * sW / w).toFixed(1)}px)`;
+    subList.style.setProperty(`--${prefix}-sub-open`, u.toFixed(3));
+  }
+  if (subList) scope.frame(paintSub);
+  const subTopFor = (i) => lTop + opts[i].y - list.scrollTop - 6;
+
   return {
+    /**
+     * A submenu out beside item i, or put back (-1). The shell has already put item i's items in it.
+     * @param {number} i
+     */
+    sub(i) {
+      if (!subList) return;
+      if (i < 0 || !opts[i]) {
+        if (!subOn) return;
+        subOn = false; subOut.set(0);
+        if (reduced()) subOut.jump(0);
+        requestPaint();
+        return;
+      }
+      measure();
+      subList.hidden = false;
+      sW = subList.offsetWidth; sH = subList.offsetHeight;
+      if (!subOn) {
+        // which side: the one with room for it, inside the nearest section of the page (or the window)
+        const bound = (root.closest("section") ?? document.body).getBoundingClientRect(), r = list.getBoundingClientRect();
+        subLeftSide = r.right + SUB_GAP + sW > bound.right && r.left - SUB_GAP - sW >= bound.left;
+        subY.jump(subTopFor(i));
+        subOut.jump(Math.max(0, subOut.x));
+      } else subY.set(subTopFor(i));
+      subOn = true; subRow = i;
+      subOut.set(1);
+      if (reduced()) { subOut.jump(1); subY.jump(subTopFor(i)); }
+      requestPaint();
+    },
     /** Open, with option i active (-1 for none). */
     open(i) {
       list.hidden = false;
@@ -288,6 +378,8 @@ export function select(root, scope, { prefix = "gk-select" } = {}) {
     close(picked) {
       if (!shown) return;
       closing = true;
+      // a submenu goes in with it, at once: the menu it came out of is going
+      if (subOn) { subOn = false; subOut.jump(0); }
       const a = opts[active];
       if (picked && a && !reduced()) {
         // the drop starts exactly where the ink is, at the size it is, and the two swap in one frame
