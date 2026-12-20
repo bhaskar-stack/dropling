@@ -10,6 +10,7 @@ import * as rangeSlider from "./range-slider";
 import * as radioGroup from "./radio-group";
 import * as paginationDots from "./pagination-dots";
 import * as progressSteps from "./progress-steps";
+import * as pullToRefresh from "./pull-to-refresh";
 import * as stepper from "./stepper";
 import * as otpInput from "./otp-input";
 import * as checkboxList from "./checkbox-list";
@@ -67,6 +68,7 @@ export const DEMOS: Record<string, { Hero: ComponentType; Demos: ComponentType }
   "radio-group": radioGroup,
   "pagination-dots": paginationDots,
   "progress-steps": progressSteps,
+  "pull-to-refresh": pullToRefresh,
   blob: blobDemos,
   mascot: mascotDemos,
   persona: personaDemos,
