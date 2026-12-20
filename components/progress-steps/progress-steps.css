@@ -1,0 +1,102 @@
+/*
+  Progress Steps. Each step is a 24px node with its label under it (a row) or
+  beside it (a column). The finished and current nodes are drawn by the goo
+  layer behind the list (engines/progress-steps.js), so the nodes here only
+  hold the number or the tick; a step still to come is an empty ring with its
+  number. Done, current and to come differ in shape as well as colour: a tick
+  on the bar, a number hanging off its end, a ring on its own.
+*/
+
+.gk-progress-steps {
+  --gk-progress-steps-ink: var(--gk-color-ink);
+  --gk-progress-steps-on-ink: var(--gk-color-ink-contrast);
+  --gk-progress-steps-ring: var(--gk-color-edge);
+  --gk-progress-steps-text: var(--gk-color-fg);
+  --gk-progress-steps-muted: var(--gk-color-muted);
+  --gk-progress-steps-hover: var(--gk-color-accent-text);
+
+  position: relative;
+  isolation: isolate;
+  color: var(--gk-progress-steps-text);
+}
+
+.gk-progress-steps-list {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.gk-progress-steps[data-orientation="vertical"] .gk-progress-steps-list { grid-auto-flow: row; grid-auto-columns: auto; row-gap: 20px; }
+
+.gk-progress-steps-step { display: flex; min-width: 0; justify-content: center; }
+.gk-progress-steps[data-orientation="vertical"] .gk-progress-steps-step { justify-content: flex-start; }
+
+.gk-progress-steps-hit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.gk-progress-steps[data-orientation="vertical"] .gk-progress-steps-hit { flex-direction: row; align-items: flex-start; gap: 12px; padding: 0; text-align: left; }
+button.gk-progress-steps-hit { cursor: pointer; border-radius: 12px; }
+
+.gk-progress-steps-node {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  box-sizing: border-box;
+  border: 2px solid var(--gk-progress-steps-ring);
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--gk-progress-steps-muted);
+  transition: border-color .18s ease, color .2s ease;
+}
+.gk-progress-steps-number, .gk-progress-steps-tick { grid-area: 1 / 1; transition: opacity .2s ease, scale .25s cubic-bezier(.34, 1.5, .5, 1); }
+.gk-progress-steps-tick { opacity: 0; scale: .5; }
+
+/* on the bar: the goo draws the node, so the ring goes and the number turns to sit on the ink once it has budded in */
+.gk-progress-steps-step:not([data-state="upcoming"]) .gk-progress-steps-node { border-color: transparent; color: var(--gk-progress-steps-on-ink); transition-delay: 0s, .12s; }
+.gk-progress-steps-step[data-state="done"] .gk-progress-steps-number { opacity: 0; scale: .5; }
+.gk-progress-steps-step[data-state="done"] .gk-progress-steps-tick { opacity: 1; scale: 1; transition-delay: .18s; }
+
+/* before the engine runs, the nodes on the bar fill themselves, so the first paint is right */
+.gk-progress-steps:not([data-mounted]) .gk-progress-steps-step:not([data-state="upcoming"]) .gk-progress-steps-node { background: var(--gk-progress-steps-ink); }
+
+.gk-progress-steps-text { display: flex; min-width: 0; flex-direction: column; gap: 2px; }
+.gk-progress-steps[data-orientation="vertical"] .gk-progress-steps-text { padding-top: 2px; }
+.gk-progress-steps-label { font-size: 13px; font-weight: 500; line-height: 18px; transition: color .18s ease; }
+.gk-progress-steps-step[data-state="current"] .gk-progress-steps-label { font-weight: 600; }
+.gk-progress-steps-step[data-state="upcoming"] .gk-progress-steps-label { color: var(--gk-progress-steps-muted); }
+.gk-progress-steps-description { font-size: 12px; line-height: 16px; color: var(--gk-progress-steps-muted); }
+button.gk-progress-steps-hit:hover .gk-progress-steps-label,
+button.gk-progress-steps-hit:focus-visible .gk-progress-steps-label { color: var(--gk-progress-steps-hover); }
+.gk-progress-steps-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* the goo layer covers the list, behind it */
+.gk-progress-steps-goo { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.gk-progress-steps-goo g { fill: var(--gk-progress-steps-ink); stroke: var(--gk-progress-steps-ink); }
+.gk-progress-steps-bar, .gk-progress-steps-neck { fill: none; stroke-linecap: round; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gk-progress-steps-node, .gk-progress-steps-number, .gk-progress-steps-tick, .gk-progress-steps-label { transition: none; }
+}
