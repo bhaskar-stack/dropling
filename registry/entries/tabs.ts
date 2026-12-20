@@ -5,7 +5,7 @@ export const tabs: DocsEntry = {
   title: "Tabs",
   category: "Selection",
   relationships: ["Letting go"],
-  summary: "The underline stretches to the new tab and snaps off the old one.",
+  summary: "Tabs whose underline moves to the one you pick, so you see where you came from.",
   whenToUse: [
     "Switching between panels of related content on one page.",
   ],

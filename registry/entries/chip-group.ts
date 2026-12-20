@@ -5,7 +5,7 @@ export const chipGroupEntry: DocsEntry = {
   title: "Chip Group",
   category: "Selection",
   relationships: ["Belonging"],
-  summary: "Chips of a kind join. Pull one out and its neck snaps; drop it on another group and it's swallowed.",
+  summary: "Chips grouped by kind; drag one onto another group to move it there.",
   whenToUse: [
     "Sorting a few things into a few kinds: guests by their answer, tickets by state, people into teams.",
     "When which kind each one is in matters more than the order inside it.",

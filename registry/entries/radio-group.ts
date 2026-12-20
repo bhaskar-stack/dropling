@@ -5,7 +5,7 @@ export const radioGroup: DocsEntry = {
   title: "Radio Group",
   category: "Selection",
   relationships: ["Letting go"],
-  summary: "The dot travels on a neck from the old choice to the new.",
+  summary: "One choice from a few: the dot moves from the old choice to the new, so you see what changed.",
   whenToUse: [
     "One choice from a few options that each need a line of detail: shipping, plans.",
     "Forms, where every option should stay in view.",

@@ -5,7 +5,7 @@ export const badgeEntry: DocsEntry = {
   title: "Badge",
   category: "Feedback and overlays",
   relationships: ["Origin"],
-  summary: "The badge buds out of its icon, and the count pops when it changes.",
+  summary: "A count that grows out of its icon, so a new count is noticed without anything else moving.",
   whenToUse: [
     "How many of something are waiting on a control: unread messages on a tab.",
     "A dot, for a state rather than a number: someone online, out of the bottom of their face.",

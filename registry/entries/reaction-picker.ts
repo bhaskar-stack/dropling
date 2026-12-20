@@ -5,7 +5,7 @@ export const reactionPickerEntry: DocsEntry = {
   title: "Reaction Picker",
   category: "Inputs",
   relationships: ["Origin", "Commitment"],
-  summary: "The reactions bud out of the button one after another, and your pick is tossed back into it, swallowing the old one, and lands with a bounce.",
+  summary: "Quick reactions from one button; your pick replaces the old one, with no menu to close.",
   whenToUse: [
     "Reacting to a message, a post or a comment with one of a few emoji.",
     "A team's own quick responses on an update: ship it, looking, done.",

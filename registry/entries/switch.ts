@@ -5,7 +5,7 @@ export const switchEntry: DocsEntry = {
   title: "Switch",
   category: "Inputs",
   relationships: ["Letting go"],
-  summary: "The knob stretches across, pinches off one side and lands on the other.",
+  summary: "On or off, with the change carried by the knob's move instead of a colour flip.",
   whenToUse: [
     "On and off settings that take effect straight away.",
     "Preferences and feature toggles in a settings list.",

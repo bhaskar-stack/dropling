@@ -5,7 +5,7 @@ export const stepperEntry: DocsEntry = {
   title: "Stepper",
   category: "Inputs",
   relationships: ["Growth", "Removal"],
-  summary: "Each unit buds out of the last and fuses in; minus melts one back.",
+  summary: "A count you change by one, where each unit is visibly added or taken away instead of a number ticking over.",
   whenToUse: [
     "Small counts changed one at a time: quantity, guests, seats.",
     "When the limits should be felt, not just greyed out.",

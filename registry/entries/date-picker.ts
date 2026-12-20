@@ -5,7 +5,7 @@ export const datePickerEntry: DocsEntry = {
   title: "Date Picker",
   category: "Inputs",
   relationships: ["Origin", "Letting go", "Commitment"],
-  summary: "The calendar drips out of the field; your day's ink stretches across to the one you pick, or a range's band follows you along the weeks, and the calendar is drawn back in with a gulp.",
+  summary: "A date or a range, picked in a calendar that opens out of its field; a range reads as one band across the weeks.",
   whenToUse: [
     "One date: a table booking, a due date, a date of birth.",
     "A range, with mode=\"range\": a stay, a trip, a report's period.",

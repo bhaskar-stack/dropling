@@ -5,7 +5,7 @@ export const dropTargetEntry: DocsEntry = {
   title: "Drop Target",
   category: "Drag and drop",
   relationships: ["Attraction", "Commitment"],
-  summary: "Grab an item and it crumbles into a drop; targets reach for it, and the one you let go on swallows it.",
+  summary: "Drag and drop where targets show they can take the item before you let go.",
   whenToUse: [
     "Filing things into a few places: emails into folders, photos into albums, tasks onto people.",
     "When the places stay put and the things go into them, rather than being reordered.",
