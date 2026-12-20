@@ -25,13 +25,14 @@ function FilledStar({ size = 14 }: { size?: number }) {
 }
 
 /* a file list: each row's ⋯ is a menu of what you can do to that file, and Move to opens a submenu of folders.
-   A deleted row doesn't just go: it melts, its words running together into goo as it pinches away. */
+   A deleted row pours into a bin by the count (Delete Items). */
 const START = [
   { name: "Q3 plan.pdf", size: "2.4 MB", folder: "Plans", star: true },
   { name: "Brand kit.zip", size: "41 MB", folder: "Design", star: false },
   { name: "Budget.xlsx", size: "860 KB", folder: "Plans", star: false },
   { name: "Moodboard.png", size: "6.1 MB", folder: "Design", star: true },
   { name: "Kickoff notes.txt", size: "12 KB", folder: "Archive", star: false },
+  { name: "Invoice 0412.pdf", size: "180 KB", folder: "Archive", star: false },
 ];
 const FOLDERS = ["Plans", "Design", "Archive"];
 /* a copy's name: "Budget copy.xlsx", then "Budget copy 2.xlsx", and on, never one that's taken */
@@ -177,9 +178,9 @@ export function Demos() {
     <DemoStage
       tall
       scenes={[
-        { name: "Files", note: "A menu: each file's ⋯ grows a menu out of it, joined by a stem, its items budding in. Move to opens a submenu of folders, out from behind the menu's edge on a bridge of goo. Pick one and the ink is drawn back up into the button; Delete melts the row away.", demo: <Files /> },
-        { name: "Share", note: "A panel, not a menu: a link to copy and who can open it. Focus goes into it; Escape, a press outside or Tab past the end takes it back.", demo: <Share /> },
-        { name: "Toolbar", note: "Hints (PopoverHints): one hint for the toolbar, out of the button you point at or Tab to. Move along and it slides across on a stretching neck, its words changing on the way; leave and it goes back in. Escape puts it away.", demo: <Toolbar /> },
+        { name: "Files", demo: <Files /> },
+        { name: "Share", demo: <Share /> },
+        { name: "Toolbar", demo: <Toolbar /> },
       ]}
     />
   );

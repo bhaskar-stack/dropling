@@ -80,10 +80,10 @@ function Unavailable() {
 export function Demos() {
   return (
     <DemoStage scenes={[
-      { name: "Shipping", note: "The dot leaves its ring on a neck, and the old ring lets go as it lands.", demo: <Shipping /> },
-      { name: "Row", note: "A row works the same way; the dot squashes along the way it came.", demo: <Row /> },
-      { name: "Unset", note: "Nothing chosen to start. The first pick buds a dot; Clear melts it away.", demo: <Unset /> },
-      { name: "Unavailable", note: "Courier is off: the arrows skip it and the dot passes over it.", demo: <Unavailable /> },
+      { name: "Shipping", demo: <Shipping /> },
+      { name: "Row", demo: <Row /> },
+      { name: "Unset", demo: <Unset /> },
+      { name: "Unavailable", demo: <Unavailable /> },
     ]} />
   );
 }

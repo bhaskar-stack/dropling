@@ -75,10 +75,10 @@ export function Hero() {
 export function Demos() {
   return (
     <DemoStage scenes={[
-      { name: "Alarm", note: "Round letters. Press days side by side and they fuse into one band; press one in the middle and the band pinches in two.", demo: <Alarm /> },
-      { name: "Toolbar", note: "Square icon buttons, named for screen readers; the band squares off with them. Arrow keys move along; Space presses.", demo: <Toolbar /> },
-      { name: "Delivery", note: "A column (orientation=\"vertical\"): windows next to each other fuse into one long stretch. The last one isn't on offer.", demo: <Delivery /> },
-      { name: "Disabled", note: "Words of any width; shows what's included, can't be changed.", demo: <ToggleGroup aria-label="Included" items={INCLUDED} defaultValue={["Wi-Fi", "Breakfast", "Parking"]} disabled /> },
+      { name: "Alarm", demo: <Alarm /> },
+      { name: "Toolbar", demo: <Toolbar /> },
+      { name: "Delivery", demo: <Delivery /> },
+      { name: "Disabled", demo: <ToggleGroup aria-label="Included" items={INCLUDED} defaultValue={["Wi-Fi", "Breakfast", "Parking"]} disabled /> },
     ]} />
   );
 }

@@ -5,7 +5,7 @@ export const deleteItemsEntry: DocsEntry = {
   title: "Delete Items",
   category: "Feedback and overlays",
   relationships: ["Removal"],
-  summary: "What you delete pours into a bin as goo; Undo pours it back out.",
+  summary: "Delete in one press, no confirm dialog: you see what went and where, and Undo brings it back.",
   whenToUse: [
     "Deleting with one press, where a way back matters more than a question first: a voice memo from its own row, photos picked out of an album, the message you're reading, a list of notifications.",
     "Several at once: they pour in one after another, so it's plain how many went and from where.",
@@ -23,10 +23,12 @@ export const deleteItemsEntry: DocsEntry = {
   keyboard: [
     { keys: "Enter / Space", action: "On Undo: puts back what just went, and focus goes to the first of it." },
     { keys: "Tab", action: "To Undo while it's there; focus moves to it by itself when what had focus is what went." },
+    { keys: "Delete / Backspace", action: "In a swipe-to-dismiss list, dismisses the item you're on, the same as swiping it away." },
   ],
   accessibility: [
     "What went is said once in a status region (\"3 photos deleted\"), with Undo beside it as a real button; with a Toast Stack instead, each toast is said and carries its own Undo.",
     "Undo waits while you're on it, by pointer or keyboard, so the time limit never takes it away mid-reach.",
+    "A swipe is never the only way: each swipeable item has a dismiss button (shown on hover and focus) and takes Delete. Let go short of a third of the way and it springs back, so a stray drag deletes nothing.",
     "Focus is never lost: from a thing that's deleted it goes to Undo, and from Undo back to the first thing restored.",
     "The bin and its goo are drawn only (aria-hidden); Undo's text is the accent's, past 4.5:1 in both themes.",
   ],

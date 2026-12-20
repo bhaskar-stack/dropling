@@ -11,7 +11,7 @@
 import { useEffect, useId, useRef, useSyncExternalStore, type CSSProperties } from "react";
 import { SegmentedControl } from "../../../components/segmented-control/segmented-control";
 import { Switch } from "../../../components/switch/switch";
-import { forceReducedMotion } from "../../../core/spring.js";
+import { forceReducedMotion, reduced } from "../../../core/spring.js";
 import { mount } from "../../../core/mount.js";
 import { segmentedControl } from "../../../engines/segmented-control.js";
 
@@ -33,10 +33,64 @@ function subscribeTheme(fn: () => void) {
   return () => { themeListeners.delete(fn); window.removeEventListener("storage", onStorage); };
 }
 
-function setTheme(t: Theme) {
+function applyTheme(t: Theme) {
   try { localStorage.setItem(THEME_KEY, t); } catch {}
   document.documentElement.setAttribute("data-gk-theme", t);
   themeListeners.forEach((fn) => fn());
+}
+
+/* The new theme grows out of the switch as a drop of goo, over the old page, rather than every colour flipping in
+   one frame. It buds out reaching toward the middle of the page, its edge wobbling as it swells, and settles round
+   as it covers everything. One shape, one curve: nothing else on the page fades at its own pace meanwhile (the
+   CSS pauses their transitions; the switch's own goo carries on). Under reduced motion, or in a browser without
+   view transitions, it's the plain switch. */
+const REVEAL_MS = 720, REVEAL_FRAMES = 32, EDGE_POINTS = 36;
+// a gentle start, so the drop is seen budding out of the switch, and a gentle end as it reaches the far corner
+const swell = (t: number) => 0.5 - 0.5 * Math.cos(Math.PI * t);
+
+/** a closed, smooth blob round (cx, cy): its radius at angle a is r(a), drawn through the points with curves */
+function blobPath(cx: number, cy: number, r: (a: number) => number) {
+  const pts = Array.from({ length: EDGE_POINTS }, (_, i) => {
+    const a = (i / EDGE_POINTS) * Math.PI * 2, d = r(a);
+    return [cx + Math.cos(a) * d, cy + Math.sin(a) * d];
+  });
+  const at = (i: number) => pts[(i + EDGE_POINTS) % EDGE_POINTS];
+  const f = (n: number) => n.toFixed(1);
+  let d = `M ${f(pts[0][0])} ${f(pts[0][1])}`;
+  for (let i = 0; i < EDGE_POINTS; i++) {
+    const [p0, p1, p2, p3] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
+    d += ` C ${f(p1[0] + (p2[0] - p0[0]) / 6)} ${f(p1[1] + (p2[1] - p0[1]) / 6)} ${f(p2[0] - (p3[0] - p1[0]) / 6)} ${f(p2[1] - (p3[1] - p1[1]) / 6)} ${f(p2[0])} ${f(p2[1])}`;
+  }
+  return `path("${d} Z")`;
+}
+
+function revealFrames(cx: number, cy: number) {
+  const W = innerWidth, H = innerHeight;
+  const far = Math.max(Math.hypot(cx, cy), Math.hypot(W - cx, cy), Math.hypot(cx, H - cy), Math.hypot(W - cx, H - cy));
+  const toward = Math.atan2(H / 2 - cy, W / 2 - cx);   // it reaches for the middle of the page first
+  return Array.from({ length: REVEAL_FRAMES + 1 }, (_, i) => {
+    const t = i / REVEAL_FRAMES, grow = swell(t), loose = (1 - t) ** 2;
+    const R = 6 + (far * 1.2 - 6) * grow;
+    return {
+      clipPath: blobPath(cx, cy, (a) => {
+        const wobble = 0.09 * loose * (0.6 * Math.sin(3 * a + t * 5) + 0.4 * Math.sin(5 * a - t * 7));
+        const reach = 0.4 * loose * Math.max(0, Math.cos(a - toward)) ** 3;
+        return R * (1 + wobble + reach);
+      }),
+    };
+  });
+}
+
+function setTheme(t: Theme, from?: HTMLElement | null) {
+  const html = document.documentElement;
+  if (!from || reduced() || typeof document.startViewTransition !== "function") return applyTheme(t);
+  const b = from.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height / 2;
+  html.setAttribute("data-gk-theme-switching", "");
+  const vt = document.startViewTransition(() => applyTheme(t));
+  vt.ready.then(() => {
+    html.animate(revealFrames(cx, cy), { duration: REVEAL_MS, easing: "linear", fill: "both", pseudoElement: "::view-transition-new(root)" });
+  }, () => {});
+  vt.finished.finally(() => html.removeAttribute("data-gk-theme-switching"));
 }
 
 /* One switch, two sides, and the thumb lets go of one to land on the other:
@@ -61,7 +115,7 @@ export function ThemeSwitch() {
   useEffect(() => { api.current?.update(); }, [dark]);
   return (
     <button ref={root} type="button" role="switch" aria-checked={dark} aria-label="Dark theme" className="theme-toggle"
-      onClick={() => setTheme(readTheme() === "dark" ? "light" : "dark")}>
+      onClick={(e) => setTheme(readTheme() === "dark" ? "light" : "dark", e.currentTarget)}>
       <svg className="theme-toggle-goo" aria-hidden>
         <g>
           <line className="theme-toggle-neck" />

@@ -109,11 +109,11 @@ function SignIn() {
 export function Demos() {
   return (
     <DemoStage scenes={[
-      { name: "Sign up", note: "Type a password: each stronger step buds a segment off the end of the bar. Create account wakes at Good.", demo: <SignUp /> },
-      { name: "Rules", note: "Each rule ticks as it's met, and the bar grows with them. Delete a few characters and it melts back.", demo: <Rules /> },
-      { name: "Suggest", note: "A suggested password lands at once: the segments come out one after another and fuse into one bar.", demo: <Generate /> },
-      { name: "Passphrase", note: "Scored by words, not characters, with words of its own: add a third word and a fourth.", demo: <Passphrase /> },
-      { name: "Sign in", note: "With meter off it's a plain password field with a button to show what's typed.", demo: <SignIn /> },
+      { name: "Sign up", demo: <SignUp /> },
+      { name: "Rules", demo: <Rules /> },
+      { name: "Suggest", demo: <Generate /> },
+      { name: "Passphrase", demo: <Passphrase /> },
+      { name: "Sign in", demo: <SignIn /> },
     ]} />
   );
 }

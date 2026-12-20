@@ -111,11 +111,11 @@ function Room() {
 export function Demos() {
   return (
     <DemoStage scenes={[
-      { name: "Sign in", note: "Type six digits: the caret is a bead on the last digit, and it swells into the next. While the code is checked the cells reach for each other without touching; then it zips into one pill and melts into its message. Click a digit, or press ←, to change it.", demo: <Verify /> },
-      { name: "Wrong code", note: "482913 zips. Any other code drips: each cell lets a drop fall, the drops spread into a line, the error is written under it, and the field clears for another try.", demo: <Wrong /> },
-      { name: "PIN", note: "With mask, each digit melts into a dot a moment after it's typed.", demo: <Pin /> },
-      { name: "Autofill", note: "A code filled in at once comes out a digit at a time, then zips once the last has landed.", demo: <Autofill /> },
-      { name: "Room code", note: "Letters and digits, in capitals; anything else is dropped.", demo: <Room /> },
+      { name: "Sign in", demo: <Verify /> },
+      { name: "Wrong code", demo: <Wrong /> },
+      { name: "PIN", demo: <Pin /> },
+      { name: "Autofill", demo: <Autofill /> },
+      { name: "Room code", demo: <Room /> },
     ]} />
   );
 }

@@ -121,11 +121,11 @@ function Plain() {
 export function Demos() {
   return (
     <DemoStage tall scenes={[
-      { name: "Tee", note: "Pick a colour: it pours out of the swatch into the shirt and splashes over it. Drag the shirt to turn it.", demo: <Tee /> },
-      { name: "Cover", note: "A profile's cover: the banner floods behind the avatar. The arrow keys pour as they pick.", demo: <Cover /> },
-      { name: "Note", note: "A sticky note fills from where the drop lands.", demo: <Note /> },
-      { name: "Room", note: "A wall colour floods in behind the furniture.", demo: <Room /> },
-      { name: "Plain", note: "Without a target it's a plain row of swatches; sold-out colours are struck through and skipped.", demo: <Plain /> },
+      { name: "Tee", demo: <Tee /> },
+      { name: "Cover", demo: <Cover /> },
+      { name: "Note", demo: <Note /> },
+      { name: "Room", demo: <Room /> },
+      { name: "Plain", demo: <Plain /> },
     ]} />
   );
 }
