@@ -5,7 +5,7 @@ export const passwordFieldEntry: DocsEntry = {
   title: "Password Field",
   category: "Inputs",
   relationships: ["Growth", "Removal"],
-  summary: "Strength segments bud and fuse into one bar as the password gets stronger.",
+  summary: "Strength as one bar that fills as the password gets stronger, with no label to read.",
   whenToUse: [
     "Making a new password: sign-up, reset, change password.",
     "Anywhere people need to see what they typed before they send it.",

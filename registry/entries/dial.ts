@@ -5,7 +5,7 @@ export const dialEntry: DocsEntry = {
   title: "Dial",
   category: "Inputs",
   relationships: ["Letting go"],
-  summary: "The marker clings to its stop as you turn, then lets go on a neck and snaps to the next.",
+  summary: "A stepped dial: each stop holds until you turn past it, so you feel every step.",
   whenToUse: [
     "A handful of settings with an order, picked by turning: an oven's modes and temperature, a timer's minutes, a thermostat.",
     "Where the control should feel physical, each stop a click: put a knob on the face and it turns with the marker.",

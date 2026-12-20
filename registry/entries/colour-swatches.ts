@@ -5,7 +5,7 @@ export const colourSwatchesEntry: DocsEntry = {
   title: "Colour Swatches",
   category: "Inputs",
   relationships: ["Origin"],
-  summary: "The colour you pick pours out of its swatch and floods what it colours.",
+  summary: "Pick a colour and see it land on the thing it colours, not just a ring on the swatch.",
   whenToUse: [
     "Picking a colour for something on screen: a product, a cover, a note, a theme.",
     "When the thing being coloured is in view, so the pour has somewhere to land.",

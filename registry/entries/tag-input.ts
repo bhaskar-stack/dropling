@@ -5,7 +5,7 @@ export const tagInputEntry: DocsEntry = {
   title: "Tag Input",
   category: "Inputs",
   relationships: ["Growth", "Removal"],
-  summary: "Each tag buds out of the text, and Backspace melts the last one back.",
+  summary: "Type and press Enter to turn text into tags; Backspace takes the last one back.",
   whenToUse: [
     "Free-form lists people type: recipients, skills, labels, keywords.",
     "When the items should read as separate things while staying in one field.",

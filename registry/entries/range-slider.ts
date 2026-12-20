@@ -5,7 +5,7 @@ export const rangeSlider: DocsEntry = {
   title: "Range Slider",
   category: "Inputs",
   relationships: ["Belonging", "Letting go"],
-  summary: "Two thumbs join on a neck when they're close, and snap apart when pulled.",
+  summary: "A min and a max on one track; the thumbs join when they meet, so you can't lose one behind the other.",
   whenToUse: [
     "Filtering by a range: price, dates, duration.",
     "When the gap between the two ends matters as much as the ends.",

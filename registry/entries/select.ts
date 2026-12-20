@@ -5,7 +5,7 @@ export const selectEntry: DocsEntry = {
   title: "Select",
   category: "Inputs",
   relationships: ["Origin", "Commitment"],
-  summary: "The menu drips out of the trigger, and your pick is drawn back into it.",
+  summary: "One choice from a list that opens out of its trigger; your pick goes back into it, so you see it was taken.",
   whenToUse: [
     "Picking one option from a list too long to show at once.",
     "Forms, filters and sort orders.",

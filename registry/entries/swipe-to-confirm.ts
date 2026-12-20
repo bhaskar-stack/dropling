@@ -5,7 +5,7 @@ export const swipeToConfirm: DocsEntry = {
   title: "Swipe to Confirm",
   category: "Inputs",
   relationships: ["Commitment"],
-  summary: "Carry the thumb to the end and the end swallows it.",
+  summary: "For an action that shouldn't happen by accident: drag the thumb all the way to confirm.",
   whenToUse: [
     "Actions that should take deliberate effort: paying, deleting, sending.",
     "Touch screens, where a stray tap is easy.",

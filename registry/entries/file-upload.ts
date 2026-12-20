@@ -5,7 +5,7 @@ export const fileUploadEntry: DocsEntry = {
   title: "File Upload",
   category: "Inputs",
   relationships: ["Attraction", "Commitment", "Growth"],
-  summary: "The drop zone reaches for the file and swallows it, then the file buds into the list.",
+  summary: "A drop zone that shows it will take the file, then adds it to the list where you can see it.",
   whenToUse: [
     "Adding files to a form or a message: attachments, photos, documents.",
     "Several files at once, each with its own progress.",

@@ -5,7 +5,7 @@ export const groupSelectEntry: DocsEntry = {
   title: "Group Select",
   category: "Selection",
   relationships: ["Belonging", "Growth"],
-  summary: "Seats or slots side by side join on a neck and move as one; a seat buds on or melts off as the group changes size.",
+  summary: "Pick seats or slots that must stay together: they move as one, and the group grows or shrinks a seat at a time.",
   whenToUse: [
     "Choosing several neighbouring places at once: seats for a party, half-hours for a meeting, nights in a row.",
     "When they have to stay together, so moving one moves them all.",

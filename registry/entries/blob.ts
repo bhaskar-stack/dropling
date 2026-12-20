@@ -5,7 +5,7 @@ export const blobEntry: DocsEntry = {
   title: "Blob",
   category: "Characters",
   relationships: ["Origin", "Belonging"],
-  summary: "A little character made of goo that breathes, blinks and watches the pointer.",
+  summary: "A goo character to give an empty state or an assistant some life: it breathes, blinks and watches the pointer.",
   whenToUse: [
     "Avatars for agents, bots or people without a photo: a name always gives the same Blob.",
     "Empty states and placeholders that should feel alive.",
