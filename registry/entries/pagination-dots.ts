@@ -5,7 +5,7 @@ export const paginationDots: DocsEntry = {
   title: "Pagination Dots",
   category: "Navigation",
   relationships: ["Letting go"],
-  summary: "The current dot stretches to the next and snaps over.",
+  summary: "Dots for a carousel or onboarding: the current one stretches toward the next, so you see which way you moved.",
   whenToUse: [
     "Carousels, galleries and onboarding steps.",
     "Showing where you are in a short sequence.",

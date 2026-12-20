@@ -5,7 +5,7 @@ export const searchFieldEntry: DocsEntry = {
   title: "Search Field",
   category: "Inputs",
   relationships: ["Removal", "Origin"],
-  summary: "A clear button buds out as you type, and swallows the text when pressed.",
+  summary: "A search field whose clear button appears only once there's text to clear.",
   whenToUse: [
     "Search boxes and list filters.",
     "Anywhere people often clear and start again.",

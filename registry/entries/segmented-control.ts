@@ -5,7 +5,7 @@ export const segmentedControl: DocsEntry = {
   title: "Segmented Control",
   category: "Selection",
   relationships: ["Letting go"],
-  summary: "The capsule stretches to the new option, snaps off the old one and lands with a squash.",
+  summary: "A few options side by side, one chosen: the selection travels across, so you see where it went.",
   whenToUse: [
     "Switching between two to five views or modes of the same thing.",
     "Short labels that fit on one row.",

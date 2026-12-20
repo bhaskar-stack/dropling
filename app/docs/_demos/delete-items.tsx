@@ -1,9 +1,10 @@
 "use client";
 
 /* Delete Items' demos: one press deletes, and Undo pours it all back.
-   Photos deletes a few picked out of a grid, each in its own colour; Mail deletes one big thing, a whole message;
+   Photos deletes a few picked out of a grid, each in its own colour;
    Voice memos deletes one row at a time, from its own button, each with its own Undo in a toast stack; Notifications is swiped away, one at a time, the pointer pulling it in.
-   In each, Undo comes up by the control that deleted, as a snackbar would, and the bin goes once its lid is shut. */
+   Photos offers Undo in a snackbar by its Delete button; the others give each delete its own toast. The bin goes once
+   its lid is shut. */
 
 import { useRef, useState, type ReactNode, type Ref } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -118,67 +119,6 @@ function Photos() {
           <button type="button" className={button} disabled={busy || !picked.length} onClick={del}>
             <HugeiconsIcon icon={Delete02Icon} size={16} strokeWidth={1.8} />
             Delete{picked.length ? ` ${picked.length}` : ""}
-          </button>
-        </Footer>
-      </div>
-    </DemoFrame>
-  );
-}
-
-/* Mail: delete the message you're reading, and the whole of it pours into the bin; the next one comes up */
-const MAIL = [
-  { id: "m1", from: "Priya Shah", time: "9:41", subject: "Venue confirmed for Saturday", body: "Good news: the rooftop is ours from six. They need final numbers by Thursday, so send me the guest list when you can." },
-  { id: "m2", from: "Sam Okafor", time: "Yesterday", subject: "Playlist, take two", body: "Swapped the slow ones for something people can dance to. Have a listen on the way home and tell me what to cut." },
-  { id: "m3", from: "Rooftop Events", time: "Mon", subject: "Your booking reference", body: "Thanks for booking with us. Your reference is RT-2291. Bring it on the night and ask for Lena at the door." },
-];
-
-function Mail() {
-  const [mail, setMail] = useState(MAIL);
-  const [busy, setBusy] = useState(false);
-  const [slot, setSlot] = useState<HTMLDivElement | null>(null);
-  const bin = useRef<DeleteItemsHandle>(null);
-  const pane = useRef<HTMLDivElement>(null);
-  const gone = useRef<Gone<(typeof MAIL)[number]>>([]);
-  const open = mail[0];
-  const del = async () => {
-    const el = pane.current?.querySelector<HTMLElement>("article");
-    if (!open || !el) return;
-    setBusy(true);
-    gone.current = [{ item: open, at: 0 }];
-    await bin.current?.swallow([el], "Message deleted", () => setMail((m) => m.slice(1)));
-    setBusy(false);
-  };
-  const undo = () => {
-    const g = missing(mail, gone.current);
-    gone.current = [];
-    if (!g.length) return;
-    flip([pane.current], () => setMail((m) => putBack(m, g)));
-    const el = pane.current?.querySelector<HTMLElement>("article");
-    if (el) bin.current?.release([el]);
-  };
-
-  return (
-    <DemoFrame heading="Inbox" className="w-96" status={<Status ref={bin} onUndo={undo} undoIn={slot}>{mail.length ? `1 of ${mail.length}` : "Empty"}</Status>}>
-      <div className="flex h-[304px] flex-col gap-3">
-        <div ref={pane} className="grid min-h-0 flex-1">
-          {open ? (
-            <article key={open.id} aria-label={open.subject} className="flex flex-col gap-1.5 rounded-xl bg-fg/[0.04] p-3.5">
-              <div className="flex items-baseline justify-between text-xs text-muted">
-                <span className="font-medium text-fg">{open.from}</span>
-                <span>{open.time}</span>
-              </div>
-              <h3 className="text-sm font-semibold">{open.subject}</h3>
-              <p className="text-[13px] leading-5 text-muted">{open.body}</p>
-            </article>
-          ) : (
-            <p className="grid place-items-center text-sm text-muted">Inbox zero.</p>
-          )}
-        </div>
-        <Footer slot={setSlot}>
-          {!mail.length && <button type="button" className={button} onClick={() => { gone.current = []; bin.current?.dismiss(); setMail(MAIL); }}>Bring back</button>}
-          <button type="button" className={button} disabled={busy || !open} onClick={del}>
-            <HugeiconsIcon icon={Delete02Icon} size={16} strokeWidth={1.8} />
-            Delete
           </button>
         </Footer>
       </div>
@@ -379,7 +319,6 @@ export function Demos() {
       scenes={[
         { name: "Voice memos", demo: <Memos /> },
         { name: "Photos", demo: <Photos /> },
-        { name: "Mail", demo: <Mail /> },
         { name: "Notifications", demo: <Notifications /> },
       ]}
     />

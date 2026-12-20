@@ -5,7 +5,7 @@ export const avatarGroupEntry: DocsEntry = {
   title: "Avatar Group",
   category: "Feedback and overlays",
   relationships: ["Belonging"],
-  summary: "Stacked faces are one body of goo: they fan out on necks when you point at them, bud in as people join and melt away as they leave.",
+  summary: "A stack of faces that fans out to show who's there, and shows people joining and leaving as it happens.",
   whenToUse: [
     "Who's here: people viewing a doc, members of a channel, guests on an invite.",
     "A small group shown in little space, with the names a hover or a key away.",
