@@ -5,7 +5,7 @@ export const addToCartEntry: DocsEntry = {
   title: "Add to Cart",
   category: "Drag and drop",
   relationships: ["Commitment"],
-  summary: "The item flies into the cart, which swallows it, and the count pops.",
+  summary: "Shows where the item went: it flies into the cart and the count confirms it, no toast needed.",
   whenToUse: [
     "Adding something to a cart, a basket, a list or a bag that sits somewhere else on the page.",
     "When it helps to see where the thing went, so people know where to find it.",

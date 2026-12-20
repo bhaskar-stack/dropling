@@ -7,7 +7,7 @@ export const deleteItemsEntry: DocsEntry = {
   relationships: ["Removal"],
   summary: "Delete in one press, no confirm dialog: you see what went and where, and Undo brings it back.",
   whenToUse: [
-    "Deleting with one press, where a way back matters more than a question first: a voice memo from its own row, photos picked out of an album, the message you're reading, a list of notifications.",
+    "Deleting with one press, where a way back matters more than a question first: a voice memo from its own row, photos picked out of an album, a list of notifications.",
     "Several at once: they pour in one after another, so it's plain how many went and from where.",
   ],
   notFor: "Deleting what can't come back (ask first, in a dialog), or a press that should be held to confirm. The bin is for a quick delete with an Undo.",

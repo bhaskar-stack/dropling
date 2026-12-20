@@ -5,7 +5,7 @@ export const otpInputEntry: DocsEntry = {
   title: "OTP Input",
   category: "Inputs",
   relationships: ["Growth", "Commitment"],
-  summary: "The code grows out of its caret a digit at a time, reaches for itself while it's checked, and fuses into one once it's accepted.",
+  summary: "A one-time code field that shows checking and success in the code itself, not in a spinner beside it.",
   whenToUse: [
     "One-time codes sent by text or email, and two-factor sign-in.",
     "Short fixed-length codes people copy from somewhere else: a room code, a gift card PIN.",

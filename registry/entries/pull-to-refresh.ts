@@ -5,7 +5,7 @@ export const pullToRefreshEntry: DocsEntry = {
   title: "Pull to Refresh",
   category: "Navigation",
   relationships: ["Origin", "Growth"],
-  summary: "New things come out of the top edge: a pill of waiting items, or a drop you pull out, pours into the list, one row growing out of each bud.",
+  summary: "Pull to load new items, or tap the pill of waiting ones; each arrives in the list where you can see it.",
   whenToUse: [
     "A feed, an inbox or a list people check again and again, on touch screens first.",
     "Anywhere new content arrives at the top: show what's waiting with waiting, and let people take it when they're ready instead of moving the list under them.",

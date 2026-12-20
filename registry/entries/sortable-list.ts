@@ -5,7 +5,7 @@ export const sortableListEntry: DocsEntry = {
   title: "Sortable List",
   category: "Drag and drop",
   relationships: ["Attraction"],
-  summary: "Neighbours lean in as you carry an item, and the gap closes behind it.",
+  summary: "Reorder by dragging: the rest make room as you carry an item, so you see where it will land.",
   whenToUse: [
     "Putting a short list in order: a route's stops, a ranking, steps, priorities.",
     "When the order is the point, and people need to see it while they change it.",

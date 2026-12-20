@@ -66,9 +66,9 @@ export const PLANNED: PlannedEntry[] = [
 
 
 
-  { slug: "action-button", title: "Action Button", category: "Feedback and overlays", relationships: ["Growth"], summary: "Actions bud out of a floating button." },
-  { slug: "photo-viewer", title: "Photo Viewer", category: "Feedback and overlays", relationships: ["Origin", "Letting go", "Commitment"], summary: "A photo opens out of its thumbnail on a neck, and is swallowed back into its slot." },
-  { slug: "expandable-card", title: "Expandable Card", category: "Feedback and overlays", relationships: ["Origin", "Letting go", "Commitment"], summary: "A card opens into its detail on a neck, and is drawn back into the list." },
+  { slug: "action-button", title: "Action Button", category: "Feedback and overlays", relationships: ["Growth"], summary: "A floating button for a few actions; they come out of it, so you see where they belong." },
+  { slug: "photo-viewer", title: "Photo Viewer", category: "Feedback and overlays", relationships: ["Origin", "Letting go", "Commitment"], summary: "Open a photo full size out of its thumbnail, and close it back into its place in the grid." },
+  { slug: "expandable-card", title: "Expandable Card", category: "Feedback and overlays", relationships: ["Origin", "Letting go", "Commitment"], summary: "A card that opens into its detail in place and closes back into the list, so you never lose your place." },
 
   { slug: "orb", title: "Orb", category: "Characters", relationships: ["Origin", "Attraction", "Letting go"], summary: "A ball of goo for a voice agent: it thinks, searches, listens, speaks, finishes and fails by what its goo does." },
 ];

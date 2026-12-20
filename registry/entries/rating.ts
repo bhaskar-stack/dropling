@@ -5,7 +5,7 @@ export const ratingEntry: DocsEntry = {
   title: "Rating",
   category: "Inputs",
   relationships: ["Growth"],
-  summary: "One star travels to the score, filling the stars it passes.",
+  summary: "A star score where one star travels to the value, so the score reads as a single move.",
   whenToUse: [
     "Giving a score out of five: reviews, feedback, a quick reaction.",
   ],

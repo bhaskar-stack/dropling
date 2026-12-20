@@ -5,7 +5,7 @@ export const popoverEntry: DocsEntry = {
   title: "Popover",
   category: "Feedback and overlays",
   relationships: ["Origin"],
-  summary: "The menu grows out of its button on a neck, and its items bud in.",
+  summary: "One component for a button's menu, submenu, panel or hint, each opening out of the button itself.",
   whenToUse: [
     "A menu of actions on one thing: a file's ⋯ (Star, Duplicate, Delete).",
     "A small panel that belongs to a button: sharing a doc, a link and who can open it.",
