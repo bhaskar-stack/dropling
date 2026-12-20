@@ -11,6 +11,7 @@ import { tabs } from "./tabs";
 import { rangeSlider } from "./range-slider";
 import { radioGroup } from "./radio-group";
 import { paginationDots } from "./pagination-dots";
+import { progressStepsEntry } from "./progress-steps";
 import { stepperEntry } from "./stepper";
 import { otpInputEntry } from "./otp-input";
 import { checkboxListEntry } from "./checkbox-list";
@@ -50,7 +51,7 @@ export const RELATIONSHIPS: { name: Relationship; meaning: string }[] = [
   { name: "Letting go", meaning: "No longer together." },
 ];
 
-export const READY: DocsEntry[] = [gooSlider, switchEntry, rangeSlider, stepperEntry, otpInputEntry, ratingEntry, swipeToConfirm, selectEntry, searchFieldEntry, fileUploadEntry, checkboxListEntry, passwordFieldEntry, tagInputEntry, colourSwatchesEntry, dialEntry, reactionPickerEntry, datePickerEntry, toggleGroupEntry, rangeCalendarEntry, chipGroupEntry, dropTargetEntry, sortableListEntry, groupSelectEntry, addToCartEntry, avatarGroupEntry, segmentedControl, tabs, radioGroup, paginationDots, blobEntry, mascotEntry, personaEntry];
+export const READY: DocsEntry[] = [gooSlider, switchEntry, rangeSlider, stepperEntry, otpInputEntry, ratingEntry, swipeToConfirm, selectEntry, searchFieldEntry, fileUploadEntry, checkboxListEntry, passwordFieldEntry, tagInputEntry, colourSwatchesEntry, dialEntry, reactionPickerEntry, datePickerEntry, toggleGroupEntry, rangeCalendarEntry, chipGroupEntry, dropTargetEntry, sortableListEntry, groupSelectEntry, addToCartEntry, avatarGroupEntry, segmentedControl, tabs, radioGroup, paginationDots, progressStepsEntry, blobEntry, mascotEntry, personaEntry];
 
 export type PlannedEntry = Pick<DocsEntry, "slug" | "title" | "category" | "relationships" | "summary">;
 
@@ -59,7 +60,6 @@ export const PLANNED: PlannedEntry[] = [
 
 
 
-  { slug: "progress-steps", title: "Progress Steps", category: "Navigation", relationships: ["Growth"], summary: "Finished steps fuse into one bar." },
   { slug: "pull-to-refresh", title: "Pull to Refresh", category: "Navigation", relationships: ["Origin"], summary: "A drop stretches out of the top edge, then snaps back." },
 
   { slug: "toast-stack", title: "Toast Stack", category: "Feedback and overlays", relationships: ["Growth", "Belonging"], summary: "Toasts of a kind merge into one, and pull apart to be read." },
@@ -68,6 +68,8 @@ export const PLANNED: PlannedEntry[] = [
   { slug: "action-button", title: "Action Button", category: "Feedback and overlays", relationships: ["Growth"], summary: "Actions bud out of a floating button." },
   { slug: "photo-viewer", title: "Photo Viewer", category: "Feedback and overlays", relationships: ["Origin", "Letting go", "Commitment"], summary: "A photo opens out of its thumbnail on a neck, and is swallowed back into its slot." },
   { slug: "expandable-card", title: "Expandable Card", category: "Feedback and overlays", relationships: ["Origin", "Letting go", "Commitment"], summary: "A card opens into its detail on a neck, and is drawn back into the list." },
+
+  { slug: "orb", title: "Orb", category: "Characters", relationships: ["Origin", "Attraction", "Letting go"], summary: "A ball of goo for a voice agent: it thinks, searches, listens, speaks, finishes and fails by what its goo does." },
 ];
 
 export const entryBySlug = (slug: string) => READY.find((e) => e.slug === slug);
