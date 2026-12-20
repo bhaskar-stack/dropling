@@ -66,9 +66,9 @@ export function Hero() {
 export function Demos() {
   return (
     <DemoStage tall scenes={[
-      { name: "Shop", note: "The drop pulls out of the button and is tossed up into the bag, which gulps it down; the count pops. Press a few times quickly.", demo: <Shop /> },
-      { name: "Add-ons", note: "Small buttons in a list, all into one basket below them: the arc works in any direction.", demo: <AddOns /> },
-      { name: "Sold out", note: "Disabled.", demo: <Shop soldOut /> },
+      { name: "Shop", demo: <Shop /> },
+      { name: "Add-ons", demo: <AddOns /> },
+      { name: "Sold out", demo: <Shop soldOut /> },
     ]} />
   );
 }

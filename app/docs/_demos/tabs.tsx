@@ -47,8 +47,8 @@ export function Hero() {
 export function Demos() {
   return (
     <DemoStage scenes={[
-      { name: "Project", note: "Jump from Overview to Settings: the bar stretches across and snaps off the old tab.", demo: <Project /> },
-      { name: "Unavailable", note: "Members is off: the arrow keys skip it.", demo: <Project disabled /> },
+      { name: "Project", demo: <Project /> },
+      { name: "Unavailable", demo: <Project disabled /> },
     ]} />
   );
 }

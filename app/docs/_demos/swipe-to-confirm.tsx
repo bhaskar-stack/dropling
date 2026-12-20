@@ -67,10 +67,10 @@ function Delete() {
 export function Demos() {
   return (
     <DemoStage scenes={[
-      { name: "Pay", note: "Drag the thumb to the end and the end reaches out and swallows it. Let go early and it springs home.", demo: <Pay /> },
-      { name: "Door", note: "Press and hold anywhere on the track and it carries itself across. It locks again after 3 s.", demo: <Door /> },
-      { name: "Delete", note: "Its own colour through --gk-swipe-ink. Undo buds the thumb back out of the end.", demo: <Delete /> },
-      { name: "Disabled", note: "Can't be swiped or focused.", demo: <div className="w-80"><SwipeToConfirm label="Swipe to pay" disabled /></div> },
+      { name: "Pay", demo: <Pay /> },
+      { name: "Door", demo: <Door /> },
+      { name: "Delete", demo: <Delete /> },
+      { name: "Disabled", demo: <div className="w-80"><SwipeToConfirm label="Swipe to pay" disabled /></div> },
     ]} />
   );
 }

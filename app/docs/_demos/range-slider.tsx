@@ -77,10 +77,10 @@ function Ages() {
 export function Demos() {
   return (
     <DemoStage scenes={[
-      { name: "Price", note: "Bring the ends together and a neck joins them into one band. Pull them apart and it snaps.", demo: <Fill><Price /></Fill> },
-      { name: "Hours", note: "minGap keeps the thumbs an hour apart; each one stops short of the other.", demo: <Hours /> },
-      { name: "Ages", note: "The thumbs can meet on one value. Drag from there and the direction picks which one moves.", demo: <Ages /> },
-      { name: "Disabled", note: "Not focusable, no bubble.", demo: (
+      { name: "Price", demo: <Fill><Price /></Fill> },
+      { name: "Hours", demo: <Hours /> },
+      { name: "Ages", demo: <Ages /> },
+      { name: "Disabled", demo: (
         <Fill>
           <RangeSlider aria-label="Locked" defaultValue={[20, 70]} disabled marks={[{ value: 0, label: "0", major: true }, { value: 100, label: "100", major: true }]} />
         </Fill>

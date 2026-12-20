@@ -38,6 +38,9 @@ const TAIL_AT = 720, TAIL_MS = 300;     // the band's tail running up after it o
 const POUR_MS = TAIL_AT + TAIL_MS + 40;
 const LIFT_PX = 6, LIFT_R = 10;  // a bare thing's lift: how far past its content it reaches, and its rounding
 const LIFT_IN_MS = 220;          // the lift coming up as it's picked, like a hover
+/* pulled by hand (a swipe): a little slack while the band reaches out for the bin, then the thing goes with the
+   pointer one to one; let go short and it springs back */
+const PULL_SLACK_PX = 18, PULL_REACH_PX = 70, PULL_LIFT_PX = 14, RETURN_MS = 260;
 const BEADS = 40;                // drops along the band, close enough that the goo melts them into one shape
 const HEAD_PX = 5;               // the band's tip, going into the bin
 const ROOT_MAX_PX = 24;          // the band's root at most (a tall thing squashes down to meet it)
@@ -107,17 +110,30 @@ export function deleteItems(root, scope) {
     raf = 0;
     const b = mouth();
     for (const d of drops) {
-      // coming back out of the bin is the same pour, run backwards
-      const t = clamp01((now - d.start) / POUR_MS), ms = (d.back ? 1 - t : t) * POUR_MS;
-      const el = d.el, r = d.from;
-      const k = ease(clamp01((ms - DRAIN_AT) / DRAIN_MS));        // how much of it has drained, 0..1
-      const reach = inOut(clamp01((ms - REACH_AT) / REACH_MS));
-      const tail = easeIn(clamp01((ms - TAIL_AT) / TAIL_MS));
+      const el = d.el, r = d.from, w = d.shape.w;
+      let t = 0, ms = 0, k = 0, reach = 0, tail = 0, lit = 0, started = false;
+      if (d.pull != null) {
+        // under the pointer: whatever has been pulled past the mouth is what's gone; let go short and it eases home
+        let px = d.pull;
+        if (d.ret) { t = clamp01((now - d.ret.start) / RETURN_MS); px = d.ret.from * (1 - ease(t)); }
+        reach = inOut(clamp01(px / PULL_REACH_PX));
+        k = clamp01((px - PULL_SLACK_PX) / w);
+        lit = clamp01(px / PULL_LIFT_PX);
+        started = px > 0.5;
+      } else {
+        // coming back out of the bin is the same pour, run backwards
+        t = clamp01((now - d.start) / POUR_MS); ms = (d.back ? 1 - t : t) * POUR_MS;
+        k = ease(clamp01((ms - DRAIN_AT) / DRAIN_MS));        // how much of it has drained, 0..1
+        reach = inOut(clamp01((ms - REACH_AT) / REACH_MS));
+        tail = easeIn(clamp01((ms - TAIL_AT) / TAIL_MS));
+        lit = clamp01(ms / LIFT_IN_MS);
+        started = ms >= REACH_AT;
+      }
       /* the thing, like a window into the Dock: the funnel's mouth stays where its left end was, and it slides
          left into it, whatever crosses the mouth eaten, content and all, while the rest follows. Its left part
          narrows to the band's width as it nears the mouth, so it reads as one shape pouring away. */
       // the shape that pours: its lift, if it has one, or the thing itself
-      const { x0, y0, w, H } = d.shape, cy = H / 2;
+      const { x0, y0, H } = d.shape, cy = H / 2;
       // always narrower than the thing at the mouth, even a short row, so it tapers into the band and never
       // slides in as a square-cornered slab
       const rootFull = Math.min(ROOT_MAX_PX, H * 0.32);
@@ -134,7 +150,7 @@ export function deleteItems(root, scope) {
       // past its right end by a pixel when it's a lift, so the lift's own rounding is what shows there
       const right = x0 + w + (d.lift ? 1 : 0), top = y0, bot = y0 + H;
       const poly = [...pts, [right, top], [right, bot], ...pts.map(([x, y]) => [x, 2 * y0 + H - y]).reverse()];
-      if (d.lift) d.lift.style.opacity = clamp01(ms / LIFT_IN_MS).toFixed(3);
+      if (d.lift) d.lift.style.opacity = lit.toFixed(3);
       el.style.translate = `${(-cut).toFixed(2)}px 0`;
       el.style.clipPath = funnel > 0.001 || k > 0 ? `polygon(${poly.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(", ")})` : "";
       el.style.opacity = k >= 0.999 ? "0" : "";
@@ -144,41 +160,48 @@ export function deleteItems(root, scope) {
       const grow = Math.min(1, reach * 4);
       d.parts.forEach((bead, i) => {
         const q = i / (BEADS - 1), u = tail + (reach - tail) * q, p = along(a, b, u);
-        const rad = ms < REACH_AT ? 0 : (HEAD_PX + (rootR - HEAD_PX) * (1 - q) ** 2.8) * grow;
+        const rad = !started ? 0 : (HEAD_PX + (rootR - HEAD_PX) * (1 - q) ** 2.8) * grow;
         bead.setAttribute("cx", p.x.toFixed(2));
         bead.setAttribute("cy", p.y.toFixed(2));
         bead.setAttribute("r", Math.max(0, rad).toFixed(2));
       });
       // the bin gulps as the last of each goes in (and as each starts to come back out)
-      if (!d.landed && (d.back ? ms < TAIL_AT + TAIL_MS * 0.5 : tail >= 0.85)) { d.landed = true; gulp.kick(GULP_KICK); requestPaint(); }
-      if (t >= 1) { d.parts.forEach((e) => e.remove()); d.done(); }
+      if (d.pull == null && !d.landed && (d.back ? ms < TAIL_AT + TAIL_MS * 0.5 : tail >= 0.85)) { d.landed = true; gulp.kick(GULP_KICK); requestPaint(); }
+      if (t >= 1 && (d.pull == null || d.ret)) { d.parts.forEach((e) => e.remove()); d.done(); }
     }
     drops = drops.filter((d) => d.parts[0].isConnected);
     if (drops.length) raf = requestAnimationFrame(tick);
   }
 
+  /** One pour, starting now: its band, in its own colour, and the thing measured where it stands. */
+  function begin(/** @type {HTMLElement} */ el, /** @type {boolean} */ back, /** @type {() => void} */ done) {
+    const make = () => { const e = document.createElementNS(NS, "circle"); e.setAttribute("r", "0"); g.append(e); return e; };
+    const parts = Array.from({ length: BEADS }, make);
+    // it pours in its own colour: what it looks like where it stands, or one it names (a photo, its photo's)
+    const own = getComputedStyle(el).getPropertyValue("--gk-delete-items-color").trim();
+    const seen = seenAs(el);
+    const colour = own || seen.colour;
+    parts.forEach((e) => { e.style.fill = colour; });
+    // measured without anything left on it, so the mouth sits on its real left end
+    el.style.translate = el.style.clipPath = "";
+    const from = el.getBoundingClientRect();
+    // a thing with no background of its own is lifted while it goes, as a hover would lift it, or its funnel
+    // would be invisible against what's behind it: a rounded lift round its content, a little past it, so it
+    // reads as that row picked up and not as a slab cut out of the list (its dividers stay out of it)
+    const lift = !own && seen.bare ? lifted(el, colour) : null;
+    const shape = lift ? lift.box : { x0: 0, y0: 0, w: from.width, H: from.height };
+    const d = { el, from, shape, lift: lift?.span, start: performance.now(), back, parts, colour, done, landed: false, pull: /** @type {number | null} */ (null), ret: /** @type {{ from: number, start: number } | null} */ (null) };
+    drops.push(d);
+    if (!raf) raf = requestAnimationFrame(tick);
+    return d;
+  }
+
   /** @param {HTMLElement} el  @param {number} delay  @param {boolean} back */
   function drop(el, delay, back) {
     return new Promise((done) => {
-      const make = () => { const e = document.createElementNS(NS, "circle"); e.setAttribute("r", "0"); g.append(e); return e; };
-      const parts = Array.from({ length: BEADS }, make);
-      // it pours in its own colour: what it looks like where it stands, or one it names (a photo, its photo's)
-      const own = getComputedStyle(el).getPropertyValue("--gk-delete-items-color").trim();
-      const seen = seenAs(el);
-      const colour = own || seen.colour;
-      parts.forEach((e) => { e.style.fill = colour; });
       setTimeout(() => {
-        if (!scope.alive()) { parts.forEach((e) => e.remove()); return done(undefined); }
-        // measured without anything left on it, so the mouth sits on its real left end
-        el.style.translate = el.style.clipPath = "";
-        const from = el.getBoundingClientRect();
-        // a thing with no background of its own is lifted while it goes, as a hover would lift it, or its funnel
-        // would be invisible against what's behind it: a rounded lift round its content, a little past it, so it
-        // reads as that row picked up and not as a slab cut out of the list (its dividers stay out of it)
-        const lift = !own && seen.bare ? lifted(el, colour) : null;
-        const shape = lift ? lift.box : { x0: 0, y0: 0, w: from.width, H: from.height };
-        drops.push({ el, from, shape, lift: lift?.span, start: performance.now(), back, parts, colour, done: () => done(undefined), landed: false });
-        if (!raf) raf = requestAnimationFrame(tick);
+        if (!scope.alive()) return done(undefined);
+        begin(el, back, () => done(undefined));
       }, delay);
     });
   }
@@ -294,6 +317,37 @@ export function deleteItems(root, scope) {
       // the row that took the first's place has lost its divider for real now
       handing.forEach((a) => a.cancel());
       handing.clear();
+    },
+    /** Pull this one into the bin by hand, as a swipe does: to(px) as the pointer moves (how far it has been
+        pulled toward its left end), then keep() to let it go in (resolves once it's in, its place closed and
+        the lid shut) or back() to let it spring home (resolves once it's there). */
+    grab(/** @type {HTMLElement} */ el) {
+      show.set(1); lid.set(1);
+      pending++;
+      requestPaint();
+      let finish = () => {};
+      const d = begin(el, false, () => finish());
+      d.pull = 0;
+      const ended = () => new Promise((r) => { finish = () => r(undefined); });
+      return {
+        to(/** @type {number} */ px) { if (!d.ret) d.pull = Math.max(0, px); if (!raf) raf = requestAnimationFrame(tick); },
+        async keep() {
+          // the pour carries on from where the pointer left it: the moment of the timeline drained as far
+          const k = clamp01(((d.pull ?? 0) - PULL_SLACK_PX) / d.shape.w);
+          const ms = DRAIN_AT + DRAIN_MS * (1 - Math.cbrt(1 - k));
+          d.start = performance.now() - ms;
+          d.pull = null;
+          if (reduced()) { d.start -= POUR_MS; el.style.opacity = "0"; }
+          await Promise.all([ended(), wait(Math.max(0, DRAIN_AT + DRAIN_MS - ms)).then(() => fold(el, false))]);
+          await shut();
+        },
+        async back() {
+          d.ret = { from: d.pull ?? 0, start: performance.now() };
+          await ended();
+          clear(el);
+          await shut();
+        },
+      };
     },
     /** The bin goes, back to nothing. */
     hide() { if (pending) return; show.set(0); lid.set(0); if (reduced()) show.jump(0); requestPaint(); },

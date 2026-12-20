@@ -180,9 +180,9 @@ function Autoplay() {
 export function Demos() {
   return (
     <DemoStage scenes={[
-      { name: "Workout", note: "An exercise a page: the dot stretches over and snaps. Try the arrows, or the arrow keys on the dots.", demo: <Workout /> },
-      { name: "Gallery", note: "Eight photos: click a dot across the row and the dot leaves on a long neck while the next photo pours in.", demo: <Gallery /> },
-      { name: "Autoplay", note: "Turns every few seconds; it waits while you hover or focus it, and Pause stops it.", demo: <Autoplay /> },
+      { name: "Workout", demo: <Workout /> },
+      { name: "Gallery", demo: <Gallery /> },
+      { name: "Autoplay", demo: <Autoplay /> },
     ]} />
   );
 }

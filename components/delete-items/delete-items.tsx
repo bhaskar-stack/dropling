@@ -23,6 +23,10 @@ import "./delete-items.css";
 export interface DeleteItemsHandle {
   /** Draw these elements into the bin, then take them out of your list with remove, and offer Undo with these words. */
   swallow(els: HTMLElement[], said: string, remove: () => void): Promise<void>;
+  /** Pull one in by hand, as a swipe does: to(px) as the pointer moves, how far it's been pulled toward its left
+      end; then keep() to let it go in (remove takes it out of your list, as for swallow) or back() to let it
+      spring home. Null while the bin isn't mounted. */
+  grab(el: HTMLElement): { to(px: number): void; keep(said: string, remove: () => void): Promise<void>; back(): Promise<void> } | null;
   /** Take back the offer of Undo now (the things came back some other way), and the bin goes. */
   dismiss(): void;
   /** Pour these elements (back in the page) out of the bin into their places. */
@@ -85,17 +89,35 @@ export function DeleteItems({ ref, onUndo, undoIn, undoFor = 5000, className = "
     clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setSaid(""), undoFor);
   };
+  // once they're in: out of the list, the rest gliding into their places, and what went said
+  const after = (els: HTMLElement[], words: string, remove: () => void) => {
+    flip(els.map((e) => e.parentElement), remove);
+    api.current?.settle(els);
+    setSaid(words);
+    // the bin's done once its lid is shut, and goes; Undo stays on offer where the delete happened
+    api.current?.hide();
+    if (undo.current) later(); else setSaid("");
+  };
   useImperativeHandle(ref, () => ({
     async swallow(els, words, remove) {
       clearTimeout(timer.current);
       focusUndo.current = els.some((e) => e.contains(document.activeElement));
       await api.current?.swallow(els);
-      flip(els.map((e) => e.parentElement), remove);   // out of the list now, the rest gliding into their places
-      api.current?.settle(els);
-      setSaid(words);
-      // the bin's done once its lid is shut, and goes; Undo stays on offer where the delete happened
-      api.current?.hide();
-      if (undo.current) later(); else setSaid("");
+      after(els, words, remove);
+    },
+    grab(el) {
+      const g = api.current?.grab(el);
+      if (!g) return null;
+      return {
+        to: (px) => g.to(px),
+        async keep(words, remove) {
+          clearTimeout(timer.current);
+          focusUndo.current = el.contains(document.activeElement);
+          await g.keep();
+          after([el], words, remove);
+        },
+        async back() { await g.back(); api.current?.hide(); },
+      };
     },
     dismiss() {
       clearTimeout(timer.current);

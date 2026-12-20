@@ -171,12 +171,12 @@ function Consent() {
 export function Demos() {
   return (
     <DemoStage tall scenes={[
-      { name: "Notifications", note: "Tick All activity: the boxes fill one after another and join into one ribbon. Untick Mentions and it pinches in two.", demo: <Notifications /> },
-      { name: "Checklist", note: "Done steps join up as you go; finish the last one and the whole list is one ribbon.", demo: <Checklist /> },
-      { name: "Files", note: "Select files to download: the ones you pick are tied together, and the bar adds them up.", demo: <Files /> },
-      { name: "Filters", note: "Colours you filter by join; tick Black and White to see two runs.", demo: <Filters /> },
-      { name: "Permissions", note: "Rows of different heights, and Camera is needed so it stays on: the ribbon still runs box to box.", demo: <Permissions /> },
-      { name: "Consent", note: "Create account wakes only once all three are ticked and the ribbon runs the whole way.", demo: <Consent /> },
+      { name: "Notifications", demo: <Notifications /> },
+      { name: "Checklist", demo: <Checklist /> },
+      { name: "Files", demo: <Files /> },
+      { name: "Filters", demo: <Filters /> },
+      { name: "Permissions", demo: <Permissions /> },
+      { name: "Consent", demo: <Consent /> },
     ]} />
   );
 }

@@ -77,9 +77,9 @@ function Delivery() {
 export function Demos() {
   return (
     <DemoStage scenes={[
-      { name: "Billing", note: "Switch to yearly and back before it lands: the capsule turns around mid-way.", demo: <Billing /> },
-      { name: "Calendar", note: "Jump from Day to Year: the further it goes, the longer the stretch.", demo: <CalendarView /> },
-      { name: "Unavailable", note: "Same day is off: clicks and arrow keys pass over it.", demo: <Delivery /> },
+      { name: "Billing", demo: <Billing /> },
+      { name: "Calendar", demo: <CalendarView /> },
+      { name: "Unavailable", demo: <Delivery /> },
     ]} />
   );
 }

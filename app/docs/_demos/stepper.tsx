@@ -80,10 +80,10 @@ function Glasses() {
 export function Demos() {
   return (
     <DemoStage scenes={[
-      { name: "Guests", note: "Each guest takes a seat: it buds off the last one and slides round the table. Take one away and it melts back. Try past 8.", demo: <Guests /> },
-      { name: "Water", note: "A daily goal of 8 glasses: hold + and they come out one after another.", demo: <Glasses /> },
-      { name: "Pairs", note: "Chairs sold in pairs: a step of 2 brings a pair out, one after the other.", demo: <Pairs /> },
-      { name: "Plain", note: "With units off it's a plain stepper, for counts that don't need picturing.", demo: <Tickets /> },
+      { name: "Guests", demo: <Guests /> },
+      { name: "Water", demo: <Glasses /> },
+      { name: "Pairs", demo: <Pairs /> },
+      { name: "Plain", demo: <Tickets /> },
     ]} />
   );
 }
