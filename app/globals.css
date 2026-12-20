@@ -123,7 +123,7 @@ html[data-site-accent="green"] .accent-picker[data-static] [data-accent-option="
 .motion-switch:hover label { color: var(--site-color-fg); }
 .motion-switch:has(:disabled) label { cursor: default; }
 .motion-switch .gk-switch { --gk-switch-track-on: var(--site-color-fg); }
-.motion-switch .gk-switch[aria-checked="true"] { --gk-switch-knob: var(--site-color-bg); }
+.motion-switch .gk-switch { --gk-switch-knob-on: var(--site-color-bg); }
 .motion-switch .gk-switch-goo g { transition: fill .2s ease, stroke .2s ease; }
 @media (prefers-reduced-motion: reduce) { .accent-picker-bead, .motion-switch label, .motion-switch .gk-switch-goo g { transition: none; } }
 
