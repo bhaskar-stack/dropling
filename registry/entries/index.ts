@@ -12,6 +12,7 @@ import { rangeSlider } from "./range-slider";
 import { radioGroup } from "./radio-group";
 import { paginationDots } from "./pagination-dots";
 import { progressStepsEntry } from "./progress-steps";
+import { pullToRefreshEntry } from "./pull-to-refresh";
 import { stepperEntry } from "./stepper";
 import { otpInputEntry } from "./otp-input";
 import { checkboxListEntry } from "./checkbox-list";
@@ -51,7 +52,7 @@ export const RELATIONSHIPS: { name: Relationship; meaning: string }[] = [
   { name: "Letting go", meaning: "No longer together." },
 ];
 
-export const READY: DocsEntry[] = [gooSlider, switchEntry, rangeSlider, stepperEntry, otpInputEntry, ratingEntry, swipeToConfirm, selectEntry, searchFieldEntry, fileUploadEntry, checkboxListEntry, passwordFieldEntry, tagInputEntry, colourSwatchesEntry, dialEntry, reactionPickerEntry, datePickerEntry, toggleGroupEntry, rangeCalendarEntry, chipGroupEntry, dropTargetEntry, sortableListEntry, groupSelectEntry, addToCartEntry, avatarGroupEntry, segmentedControl, tabs, radioGroup, paginationDots, progressStepsEntry, blobEntry, mascotEntry, personaEntry];
+export const READY: DocsEntry[] = [gooSlider, switchEntry, rangeSlider, stepperEntry, otpInputEntry, ratingEntry, swipeToConfirm, selectEntry, searchFieldEntry, fileUploadEntry, checkboxListEntry, passwordFieldEntry, tagInputEntry, colourSwatchesEntry, dialEntry, reactionPickerEntry, datePickerEntry, toggleGroupEntry, rangeCalendarEntry, chipGroupEntry, dropTargetEntry, sortableListEntry, groupSelectEntry, addToCartEntry, avatarGroupEntry, segmentedControl, tabs, radioGroup, paginationDots, progressStepsEntry, pullToRefreshEntry, blobEntry, mascotEntry, personaEntry];
 
 export type PlannedEntry = Pick<DocsEntry, "slug" | "title" | "category" | "relationships" | "summary">;
 
@@ -60,7 +61,6 @@ export const PLANNED: PlannedEntry[] = [
 
 
 
-  { slug: "pull-to-refresh", title: "Pull to Refresh", category: "Navigation", relationships: ["Origin"], summary: "A drop stretches out of the top edge, then snaps back." },
 
   { slug: "toast-stack", title: "Toast Stack", category: "Feedback and overlays", relationships: ["Growth", "Belonging"], summary: "Toasts of a kind merge into one, and pull apart to be read." },
   { slug: "badge", title: "Badge", category: "Feedback and overlays", relationships: ["Origin"], summary: "The badge buds out of its icon, and the count pops when it changes." },
