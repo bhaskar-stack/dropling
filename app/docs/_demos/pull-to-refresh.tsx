@@ -66,7 +66,7 @@ function Feed() {
   };
   return (
     <DemoFrame heading="Following" status={queue.length ? `${queue.length} waiting` : "Up to date"} className="w-80">
-      <PullToRefresh label="Posts" waiting={queue.length} pillLabel={(n) => `${n} new post${n === 1 ? "" : "s"}`} onRefresh={refresh} className={`${EDGE} h-60`}>
+      <PullToRefresh label="Posts" waiting={queue.length} pillLabel={(n) => `${n} new post${n === 1 ? "" : "s"}`} onRefresh={refresh} className={`${EDGE} h-80`}>
         <Rows rows={rows} />
       </PullToRefresh>
     </DemoFrame>
@@ -89,7 +89,7 @@ function Inbox() {
   };
   return (
     <DemoFrame heading="Inbox" status={checks ? `Checked ${checks}×` : "Pull to check"} className="w-80">
-      <PullToRefresh label="Messages" onRefresh={refresh} className={`${EDGE} h-60`}
+      <PullToRefresh label="Messages" onRefresh={refresh} className={`${EDGE} h-80`}
         labels={{ done: (k) => (k ? `${k} new message${k === 1 ? "" : "s"}` : "No new mail") }}>
         <Rows rows={rows} />
       </PullToRefresh>
@@ -111,7 +111,7 @@ function Offline() {
   };
   return (
     <DemoFrame heading="Trip" status={tries % 3 === 0 && tries ? "Back online" : tries ? `Offline · tried ${tries % 3}×` : "Offline"} className="w-80">
-      <PullToRefresh label="Trip notes" onRefresh={refresh} className={`${EDGE} h-60`}
+      <PullToRefresh label="Trip notes" onRefresh={refresh} className={`${EDGE} h-80`}
         labels={{ failed: "Couldn't refresh: you're offline" }}>
         <Rows rows={rows} />
       </PullToRefresh>
@@ -126,10 +126,11 @@ export function Hero() {
 export function Demos() {
   return (
     <DemoStage
+      roomy
       scenes={[
-        { name: "Feed", note: "New posts pile up while you read and wait in a pill hanging from the top edge. Tap it, or pull it down, and it pours them in: each new row grows out of a bud of its goo.", demo: <Feed /> },
-        { name: "Inbox", note: "Nothing waiting, so a pull goes and checks: the drop stretches out of the edge, hangs while it looks, then pours into what came back, or goes back in when there's nothing new.", demo: <Inbox /> },
-        { name: "Offline", note: "The pull fails: the drop shakes its head before the edge takes it back, and the page says why. Try again: the third pull gets through and brings the weather in.", demo: <Offline /> },
+        { name: "Feed", demo: <Feed /> },
+        { name: "Inbox", demo: <Inbox /> },
+        { name: "Offline", demo: <Offline /> },
       ]}
     />
   );

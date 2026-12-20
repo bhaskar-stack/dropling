@@ -2,13 +2,13 @@
 
 /* Delete Items' demos: one press deletes, and Undo pours it all back.
    Photos deletes a few picked out of a grid, each in its own colour; Mail deletes one big thing, a whole message;
-   Voice memos deletes one row at a time, from its own button, each with its own Undo in a toast stack; Notifications clears a list, top to bottom.
+   Voice memos deletes one row at a time, from its own button, each with its own Undo in a toast stack; Notifications is swiped away, one at a time, the pointer pulling it in.
    In each, Undo comes up by the control that deleted, as a snackbar would, and the bin goes once its lid is shut. */
 
 import { useRef, useState, type ReactNode, type Ref } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import type { IconSvgElement } from "@hugeicons/react";
-import { AtIcon, Calendar03Icon, Delete02Icon, Download04Icon, Mic01Icon, Tick01Icon, UserAdd01Icon } from "@hugeicons/core-free-icons";
+import { AtIcon, Calendar03Icon, Cancel01Icon, Delete02Icon, Download04Icon, Mic01Icon, Tick01Icon, UserAdd01Icon } from "@hugeicons/core-free-icons";
 import { DeleteItems, flip, type DeleteItemsHandle } from "../../../components/delete-items/delete-items";
 import { ToastStack, type ToastStackHandle } from "../../../components/toast-stack/toast-stack";
 import { DemoStage } from "../_shell/demo-stage";
@@ -58,6 +58,10 @@ const PHOTOS = [
   { id: "p6", label: "Night market", from: "#f08aa8", to: "#b8325a" },
   { id: "p7", label: "Glacier", from: "#9fe0e0", to: "#2f8f97" },
   { id: "p8", label: "Orchard", from: "#d9e07c", to: "#7f8f1f" },
+  { id: "p9", label: "Red rocks", from: "#f2a07b", to: "#a8402a" },
+  { id: "p10", label: "Lagoon", from: "#8fd6c9", to: "#1f7a6e" },
+  { id: "p11", label: "Snowfield", from: "#c9d3e6", to: "#5f6f91" },
+  { id: "p12", label: "Poppies", from: "#f7b267", to: "#d1495b" },
 ];
 
 function Photos() {
@@ -92,7 +96,7 @@ function Photos() {
 
   return (
     <DemoFrame heading="Album" className="w-96" status={<Status ref={bin} onUndo={undo} undoIn={slot}>{picked.length ? `${picked.length} selected` : plural(photos.length, "photo")}</Status>}>
-      <div className="flex h-[224px] flex-col gap-3">
+      <div className="flex h-[304px] flex-col gap-3">
         <div ref={grid} className="grid grid-cols-4 gap-2" role="group" aria-label="Photos">
           {photos.map((p) => {
             const on = picked.includes(p.id);
@@ -155,7 +159,7 @@ function Mail() {
 
   return (
     <DemoFrame heading="Inbox" className="w-96" status={<Status ref={bin} onUndo={undo} undoIn={slot}>{mail.length ? `1 of ${mail.length}` : "Empty"}</Status>}>
-      <div className="flex h-[224px] flex-col gap-3">
+      <div className="flex h-[304px] flex-col gap-3">
         <div ref={pane} className="grid min-h-0 flex-1">
           {open ? (
             <article key={open.id} aria-label={open.subject} className="flex flex-col gap-1.5 rounded-xl bg-fg/[0.04] p-3.5">
@@ -191,6 +195,7 @@ const MEMOS = [
   { id: "v3", title: "Bridge, take 3", meta: "2:31 · Nov 24" },
   { id: "v4", title: "Grocery list", meta: "0:18 · Nov 22" },
   { id: "v5", title: "Lecture: colour theory", meta: "52:40 · Nov 19" },
+  { id: "v6", title: "Voicemail from Mum", meta: "1:05 · Nov 17" },
 ];
 
 function Memos() {
@@ -215,10 +220,10 @@ function Memos() {
   return (
     <DemoFrame heading="Voice memos" className="w-96" status={<Status ref={bin}>{plural(memos.length, "memo")}</Status>}>
       {/* the toasts come up over the panel's bottom edge, as they would over the app */}
-      <div className="relative -m-4 h-[256px] overflow-hidden rounded-[15px] p-4">
+      <div className="relative -m-4 h-[336px] overflow-hidden rounded-[15px] p-4">
         <ul ref={list} className="flex h-full flex-col overflow-y-auto [scrollbar-width:none]">
           {memos.map((m) => (
-            <li key={m.id} data-memo={m.id} className={`flex shrink-0 items-center gap-3 py-2 first:pt-0 ${divided}`}>
+            <li key={m.id} data-memo={m.id} className={`flex shrink-0 items-center gap-3 py-3 first:pt-0 ${divided}`}>
               <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-fg/[0.07]">
                 <HugeiconsIcon icon={Mic01Icon} size={17} strokeWidth={1.7} aria-hidden />
               </span>
@@ -245,59 +250,119 @@ function Memos() {
   );
 }
 
-/* Notifications: Clear all, and they pour in one after another, top to bottom */
+/* Notifications: swipe one left to dismiss it. The pointer pulls it into the funnel, so how far you've pulled is
+   how much has gone; let go past a third of the way (or flick) and it pours into the bin, let go short and it
+   springs back. Pointing at one shows a dismiss button too, and Delete dismisses the one you're on. */
 const NOTES: { id: string; icon: IconSvgElement; text: string; time: string }[] = [
   { id: "n1", icon: AtIcon, text: "Priya mentioned you in Launch plan", time: "2m" },
   { id: "n2", icon: UserAdd01Icon, text: "Sam joined the Party crew", time: "18m" },
   { id: "n3", icon: Calendar03Icon, text: "Venue walk-through moved to 4pm", time: "1h" },
   { id: "n4", icon: Download04Icon, text: "guest-list.csv finished downloading", time: "3h" },
+  { id: "n5", icon: AtIcon, text: "Lena replied to your comment", time: "5h" },
+  { id: "n6", icon: Calendar03Icon, text: "Playlist review tomorrow at 10am", time: "1d" },
 ];
+const KEEP_AT = 0.33, FLICK = 0.6;   // let go past a third of the row, or faster than 0.6px/ms, and it goes
 
 function Notifications() {
   const [notes, setNotes] = useState(NOTES);
-  const [busy, setBusy] = useState(false);
-  const [slot, setSlot] = useState<HTMLDivElement | null>(null);
   const bin = useRef<DeleteItemsHandle>(null);
+  const toasts = useRef<ToastStackHandle>(null);
   const list = useRef<HTMLUListElement>(null);
-  const gone = useRef<Gone<(typeof NOTES)[number]>>([]);
-  const clear = async () => {
-    const rows = [...(list.current?.children ?? [])] as HTMLElement[];
-    if (!rows.length) return;
-    setBusy(true);
-    gone.current = notes.map((item, at) => ({ item, at }));
-    await bin.current?.swallow(rows, `${rows.length} cleared`, () => setNotes([]));
-    setBusy(false);
+  const going = useRef(new Set<string>());
+  const drag = useRef<{ id: string; el: HTMLElement; x: number; y: number; px: number; v: number; at: number; lastX: number; g: ReturnType<DeleteItemsHandle["grab"]> } | null>(null);
+  const dragged = useRef(false);
+  const row = (id: string) => list.current?.querySelector<HTMLElement>(`[data-note="${id}"]`);
+
+  const undo = (id: string) => {
+    flip([list.current], () => setNotes((ns) => (ns.some((n) => n.id === id) ? ns : NOTES.filter((n) => n.id === id || ns.some((x) => x.id === n.id)))));
+    const el = row(id);
+    if (el) bin.current?.release([el]);
   };
-  const undo = () => {
-    const g = missing(notes, gone.current);
-    gone.current = [];
-    if (!g.length) return;
-    flip([list.current], () => setNotes((n) => putBack(n, g)));
-    bin.current?.release(g.map((x) => list.current?.querySelector<HTMLElement>(`[data-note="${x.item.id}"]`)).filter((e): e is HTMLElement => !!e));
+  const gone = (id: string) => {
+    going.current.delete(id);
+    toasts.current?.toast({ kind: "note-dismissed", title: "Notification dismissed", icon: Delete02Icon, summary: (n) => `${n} notifications dismissed`, action: { label: "Undo", onClick: () => undo(id) } });
+  };
+  const remove = (id: string) => () => setNotes((ns) => ns.filter((n) => n.id !== id));
+  // by button or key: the same pour, on its own
+  const dismiss = async (id: string) => {
+    const el = row(id);
+    if (!el || going.current.has(id)) return;
+    going.current.add(id);
+    await bin.current?.swallow([el], "", remove(id));
+    gone(id);
+  };
+
+  const down = (e: React.PointerEvent<HTMLLIElement>, id: string) => {
+    if (e.button !== 0 || going.current.has(id)) return;
+    dragged.current = false;
+    drag.current = { id, el: e.currentTarget, x: e.clientX, y: e.clientY, px: 0, v: 0, at: e.timeStamp, lastX: e.clientX, g: null };
+  };
+  const move = (e: React.PointerEvent<HTMLLIElement>) => {
+    const d = drag.current;
+    if (!d) return;
+    const px = d.x - e.clientX, dy = Math.abs(e.clientY - d.y);
+    if (!d.g) {
+      // a scroll, not a swipe
+      if (dy > 8 && dy > Math.abs(px)) { drag.current = null; return; }
+      if (px < 6) return;
+      d.g = bin.current?.grab(d.el) ?? null;
+      if (!d.g) { drag.current = null; return; }
+      going.current.add(d.id);
+      dragged.current = true;
+      // keep the swipe when the pointer leaves the row (a pointer that's gone already can't be captured)
+      if (d.el.hasPointerCapture?.(e.pointerId) === false) try { d.el.setPointerCapture(e.pointerId); } catch {}
+    }
+    const dt = Math.max(1, e.timeStamp - d.at);
+    d.v = (d.lastX - e.clientX) / dt;
+    d.lastX = e.clientX;
+    d.at = e.timeStamp;
+    d.px = Math.max(0, px);
+    d.g.to(d.px);
+  };
+  const up = async () => {
+    const d = drag.current;
+    drag.current = null;
+    if (!d?.g) return;
+    if (d.px > d.el.offsetWidth * KEEP_AT || d.v > FLICK) {
+      await d.g.keep("", remove(d.id));
+      gone(d.id);
+    } else {
+      await d.g.back();
+      going.current.delete(d.id);
+    }
   };
 
   return (
-    <DemoFrame heading="Notifications" className="w-96" status={<Status ref={bin} onUndo={undo} undoIn={slot}>{notes.length ? `${notes.length} new` : "None"}</Status>}>
-      <div className="flex h-[224px] flex-col gap-2">
-        <ul ref={list} className="flex flex-col">
+    <DemoFrame heading="Notifications" className="w-96" status={<Status ref={bin}>{notes.length ? `${notes.length} new` : "None"}</Status>}>
+      <div className="relative -m-4 h-[336px] overflow-hidden rounded-[15px] p-4">
+        <ul ref={list} className="flex h-full flex-col">
           {notes.map((n) => (
-            <li key={n.id} data-note={n.id} className={`flex shrink-0 items-center gap-3 py-3 text-[13px] first:pt-0 last:pb-0 ${divided}`}>
+            <li key={n.id} data-note={n.id}
+              onPointerDown={(e) => down(e, n.id)} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
+              onKeyDown={(e) => { if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); dismiss(n.id); } }}
+              className={`group flex shrink-0 cursor-grab touch-pan-y items-center gap-3 py-3 text-[13px] select-none first:pt-0 last:pb-0 active:cursor-grabbing ${divided}`}>
               <span className="grid size-7 shrink-0 place-items-center rounded-full bg-fg/[0.07]">
                 <HugeiconsIcon icon={n.icon} size={15} strokeWidth={1.7} aria-hidden />
               </span>
               <span className="min-w-0 flex-1 truncate">{n.text}</span>
-              <span className="text-xs text-muted">{n.time}</span>
+              <span className="grid w-7 shrink-0 place-items-center">
+                <span className="col-start-1 row-start-1 text-xs text-muted transition-opacity group-focus-within:opacity-0 group-hover:opacity-0">{n.time}</span>
+                <button type="button" aria-label={`Dismiss: ${n.text}`} aria-keyshortcuts="Delete"
+                  onClick={() => { if (!dragged.current) dismiss(n.id); }}
+                  className="col-start-1 row-start-1 grid size-7 place-items-center rounded-lg text-muted opacity-0 outline-none transition hover:bg-fg/[0.08] hover:text-fg focus-visible:bg-fg/[0.12] focus-visible:text-fg focus-visible:opacity-100 group-hover:opacity-100">
+                  <HugeiconsIcon icon={Cancel01Icon} size={15} strokeWidth={1.8} />
+                </button>
+              </span>
             </li>
           ))}
-        </ul>
-        {!notes.length && <p className="grid flex-1 place-items-center text-sm text-muted">All caught up.</p>}
-        <Footer slot={setSlot}>
-          {notes.length ? (
-            <button type="button" className={button} disabled={busy} onClick={clear}>Clear all</button>
-          ) : (
-            <button type="button" className={button} onClick={() => { gone.current = []; bin.current?.dismiss(); setNotes(NOTES); }}>Bring back</button>
+          {!notes.length && (
+            <li className="grid flex-1 place-items-center content-center gap-3 text-sm text-muted">
+              All caught up.
+              <button type="button" className={button} onClick={() => { toasts.current?.dismissKind("note-dismissed"); bin.current?.dismiss(); setNotes(NOTES); }}>Bring back</button>
+            </li>
           )}
-        </Footer>
+        </ul>
+        <ToastStack ref={toasts} placement="panel" label="Dismissed notifications" hotkey={null} />
       </div>
     </DemoFrame>
   );
@@ -310,11 +375,12 @@ export function Hero() {
 export function Demos() {
   return (
     <DemoStage
+      roomy
       scenes={[
-        { name: "Voice memos", note: "Each row has its own delete: that memo pours in and the rows below close up. Every delete gets its own toast with Undo; delete a few and they stack into one, which fans out on hover so you can bring back any of them.", demo: <Memos /> },
-        { name: "Photos", note: "Pick a few and delete them: the bin buds in with its lid open on the left, and each photo is drawn in, in its own colour, one after another; the lid shuts, the bin goes and the grid closes up. Undo, by the Delete button, pours them back.", demo: <Photos /> },
-        { name: "Mail", note: "One big thing: the message you're reading slides into the funnel at its left end and pours into the bin, and the next one comes up. Undo brings it back in front.", demo: <Mail /> },
-        { name: "Notifications", note: "Clear all, and they go in one after another, top to bottom, until you're all caught up.", demo: <Notifications /> },
+        { name: "Voice memos", demo: <Memos /> },
+        { name: "Photos", demo: <Photos /> },
+        { name: "Mail", demo: <Mail /> },
+        { name: "Notifications", demo: <Notifications /> },
       ]}
     />
   );

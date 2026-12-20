@@ -109,8 +109,8 @@ export function Demos() {
   return (
     <DemoStage
       scenes={[
-        { name: "Tab bar", note: "Messages and alerts arrive on their own; each count buds out of its tab's icon and pops as it grows. Open a tab to read them, and the badge goes back in.", demo: <TabBar /> },
-        { name: "Presence", note: "A dot, not a number: it buds out of the bottom of someone’s face as they come online, and goes back in as they leave. Turn yourself off and watch yours go.", demo: <Presence /> },
+        { name: "Tab bar", demo: <TabBar /> },
+        { name: "Presence", demo: <Presence /> },
       ]}
     />
   );

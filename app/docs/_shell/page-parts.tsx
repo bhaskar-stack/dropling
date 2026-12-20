@@ -9,7 +9,7 @@ export function Page({ children, aside }: { children: ReactNode; aside?: ReactNo
   return (
     <>
       <div className="px-4 py-10 sm:px-8 lg:px-12 lg:py-14">
-        <article className="mx-auto flex max-w-3xl flex-col gap-14">{children}</article>
+        <article className="mx-auto flex max-w-[880px] flex-col gap-14">{children}</article>
       </div>
       {aside && <aside className="fixed top-14 right-0 bottom-0 z-20 hidden w-12 lg:block">{aside}</aside>}
     </>

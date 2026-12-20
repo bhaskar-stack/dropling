@@ -78,7 +78,7 @@ async function Entry({ params }: { params: PageProps<"/docs/[slug]">["params"] }
       <div className="flex flex-col gap-8">
         <header className="flex flex-col gap-3">
           <h1 className="text-2xl font-semibold tracking-tight">{entry.title}</h1>
-          <p className="text-base text-balance text-muted">{entry.summary}</p>
+          <p className="text-sm text-balance text-muted">{entry.summary}</p>
         </header>
         <section id="demo" aria-label="Demo" className="scroll-mt-24">
           <Demos />

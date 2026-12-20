@@ -74,10 +74,10 @@ export function Hero() {
 export function Demos() {
   return (
     <DemoStage scenes={[
-      { name: "Message", note: "Press the button, or rest the mouse on it: the reactions bud out of it one after another. Pick one and it falls back into the button.", demo: <Message /> },
-      { name: "Post", note: "You've loved it already. Pick the heart again to take it back, or another to change it.", demo: <Post /> },
-      { name: "Team set", note: "Any set of reactions: a team's own, four of them.", demo: <Release /> },
-      { name: "Disabled", note: "Shows the reactions so far; can't be opened.", demo: <div className="pt-6"><ReactionPicker aria-label="React" defaultValue="like" count={12} disabled /></div> },
+      { name: "Message", demo: <Message /> },
+      { name: "Post", demo: <Post /> },
+      { name: "Team set", demo: <Release /> },
+      { name: "Disabled", demo: <div className="pt-6"><ReactionPicker aria-label="React" defaultValue="like" count={12} disabled /></div> },
     ]} />
   );
 }

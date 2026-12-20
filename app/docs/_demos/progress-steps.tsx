@@ -116,9 +116,9 @@ export function Demos() {
   return (
     <DemoStage
       scenes={[
-        { name: "Checkout", note: "By hand: Continue pours the bar on and it swallows the step you finished. Back draws it in, and a finished step takes you back to it.", demo: <Checkout /> },
-        { name: "Deploy", note: "On its own: the work creeps the bar towards each step (progress), and it gulps the node as the step finishes. Pause holds it.", demo: <Deploy /> },
-        { name: "Recipe", note: "By reading: scroll the method and the steps follow down the column, the bar creeping as you read each part.", demo: <Recipe /> },
+        { name: "Checkout", demo: <Checkout /> },
+        { name: "Deploy", demo: <Deploy /> },
+        { name: "Recipe", demo: <Recipe /> },
       ]}
     />
   );

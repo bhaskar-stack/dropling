@@ -16,7 +16,7 @@ import { DemoFrame } from "../_shell/demo-frame";
 /* the panel the toasts appear over: they stack up from its bottom edge */
 function Surface({ children, toasts, onPause }: { children: ReactNode; toasts: React.RefObject<ToastStackHandle | null>; onPause?: (p: boolean) => void }) {
   return (
-    <div className="relative -m-4 h-64 overflow-hidden rounded-[15px] p-4">
+    <div className="relative -m-4 h-84 overflow-hidden rounded-[15px] p-4">
       {children}
       <ToastStack ref={toasts} onPause={onPause} placement="panel" />
     </div>
@@ -212,10 +212,11 @@ export function Hero() {
 export function Demos() {
   return (
     <DemoStage
+      roomy
       scenes={[
-        { name: "Settings", note: "Change a few settings. Each change is a toast with its own Undo; they're one kind, so they merge into \"3 settings changed\". Point at it to pull it apart and undo the one you meant.", demo: <Settings /> },
-        { name: "Shop", note: "Add a few things to the bag. Each add rises into the last: one toast, a count, and an Undo on each once it’s pulled apart (the × only dismisses the toast).", demo: <Shop /> },
-        { name: "Shared doc", note: "People join (their faces bud into the group) and mention you; the mentions merge into one. A save fails and stays until you retry or the connection comes back, and every clock stops while you read.", demo: <SharedDoc /> },
+        { name: "Settings", demo: <Settings /> },
+        { name: "Shop", demo: <Shop /> },
+        { name: "Shared doc", demo: <SharedDoc /> },
       ]}
     />
   );

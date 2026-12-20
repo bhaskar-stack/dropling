@@ -126,11 +126,11 @@ function Guests() {
 export function Demos() {
   return (
     <DemoStage scenes={[
-      { name: "Team", note: "Point at the stack: the faces fan out on necks, and the one you're on lifts out with its name.", demo: <AvatarGroup people={TEAM} size={44} /> },
-      { name: "Waitlist", note: "Someone joins: their face slides in at the front, and the one pushed off the end is swallowed into the count. Add your own email too.", demo: <Waitlist /> },
-      { name: "Editing", note: "Each face is a button: Tab in, walk with the arrow keys, Enter to follow.", demo: <Editing /> },
-      { name: "Live", note: "People drop in and out: a face buds out of the end of the stack as someone joins, and melts into its neighbour as they leave.", demo: <Live /> },
-      { name: "Guests", note: "Past four, the rest fold into \"+5\". Press it and they pour out onto a second row, bouncing into place; press again and they drain back in.", demo: <Guests /> },
+      { name: "Team", demo: <AvatarGroup people={TEAM} size={44} /> },
+      { name: "Waitlist", demo: <Waitlist /> },
+      { name: "Editing", demo: <Editing /> },
+      { name: "Live", demo: <Live /> },
+      { name: "Guests", demo: <Guests /> },
     ]} />
   );
 }

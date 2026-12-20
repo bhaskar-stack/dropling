@@ -132,10 +132,10 @@ function All() {
 export function Demos() {
   return (
     <DemoStage scenes={[
-      { name: "Playground", note: "Pick a state and how hard it's working: more effort, more drops, moving faster. Every change flows from the last, colour included.", demo: <Playground /> },
-      { name: "Chat", note: "Type and it leans in to listen. Send, and it thinks, talks while the reply streams in, then it's done. Each change is announced.", demo: <Chat /> },
-      { name: "Voice", note: "Speaking with a level: the mouth opens with the voice and drops pop off on the loud parts. Without colors it wears the accent, so it follows the picker.", demo: <Voice /> },
-      { name: "All states", note: "All seven side by side.", demo: <All /> },
+      { name: "Playground", demo: <Playground /> },
+      { name: "Chat", demo: <Chat /> },
+      { name: "Voice", demo: <Voice /> },
+      { name: "All states", demo: <All /> },
     ]} />
   );
 }

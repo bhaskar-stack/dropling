@@ -59,10 +59,10 @@ function Review() {
 export function Demos() {
   return (
     <DemoStage scenes={[
-      { name: "Recipe", note: "Tap a star and the top star travels to it, filling the ones it passes. Tap the same star again to clear it.", demo: <Recipe /> },
-      { name: "Ten", note: "Out of ten: a long jump stretches and snaps past each star on the way.", demo: <Ten /> },
-      { name: "Review", note: "Several ratings in a form, each one its own Tab stop.", demo: <Review /> },
-      { name: "Disabled", note: "Shows the score; can't be changed or focused.", demo: <Rating aria-label="Average rating" defaultValue={4} disabled /> },
+      { name: "Recipe", demo: <Recipe /> },
+      { name: "Ten", demo: <Ten /> },
+      { name: "Review", demo: <Review /> },
+      { name: "Disabled", demo: <Rating aria-label="Average rating" defaultValue={4} disabled /> },
     ]} />
   );
 }

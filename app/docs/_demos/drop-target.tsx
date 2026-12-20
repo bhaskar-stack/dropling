@@ -67,9 +67,9 @@ export function Hero() {
 export function Demos() {
   return (
     <DemoStage tall scenes={[
-      { name: "Inbox", note: "Grab an email and it crumbles into a drop under the pointer; the place you're over swells and reaches for it. Let go and it's swallowed, and the count pops.", demo: <Inbox /> },
-      { name: "Photos", note: "Tiles in a grid (layout=\"grid\"), into albums. By keyboard: Space picks a photo up, the arrows pass the reach from album to album, Space drops it.", demo: <Photos /> },
-      { name: "Disabled", note: "Can't be carried.", demo: <DropTarget aria-label="Inbox" className="w-80" items={MAIL.slice(0, 2)} targets={[{ id: "a", label: "Archive", icon: <Icon d={ARCHIVE} /> }, { id: "t", label: "Trash", icon: <Icon d={TRASH} /> }]} onDrop={() => {}} disabled /> },
+      { name: "Inbox", demo: <Inbox /> },
+      { name: "Photos", demo: <Photos /> },
+      { name: "Disabled", demo: <DropTarget aria-label="Inbox" className="w-80" items={MAIL.slice(0, 2)} targets={[{ id: "a", label: "Archive", icon: <Icon d={ARCHIVE} /> }, { id: "t", label: "Trash", icon: <Icon d={TRASH} /> }]} onDrop={() => {}} disabled /> },
     ]} />
   );
 }

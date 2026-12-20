@@ -74,10 +74,10 @@ function Chapters() {
 export function Demos() {
   return (
     <DemoStage scenes={[
-      { name: "Tip", note: "Stops at the common tips. Let go and the amount floats up into the total.", demo: <Fill><TipSlider /></Fill> },
-      { name: "Plain", note: "No stops or detach: the reading rises while you hold it and sinks back after.", demo: <Volume /> },
-      { name: "Chapters", note: "The track breaks at each chapter, and the starts are stops, so you land on them.", demo: <Chapters /> },
-      { name: "Disabled", note: "Not focusable, no bubble.", demo: (
+      { name: "Tip", demo: <Fill><TipSlider /></Fill> },
+      { name: "Plain", demo: <Volume /> },
+      { name: "Chapters", demo: <Chapters /> },
+      { name: "Disabled", demo: (
         <Fill>
           <GooSlider aria-label="Locked" defaultValue={30} disabled marks={[{ value: 0, label: "0", major: true }, { value: 100, label: "100", major: true }]} />
         </Fill>

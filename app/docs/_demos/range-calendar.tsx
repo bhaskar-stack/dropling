@@ -42,9 +42,9 @@ export function Hero() {
 export function Demos() {
   return (
     <DemoStage tall scenes={[
-      { name: "Leave", note: "Press a start, and the band follows you along the weeks, wrapping from one to the next; press the end.", demo: <Leave /> },
-      { name: "Report", note: "Limited to the last three months; weeks from Sunday.", demo: <Report /> },
-      { name: "Disabled", note: "Shows the span; can't be changed.", demo: <div className="w-80"><RangeCalendar aria-label="Booked" defaultValue={{ start: at(19), end: at(22) }} disabled /></div> },
+      { name: "Leave", demo: <Leave /> },
+      { name: "Report", demo: <Report /> },
+      { name: "Disabled", demo: <div className="w-80"><RangeCalendar aria-label="Booked" defaultValue={{ start: at(19), end: at(22) }} disabled /></div> },
     ]} />
   );
 }

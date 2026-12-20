@@ -47,7 +47,7 @@ export function Hero() {
 export function Demos() {
   return (
     <DemoStage tall scenes={[
-      { name: "Playground", note: "Idle, it's a lone head; any other state brings its body out. Poke it to startle it.", demo: <Playground /> },
+      { name: "Playground", demo: <Playground /> },
     ]} />
   );
 }
