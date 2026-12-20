@@ -189,9 +189,10 @@ export function datePicker(root, scope, { prefix = "gk-date-picker" } = {}) {
       const whole = t >= 0.999 && o === opener && o.settled && wob.settled;
       const cut = (v) => Math.max(0, v).toFixed(1);
       cal.style.clipPath = whole ? "" : `inset(${cut(top - cTop)}px ${cut(cLeft + cW - (cx + w / 2))}px ${cut(cTop + cH - (top + h))}px ${cut(cx - w / 2 - cLeft)}px round ${Math.max(0, Math.min(PANEL_R, w / 2, h / 2)).toFixed(1)}px)`;
-      // the neck holds the drop to the field while it's close, and lets go as the calendar settles
+      // the neck holds the drop to the field while it's close, and lets go as the calendar settles; inline
+      // there's no field to hang from, so no neck (with no field it would run from the corner to the top's middle)
       const gap = top - tH, full = Math.max(1, cTop - tH - 2);
-      neck(calNeck, { x: tW / 2, y: tH - 4 }, { x: cx, y: top + 4 }, NECK_PX * clamp01(1 - gap / full) * size);
+      neck(calNeck, { x: tW / 2, y: tH - 4 }, { x: cx, y: top + 4 }, inline ? 0 : NECK_PX * clamp01(1 - gap / full) * size);
     } else {
       rect(calRect, 0, 0, 0, 0, 0);
       neck(calNeck, { x: 0, y: 0 }, { x: 0, y: 0 }, 0);
