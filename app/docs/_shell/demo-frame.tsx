@@ -2,7 +2,7 @@
    across from it (mono caps, in the accent), holding one inner panel. It's
    the layout Drop Target's list uses, so scenes across the docs read as one
    family. Flat: a hairline edge and two fills, no shadow; 16px corners, the
-   panel's running parallel to the frame's. */
+   panel's 15px, set 1px inside the frame's edge so the two run parallel. */
 
 import type { ReactNode } from "react";
 
@@ -17,7 +17,7 @@ export function DemoFrame({ heading, status, children, className = "" }: { headi
         <span className="text-[13px] font-medium text-muted">{heading}</span>
         {status && <span className="font-mono text-[11px] tracking-[.06em] uppercase" style={{ color: "var(--gk-color-accent-text)" }}>{status}</span>}
       </header>
-      <div className="-mx-px -mb-px flex flex-col gap-4 rounded-2xl p-4" style={{ background: PANEL }}>{children}</div>
+      <div className="mx-px mb-px flex flex-col gap-4 rounded-[15px] p-4" style={{ background: PANEL }}>{children}</div>
     </section>
   );
 }
