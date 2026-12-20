@@ -1,0 +1,172 @@
+/*
+  Popover. The button's surface and the popover's are one goo layer drawn
+  under the real content (engines/select.js, shared with Select), so the
+  popover drips out of its button on a neck and goes back into it. A menu's
+  items come in one after another (the engine sets --gk-popover-open on the
+  list, 0 to 1) and a tinted ink sits under the one you're on.
+*/
+.gk-popover {
+  --gk-popover-surface: light-dark(#ffffff, #1c1c1c);
+  --gk-popover-ink: color-mix(in srgb, var(--gk-color-accent) 14%, var(--gk-popover-surface));
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+  --gk-focus-bead: none;              /* the button's tint and the ink under an item show focus; a bead would sit on the popover's neck */
+}
+.gk-popover[data-open],
+.gk-popover[data-shown] { z-index: 20; }
+.gk-popover-trigger {
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 14px 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--gk-color-fg);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+/* an icon on its own (named by label): square. (Not :only-child: a word beside the icon is a text node it ignores) */
+.gk-popover-trigger[data-icon-only] { padding: 0; }
+/* keyboard focus and hover: a tint over the button, never a ring */
+.gk-popover-trigger:hover,
+.gk-popover-trigger:focus-visible { background: color-mix(in srgb, var(--gk-color-fg) 8%, transparent); }
+/* open, the goo fills the button: that's its state, so no tint on top of it */
+.gk-popover-trigger[aria-expanded="true"] { background: transparent; }
+.gk-popover:not([data-mounted]) .gk-popover-trigger { background: var(--gk-popover-surface); }
+
+.gk-popover-list {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 10px);
+  left: 0;
+  width: 200px;
+  margin: 0;
+  padding: 6px;
+  box-sizing: border-box;
+  outline: none;
+  text-align: left;
+}
+.gk-popover[data-align="end"] .gk-popover-list { left: auto; right: 0; }
+/* centred: the shell lines it up in px as it opens, so the engine's measures match what's drawn */
+.gk-popover-list[hidden] { display: none; }
+.gk-popover:not([data-open]) .gk-popover-list { pointer-events: none; }
+/* a hint fits its words */
+/* no room below: it opens above its trigger, and drips up out of it (engines/select.js mirrors the drop) */
+.gk-popover[data-up] .gk-popover-list { top: auto; bottom: calc(100% + 10px); }
+.gk-popover[data-kind="hint"] .gk-popover-list { width: max-content; max-width: 240px; padding: 7px 10px; top: calc(100% + 8px); }
+
+/* everything inside comes in a beat after the one above it as the popover opens */
+.gk-popover-item,
+.gk-popover-hint,
+.gk-popover-body {
+  --gk-popover-in: clamp(0, calc(var(--gk-popover-open, 0) * 2.2 - .6 - clamp(0, var(--i, 0) - var(--gk-popover-first, 0), 7) * .08), 1);
+  opacity: var(--gk-popover-in);
+  transform: translateY(calc((1 - var(--gk-popover-in)) * -5px));
+}
+.gk-popover-item {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  color: var(--gk-color-fg);
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.gk-popover-item[data-tone="danger"] { color: var(--gk-color-danger); }
+.gk-popover-item[aria-disabled="true"] { color: var(--gk-color-muted); cursor: not-allowed; }
+.gk-popover-more { margin-left: auto; color: var(--gk-color-muted); }
+/* the chosen one of a set: a tick at its end */
+.gk-popover-tick { margin-left: auto; }
+/* a submenu: placed by the engine (it slides out from behind the menu, so it's transformed from the top left) */
+.gk-popover-sub {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: 156px;
+  padding: 6px;
+  box-sizing: border-box;
+  outline: none;
+  transform-origin: 0 0;
+  --gk-popover-open: var(--gk-popover-sub-open, 0);
+}
+.gk-popover-sub[hidden] { display: none; }
+.gk-popover-sub .gk-popover-item[data-active] { background: var(--gk-popover-ink); }
+.gk-popover-hint { font-size: 13px; line-height: 1.35; color: var(--gk-color-fg); }
+.gk-popover-body { padding: 8px; font-size: 14px; color: var(--gk-color-fg); }
+
+/* the goo layers: surfaces under the content, the ink under the items, the pick over them */
+.gk-popover-panel,
+.gk-popover-lift {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.gk-popover-panel {
+  z-index: 0;
+  filter: drop-shadow(0 0 .7px light-dark(rgb(0 0 0 / .26), rgb(255 255 255 / .24)));
+}
+.gk-popover-panel g { fill: var(--gk-popover-surface); stroke: var(--gk-popover-surface); }
+.gk-popover-lift { z-index: 2; }
+.gk-popover-glow { position: absolute; top: 0; left: 0; width: 100%; overflow: visible; pointer-events: none; z-index: 0; }
+.gk-popover-lift g,
+.gk-popover-glow g { fill: var(--gk-popover-ink); stroke: var(--gk-popover-ink); }
+.gk-popover-panel rect,
+.gk-popover-lift rect,
+.gk-popover-glow rect { stroke: none; }
+/* a hint's button that's on (a toolbar's Bold): the accent's text colour */
+.gk-popover-trigger[aria-pressed="true"] { color: var(--gk-color-accent-text); }
+
+/* Popover hints: one hint for a row of buttons, sliding between them (engines/popover-hints.js) */
+.gk-popover-hints {
+  --gk-popover-surface: light-dark(#ffffff, #1c1c1c);
+  --gk-focus-bead: none;              /* the buttons show focus by their tint, and the hint by where it is */
+  position: relative;
+  display: inline-flex;
+  isolation: isolate;
+}
+.gk-popover-hints > :not(.gk-popover-hints-goo, .gk-popover-hints-bubble) { position: relative; z-index: 1; }
+.gk-popover-hints-goo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 0 .7px light-dark(rgb(0 0 0 / .26), rgb(255 255 255 / .24)));
+}
+.gk-popover-hints-goo g { fill: var(--gk-popover-surface); stroke: var(--gk-popover-surface); }
+.gk-popover-hints-goo rect { stroke: none; }
+.gk-popover-hints-bubble {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  padding: 7px 11px;
+  font-size: 13px;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--gk-color-fg);
+  opacity: 0;
+}
+.gk-popover-hints-bubble[hidden] { display: none; }

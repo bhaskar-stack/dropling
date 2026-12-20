@@ -5,7 +5,22 @@
   layer draws it and the CSS dot goes back to small underneath.
 */
 
-.side-nav { position: relative; }
+.side-nav { position: relative; isolation: isolate; }
+/* the wash behind the page you're on (side-nav.tsx): under the links, opaque so the goo's edge stays clean */
+.side-nav-wash {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: -1;
+}
+.side-nav-wash g { fill: color-mix(in srgb, var(--site-color-fg) 6%, var(--site-color-bg)); stroke: color-mix(in srgb, var(--site-color-fg) 6%, var(--site-color-bg)); }
+.side-nav-wash line { stroke-linecap: round; fill: none; }
+.side-nav-wash rect { stroke: none; }
+/* with the goo running, the wash is the current link's background */
+.side-nav[data-goo] .side-nav-item[data-current] > a { background: transparent; }
 
 .side-nav-list { position: relative; }
 .side-nav-list::before {
