@@ -1,11 +1,11 @@
 "use client";
 
 /* Live demos for Dial, each a different way a dial gets used: an oven's two
-   knobs (one picks a mode, one an amount), a kitchen timer that runs itself
-   back down, a thermostat with many fine stops, and a mixer of small dials
-   that go both ways from the middle. */
+   knobs (one picks a mode, one an amount), a rest timer you wind round and let
+   go of, a thermostat whose room catches up with what's set, and a mixer of
+   small dials that go both ways from a firm middle. */
 
-import { useEffect, useId, useState, type CSSProperties } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Dial, type DialStop } from "../../../components/dial/dial";
 import { DemoStage } from "../_shell/demo-stage";
 import "./dial.css";
@@ -37,9 +37,9 @@ function Oven() {
       </div>
       <div className="oven-knobs">
         {[
-          { id: "mode", label: "Mode", dial: <Dial aria-label="Oven mode" stops={MODES} value={mode} onValueChange={setMode} fill={false}>{knob}</Dial> },
+          { id: "mode", label: "Mode", dial: <Dial aria-label="Oven mode" stops={MODES} value={mode} onValueChange={setMode} fill={false} cap={false}>{knob}</Dial> },
           { id: "temp", label: "Temp", dial: <Dial aria-label="Oven temperature" stops={TEMPS} value={temp} onValueChange={setTemp}
-            getValueText={(s) => `${s.value} degrees`} showLabels={(_, i) => i % 2 === 0}>{knob}</Dial> },
+            getValueText={(s) => `${s.value} degrees`} showLabels={(_, i) => i % 2 === 0} cap={false}>{knob}</Dial> },
         ].map((k) => (
           <div key={k.id} className="oven-knob-cell">{k.dial}<span className="oven-caption">{k.label}</span></div>
         ))}
@@ -55,76 +55,152 @@ export function Hero() {
   return <Oven />;
 }
 
-/* ---- a kitchen timer: set it, start it, and it lets go of each stop on its own as the time runs down ---- */
+/* the reading under a dial, as on a kitchen timer: a pill */
+function Readout({ children }: { children: ReactNode }) {
+  return <span className="inline-flex h-7 items-center gap-1.5 rounded-full bg-fg/[0.06] px-3 font-mono text-[13px] tabular-nums" aria-hidden="true">{children}</span>;
+}
 
-const MINUTES = [0, 5, 10, 15, 20, 30, 45, 60];
-const MINUTE_MS = 1000;   // the demo runs a minute a second
-function Timer() {
-  const heading = useId();
-  const [minutes, setMinutes] = useState(15);
-  const [run, setRun] = useState<{ from: number; t0: number } | null>(null);
-  const [left, setLeft] = useState(15);
+/* the time left on flip cards, as on a departures board: a changing card's top half falls forward, shading
+   as it tips, then the new bottom half drops into place with a small slap; where several change at once
+   (1:00 → 0:59) they go one after another from the right. At 0 the board gives a little shake. */
+const FLAP_MS = 720, FLAP_STAGGER = 70;
+function FlapClock({ text, done }: { text: string; done: boolean }) {
+  const board = useRef<HTMLDivElement>(null);
+  const shown = useRef<string[]>([]);
+  const digits = text.replace(":", "").split("");
   useEffect(() => {
-    if (!run) return;
-    const id = setInterval(() => {
-      const l = Math.max(0, run.from - (Date.now() - run.t0) / MINUTE_MS);
-      setLeft(l);
-      if (l <= 0) { setRun(null); setMinutes(0); }
-    }, 50);
-    return () => clearInterval(id);
-  }, [run]);
-  /* while it runs, the dial shows the stop the time left is still within */
-  const shown = run ? (MINUTES.find((m) => m >= left - 1e-6) ?? 0) : minutes;
-  const set = (v: string) => { const m = Number(v); setMinutes(m); setLeft(m); if (run) setRun(m ? { from: m, t0: Date.now() } : null); };
+    const cards = [...board.current!.querySelectorAll<HTMLElement>(".flap")];
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let k = 0;
+    for (let i = cards.length - 1; i >= 0; i--) {
+      const from = shown.current[i], to = digits[i];
+      if (from === to) continue;
+      shown.current[i] = to;
+      const card = cards[i], top = card.querySelector(".flap-top b")!, bottom = card.querySelector(".flap-bottom b")!;
+      card.querySelectorAll(".flap-fall, .flap-land").forEach((n) => n.remove());   // a flip still going is overtaken
+      if (still || from === undefined) { top.textContent = bottom.textContent = to; continue; }
+      bottom.textContent = from;
+      setTimeout(() => {
+        if (shown.current[i] !== to) return;   // turned on again before this one started
+        top.textContent = to;                  // the still top already shows what's coming
+        const fall = Object.assign(document.createElement("span"), { className: "flap-half flap-top flap-fall", innerHTML: `<b>${from}</b>` });
+        const land = Object.assign(document.createElement("span"), { className: "flap-half flap-bottom flap-land", innerHTML: `<b>${to}</b>` });
+        card.append(fall, land);
+        void fall.offsetWidth;
+        fall.classList.add("go"); land.classList.add("go");
+        setTimeout(() => { if (shown.current[i] === to) bottom.textContent = to; fall.remove(); land.remove(); }, FLAP_MS);
+      }, (k++) * FLAP_STAGGER);
+    }
+  }, [text]); // eslint-disable-line react-hooks/exhaustive-deps -- digits come from text
   return (
-    <div className="flex flex-col items-center gap-3">
-      <span id={heading} className="text-sm font-semibold">Timer</span>
-      <Dial aria-labelledby={heading} value={String(shown)} onValueChange={set}
-        stops={MINUTES.map((m) => ({ value: String(m), label: String(m) }))} getValueText={(s) => `${s.label} minutes`}>
-        {run ? <>{Math.ceil(left)}<span className="block text-xs font-normal text-muted">min left</span></>
-          : minutes ? <>{minutes}<span className="block text-xs font-normal text-muted">min</span></> : <span className="text-muted">Off</span>}
-      </Dial>
-      <button type="button" disabled={!minutes} onClick={() => setRun(run ? null : { from: minutes, t0: Date.now() })}
-        className="h-8 rounded-lg bg-fg px-4 text-sm font-medium text-bg disabled:opacity-40">{run ? "Stop" : "Start"}</button>
+    <div ref={board} className="flaps" data-done={done ? "" : undefined} aria-hidden="true">
+      {digits.map((_, i) => (
+        <span key={i} className="contents">
+          {i === digits.length - 2 && <span className="flaps-colon"><i /><i /></span>}
+          <span className="flap"><span className="flap-half flap-top"><b /></span><span className="flap-half flap-bottom"><b /></span></span>
+        </span>
+      ))}
     </div>
   );
 }
 
-/* ---- a thermostat: thirteen fine stops, labelled only at the ends and the middle, its ink cool to warm ---- */
+/* ---- a rest timer: wind it round, let go, and it runs itself back down to 0 ---- */
 
-const ROOM = 21;
+/* a full ring of seconds from the top, every fifth one firmer, so it winds like a kitchen timer's knob */
+const SECONDS: DialStop[] = Array.from({ length: 61 }, (_, i) => ({ value: String(i), label: String(i), firm: i % 5 === 0 }));
+const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+const START_AFTER_KEYS_MS = 900;   // set by keys: it starts once they stop
+function Timer() {
+  const heading = useId();
+  const [secs, setSecs] = useState(0);
+  const [run, setRun] = useState<{ from: number; t0: number } | null>(null);
+  const [left, setLeft] = useState<number | undefined>(undefined);
+  const [done, setDone] = useState(false);
+  const held = useRef(false);
+  const keys = useRef(0);
+  const go = (from: number) => { clearTimeout(keys.current); if (from > 0) setRun({ from, t0: performance.now() }); };
+  useEffect(() => {
+    if (!run) return;
+    let raf = 0;
+    const tick = () => {
+      const l = run.from - (performance.now() - run.t0) / 1000;
+      if (l <= 0) { setRun(null); setLeft(undefined); setSecs(0); setDone(true); return; }
+      setLeft(l);
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [run]);
+  useEffect(() => {
+    if (!done) return;
+    const t = setTimeout(() => setDone(false), 1600);
+    return () => clearTimeout(t);
+  }, [done]);
+  useEffect(() => () => clearTimeout(keys.current), []);
+  const set = (v: string) => {
+    setRun(null); setLeft(undefined); setDone(false); setSecs(Number(v));
+    clearTimeout(keys.current);
+    if (!held.current) keys.current = window.setTimeout(() => go(Number(v)), START_AFTER_KEYS_MS);
+  };
+  const shown = left !== undefined ? Math.ceil(left) : secs;
+  return (
+    <div className="flex flex-col items-center gap-3"
+      onPointerDownCapture={() => { held.current = true; }} onPointerUpCapture={() => { held.current = false; }}>
+      <span id={heading} className="text-sm font-semibold">Rest</span>
+      <Dial aria-labelledby={heading} stops={SECONDS} sweep={360} start={0} value={String(shown)} position={left}
+        onValueChange={set} onCommit={(v) => { held.current = false; go(Number(v)); }}
+        showLabels={(_, i) => i % 15 === 0 && i < 60} getValueText={(s) => `${s.value} seconds`} />
+      <FlapClock text={clock(shown)} done={done} />
+    </div>
+  );
+}
+
+/* ---- a thermostat: the room's temperature is a hollow bead of its own, and warmth runs from it to what's set ---- */
+
 function Thermostat() {
   const heading = useId();
-  const [set, setSet] = useState("21");
-  /* blue below the room's temperature, neutral at it, orange above: a share of the way to either end */
-  const d = Number(set) - ROOM;
-  const ink = d < 0 ? `color-mix(in oklab, #8b9099, #3b82f6 ${Math.round((-d / 5) * 100)}%)`
-    : `color-mix(in oklab, #8b9099, #f97316 ${Math.round((d / 7) * 100)}%)`;
-  const state = Number(set) > ROOM ? "Heating" : Number(set) < ROOM ? "Cooling" : "Holding";
+  const [set, setSet] = useState("23");
+  const [room, setRoom] = useState(20.4);
+  /* the room creeps towards what's set, a tenth of a degree at a time */
+  useEffect(() => {
+    const id = setInterval(() => setRoom((r) => {
+      const d = Number(set) - r;
+      return Math.abs(d) < 0.05 ? Number(set) : Math.round((r + Math.sign(d) * Math.min(Math.abs(d), 0.1)) * 10) / 10;
+    }), 400);
+    return () => clearInterval(id);
+  }, [set]);
+  /* blue while it cools, orange while it heats, neutral once it holds: by how far it has to go */
+  const d = Number(set) - room;
+  const ink = d < -0.05 ? `color-mix(in oklab, #8b9099, #3b82f6 ${Math.round(Math.min(1, -d / 4) * 100)}%)`
+    : d > 0.05 ? `color-mix(in oklab, #8b9099, #f97316 ${Math.round(Math.min(1, d / 4) * 100)}%)` : "#8b9099";
+  const state = d > 0.05 ? "Heating" : d < -0.05 ? "Cooling" : "Holding";
   return (
     <div className="flex flex-col items-center gap-3">
       <span id={heading} className="text-sm font-semibold">Living room</span>
-      <Dial aria-labelledby={heading} value={set} onValueChange={setSet}
+      <Dial aria-labelledby={heading} value={set} onValueChange={setSet} ghost={room - 16}
         stops={Array.from({ length: 13 }, (_, i) => ({ value: String(16 + i), label: `${16 + i}°` }))}
-        showLabels={(_, i) => i === 0 || i === 6 || i === 12} getValueText={(s) => `${s.value} degrees`}
-        style={{ "--gk-dial-ink": ink } as CSSProperties}>
-        <>{set}°<span className="block text-xs font-normal text-muted">{state}</span></>
-      </Dial>
+        showLabels={(_, i) => i === 0 || i === 6 || i === 12} getValueText={(s) => `${s.value} degrees, room at ${room.toFixed(1)}`}
+        style={{ "--gk-dial-ink": ink } as CSSProperties} />
+      <Readout><span className="font-semibold">{set}°</span><span className="text-muted">{state === "Holding" ? "Holding" : `${state} · ${room.toFixed(1)}° now`}</span></Readout>
     </div>
   );
 }
 
 /* ---- a mixer: three small dials that go both ways from the middle, no labels round them ---- */
 
-const DB: DialStop[] = [-6, -4, -2, 0, 2, 4, 6].map((d) => ({ value: String(d), label: d > 0 ? `+${d}` : d < 0 ? `−${-d}` : "0" }));
+/* 0 is firm: it holds on a little harder, so flat is easy to find by feel */
+const DB: DialStop[] = [-6, -4, -2, 0, 2, 4, 6].map((d) => ({ value: String(d), label: d > 0 ? `+${d}` : d < 0 ? `−${-d}` : "0", firm: d === 0 }));
 function Mixer() {
+  const [db, setDb] = useState(["2", "0", "-2"]);
   return (
     <div className="mixer">
       {["Bass", "Mid", "Treble"].map((band, i) => (
         <div key={band} className="flex flex-col items-center gap-1">
-          <Dial aria-label={band} stops={DB} defaultValue={["2", "0", "-2"][i]} fillFrom="0" showLabels={false}
-            getValueText={(s) => `${s.label} decibels`} />
-          <span className="text-xs font-medium uppercase tracking-wider text-muted">{band}</span>
+          <Dial aria-label={band} stops={DB} value={db[i]} onValueChange={(v) => setDb((d) => d.map((x, k) => (k === i ? v : x)))}
+            fillFrom="0" showLabels={false} getValueText={(s) => `${s.label} decibels`} />
+          <span className="text-xs font-medium uppercase tracking-wider text-muted" aria-hidden="true">
+            {band} <span className="font-mono text-fg">{DB.find((d) => d.value === db[i])!.label}</span>
+          </span>
         </div>
       ))}
     </div>
