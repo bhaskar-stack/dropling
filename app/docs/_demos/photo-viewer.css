@@ -1,0 +1,4 @@
+/* The stay's mosaic: one big photo down the left, four small ones in a square beside it. */
+.stay .gk-photo-viewer-grid { grid-template-columns: 2fr 1fr 1fr; grid-template-rows: repeat(2, 128px); }
+.stay .gk-photo-viewer-grid > li:first-child { grid-row: span 2; }
+.stay .gk-photo-viewer-thumb { aspect-ratio: auto; height: 100%; }
