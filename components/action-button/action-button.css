@@ -1,0 +1,158 @@
+/*
+  Action Button. The button, each action's drop and its label are one goo
+  surface in the accent, drawn under the real icons and labels
+  (engines/action-button.js). The actions sit in a line out from the button,
+  one slot apart; the engine carries each icon and label with its drop.
+*/
+
+.gk-action-button {
+  --gk-action-button-size: 48px;      /* the button */
+  --gk-action-button-action: 40px;    /* an action's drop */
+  --gk-action-button-gap: 12px;       /* between drops, and between the button and the first */
+  --gk-action-button-step: calc(var(--gk-action-button-action) + var(--gk-action-button-gap));
+  --gk-action-button-first: calc(var(--gk-action-button-size) + var(--gk-action-button-gap));
+  --gk-action-button-inset: calc((var(--gk-action-button-size) - var(--gk-action-button-action)) / 2);
+  /* focus shows in the goo (the drop you're on swells), never a ring */
+  --gk-focus-bead: none;
+
+  position: relative;
+  display: inline-block;
+  width: var(--gk-action-button-size);
+  height: var(--gk-action-button-size);
+  vertical-align: middle;
+}
+.gk-action-button[data-open],
+.gk-action-button[data-shown] { z-index: 30; }
+
+.gk-action-button-trigger {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--gk-color-accent-contrast);
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+/* before the engine runs, the button paints its own surface */
+.gk-action-button:not([data-mounted]) .gk-action-button-trigger { background: var(--gk-color-accent); }
+
+/* the plus turns into a cross; another icon gives way to one */
+.gk-action-button-plus { transition: rotate .28s cubic-bezier(.3, 1.4, .5, 1); }
+.gk-action-button[data-open] .gk-action-button-plus { rotate: 45deg; }
+.gk-action-button-face { grid-area: 1 / 1; transition: opacity .16s ease, scale .22s ease; }
+.gk-action-button-face[data-face="open"],
+.gk-action-button[data-open] .gk-action-button-face[data-face="closed"] { opacity: 0; scale: .6; }
+.gk-action-button[data-open] .gk-action-button-face[data-face="open"] { opacity: 1; scale: 1; }
+
+/* the goo, under everything */
+.gk-action-button-goo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 0;
+}
+.gk-action-button-goo g { fill: var(--gk-color-accent); stroke: var(--gk-color-accent); }
+.gk-action-button-goo rect { stroke: none; }
+
+.gk-action-button-menu {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  outline: none;
+  pointer-events: none;
+}
+.gk-action-button-menu[hidden] { display: none; }
+
+/* each action: a drop-sized box, one step further out than the one before */
+.gk-action-button-item {
+  position: absolute;
+  left: var(--gk-action-button-inset);
+  top: var(--gk-action-button-inset);
+  display: grid;
+  place-items: center;
+  width: var(--gk-action-button-action);
+  height: var(--gk-action-button-action);
+  color: var(--gk-color-accent-contrast);
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+.gk-action-button[data-direction="up"] .gk-action-button-item { top: calc(0px - var(--gk-action-button-gap) - var(--gk-action-button-action) - var(--i) * var(--gk-action-button-step)); }
+.gk-action-button[data-direction="down"] .gk-action-button-item { top: calc(var(--gk-action-button-first) + var(--i) * var(--gk-action-button-step)); }
+.gk-action-button[data-direction="left"] .gk-action-button-item { left: calc(0px - var(--gk-action-button-gap) - var(--gk-action-button-action) - var(--i) * var(--gk-action-button-step)); }
+.gk-action-button[data-direction="right"] .gk-action-button-item { left: calc(var(--gk-action-button-first) + var(--i) * var(--gk-action-button-step)); }
+/* a fan: each on an arc round the button, far enough out that neighbours keep a gap (the step is their angle apart) */
+.gk-action-button[data-fan] {
+  --gk-action-button-radius: max(
+    calc(var(--gk-action-button-size) / 2 + var(--gk-action-button-gap) + var(--gk-action-button-action) / 2 + 6px),
+    calc((var(--gk-action-button-action) + var(--gk-action-button-gap) + 4px) / (2 * sin(var(--step) / 2))));
+}
+.gk-action-button[data-fan] .gk-action-button-item {
+  left: calc(var(--gk-action-button-inset) + var(--gk-action-button-radius) * cos(var(--a)));
+  top: calc(var(--gk-action-button-inset) - var(--gk-action-button-radius) * sin(var(--a)));
+}
+/* a line that turns: the first rises (or drops) out of the button and the rest run off sideways from it, in a row */
+.gk-action-button[data-then="right"] .gk-action-button-item { left: calc(var(--gk-action-button-inset) + var(--i) * var(--gk-action-button-step)); }
+.gk-action-button[data-then="left"] .gk-action-button-item { left: calc(var(--gk-action-button-inset) - var(--i) * var(--gk-action-button-step)); }
+.gk-action-button[data-then][data-direction="up"] .gk-action-button-item { top: calc(0px - var(--gk-action-button-gap) - var(--gk-action-button-action)); }
+.gk-action-button[data-then][data-direction="down"] .gk-action-button-item { top: var(--gk-action-button-first); }
+.gk-action-button-item[aria-disabled] { cursor: default; }
+.gk-action-button-item[aria-disabled] .gk-action-button-icon { opacity: .45; }
+
+.gk-action-button-icon { display: grid; place-items: center; }
+
+/* a label: a pill beside its drop (up or down), or over it (left or right); it's part of the item, so it's pressable too */
+.gk-action-button-label {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 12px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--gk-color-accent-contrast);
+  opacity: 0;
+  user-select: none;
+}
+.gk-action-button[data-direction="up"] .gk-action-button-label,
+.gk-action-button[data-direction="down"] .gk-action-button-label { top: calc((var(--gk-action-button-action) - 32px) / 2); }
+.gk-action-button[data-label-side="start"]:not([data-fan], [data-then]):is([data-direction="up"], [data-direction="down"]) .gk-action-button-label { right: calc(100% + 10px); }
+.gk-action-button[data-label-side="end"]:not([data-fan], [data-then]):is([data-direction="up"], [data-direction="down"]) .gk-action-button-label { left: calc(100% + 10px); }
+.gk-action-button:is([data-direction="left"], [data-direction="right"], [data-then]) .gk-action-button-label {
+  top: auto;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  height: 28px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+
+/* in a fan a label grows outward, away from the button, along its action's angle */
+.gk-action-button[data-fan] .gk-action-button-label {
+  top: calc(50% - (var(--gk-action-button-action) / 2 + 8px) * sin(var(--a)));
+  left: calc(50% + (var(--gk-action-button-action) / 2 + 8px) * cos(var(--a)));
+  bottom: auto;
+  right: auto;
+  transform: translate(calc(-50% + 50% * cos(var(--a))), calc(-50% - 50% * sin(var(--a))));
+  height: 28px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gk-action-button-plus,
+  .gk-action-button-face { transition: none; }
+}

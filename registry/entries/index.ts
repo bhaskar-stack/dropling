@@ -16,6 +16,7 @@ import { pullToRefreshEntry } from "./pull-to-refresh";
 import { toastStackEntry } from "./toast-stack";
 import { badgeEntry } from "./badge";
 import { deleteItemsEntry } from "./delete-items";
+import { actionButtonEntry } from "./action-button";
 import { popoverEntry } from "./popover";
 import { stepperEntry } from "./stepper";
 import { otpInputEntry } from "./otp-input";
@@ -56,17 +57,17 @@ export const RELATIONSHIPS: { name: Relationship; meaning: string }[] = [
   { name: "Letting go", meaning: "No longer together." },
 ];
 
-export const READY: DocsEntry[] = [gooSlider, switchEntry, rangeSlider, stepperEntry, otpInputEntry, ratingEntry, swipeToConfirm, selectEntry, searchFieldEntry, fileUploadEntry, checkboxListEntry, passwordFieldEntry, tagInputEntry, colourSwatchesEntry, dialEntry, reactionPickerEntry, datePickerEntry, toggleGroupEntry, rangeCalendarEntry, chipGroupEntry, dropTargetEntry, sortableListEntry, groupSelectEntry, addToCartEntry, avatarGroupEntry, segmentedControl, tabs, radioGroup, paginationDots, progressStepsEntry, pullToRefreshEntry, toastStackEntry, badgeEntry, popoverEntry, deleteItemsEntry, blobEntry, mascotEntry, personaEntry];
+export const READY: DocsEntry[] = [gooSlider, switchEntry, rangeSlider, stepperEntry, otpInputEntry, ratingEntry, swipeToConfirm, selectEntry, searchFieldEntry, fileUploadEntry, checkboxListEntry, passwordFieldEntry, tagInputEntry, colourSwatchesEntry, dialEntry, reactionPickerEntry, datePickerEntry, toggleGroupEntry, rangeCalendarEntry, chipGroupEntry, dropTargetEntry, sortableListEntry, groupSelectEntry, addToCartEntry, avatarGroupEntry, segmentedControl, tabs, radioGroup, paginationDots, progressStepsEntry, pullToRefreshEntry, toastStackEntry, badgeEntry, popoverEntry, deleteItemsEntry, actionButtonEntry, blobEntry, mascotEntry, personaEntry];
 
 export type PlannedEntry = Pick<DocsEntry, "slug" | "title" | "category" | "relationships" | "summary">;
 
 /* in build order within each kind; the sidebar keeps this order */
 export const PLANNED: PlannedEntry[] = [
+  { slug: "composer", title: "Composer", category: "Inputs", relationships: ["Origin", "Belonging", "Growth"], summary: "A message field that takes attachments: what you pick pours out of its button into a tray, then drops into the field and stays joined to it." },
 
 
 
 
-  { slug: "action-button", title: "Action Button", category: "Feedback and overlays", relationships: ["Growth"], summary: "A floating button for a few actions; they come out of it, so you see where they belong." },
   { slug: "photo-viewer", title: "Photo Viewer", category: "Feedback and overlays", relationships: ["Origin", "Letting go", "Commitment"], summary: "Open a photo full size out of its thumbnail, and close it back into its place in the grid." },
   { slug: "expandable-card", title: "Expandable Card", category: "Feedback and overlays", relationships: ["Origin", "Letting go", "Commitment"], summary: "A card that opens into its detail in place and closes back into the list, so you never lose your place." },
 
