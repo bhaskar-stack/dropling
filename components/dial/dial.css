@@ -10,10 +10,18 @@
 .gk-dial {
   --gk-dial-size: 200px;
   --gk-dial-ink: var(--gk-color-fg);
-  --gk-dial-groove: color-mix(in srgb, var(--gk-color-fg) 8%, var(--gk-color-bg));
-  --gk-dial-pip: color-mix(in srgb, var(--gk-color-fg) 30%, transparent);
-  --gk-dial-face-inset: 14%;   /* the face's edge in from the dial's: raise it for a knob that sits inside the groove */
-  --gk-dial-label-at: .445;    /* the labels' distance from the centre, as a share of the size */
+  --gk-dial-groove: color-mix(in srgb, var(--gk-color-fg) 5%, transparent);   /* see-through, so the well's shade shows in it */
+  --gk-dial-pip: color-mix(in srgb, var(--gk-color-fg) 22%, transparent);        /* a tick */
+  --gk-dial-pip-firm: color-mix(in srgb, var(--gk-color-fg) 42%, transparent);   /* a firm stop's tick */
+  --gk-dial-plate: color-mix(in srgb, var(--gk-color-fg) 3%, var(--gk-color-bg));
+  --gk-dial-face-inset: 9%;    /* the plate's edge in from the dial's: the groove and the ticks are cut into it */
+  --gk-dial-cap-inset: 22.5%;  /* the knob's edge in from the plate's: just inside the groove */
+  --gk-dial-label-at: .47;     /* the labels' distance from the centre, as a share of the size */
+  --gk-focus-bead: none;
+  /* depth, as on a real one: light catching the top edges, and shade under what stands up or down in what's sunk */
+  --gk-dial-lift: light-dark(rgb(255 255 255 / .95), rgb(255 255 255 / .08));
+  --gk-dial-sink: light-dark(rgb(15 20 30 / .11), rgb(0 0 0 / .5));
+  --gk-dial-well-inset: 7.9%;  /* the well round the knob, in from the plate's edge: it holds the groove */       /* it shows focus its own way: the plate takes a tint of the ink */
 
   position: relative;
   flex: none;
@@ -29,19 +37,64 @@
 .gk-dial[data-dragging] { cursor: grabbing; }
 .gk-dial[data-disabled] { opacity: .45; cursor: not-allowed; }
 
-/* the face: a raised disc the groove is cut into */
+/* the face: a plate the groove and the ticks are cut into, with the knob in its middle */
 .gk-dial-face {
   position: absolute;
   inset: var(--gk-dial-face-inset);
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: var(--gk-color-surface);
-  box-shadow: inset 0 0 0 1px var(--gk-color-line);
+  background: radial-gradient(circle at 50% 22%, color-mix(in srgb, var(--gk-dial-lift) 40%, var(--gk-dial-plate)), var(--gk-dial-plate) 70%);
+  box-shadow: inset 0 1px 0 var(--gk-dial-lift), inset 0 0 0 1px var(--gk-color-line), 0 1px 2px var(--gk-dial-sink);
   outline: none;
 }
-/* keyboard focus: the face takes a tint of the ink, never a ring */
-.gk-dial:not([data-pointer]) .gk-dial-face:focus-visible { background: color-mix(in srgb, var(--gk-dial-ink) 12%, var(--gk-color-surface)); }
+/* the well the knob sits down in: a step below the plate, shaded from the top edge, the groove running round it */
+.gk-dial-face::before {
+  content: "";
+  position: absolute;
+  inset: var(--gk-dial-well-inset);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--gk-color-fg) light-dark(2.5%, 5%), var(--gk-dial-plate));
+  box-shadow: inset 0 2px 5px var(--gk-dial-sink), inset 0 1px 1px var(--gk-dial-sink), 0 1px 0 var(--gk-dial-lift);
+}
+/* keyboard focus: the plate takes a tint of the ink, never a ring */
+.gk-dial:not([data-pointer]) .gk-dial-face:focus-visible { background: color-mix(in srgb, var(--gk-dial-ink) 12%, var(--gk-dial-plate)); }
+
+/* the knob: a ridged edge to grip, a flat top, and a pointer on it that turns with the marker. Flat: tone and
+   hairlines, no shadow */
+.gk-dial-cap {
+  position: absolute;
+  inset: var(--gk-dial-cap-inset);
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(color-mix(in srgb, var(--gk-color-fg) 9%, transparent) 0 .7deg, transparent .7deg 3deg),
+    color-mix(in srgb, var(--gk-color-fg) 3%, var(--gk-color-surface));
+  /* it stands up out of the well: a lit top edge, a short shadow close under it and a soft one spread round */
+  box-shadow: inset 0 1px 0 var(--gk-dial-lift), inset 0 0 0 1px var(--gk-color-line),
+    0 1px 2px var(--gk-dial-sink), 0 4px 10px -2px var(--gk-dial-sink), 0 10px 22px -6px var(--gk-dial-sink);
+}
+.gk-dial-cap::before {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  /* the top, a touch dished: lit across the far side, shaded under the near edge */
+  background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--gk-dial-lift) 50%, var(--gk-color-surface)), var(--gk-color-surface) 75%);
+  box-shadow: 0 0 0 1px var(--gk-color-line), inset 0 1px 2px var(--gk-dial-sink), 0 1px 0 var(--gk-dial-lift);
+}
+.gk-dial-pointer { position: absolute; inset: 0; }
+.gk-dial-cap ~ .gk-dial-centre { position: relative; }   /* over the knob; a knob of your own still sizes to the face */
+.gk-dial-pointer::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 17%;
+  width: 4.5%;
+  height: 15%;
+  border-radius: 999px;
+  background: var(--gk-color-fg);
+  translate: -50% 0;
+}
 .gk-dial-centre {
   max-width: 54%;
   text-align: center;
@@ -54,7 +107,12 @@
 /* the track sits over the face: the groove, the pips, and the marker before the engine runs */
 .gk-dial-track, .gk-dial-goo { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 1; }
 .gk-dial-groove { fill: none; stroke: var(--gk-dial-groove); stroke-linecap: round; }
-.gk-dial-pip { fill: var(--gk-dial-pip); }
+/* the ticks, outside the groove: a firm stop's longer and darker, and every one the ink covers in the ink */
+.gk-dial-tick { stroke: var(--gk-dial-pip); stroke-width: .7px; stroke-linecap: round; transition: stroke .2s ease; }
+.gk-dial-tick[data-firm] { stroke: var(--gk-dial-pip-firm); stroke-width: .8px; }
+.gk-dial-tick[data-on] { stroke: var(--gk-dial-ink); }
+/* a faint ring round it all, and the labels between it and the ticks */
+.gk-dial-halo { fill: none; stroke: color-mix(in srgb, var(--gk-color-fg) 8%, transparent); stroke-width: .35px; }
 .gk-dial-static-marker { fill: var(--gk-dial-ink); }
 .gk-dial-static-fill { fill: none; stroke: var(--gk-dial-ink); stroke-linecap: round; }
 .gk-dial[data-mounted] :is(.gk-dial-static-marker, .gk-dial-static-fill) { display: none; }
@@ -63,6 +121,9 @@
 .gk-dial-goo g { fill: var(--gk-dial-ink); stroke: var(--gk-dial-ink); transition: fill .35s ease, stroke .35s ease; }   /* an ink that follows the value eases over */
 .gk-dial-neck, .gk-dial-fill { fill: none; stroke-linecap: round; }
 .gk-dial-goo circle, .gk-dial-goo ellipse { stroke: none; }
+/* where things are now: a hollow bead over the groove and the ink, out of the goo; the drops run from under it */
+.gk-dial-goo .gk-dial-ghost { fill: color-mix(in srgb, var(--gk-color-fg) 9%, var(--gk-color-bg)); stroke: var(--gk-dial-ink); stroke-width: 1.6px; transition: stroke .35s ease; }
+
 
 /* the labels round the outside, each at its stop's angle */
 .gk-dial-label {
@@ -70,7 +131,8 @@
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%) rotate(var(--gk-dial-angle)) translateY(calc(var(--gk-dial-size) * var(--gk-dial-label-at) * -1)) rotate(calc(-1 * var(--gk-dial-angle)));
-  font-size: 12px;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11px;
   line-height: 1;
   white-space: nowrap;
   color: var(--gk-color-muted);
@@ -82,4 +144,4 @@
 /* a knob drawn on the face can turn with the marker: rotate it by this */
 .gk-dial-knob { rotate: var(--gk-dial-turn, var(--gk-dial-at)); }
 
-@media (prefers-reduced-motion: reduce) { .gk-dial-label, .gk-dial-goo g { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .gk-dial-label, .gk-dial-goo g, .gk-dial-tick { transition: none; } }

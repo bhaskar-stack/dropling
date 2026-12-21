@@ -92,3 +92,37 @@
 .mixer .gk-dial-centre { font-size: 17px; }
 
 @media (prefers-reduced-motion: reduce) { .oven-heat { transition: none; } }
+
+/* the oven keeps its own steel knob: no faint ring round its dials */
+.oven .gk-dial-halo, .oven .gk-dial-face::before { display: none; }
+
+/* the timer's flip cards: flat, a card's tone, a seam of the page across the middle */
+.flaps { display: flex; align-items: center; gap: 4px; --w: 30px; --h: 42px; --fs: 27px; --r: 7px;
+  --card: color-mix(in srgb, var(--gk-color-fg) 6%, var(--gk-color-bg)); --shade: rgb(0 0 0 / .22); }
+.flaps-colon { display: flex; flex-direction: column; gap: calc(var(--h) * .2); margin: 0 3px; }
+.flaps-colon i { width: 4px; height: 4px; border-radius: 50%; background: var(--gk-color-muted); }
+.flap { position: relative; flex: none; width: var(--w); height: var(--h); perspective: calc(var(--h) * 5);
+  font-size: var(--fs); font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; color: var(--gk-color-fg); }
+.flap-half { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; background: var(--card); backface-visibility: hidden; }
+.flap-half b { position: absolute; left: 0; right: 0; height: var(--h); display: grid; place-items: center; font-weight: inherit; }
+.flap-top { top: 0; border-radius: var(--r) var(--r) 0 0; transform-origin: 50% 100%; }
+.flap-top b { top: 0; }
+.flap-bottom { bottom: 0; border-radius: 0 0 var(--r) var(--r); transform-origin: 50% 0; }
+.flap-bottom b { top: -100%; }
+.flap::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; margin-top: -.5px; background: var(--gk-color-bg); z-index: 5; }
+/* the falling halves, and the shade that crosses them as they tip past you */
+.flap-fall { z-index: 3; }
+.flap-land { z-index: 4; transform: rotateX(90deg); }
+.flap-fall::after, .flap-land::after { content: ""; position: absolute; inset: 0; background: var(--shade); opacity: 0; }
+.flap-fall.go { animation: flap-fall .3s cubic-bezier(.55, 0, .9, .6) forwards; }
+.flap-fall.go::after { animation: flap-darken .3s ease-in forwards; }
+.flap-land.go { animation: flap-land .42s cubic-bezier(.2, 1.5, .45, 1) .27s forwards; }
+.flap-land.go::after { animation: flap-lighten .3s ease-out .27s both; }
+@keyframes flap-fall { to { transform: rotateX(-90deg); } }
+@keyframes flap-land { from { transform: rotateX(90deg); } to { transform: rotateX(0deg); } }
+@keyframes flap-darken { to { opacity: 1; } }
+@keyframes flap-lighten { from { opacity: .8; } to { opacity: 0; } }
+/* run out: a little shake */
+.flaps[data-done] { animation: flaps-shake .5s cubic-bezier(.22, .61, .36, 1); }
+@keyframes flaps-shake { 0%, 100% { transform: none; } 18% { transform: translateX(-6px); } 36% { transform: translateX(5px); } 54% { transform: translateX(-3px); } 72% { transform: translateX(2px); } }
+@media (prefers-reduced-motion: reduce) { .flap-fall, .flap-land, .flaps[data-done] { animation: none !important; display: none; } .flaps[data-done] { display: flex; } }
