@@ -18,6 +18,7 @@ import { mount } from "../../core/mount.js";
 import { select } from "../../engines/select.js";
 import { popoverHints } from "../../engines/popover-hints.js";
 import "./popover.css";
+import "./hints.css";
 
 export interface PopoverItem {
   label: string;

@@ -45,7 +45,7 @@ function List({ rows }: { rows: Row[] }) {
   return (
     <ul className="flex flex-col">
       {rows.map((r) => (
-        <li key={r.id} className={`flex items-center gap-3 py-2.5 ${divided}`}>
+        <li key={r.id} className={`flex items-center gap-3 py-2.5 first:pt-0 ${divided}`}>
           <span className="grid size-8 flex-none place-items-center rounded-lg bg-fg/[0.06] text-muted"><HugeiconsIcon icon={r.icon} size={16} /></span>
           <span className="flex min-w-0 flex-col">
             <span className="truncate text-sm text-fg">{r.title}</span>
@@ -133,7 +133,7 @@ function Journal() {
     <DemoFrame heading="Journal" status={`${count} entries`} className="w-[340px]">
       <div className="flex h-[304px] flex-col">
         <div className={`flex-1 overflow-hidden ${dim(open)}`}><List rows={rows} /></div>
-        <nav className="flex items-center justify-between border-t-[0.5px] border-fg/[0.16] px-2 pt-3" aria-label="Tabs">
+        <nav className="flex items-center justify-between border-t-[0.5px] border-fg/[0.16] pt-3" aria-label="Tabs">
           {TABS.map((icon, i) => icon
             ? <span key={i} className={`grid size-10 place-items-center ${i === 0 ? "text-fg" : "text-muted"} ${dim(open)}`}><HugeiconsIcon icon={icon} size={22} /></span>
             : <ActionButton key={i} label="New entry" spread={150} onOpenChange={setOpen}

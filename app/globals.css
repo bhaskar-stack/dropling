@@ -34,6 +34,9 @@ body {
 /* Scrolling stays, the bars go: the page and the docs sidebar scroll by wheel,
    touch and keys without a grey bar down the edge. */
 html, .no-scrollbar { scrollbar-width: none; }
+/* no rubber-band past either end: the page, the sidebar and the menu stop where they end, and a scroll that runs
+   out in one never drags the page */
+html, body, .no-scrollbar { overscroll-behavior: none; }
 html::-webkit-scrollbar, .no-scrollbar::-webkit-scrollbar { display: none; }
 
 /* The demo stage's tools: the colour picker and the reduce-motion switch.

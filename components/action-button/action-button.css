@@ -33,7 +33,7 @@
   height: 100%;
   padding: 0;
   border: 0;
-  border-radius: 16px;
+  border-radius: min(16px, var(--gk-action-button-size) / 3);
   background: transparent;
   color: var(--gk-color-accent-contrast);
   cursor: pointer;
@@ -155,4 +155,18 @@
 @media (prefers-reduced-motion: reduce) {
   .gk-action-button-plus,
   .gk-action-button-face { transition: none; }
+}
+
+/* in a row the hint names the one you're on: the label stays only for screen readers */
+/* the hint is the colour of the actions it names */
+.gk-action-button[data-hints] { --gk-hint-surface: var(--gk-color-accent); --gk-hint-ink: var(--gk-color-accent-contrast); }
+.gk-action-button[data-hints] .gk-action-button-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
