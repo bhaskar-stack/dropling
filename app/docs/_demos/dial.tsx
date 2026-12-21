@@ -108,7 +108,7 @@ function FlapClock({ text, done }: { text: string; done: boolean }) {
 
 /* a full ring of seconds from the top, every fifth one firmer, so it winds like a kitchen timer's knob */
 const SECONDS: DialStop[] = Array.from({ length: 61 }, (_, i) => ({ value: String(i), label: String(i), firm: i % 5 === 0 }));
-const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+const clock = (s: number) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 const START_AFTER_KEYS_MS = 900;   // set by keys: it starts once they stop
 function Timer() {
   const heading = useId();
