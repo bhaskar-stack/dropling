@@ -11,6 +11,7 @@ import { WorkoutFigure, type MoveName } from "./workout-figure";
 import { MOVES } from "./workout-moves";
 import { gooSwap } from "./goo-text";
 import { reduced } from "../../../core/spring.js";
+import { LISBON as PHOTOS } from "./lisbon";
 
 const Chevron = ({ back }: { back?: boolean }) => (
   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -108,16 +109,6 @@ export function Hero() {
    its front edge a row of goo drops (see goo-wipe.tsx). The photo frame is
    aria-hidden; each caption is the tab panel its dot points at, and carries
    the photo's description. */
-const PHOTOS = [
-  { file: "tram", place: "Tram 28", area: "Graça", by: "Aayush Gupta", id: "ljhCEaHYWJ8", alt: "A yellow tram on a narrow street of old buildings" },
-  { file: "harbour", place: "Harbour at dawn", area: "Cais do Sodré", by: "Carlos Santos", id: "PEtSBWGEAfw", alt: "Small boats moored at a pier under a pink sunrise" },
-  { file: "bookstall", place: "Flea market", area: "Santa Clara", by: "Bob van Aubel", id: "bNyjfOOonlM", alt: "A woman browsing an old bookstall at the market" },
-  { file: "bridge", place: "The red bridge", area: "Alcântara", by: "Damian Kamp", id: "DSwxazIAayk", alt: "The 25 de Abril suspension bridge over the river" },
-  { file: "castle", place: "Castle view", area: "Baixa", by: "Hongbin", id: "6I0wZxgAc3c", alt: "Terracotta rooftops with the castle on the hill behind" },
-  { file: "viewpoint", place: "Viewpoint", area: "Santa Luzia", by: "Lisha Riabinina", id: "xmVC-K5U268", alt: "Rooftops down to the river, with a cruise ship moored" },
-  { file: "belem", place: "Belém Tower", area: "Belém", by: "Lukas Bato", id: "djtkAFkVcjw", alt: "The stone Belém Tower standing in the water" },
-  { file: "alfama", place: "Hillside houses", area: "Alfama", by: "Veronika Martinelli", id: "mR_AxcbVivg", alt: "White and ochre houses climbing the hill" },
-];
 function Gallery() {
   const id = useId();
   const [page, setPage] = useState(1);
