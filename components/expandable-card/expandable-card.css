@@ -1,0 +1,118 @@
+/* Expandable Card: cards in a list, and a stage over the component's own box that a card opens into. */
+
+.gk-expandable-card {
+  --gk-expandable-card-ink: var(--gk-color-goo);         /* a card in motion: the blob, the neck and the drop */
+  --gk-expandable-card-surface: var(--gk-color-bg);      /* a card, and the panel, at rest */
+  --gk-expandable-card-gap: 8px;
+  --gk-expandable-card-radius: 12px;                     /* a card's corners */
+  --gk-expandable-card-panel-radius: 14px;
+  --gk-expandable-card-padding: 12px 14px;
+  --gk-expandable-card-inset: 8px;                       /* the panel's edge, in from the component's */
+  position: relative;
+  isolation: isolate;
+}
+
+/* ---- the cards ---- */
+.gk-expandable-card-list {
+  display: grid;
+  grid-template-columns: repeat(var(--gk-expandable-card-columns, 1), minmax(0, 1fr));
+  grid-auto-rows: var(--gk-expandable-card-row, auto);   /* a fixed row, to place cards by span (a week's half hours) */
+  gap: var(--gk-expandable-card-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.gk-expandable-card-list > li { display: grid; min-width: 0; }
+.gk-expandable-card-card {
+  display: block;
+  width: 100%;
+  padding: var(--gk-expandable-card-padding);
+  border: 0;
+  border-radius: var(--gk-expandable-card-radius);
+  font: inherit;
+  text-align: start;
+  color: var(--gk-color-fg);
+  background: var(--gk-expandable-card-surface);
+  cursor: pointer;
+  transition: background .15s ease;
+}
+.gk-expandable-card-card:hover { background: color-mix(in srgb, var(--gk-color-fg) 3%, var(--gk-expandable-card-surface)); }
+.gk-expandable-card-card:focus-visible { outline: none; }   /* the focus bead shows where focus is */
+.gk-expandable-card-face { display: block; transition: opacity .12s ease; }
+/* while it's out, the slot is empty (the drop sits in it) and its face has melted away; home, the face is back at once */
+.gk-expandable-card-card[data-out] { background: color-mix(in srgb, var(--gk-color-fg) 5%, transparent); }
+.gk-expandable-card-card[data-out] .gk-expandable-card-face { opacity: 0; transition-duration: .1s; }
+
+/* ---- the stage ---- */
+.gk-expandable-card-stage {
+  --gk-focus-bead: none;   /* the close button shows focus by its fill */
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.gk-expandable-card-stage:not([data-open]):not([data-busy]) { visibility: hidden; }
+.gk-expandable-card-stage[data-open] { pointer-events: auto; }
+.gk-expandable-card-scrim {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--gk-color-fg) 22%, transparent);
+  opacity: var(--gk-expandable-card-scrim, 0);
+  cursor: pointer;
+}
+.gk-expandable-card-flight { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.gk-expandable-card-ink { fill: var(--gk-expandable-card-ink); stroke: none; }
+
+/* ---- the panel: its surface is the goo under it; the detail comes up once the flood has room for it ---- */
+.gk-expandable-card-panel {
+  position: absolute;
+  inset: var(--gk-expandable-card-inset);
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--gk-expandable-card-panel-radius);
+  outline: none;
+  pointer-events: none;
+}
+.gk-expandable-card-stage[data-open] .gk-expandable-card-panel { pointer-events: auto; }
+.gk-expandable-card-panel > * {
+  opacity: var(--gk-expandable-card-reveal, 0);
+  translate: 0 calc((1 - var(--gk-expandable-card-reveal, 0)) * 8px);
+}
+.gk-expandable-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 14px 0 18px;
+}
+.gk-expandable-card-title { min-width: 0; padding-top: 6px; font-size: 15px; font-weight: 600; line-height: 1.3; color: var(--gk-color-fg); }
+.gk-expandable-card-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 10px 18px 18px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--gk-color-fg);
+}
+.gk-expandable-card-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 10px;
+  color: var(--gk-color-fg);
+  background: color-mix(in srgb, var(--gk-color-fg) 7%, var(--gk-expandable-card-surface));
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+.gk-expandable-card-close:hover { background: color-mix(in srgb, var(--gk-color-fg) 12%, var(--gk-expandable-card-surface)); }
+.gk-expandable-card-close:focus-visible { outline: none; color: var(--gk-color-accent-contrast); background: var(--gk-color-accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .gk-expandable-card-face, .gk-expandable-card-card { transition: none; }
+}

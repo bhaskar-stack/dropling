@@ -11,7 +11,7 @@ export const photoViewerEntry: DocsEntry = {
     "Where it matters which one you opened: the slot keeps a drop while it's out, and it drips back into the same place.",
     "Anything flat and tall or wide that's read, not just looked at, such as receipts, scans or screenshots. It opens in its own shape.",
   ],
-  notFor: "Paging through photos that are already big (use Pagination Dots), or content that isn't a picture (Expandable Card, soon).",
+  notFor: "Paging through photos that are already big (use Pagination Dots), or content that isn't a picture (use Expandable Card).",
   props: [
     { name: "photos", type: "{ src: string; alt: string; thumb?: string; caption?: ReactNode; width?: number; height?: number }[]", description: "The photos, in order. alt names the thumbnail's button and the open photo. A thumb is the smaller file for the grid; the open photo starts as it and sharpens once src is in. With width and height it opens in its own shape straight away; without them, its shape is read from the thumbnail." },
     { name: "index", type: "number | null", description: "The photo open, or null. With onIndexChange, controlled." },
