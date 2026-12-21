@@ -12,15 +12,19 @@
      ]} />
 */
 
-import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import type { IconSvgElement } from "@hugeicons/react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Add01Icon, Cancel01Icon } from "@hugeicons/core-free-icons";
 import { mount } from "../../core/mount.js";
 import { actionButton } from "../../engines/action-button.js";
+import { popoverHints } from "../../engines/popover-hints.js";
 import "./action-button.css";
+import "../popover/hints.css";
 
 const PREFIX = "gk-action-button";
+/* in a row, the first hint comes out once the actions are nearly out */
+const HINT_AFTER_MS = 280;
 
 export interface ActionButtonAction {
   label: string;
@@ -93,11 +97,27 @@ export function ActionButton({
   const itemId = (i: number) => `${menuId}-${i}`;
   const usable = actions.map((a, i) => (a.disabled ? -1 : i)).filter((i) => i >= 0);
 
+  // in a row (left, right, or rising then running) there's no room for labels: the one you're on is named by
+  // a hint that drips out of it and slides along to the next, as in a toolbar
+  const fan = spread > 0;
+  const hints = !fan && (!!then || direction === "left" || direction === "right");
+  const hintsApi = useRef<ReturnType<typeof popoverHints> | null>(null);
+  const [hintReady, setHintReady] = useState(false);
   useEffect(() => {
     const { api: engine, unmount } = mount(root.current!, actionButton, { prefix: PREFIX });
     api.current = engine;
-    return () => { unmount(); api.current = null; };
-  }, [actions.length, direction, spread, then, labelSide]);
+    const tip = hints ? mount(root.current!, popoverHints, { side: direction === "down" ? "bottom" : "top", buttons: `.${PREFIX}-item` }) : null;
+    hintsApi.current = tip?.api ?? null;
+    return () => { tip?.unmount(); unmount(); api.current = null; hintsApi.current = null; };
+  }, [actions.length, direction, spread, then, labelSide, hints]);
+  // the first hint waits for the actions to be out; after that it follows the one you're on
+  useEffect(() => {
+    if (!open || !hints) return;
+    const t = window.setTimeout(() => setHintReady(true), HINT_AFTER_MS);
+    return () => clearTimeout(t);
+  }, [open, hints]);
+  const hintAt = hints && open && hintReady ? active : -1;
+  useLayoutEffect(() => { if (hintAt >= 0) hintsApi.current?.show(hintAt); else hintsApi.current?.hide(); }, [hintAt]);
   useEffect(() => { api.current?.measure(); }, [actions]);
   // the engine follows: open and close first, then the one you're on
   const activeNow = useRef(active);
@@ -108,7 +128,7 @@ export function ActionButton({
   }, [open]);
   useEffect(() => { api.current?.highlight(active); }, [active]);
 
-  const change = (next: boolean) => { setOpen(next); onOpenChange?.(next); };
+  const change = (next: boolean) => { setOpen(next); if (!next) setHintReady(false); onOpenChange?.(next); };
   const show = (first: number) => {
     picked.current = -1;
     setActive(first);
@@ -136,7 +156,6 @@ export function ActionButton({
     return () => document.removeEventListener("pointerdown", away);
   });
 
-  const fan = spread > 0;
   const way = WAY[direction];
   const onTriggerKey = (e: KeyboardEvent<HTMLButtonElement>) => {
     if (!open && way.keys.includes(e.key) && usable.length) { e.preventDefault(); show(usable[0]); }
@@ -180,7 +199,8 @@ export function ActionButton({
     : { ["--i" as string]: i };
   return (
     <div ref={root} className={`${PREFIX} ${className}`.trim()} style={fan ? { ["--step" as string]: `${step || 180}deg`, ...style } : style}
-      data-open={open ? "" : undefined} data-direction={direction} data-label-side={labelSide} data-fan={fan ? "" : undefined} data-then={!fan && then ? then : undefined}>
+      data-open={open ? "" : undefined} data-direction={direction} data-label-side={labelSide} data-fan={fan ? "" : undefined} data-then={!fan && then ? then : undefined}
+      data-hints={hints ? "" : undefined}>
       <button ref={triggerRef} type="button" className={`${PREFIX}-trigger`} aria-label={label}
         aria-haspopup="menu" aria-expanded={open} aria-controls={menuId}
         onClick={(e) => (open ? shut(e.detail === 0) : show(e.detail === 0 && usable.length ? usable[0] : -1))}
@@ -209,6 +229,8 @@ export function ActionButton({
           </div>
         ))}
       </div>
+      {/* the hint's words; the item's own label still names it to a screen reader */}
+      {hints && <div className="gk-popover-hints-bubble" aria-hidden="true" hidden>{hintAt >= 0 ? actions[hintAt].label : null}</div>}
     </div>
   );
 }

@@ -1,0 +1,41 @@
+/*
+  Hints: one hint for a row of icon buttons, that drips out of the one you're
+  on and slides to the next (engines/popover-hints.js). Shared, so a toolbar,
+  Action Button's row and Composer's buttons all name themselves the same way.
+*/
+
+/* Popover hints: one hint for a row of buttons, sliding between them (engines/popover-hints.js) */
+.gk-popover-hints {
+  --gk-popover-surface: light-dark(#ffffff, #1c1c1c);
+  --gk-focus-bead: none;              /* the buttons show focus by their tint, and the hint by where it is */
+  position: relative;
+  display: inline-flex;
+  isolation: isolate;
+}
+.gk-popover-hints > :not(.gk-popover-hints-goo, .gk-popover-hints-bubble) { position: relative; z-index: 1; }
+.gk-popover-hints-goo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 0 .7px light-dark(rgb(0 0 0 / .26), rgb(255 255 255 / .24)));
+}
+/* the hint's colour: a component can set --gk-hint-surface and --gk-hint-ink to match the buttons it names */
+.gk-popover-hints-goo g { fill: var(--gk-hint-surface, var(--gk-popover-surface, light-dark(#ffffff, #1c1c1c))); stroke: var(--gk-hint-surface, var(--gk-popover-surface, light-dark(#ffffff, #1c1c1c))); }
+.gk-popover-hints-goo rect { stroke: none; }
+.gk-popover-hints-bubble {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  padding: 7px 11px;
+  font-size: 13px;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--gk-hint-ink, var(--gk-color-fg));
+  opacity: 0;
+}
+.gk-popover-hints-bubble[hidden] { display: none; }

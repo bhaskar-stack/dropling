@@ -47,7 +47,9 @@ export const popoverEntry: DocsEntry = {
   files: [
     "components/popover/popover.tsx",
     "components/popover/popover.css",
+    "components/popover/hints.css",
     "engines/select.js",
+    "engines/popover-hints.js",
     "core/spring.js",
     "core/filter.js",
     "core/neck.js",
