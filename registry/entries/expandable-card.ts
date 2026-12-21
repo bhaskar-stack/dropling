@@ -10,7 +10,7 @@ export const expandableCardEntry: DocsEntry = {
     "Something small that opens into more: an event on a week, a task on a board, a settings row. The detail is too much for the card but too little for a page of its own.",
     "A detail you do things in, not only read: the controls work right there, and the card can sum up what you set.",
     "Where coming back to the same place matters: the slot keeps a drop while the card's out, and it drips back into it. Cards can sit anywhere in a grid, such as by their time on a week.",
-    "Opening over only part of a page, such as one column of a board: the detail opens over the component's own box.",
+    "Opening over only part of a page, such as one column of a board: the detail opens over the component's own box. Or into a panel down the side, as a calendar's event does, so the rest stays in view and in reach.",
   ],
   notFor: "Photos (use Photo Viewer), choosing from a list (Select), or a detail that's a page in its own right, with its own address.",
   props: [
@@ -20,6 +20,7 @@ export const expandableCardEntry: DocsEntry = {
     { name: "onOpenChange", type: "(open: number | null) => void", description: "A card opened, or it closed (null)." },
     { name: "children", type: "(cards: ReactNode) => ReactNode", description: "Place the cards yourself: you get them as one list to put anywhere inside, such as under a heading. The detail opens over the component's whole box." },
     { name: "columns", type: "number", default: "1", description: "Cards to a row: 1 is a list, more a grid." },
+    { name: "placement", type: "\"over\" | \"side\"", default: "\"over\"", description: "Where the detail opens: over the component's whole box, or into a panel down its right side (--gk-expandable-card-side wide), with the cards still in reach under a lighter dim. To the side, picking another card swaps it in: the open one drips home as the next pours out." },
     { name: "aria-label", type: "string", default: "\"Cards\"", description: "Names the cards' list." },
   ],
   keyboard: [
@@ -29,7 +30,7 @@ export const expandableCardEntry: DocsEntry = {
   ],
   accessibility: [
     "Each card is a button with aria-haspopup=\"dialog\", named by its own text.",
-    "Open, the detail is a dialog named by the card's label. What's under it is inert, so focus can't land behind the scrim. Closing hands focus back to the card it came from.",
+    "Open, the detail is a dialog named by the card's label. Placed over, what's under it is inert, so focus can't land behind the scrim; to the side, the cards stay in reach and another can be picked. Closing hands focus back to the card it came from.",
     "The detail stays in place while it closes, so it never blanks before it's gone.",
     "The flight layer (the blob, the neck and the drop) is aria-hidden.",
   ],
