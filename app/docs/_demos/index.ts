@@ -14,6 +14,7 @@ import * as pullToRefresh from "./pull-to-refresh";
 import * as toastStack from "./toast-stack";
 import * as badge from "./badge";
 import * as deleteItems from "./delete-items";
+import * as photoViewer from "./photo-viewer";
 import * as popover from "./popover";
 import * as actionButton from "./action-button";
 import * as composer from "./composer";
@@ -78,6 +79,7 @@ export const DEMOS: Record<string, { Hero: ComponentType; Demos: ComponentType }
   "toast-stack": toastStack,
   badge,
   "delete-items": deleteItems,
+  "photo-viewer": photoViewer,
   popover,
   "action-button": actionButton,
   composer,
