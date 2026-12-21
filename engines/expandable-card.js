@@ -14,7 +14,8 @@
   its slot back out as the card it was, which takes over with a pop.
 
   Ink means it's moving: the blob, the neck and the drop are the accent's ink,
-  the card and the panel at rest are their surface. All of it is one goo shape,
+  the card and the panel at rest are their surface (a card may have its own,
+  such as an event's tint: it leaves as it and comes home as it). All of it is one goo shape,
   so the neck pulls out of the blob and the blob out of the slot; once it's
   landed and still the goo comes off and the panel is a plain rounded rect.
 
@@ -114,6 +115,11 @@ export function expandableCard(root, scope, { index }) {
     return { ...box(c), r: corners(c) };
   };
   const opened = () => ({ ...box(panel), r: corners(panel) });
+  /* a card can have a surface of its own (set on it, or its list item), which the pour leaves from and comes home to */
+  const surfaceOf = (i) => {
+    const c = card(i);
+    return (c && getComputedStyle(c).getPropertyValue("--gk-expandable-card-surface").trim()) || "var(--gk-expandable-card-surface)";
+  };
   const blobOf = (o) => Math.max(BLOB[0], Math.min(BLOB[1], Math.min(o.w, o.h) * BLOB[2]));
 
   /* ---- a card in flight: one goo group, the surface (and its tongues) in the pour's colour, the neck and drop in ink ---- */
@@ -141,7 +147,7 @@ export function expandableCard(root, scope, { index }) {
     let pane = panes.get(i);
     if (!pane) {
       pane = {
-        i, way: "out", n: make(), lift: performance.now() + (reduced() ? 0 : SWELL_MS),
+        i, way: "out", n: make(), lift: performance.now() + (reduced() ? 0 : SWELL_MS), home: surfaceOf(i),
         p: spring(0, FLY), f: spring(0, FLOOD), d: spring(0, DROP), s: spring(0, SWELL),
       };
       panes.set(i, pane);
@@ -192,7 +198,9 @@ export function expandableCard(root, scope, { index }) {
       // ink while it's moving: it inks up as it rounds off the slot, and pales back to a surface early in the flood (and
       // as it fills its slot), so the panel spreads as a surface, never a wash of half ink
       const ink = reduced() ? 0 : ease(ramp(pane.p.x, 0, 0.32)) * (1 - ease(ramp(fx, PALE[0], PALE[1])));
-      n.g.style.fill = `color-mix(in srgb, var(--gk-expandable-card-ink) ${(ink * 100).toFixed(1)}%, var(--gk-expandable-card-surface))`;
+      // what it pales to: the card's own surface near its slot (a tinted event, say), the panel's once it's out
+      const base = pane.p.x > 0.5 ? "var(--gk-expandable-card-surface)" : pane.home;
+      n.g.style.fill = `color-mix(in srgb, var(--gk-expandable-card-ink) ${(ink * 100).toFixed(1)}%, ${base})`;
       n.g.style.stroke = n.g.style.fill;
 
       const flooding = pane.f.x > 0.001 && pane.f.x < 0.999;
