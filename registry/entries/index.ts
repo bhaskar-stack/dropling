@@ -17,6 +17,7 @@ import { toastStackEntry } from "./toast-stack";
 import { badgeEntry } from "./badge";
 import { deleteItemsEntry } from "./delete-items";
 import { actionButtonEntry } from "./action-button";
+import { composerEntry } from "./composer";
 import { popoverEntry } from "./popover";
 import { stepperEntry } from "./stepper";
 import { otpInputEntry } from "./otp-input";
@@ -57,13 +58,12 @@ export const RELATIONSHIPS: { name: Relationship; meaning: string }[] = [
   { name: "Letting go", meaning: "No longer together." },
 ];
 
-export const READY: DocsEntry[] = [gooSlider, switchEntry, rangeSlider, stepperEntry, otpInputEntry, ratingEntry, swipeToConfirm, selectEntry, searchFieldEntry, fileUploadEntry, checkboxListEntry, passwordFieldEntry, tagInputEntry, colourSwatchesEntry, dialEntry, reactionPickerEntry, datePickerEntry, toggleGroupEntry, rangeCalendarEntry, chipGroupEntry, dropTargetEntry, sortableListEntry, groupSelectEntry, addToCartEntry, avatarGroupEntry, segmentedControl, tabs, radioGroup, paginationDots, progressStepsEntry, pullToRefreshEntry, toastStackEntry, badgeEntry, popoverEntry, deleteItemsEntry, actionButtonEntry, blobEntry, mascotEntry, personaEntry];
+export const READY: DocsEntry[] = [gooSlider, switchEntry, rangeSlider, stepperEntry, otpInputEntry, ratingEntry, swipeToConfirm, selectEntry, searchFieldEntry, fileUploadEntry, checkboxListEntry, passwordFieldEntry, tagInputEntry, colourSwatchesEntry, dialEntry, reactionPickerEntry, datePickerEntry, composerEntry, toggleGroupEntry, rangeCalendarEntry, chipGroupEntry, dropTargetEntry, sortableListEntry, groupSelectEntry, addToCartEntry, avatarGroupEntry, segmentedControl, tabs, radioGroup, paginationDots, progressStepsEntry, pullToRefreshEntry, toastStackEntry, badgeEntry, popoverEntry, deleteItemsEntry, actionButtonEntry, blobEntry, mascotEntry, personaEntry];
 
 export type PlannedEntry = Pick<DocsEntry, "slug" | "title" | "category" | "relationships" | "summary">;
 
 /* in build order within each kind; the sidebar keeps this order */
 export const PLANNED: PlannedEntry[] = [
-  { slug: "composer", title: "Composer", category: "Inputs", relationships: ["Origin", "Belonging", "Growth"], summary: "A message field that takes attachments: what you pick pours out of its button into a tray, then drops into the field and stays joined to it." },
 
 
 

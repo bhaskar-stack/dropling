@@ -45,6 +45,8 @@ export const actionButtonEntry: DocsEntry = {
     "components/action-button/action-button.tsx",
     "components/action-button/action-button.css",
     "engines/action-button.js",
+    "engines/popover-hints.js",
+    "components/popover/hints.css",
     "core/spring.js",
     "core/filter.js",
     "core/neck.js",
