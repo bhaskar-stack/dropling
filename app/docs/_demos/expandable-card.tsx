@@ -188,10 +188,8 @@ function Week() {
             </div>
             <div className="relative" style={{
               height: HALF * ROWS,
-              // one pattern an hour long, from the half hour: a faint half-hour line, then the hour's line half way down,
-              // so the two never drift apart
-              backgroundImage: `repeating-linear-gradient(to bottom, color-mix(in srgb, ${LINE} 45%, transparent) 0 1px, transparent 1px ${HALF}px,`
-                + ` ${LINE} ${HALF}px ${HALF + 1}px, transparent ${HALF + 1}px ${HALF * 2}px)`,
+              // a line on the hour only (the grid starts on the half hour, so it's half way down each hour-long repeat)
+              backgroundImage: `repeating-linear-gradient(to bottom, transparent 0 ${HALF}px, ${LINE} ${HALF}px ${HALF + 1}px, transparent ${HALF + 1}px ${HALF * 2}px)`,
             }}>
               {/* the days' dividers, under the events */}
               <div aria-hidden="true" className="absolute inset-0 grid grid-cols-5">
