@@ -7,7 +7,9 @@
   --gk-expandable-card-radius: 12px;                     /* a card's corners */
   --gk-expandable-card-panel-radius: 14px;
   --gk-expandable-card-padding: 12px 14px;
+  --gk-expandable-card-border: 0;                         /* a card's edge, if it has one: 1px solid a tint, say */
   --gk-expandable-card-inset: 8px;                       /* the panel's edge, in from the component's */
+  --gk-expandable-card-side: 240px;                      /* the panel's width, placed to the side */
   position: relative;
   isolation: isolate;
 }
@@ -27,7 +29,7 @@
   display: block;
   width: 100%;
   padding: var(--gk-expandable-card-padding);
-  border: 0;
+  border: var(--gk-expandable-card-border);
   border-radius: var(--gk-expandable-card-radius);
   font: inherit;
   text-align: start;
@@ -40,7 +42,7 @@
 .gk-expandable-card-card:focus-visible { outline: none; }   /* the focus bead shows where focus is */
 .gk-expandable-card-face { display: block; transition: opacity .12s ease; }
 /* while it's out, the slot is empty (the drop sits in it) and its face has melted away; home, the face is back at once */
-.gk-expandable-card-card[data-out] { background: color-mix(in srgb, var(--gk-color-fg) 5%, transparent); }
+.gk-expandable-card-card[data-out] { border-color: transparent; background: color-mix(in srgb, var(--gk-color-fg) 5%, transparent); }
 .gk-expandable-card-card[data-out] .gk-expandable-card-face { opacity: 0; transition-duration: .1s; }
 
 /* ---- the stage ---- */
@@ -64,6 +66,14 @@
 }
 .gk-expandable-card-flight { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .gk-expandable-card-ink { fill: var(--gk-expandable-card-ink); stroke: none; }
+
+/* ---- to the side: the panel runs down the right, and the cards stay in reach under a lighter dim ---- */
+.gk-expandable-card[data-placement="side"] .gk-expandable-card-panel {
+  left: auto;
+  width: min(var(--gk-expandable-card-side), calc(100% - 2 * var(--gk-expandable-card-inset)));
+}
+.gk-expandable-card[data-placement="side"] .gk-expandable-card-stage[data-open] { pointer-events: none; }
+.gk-expandable-card[data-placement="side"] .gk-expandable-card-scrim { opacity: calc(var(--gk-expandable-card-scrim, 0) * .35); cursor: auto; }
 
 /* ---- the panel: its surface is the goo under it; the detail comes up once the flood has room for it ---- */
 .gk-expandable-card-panel {
