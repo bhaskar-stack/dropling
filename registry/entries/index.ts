@@ -44,6 +44,7 @@ import { blobEntry } from "./blob";
 import { mascotEntry } from "./mascot";
 import { personaEntry } from "./persona";
 import { photoViewerEntry } from "./photo-viewer";
+import { expandableCardEntry } from "./expandable-card";
 import { avatarGroupEntry } from "./avatar-group";
 
 export const CATEGORIES: Category[] = ["Inputs", "Selection", "Drag and drop", "Navigation", "Feedback and overlays", "Characters"];
@@ -59,7 +60,7 @@ export const RELATIONSHIPS: { name: Relationship; meaning: string }[] = [
   { name: "Letting go", meaning: "No longer together." },
 ];
 
-export const READY: DocsEntry[] = [gooSlider, switchEntry, rangeSlider, stepperEntry, otpInputEntry, ratingEntry, swipeToConfirm, selectEntry, searchFieldEntry, fileUploadEntry, checkboxListEntry, passwordFieldEntry, tagInputEntry, colourSwatchesEntry, dialEntry, reactionPickerEntry, datePickerEntry, composerEntry, toggleGroupEntry, rangeCalendarEntry, chipGroupEntry, dropTargetEntry, sortableListEntry, groupSelectEntry, addToCartEntry, avatarGroupEntry, segmentedControl, tabs, radioGroup, paginationDots, progressStepsEntry, pullToRefreshEntry, toastStackEntry, badgeEntry, popoverEntry, deleteItemsEntry, actionButtonEntry, photoViewerEntry, blobEntry, mascotEntry, personaEntry];
+export const READY: DocsEntry[] = [gooSlider, switchEntry, rangeSlider, stepperEntry, otpInputEntry, ratingEntry, swipeToConfirm, selectEntry, searchFieldEntry, fileUploadEntry, checkboxListEntry, passwordFieldEntry, tagInputEntry, colourSwatchesEntry, dialEntry, reactionPickerEntry, datePickerEntry, composerEntry, toggleGroupEntry, rangeCalendarEntry, chipGroupEntry, dropTargetEntry, sortableListEntry, groupSelectEntry, addToCartEntry, avatarGroupEntry, segmentedControl, tabs, radioGroup, paginationDots, progressStepsEntry, pullToRefreshEntry, toastStackEntry, badgeEntry, popoverEntry, deleteItemsEntry, actionButtonEntry, photoViewerEntry, expandableCardEntry, blobEntry, mascotEntry, personaEntry];
 
 export type PlannedEntry = Pick<DocsEntry, "slug" | "title" | "category" | "relationships" | "summary">;
 
@@ -69,7 +70,6 @@ export const PLANNED: PlannedEntry[] = [
 
 
 
-  { slug: "expandable-card", title: "Expandable Card", category: "Feedback and overlays", relationships: ["Origin", "Letting go", "Commitment"], summary: "A card that opens into its detail in place and closes back into the list, so you never lose your place." },
 
   { slug: "orb", title: "Orb", category: "Characters", relationships: ["Origin", "Attraction", "Letting go"], summary: "A ball of goo for a voice agent: it thinks, searches, listens, speaks, finishes and fails by what its goo does." },
 ];
