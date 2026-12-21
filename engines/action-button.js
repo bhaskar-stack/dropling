@@ -39,7 +39,7 @@ import { LIFE } from "../core/lifecycle.js";
 
 const NS = "http://www.w3.org/2000/svg";
 const R_MAX = 16;                 // the kit's largest corner
-const DROP_CORNER = 14;           // an action's drop: a rounded square, like the button
+const CORNER = 1 / 3;             // corners are a third of the size (16px at most), so a small button stays a rounded square, never a circle
 const NECK_PX = 16;               // the neck an action travels out on, at its thickest
 const LABEL_NECK_PX = 12;         // the neck that keeps a label on its action
 const SWELL = 0.12;               // the action you're on, this much bigger
@@ -136,7 +136,7 @@ export function actionButton(root, scope, { prefix = "gk-action-button" } = {}) 
   function paint() {
     // the button: it swells a little with keyboard focus, and squashes as it takes a pick in, its foot staying put
     const s = 1 + trig.swell.x * TRIGGER_SWELL, p = trig.pop.x;
-    box(trigRect, cx, cy + p * 1.2, tW * s + p * 6, tH * s - p * 2.4);
+    box(trigRect, cx, cy + p * 1.2, tW * s + p * 6, tH * s - p * 2.4, Math.min(R_MAX, tW * CORNER));
 
     // the spray: each drop flies out from inside the button, swelling as it leaves and thinning to nothing as it goes
     spray.forEach((el, j) => {
@@ -172,7 +172,7 @@ export function actionButton(root, scope, { prefix = "gk-action-button" } = {}) 
       }
       drawn[i].x = x; drawn[i].y = y; drawn[i].k = k;
       const r = at.r * k * (1 + a.swell.x * SWELL);
-      box(drops[i], x, y, r * 2, r * 2, DROP_CORNER);
+      box(drops[i], x, y, r * 2, r * 2, Math.min(R_MAX, at.r * 2 * CORNER));
       neck(/** @type {SVGLineElement} */ (necks[i]), from, { x, y }, NECK_PX * Math.min(k, from.k || 1) * joined);
 
       // the label grows out of its drop on a short neck: from the drop's centre to its box
@@ -200,7 +200,8 @@ export function actionButton(root, scope, { prefix = "gk-action-button" } = {}) 
   }
 
   /* labels to grow: all of them in a column, only the one you're on in a row or a fan */
-  const labelTarget = (i) => (onDemand() ? (i === active ? 1 : 0) : 1);
+  // in a row the shell names the one you're on with a sliding hint instead, so no label grows
+  const labelTarget = (i) => (root.hasAttribute("data-hints") ? 0 : onDemand() ? (i === active ? 1 : 0) : 1);
 
   /* a fan bursting: drops thrown out between the actions and past the ends, a little further than they go */
   /** @type {{ a: number, dist: number, r: number, delay: number }[]} */

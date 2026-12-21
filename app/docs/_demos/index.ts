@@ -16,6 +16,7 @@ import * as badge from "./badge";
 import * as deleteItems from "./delete-items";
 import * as popover from "./popover";
 import * as actionButton from "./action-button";
+import * as composer from "./composer";
 import * as stepper from "./stepper";
 import * as otpInput from "./otp-input";
 import * as checkboxList from "./checkbox-list";
@@ -79,6 +80,7 @@ export const DEMOS: Record<string, { Hero: ComponentType; Demos: ComponentType }
   "delete-items": deleteItems,
   popover,
   "action-button": actionButton,
+  composer,
   blob: blobDemos,
   mascot: mascotDemos,
   persona: personaDemos,
