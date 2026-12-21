@@ -1,0 +1,302 @@
+/*
+  Photo Viewer: a photo pours out of its thumbnail, and is drawn back into it.
+
+  Opening, the thumbnail swells, then a round blob of the photo lifts out of
+  its slot on a thick neck of ink. The neck stretches as the blob travels,
+  thinning toward the slot, and snaps half way, leaving a drop in the empty
+  slot to show where it goes back to. The blob lands where the photo opens
+  and floods out into it, tongues running ahead of its edge while it's fast
+  and falling back in as it slows, so it settles as a clean, sharp frame.
+  Closing, the photo gathers itself back into a blob, the neck reaches out of
+  the drop for it, and it drips home along the neck, filling its slot back out
+  into the thumbnail, which takes over with a pop the moment it's home:
+  nothing lingers. Moving to another photo
+  with one open, the open one gathers and drips home as the next pours out of
+  its own slot.
+
+  Only the shapes are goo, never the photo: the photo is shown through a mask
+  made of goo shapes (the blob, the flood and its tongues), so its edge goes
+  liquid while the picture stays sharp, and once it's landed the mask is a
+  plain rounded rect. The ink (the drop, the neck and a body just inside the
+  photo for the neck to join) is a goo layer of its own under it.
+
+  Markup (the shell renders it): the root holds the thumbnails, each
+  [data-gk-photo] (its index) with an <img>, and a stage (.gk-photo-viewer-
+  stage) that the photo opens over, holding a frame (.gk-photo-viewer-frame)
+  whose box is where a photo may open to. The engine adds the flight layer.
+
+  Options:
+    index()        the photo open, or null
+    src(i)         a photo's full-size source
+    aspect(i)      its width over its height, if known (else read from the thumbnail)
+*/
+
+import { spring, reduced } from "../core/spring.js";
+import { ensureGooFilter, GOO } from "../core/filter.js";
+
+const SVG = "http://www.w3.org/2000/svg";
+const DROP_PX = 6;            // the drop left in the slot: big enough to see over a dimmed grid, small beside a thumbnail
+const RADIUS_PX = 12;         // an open photo's corners
+const BLOB = [26, 58, 0.2];   // the travelling blob's radius: at least, at most, and as a share of the open photo's short side
+const NECK = 1.1;             // the neck's width where it meets the blob, as a share of the blob's radius: pulled goo, not a string
+const NECK_SLOT = 2.6;        // and where it leaves the slot, as a share of the drop's
+const INK_INSET_PX = 10;      // the ink body sits this far inside the photo, so none of it shows where the goo edge dips in
+const TONGUES = 10;
+const REACH_PX = 54;          // the most a tongue leads the flood's edge by
+const FULL_SPEED = 3;         // the flood's speed (share per second) at which the tongues reach all the way
+const SWELL_MS = 110;         // the thumbnail swells this long before the blob lets go of it: the anticipation
+
+/* the blob lifts and travels in about half a second; the flood spreads a touch slower, so its tongues show */
+const FLY = { stiffness: 140, damping: 19 };
+const FLOOD = { stiffness: 110, damping: 19 };
+/* closing: it gathers quicker than it spread, then is pulled home a little slower than it was thrown */
+const GATHER = { stiffness: 160, damping: 22 };
+const HOME = { stiffness: 120, damping: 18 };
+const SWELL = { stiffness: 420, damping: 15 };    // a quick, springy bulge
+const SWELL_KICK = 2.6;                            // peaks at about a tenth bigger
+const DROP = { stiffness: 380, damping: 16 };     // the drop: underdamped, so it buds with a wobble
+/* the neck holds while the blob lifts, then thins and snaps half way across */
+const SNAP_FROM = 0.38, SNAP_AT = 0.7;
+const FLOOD_FROM = 0.82;      // the flood starts as the blob arrives, not after it's stopped
+const HOME_FROM = 0.42;       // closing, it heads home once it's gathered most of the way
+const HOME_AT = 0.03;         // and it's home this close: the thumbnail takes over rather than wait out the spring's crawl
+
+/* the goo the mask is made of: soft enough for round tongues on a neck, tight enough that tongues don't join */
+const MASK_GOO = { blur: 7, alpha: 22, bias: -9.5, crisp: false, region: [20, 20] };
+
+const lerp = (a, b, t) => a + (b - a) * t;
+const ramp = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
+const ease = (t) => t * t * (3 - 2 * t);
+const mix = (a, b, t) => ({ x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t), w: lerp(a.w, b.w, t), h: lerp(a.h, b.h, t), r: lerp(a.r, b.r, t) });
+const round = (c, r) => ({ x: c.x - r, y: c.y - r, w: r * 2, h: r * 2, r });
+const centre = (r) => ({ x: r.x + r.w / 2, y: r.y + r.h / 2 });
+const grow = (r, by) => ({ x: r.x - by, y: r.y - by, w: r.w + by * 2, h: r.h + by * 2, r: Math.max(0, r.r + by) });
+const scale = (r, k) => grow(r, (Math.min(r.w, r.h) / 2) * (k - 1));
+const el = (tag, attrs = {}) => {
+  const n = document.createElementNS(SVG, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  return n;
+};
+const put = (n, r) => {
+  n.setAttribute("x", r.x.toFixed(1));
+  n.setAttribute("y", r.y.toFixed(1));
+  n.setAttribute("width", Math.max(0, r.w).toFixed(1));
+  n.setAttribute("height", Math.max(0, r.h).toFixed(1));
+  n.setAttribute("rx", Math.max(0, Math.min(r.r, r.w / 2, r.h / 2)).toFixed(1));
+};
+/* the same value on a new feel: a spring's feel is fixed when it's made */
+const respring = (old, feel, to) => {
+  const s = spring(old.x, feel);
+  s.v = old.v;
+  s.set(to);
+  return s;
+};
+let uid = 0;
+
+/**
+ * @param {HTMLElement} root
+ * @param {import("../core/mount.js").Scope} scope
+ * @param {{ index: () => number | null, src: (i: number) => string, aspect?: (i: number) => number | undefined }} opts
+ */
+export function photoViewer(root, scope, { index, src, aspect = () => undefined }) {
+  const stage = /** @type {HTMLElement} */ (root.querySelector(".gk-photo-viewer-stage"));
+  const frame = /** @type {HTMLElement} */ (root.querySelector(".gk-photo-viewer-frame"));
+  const id = `gk-pv-${++uid}`;
+
+  /* the flight layer, over the scrim: the ink under the photos, the photos through their goo masks over it */
+  const svg = scope.append(stage, el("svg", { class: "gk-photo-viewer-flight", "aria-hidden": "true" }), frame);
+  const defs = svg.appendChild(el("defs"));
+  const ink = svg.appendChild(el("g", { class: "gk-photo-viewer-goo", filter: ensureGooFilter("gk-photo-viewer-goo", GOO.seats) }));
+  const pics = svg.appendChild(el("g"));
+  const maskGoo = ensureGooFilter("gk-photo-viewer-pour", MASK_GOO);
+
+  /** @type {Map<number, any>} */
+  const panes = new Map();
+
+  /* ---- where things are, relative to the stage ---- */
+  const box = (/** @type {Element} */ n) => {
+    const s = stage.getBoundingClientRect(), r = n.getBoundingClientRect();
+    return { x: r.left - s.left, y: r.top - s.top, w: r.width, h: r.height };
+  };
+  const thumb = (i) => /** @type {HTMLElement | null} */ (root.querySelector(`[data-gk-photo="${i}"]`));
+  const slot = (i) => {
+    const t = thumb(i);
+    if (!t) return round({ x: stage.clientWidth / 2, y: stage.clientHeight / 2 }, 0);
+    return { ...box(t), r: parseFloat(getComputedStyle(t).borderTopLeftRadius) || 0 };
+  };
+  const ratio = (i) => {
+    const known = aspect(i);
+    if (known) return known;
+    const img = thumb(i)?.querySelector("img");
+    return img && img.naturalWidth ? img.naturalWidth / img.naturalHeight : 4 / 3;
+  };
+  /* open: as big as fits in the frame, its own shape, centred */
+  const opened = (i) => {
+    const f = box(frame), a = ratio(i);
+    const w = Math.min(f.w, f.h * a), h = w / a;
+    return { x: f.x + (f.w - w) / 2, y: f.y + (f.h - h) / 2, w, h, r: RADIUS_PX };
+  };
+  const blobOf = (o) => Math.max(BLOB[0], Math.min(BLOB[1], Math.min(o.w, o.h) * BLOB[2]));
+
+  /* ---- a photo in flight ---- */
+  const make = (i) => {
+    const m = `${id}-${i}-${Math.random().toString(36).slice(2, 7)}`;
+    const mask = defs.appendChild(el("mask", { id: m, maskUnits: "userSpaceOnUse", x: "0", y: "0" }));
+    const goo = mask.appendChild(el("g", { fill: "#fff", filter: maskGoo }));
+    const n = {
+      body: ink.appendChild(el("rect")),
+      neck: ink.appendChild(el("path", { class: "gk-photo-viewer-neck" })),
+      drop: ink.appendChild(el("circle", { r: "0" })),
+      mask, goo,
+      shape: goo.appendChild(el("rect")),
+      pic: pics.appendChild(el("image", { preserveAspectRatio: "xMidYMid slice", mask: `url(#${m})` })),
+      /* the tongues: a round head on a thinner neck, long and short by turns so neighbours never close a pocket */
+      tongues: Array.from({ length: TONGUES }, (_, k) => ({
+        a: (k / TONGUES) * Math.PI * 2 + (Math.random() - 0.5) * 0.5,
+        lead: k % 2 ? 0.25 + Math.random() * 0.25 : 0.7 + Math.random() * 0.3,
+        neck: goo.appendChild(el("line", { stroke: "#fff", "stroke-linecap": "round" })),
+        head: goo.appendChild(el("circle", { r: "0" })),
+      })),
+    };
+    /* it leaves as the thumbnail it was (already loaded, so it never blinks), and sharpens once the full size is in */
+    const full = src(i), small = thumb(i)?.querySelector("img")?.currentSrc;
+    n.pic.setAttribute("href", small || full);
+    if (small && small !== full) {
+      const pre = new Image();
+      pre.onload = () => { if (scope.alive()) n.pic.setAttribute("href", full); };
+      pre.src = full;
+    }
+    return n;
+  };
+  const drop = (pane) => {
+    [pane.n.body, pane.n.neck, pane.n.drop, pane.n.mask, pane.n.pic].forEach((x) => x.remove());
+    panes.delete(pane.i);
+  };
+
+  /* send photo i out of its slot, or turn it round if it was on its way home */
+  const out = (i) => {
+    let pane = panes.get(i);
+    if (!pane) {
+      pane = {
+        i, way: "out", n: make(i), lift: performance.now() + (reduced() ? 0 : SWELL_MS),
+        p: spring(0, FLY), f: spring(0, FLOOD), d: spring(0, DROP), s: spring(0, SWELL),
+      };
+      panes.set(i, pane);
+      pane.s.kick(SWELL_KICK);
+    } else {
+      pane.lift = 0;                                      // turned round: no swell, it goes straight back out
+    }
+    pane.way = "out";
+    pane.d.set(DROP_PX);
+    thumb(i)?.setAttribute("data-out", "");
+  };
+  /* draw photo i back home */
+  const back = (i) => {
+    const pane = panes.get(i);
+    if (!pane || pane.way !== "out") return;
+    pane.way = "back";
+    pane.f = respring(pane.f, GATHER, 0);
+  };
+
+  /* where a pane's shape is: out of the thumbnail into a round blob, across, then the flood */
+  const shapeOf = (pane, o) => {
+    const S = slot(pane.i), c0 = centre(S), c1 = centre(o), p = pane.p.x;
+    const home = S;
+    const blob = round({ x: lerp(c0.x, c1.x, p), y: lerp(c0.y, c1.y, p) }, blobOf(o));
+    const r = scale(mix(home, blob, ease(ramp(p, 0, 0.32))), 1 + pane.s.x);
+    return mix(r, o, ease(Math.max(0, Math.min(1, pane.f.x))));
+  };
+
+  /* ---- paint ---- */
+  const paint = () => {
+    const now = performance.now();
+    for (const pane of [...panes.values()]) {
+      const { n, d } = pane;
+      // out: it lifts once the thumbnail has swelled, and floods as it arrives. Home: it sets off once it's gathered
+      if (pane.way === "out" && pane.p.target !== 1 && now >= pane.lift) pane.p = respring(pane.p, FLY, 1);
+      if (pane.way === "out" && pane.p.target === 1 && pane.p.x > FLOOD_FROM && pane.f.target !== 1) pane.f = respring(pane.f, FLOOD, 1);
+      if (pane.way === "back" && pane.f.x < HOME_FROM && pane.p.target !== 0) pane.p = respring(pane.p, HOME, 0);
+      // home: it's filled its slot back out, so the thumbnail takes over at once, with a pop
+      if (pane.way === "back" && pane.p.target === 0 && pane.p.x < HOME_AT && pane.f.x < 0.02) {
+        const t = thumb(pane.i);
+        t?.removeAttribute("data-out");
+        if (!reduced()) t?.animate([{ scale: 0.94 }, { scale: 1.03 }, { scale: 1 }], { duration: 360, easing: "cubic-bezier(.3,1.4,.5,1)" });
+        drop(pane);
+        continue;
+      }
+      // the drop melts into the blob as it comes home
+      if (pane.way === "back" && pane.p.target === 0 && pane.d.target !== 0) pane.d.set(0);
+
+      const S = slot(pane.i), c0 = centre(S), o = opened(pane.i);
+      const r = shapeOf(pane, o), c = centre(r);
+
+      // the flood's tongues: they lead its edge by how fast it's spreading or gathering
+      const f = pane.f, flooding = f.x > 0.001 && f.x < 0.999;
+      const reach = reduced() || !flooding ? 0
+        : REACH_PX * (pane.way === "out" ? 1 : 0.6) * Math.min(1, Math.abs(f.v) / FULL_SPEED) * Math.min(1, f.x * 4, (1 - f.x) * 6 + 0.3);
+      const head = Math.max(5, Math.min(13, Math.min(r.w, r.h) * 0.09));   // slim: drips running ahead, not lumps
+      for (const t of n.tongues) {
+        const dx = Math.cos(t.a), dy = Math.sin(t.a);
+        const edge = Math.min(r.w / 2 / Math.max(1e-3, Math.abs(dx)), r.h / 2 / Math.max(1e-3, Math.abs(dy)));
+        const tip = { x: c.x + dx * (edge + t.lead * reach - head * 0.4), y: c.y + dy * (edge + t.lead * reach - head * 0.4) };
+        const on = reach > 0.5;
+        t.head.setAttribute("cx", tip.x.toFixed(1));
+        t.head.setAttribute("cy", tip.y.toFixed(1));
+        t.head.setAttribute("r", on ? head.toFixed(1) : "0");
+        t.neck.setAttribute("x1", (c.x + dx * edge * 0.6).toFixed(1));
+        t.neck.setAttribute("y1", (c.y + dy * edge * 0.6).toFixed(1));
+        t.neck.setAttribute("x2", tip.x.toFixed(1));
+        t.neck.setAttribute("y2", tip.y.toFixed(1));
+        t.neck.setAttribute("stroke-width", on ? (head * 1.1).toFixed(1) : "0");
+      }
+      put(n.shape, r);
+      // landed and still: a plain rounded rect, so the edge is exact; anywhere else the edge is goo
+      const still = pane.way === "out" && f.x > 0.999 && f.settled;
+      n.goo.setAttribute("filter", still || reduced() ? "none" : maskGoo);
+      n.mask.setAttribute("width", String(stage.clientWidth));
+      n.mask.setAttribute("height", String(stage.clientHeight));
+      // the picture: the shape grown by room for the tongues, by how far through the flood it is (never by its
+      // speed, or the photo would breathe in and out as it gathers), so it grows and shrinks as one piece
+      put(n.pic, grow(r, reduced() ? 0 : REACH_PX * Math.sin(Math.PI * Math.max(0, Math.min(1, f.x)))));
+
+      // the ink: a body just inside the photo, the neck from the slot, and the drop
+      put(n.body, grow(r, -Math.min(INK_INSET_PX, Math.min(r.w, r.h) / 2 - 0.5)));
+      const share = reduced() ? 0
+        : pane.way === "out" ? 1 - ramp(pane.p.x, SNAP_FROM, SNAP_AT)
+        : ramp(1 - f.x, 1 - HOME_FROM - 0.25, 1 - HOME_FROM);   // closing: it reaches out of the drop as the photo gathers
+      // a tapered neck, thin at the slot and full where it meets the blob; the further it stretches, the thinner it gets
+      const len = Math.hypot(c.x - c0.x, c.y - c0.y);
+      const wide = blobOf(o) * NECK * share * Math.max(0.4, 1 - len / 700), narrow = Math.min(wide, DROP_PX * NECK_SLOT * share);
+      if (share > 0.01 && len > 1) {
+        const nx = -(c.y - c0.y) / len, ny = (c.x - c0.x) / len;
+        const pt = (q, w, s) => `${(q.x + nx * w * s).toFixed(1)},${(q.y + ny * w * s).toFixed(1)}`;
+        n.neck.setAttribute("d", `M${pt(c0, narrow / 2, 1)}L${pt(c, wide / 2, 1)}L${pt(c, wide / 2, -1)}L${pt(c0, narrow / 2, -1)}Z`);
+      } else n.neck.setAttribute("d", "");
+      n.drop.setAttribute("cx", c0.x.toFixed(1));
+      n.drop.setAttribute("cy", c0.y.toFixed(1));
+      n.drop.setAttribute("r", Math.max(0, d.x).toFixed(2));
+    }
+    // the dim over the rest follows the photo: in as the blob flies and floods, out as it gathers, never on its own
+    let dim = 0;
+    for (const q of panes.values()) dim = Math.max(dim, q.way === "out" ? Math.max(q.f.x, q.p.x * 0.5) : q.f.x);
+    stage.style.setProperty("--gk-photo-viewer-scrim", Math.max(0, Math.min(1, dim)).toFixed(3));
+    const shown = index(), pane = shown != null ? panes.get(shown) : null;
+    if (pane && pane.way === "out" && pane.f.x > 0.92) stage.setAttribute("data-landed", ""); else stage.removeAttribute("data-landed");
+    if (!panes.size) stage.removeAttribute("data-busy"); else stage.setAttribute("data-busy", "");
+    // the swell's wait isn't a spring: keep painting until every blob that's waiting has lifted
+    if (scope.alive() && [...panes.values()].some((q) => q.way === "out" && q.p.target !== 1)) requestAnimationFrame(paint);
+  };
+  scope.frame(paint);
+  scope.resize(stage, paint);
+  scope.defer(() => root.querySelectorAll("[data-out]").forEach((t) => t.removeAttribute("data-out")));
+
+  /** Bring the engine in line with the index: send the new one out, draw the rest home. */
+  function update() {
+    const want = index();
+    for (const pane of panes.values()) if (pane.i !== want) back(pane.i);
+    if (want != null) out(want);
+    paint();
+  }
+  update();
+  return { update };
+}
