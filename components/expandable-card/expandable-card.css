@@ -24,7 +24,7 @@
   padding: 0;
   list-style: none;
 }
-.gk-expandable-card-list > li { display: grid; min-width: 0; }
+.gk-expandable-card-list > li { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }   /* a long title is cut short, never pushes its card out of its column */
 .gk-expandable-card-card {
   display: block;
   width: 100%;
@@ -60,7 +60,8 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: color-mix(in srgb, var(--gk-color-fg) 22%, transparent);
+  /* it always darkens: a wash of the text colour would light the edge up in the dark theme, a pale rim round the panel */
+  background: light-dark(color-mix(in srgb, var(--gk-color-fg) 22%, transparent), rgb(0 0 0 / .5));
   opacity: var(--gk-expandable-card-scrim, 0);
   cursor: pointer;
 }
