@@ -4,7 +4,7 @@
 export type Relationship = "Belonging" | "Attraction" | "Commitment" | "Growth" | "Removal" | "Origin" | "Letting go";
 
 /** What kind of thing it is: how someone looking for a component would look for it. */
-export type Category = "Inputs" | "Selection" | "Drag and drop" | "Navigation" | "Feedback and overlays" | "Characters" | "Orbs";
+export type Category = "Inputs" | "Selection" | "Drag and drop" | "Navigation" | "Feedback and overlays" | "Dot orbs" | "Goo orbs" | "Characters";
 
 export interface DocsEntry {
   slug: string;

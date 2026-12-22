@@ -6,10 +6,15 @@ import * as lava from "./orb-lava.js";
 import { EYE, flock, make, place } from "./orb-swarm.js";
 import { make as shell, plates, rings } from "./orb-shell.js";
 import { eaten, gulp, plain, sown, woven } from "./orb-taffy.js";
+import { line, make as urchin } from "./orb-urchin.js";
+import { SIZE as HUDDLE, make as huddle } from "./orb-huddle.js";
+import { edge, make as glaze } from "./orb-glaze.js";
+import { SIZE as KNOT, make as knot } from "./orb-knot.js";
+import { seenAt } from "./orb-solid.js";
 import { shake, slip, spread } from "./orb-math.js";
 
-test("six bodies, each with its layers and a maker", () => {
-  assert.deepEqual(Object.keys(BODIES), ["swarm", "taffy", "spike", "shell", "bead", "lava"]);
+test("ten bodies, each with its layers and a maker", () => {
+  assert.deepEqual(Object.keys(BODIES), ["swarm", "taffy", "spike", "urchin", "shell", "bead", "lava", "huddle", "glaze", "knot"]);
   for (const b of Object.values(BODIES)) assert.ok(typeof b.make === "function" && b.layers.back >= 0 && Array.isArray(b.layers.goo));
 });
 
@@ -135,6 +140,75 @@ test("taffy swallowing itself stays in the frame, and never comes out through it
       assert.ok(far < 1.25 && (!inside || far < 1.12), `${v}: ${far}`);
     }
   }
+});
+
+/* every grain of an urchin that's been in a state a while: where it is, nearest to furthest line */
+const spined = (size, state, over = {}) => {
+  const body = urchin(size), w = Object.fromEntries(ORB_STATES.map((o) => [o, +(o === state)])), all = [];
+  for (let i = 0; i < 90; i++) body.step(1 / 60, { ...swarmed(state, { t: 3 + i / 60, turn: 1 + i / 200, ...over }), w });
+  for (let i = 0; i < body.goo.n; i++) for (let l = 0; l < body.goo.lines; l++) line(body.goo, i, l, (q, face) => { all.push(q); assert.ok(q.every(Number.isFinite) && Math.abs(Math.hypot(...face) - 1) < 1e-6); });
+  return { all, goo: body.goo };
+};
+
+test("an urchin's spines never reach out of the frame, however loud it gets, with a pointer on it, or hanging", () => {
+  for (const size of [180, 44]) for (const state of ORB_STATES) for (const press of [0, 1]) for (const turn of [0, 1.3, 2.9, 4.4]) {
+    const far = Math.max(...spined(size, state, { lv: 1, press, turn }).all.map(([x, y, z]) => Math.max(Math.abs(x), Math.abs(y)) / (1 - z * 0.1)));   // as near as it looks
+    assert.ok(far < 1.33, `${size} ${state} ${press} ${turn}: ${far}`);
+  }
+});
+
+test("an urchin's skin is never torn: wherever its spines have got to, there's a grain near every place on the ball", () => {
+  for (const size of [180, 44]) for (const state of ["listening", "thinking", "done"]) {
+    const { all, goo } = spined(size, state), on = all.map((q) => { const r = Math.hypot(...q); return q.map((v) => v / r); });
+    for (let i = 0; i < 300; i++) {
+      const at = spread(i, 300), near = Math.acos(Math.min(1, on.reduce((m, q) => Math.max(m, q[0] * at[0] + q[1] * at[1] + q[2] * at[2]), -1)));
+      assert.ok(near * goo.ball < goo.gap * 1.8, `${size} ${state}: a hole ${near * goo.ball / goo.gap} grains wide`);
+    }
+  }
+});
+
+/* a solid orb after a while in a state, frame by frame; look gets its goo at each */
+const lived = (make, state, look, over = {}) => {
+  const body = make(180), w = Object.fromEntries(ORB_STATES.map((o) => [o, +(o === state)]));
+  for (let i = 0; i < 240; i++) { body.step(1 / 60, { ...swarmed(state, { t: i / 60, turn: i / 90, lv: Math.abs(Math.sin(i / 9)), open: 1.1, ...over }), w }); if (i > 40) look(body.goo); }
+};
+
+test("a huddle sticks together and stays in the frame: every lobe touches the middle, or hangs on its neck", () => {
+  for (const state of ORB_STATES) for (const press of [0, 1]) lived(huddle, state, ({ B, N, soft }) => {
+    for (let i = 0; i < 12; i++) {
+      const [x, y, z, r] = B.subarray(i * 4, i * 4 + 4), far = Math.hypot(x, y, z);
+      assert.ok((Math.max(Math.abs(x), Math.abs(y)) + r) * HUDDLE * seenAt(z * HUDDLE) < 1.32, `${state}: lobe ${i} at ${x}, ${y}`);
+      const held = (state === "searching" && i === 0) || (state === "error" && i === 11);
+      if (held) assert.ok(Math.hypot(x - N[4], y - N[5], z - N[6]) < 1e-6 && N[3] > 0.1, `${state}: lobe ${i} let go`);
+      else assert.ok(far - r - 0.42 < soft * 1.39, `${state}: lobe ${i} is ${far - r - 0.42} off`);
+    }
+  }, { press });
+});
+
+test("a knot is one unbroken rope, in the frame, that never thins to nothing; snapped, its two ends come apart", () => {
+  for (const state of ORB_STATES) for (const press of [0, 1]) lived(knot, state, ({ P, cut }) => {
+    const n = P.length / 4, at = (i) => P.subarray((i % n) * 4, (i % n) * 4 + 4), gap = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+    assert.equal(cut, state === "error" ? 1 : 0);
+    for (let i = 0; i < n; i++) {
+      const [x, y, z, r] = at(i);
+      assert.ok(r > 0.06 && (Math.max(Math.abs(x), Math.abs(y)) + r) * KNOT * seenAt(z * KNOT) < 1.32, `${state}: ${x}, ${y}, ${r}`);
+      if (!cut || i < n - 1) assert.ok(gap(at(i), at(i + 1)) < 0.5, `${state}: a break at ${i}`);
+    }
+    if (cut) assert.ok(gap(at(0), at(n - 1)) > at(0)[3] + at(n - 1)[3], "the ends still touch");
+  }, { press });
+});
+
+test("glaze always covers some of its ball and never all of it, and each state covers a different part", () => {
+  const maps = ORB_STATES.map((state) => {
+    let last = [];
+    lived(glaze, state, (goo) => {
+      last = Array.from({ length: 300 }, (_, i) => +(edge(spread(i, 300), { ...goo, lv: 0.4, t: 1 }) > 0));
+      const share = last.reduce((a, b) => a + b) / 300;
+      assert.ok(share > 0.08 && share < 0.92, `${state}: ${share}`);
+    });
+    return last;
+  });
+  for (let a = 0; a < 6; a++) for (let b = a + 1; b < 6; b++) assert.ok(maps[a].filter((v, i) => v !== maps[b][i]).length > 60, `${ORB_STATES[a]} and ${ORB_STATES[b]} look the same`);
 });
 
 test("a bead never leaves its thread: every thread is a whole ring, unbroken all the way round, but for the ones that snap in an error", () => {
