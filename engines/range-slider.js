@@ -29,7 +29,6 @@ import { ensureGooFilter, GOO } from "../core/filter.js";
 import { letGoShare } from "../core/lifecycle.js";
 
 const NS = "http://www.w3.org/2000/svg";
-const PAD_PX = 60;          // the goo layer reaches past each end of the track, so the bubble isn't clipped there
 const THUMB_Y = 60;         // the thumbs' centre line in the goo layer
 const THUMB_R = 8;
 const RISE_PX = 36;         // how far above its thumb the bubble floats
@@ -98,7 +97,7 @@ export function rangeSlider(root, scope, opts) {
   const taper = (d) => 1 - TAPER * Math.max(0, Math.min(1, (d - THUMB_R * 2) / (SNAP_PX - THUMB_R * 2)));
 
   function paint() {
-    const x0 = PAD_PX + tx[0].x * W, x1 = PAD_PX + tx[1].x * W, d = Math.abs(x1 - x0);
+    const x0 = tx[0].x * W, x1 = tx[1].x * W, d = Math.abs(x1 - x0);
 
     /* belonging: join when close, snap when pulled apart (never on the first paint) */
     if (!joined && d < JOIN_PX) {
@@ -138,7 +137,7 @@ export function rangeSlider(root, scope, opts) {
     if (up < 0.02) { bub.setAttribute("width", "0"); neck.setAttribute("stroke-width", "0"); label.style.opacity = "0"; return; }
     const k = 0.35 + 0.65 * Math.min(1, up);
     const w = bw.x * k, h = BUBBLE_H * k;
-    const cx = PAD_PX + bx.x * W, cy = THUMB_Y - RISE_PX * up;
+    const cx = bx.x * W, cy = THUMB_Y - RISE_PX * up;
     bub.setAttribute("x", (cx - w / 2).toFixed(2)); bub.setAttribute("y", (cy - h / 2).toFixed(2));
     bub.setAttribute("width", w.toFixed(2)); bub.setAttribute("height", h.toFixed(2));
     bub.setAttribute("rx", (Math.min(h, w) / 2).toFixed(2));
@@ -146,7 +145,7 @@ export function rangeSlider(root, scope, opts) {
     neck.setAttribute("x2", cx.toFixed(2)); neck.setAttribute("y2", (cy + h / 2 - 3).toFixed(2));
     neck.setAttribute("stroke-width", (NECK_PX * Math.min(1, up * 1.6)).toFixed(2));
     label.style.opacity = Math.max(0, (up - 0.35) / 0.65).toFixed(3);
-    label.style.transform = `translate(${(cx - PAD_PX).toFixed(2)}px, ${cy.toFixed(2)}px) translate(-50%, -50%) scale(${(0.7 + 0.3 * Math.min(1, up)).toFixed(3)})`;
+    label.style.transform = `translate(${cx.toFixed(2)}px, ${cy.toFixed(2)}px) translate(-50%, -50%) scale(${(0.7 + 0.3 * Math.min(1, up)).toFixed(3)})`;
   }
   scope.frame(paint);
 

@@ -38,9 +38,10 @@
 .gk-range-slider-thumb::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
 .gk-range-slider[data-mounted] .gk-range-slider-thumb { background: transparent; }
 
-/* the goo layer reaches 60px past each end, so the bubble isn't clipped at the extremes */
+/* the bubble runs past each end at the extremes: the goo layer lets it show without being any wider itself, so a
+   full-width slider never makes a phone's page scroll sideways */
 .gk-range-slider-goo { position: absolute; z-index: 1;   /* over the track, or it shows as a slit through the thumbs */
-  left: -60px; top: 0; width: calc(100% + 120px); height: 80px; overflow: visible; pointer-events: none; }
+  left: 0; top: 0; width: 100%; height: 80px; overflow: visible; pointer-events: none; }
 .gk-range-slider-goo g { fill: var(--gk-range-slider-ink); stroke: var(--gk-range-slider-ink); }
 .gk-range-slider-neck, .gk-range-slider-bond { stroke-linecap: round; fill: none; }
 

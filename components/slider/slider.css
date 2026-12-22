@@ -36,9 +36,10 @@
 }
 .gk-slider[data-mounted] .gk-slider-thumb-static { display: none; }
 
-/* the goo layer reaches 60px past each end, so the bubble isn't clipped at the extremes; it lies over the track, so
-   the track never shows through the thumb */
-.gk-slider-goo { position: absolute; z-index: 1; left: -60px; top: 0; width: calc(100% + 120px); height: 80px; overflow: visible; pointer-events: none; }
+/* the bubble runs past each end of the track at the extremes: the goo layer lets it show without being any wider
+   itself, so a full-width slider never makes a phone's page scroll sideways. It lies over the track, so the track
+   never shows through the thumb */
+.gk-slider-goo { position: absolute; z-index: 1; left: 0; top: 0; width: 100%; height: 80px; overflow: visible; pointer-events: none; }
 .gk-slider-goo g { fill: var(--gk-slider-ink); stroke: var(--gk-slider-ink); }
 .gk-slider-neck { stroke-linecap: round; fill: none; }
 

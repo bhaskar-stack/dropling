@@ -15,7 +15,7 @@ export const tabs: DocsEntry = {
     { name: "value", type: "string", description: "Controlled open tab. Pair it with onValueChange." },
     { name: "defaultValue", type: "string", default: "the first tab that's on", description: "The tab open at first when uncontrolled." },
     { name: "onValueChange", type: "(value: string) => void", description: "Every tab opened, by pointer or key." },
-    { name: "aria-label", type: "string", description: "Names the tab list, unless aria-labelledby points at a visible heading." },
+    { name: "aria-label / aria-labelledby", type: "string", description: "Names the tab list." },
   ],
   keyboard: [
     { keys: "Tab", action: "Move focus to the open tab, then into its panel." },
@@ -32,16 +32,4 @@ export const tabs: DocsEntry = {
   clip:
     "6 s loop on a project's tabs: Overview to Activity, then a long jump to Settings (the bar spans the row, then snaps off), " +
     "then flip the Switch inside the Settings panel.",
-  files: [
-    "components/tabs/tabs.tsx",
-    "components/tabs/tabs.css",
-    "engines/segmented-control.js",
-    "core/spring.js",
-    "core/filter.js",
-    "core/neck.js",
-    "core/lifecycle.js",
-    "core/mount.js",
-    "core/roving.js",
-    "theme/tokens.css",
-  ],
 };

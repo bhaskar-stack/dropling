@@ -40,15 +40,4 @@ export const searchFieldEntry: DocsEntry = {
   clip:
     "6 s loop in a team directory: type \"de\" (the button buds out of the field, the list narrows), type \"sign\", " +
     "then press the button (the text slides into it and is gulped down, the button rolls back into the field, the list fills again).",
-  files: [
-    "components/search-field/search-field.tsx",
-    "components/search-field/search-field.css",
-    "engines/search-field.js",
-    "core/spring.js",
-    "core/filter.js",
-    "core/neck.js",
-    "core/lifecycle.js",
-    "core/mount.js",
-    "theme/tokens.css",
-  ],
 };

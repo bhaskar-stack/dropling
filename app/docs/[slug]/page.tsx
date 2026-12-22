@@ -13,6 +13,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { READY, entryBySlug } from "../../../registry/entries";
+import registry from "../../../registry.json";
+import { addCommand } from "../../../registry/address.js";
 import { DEMOS } from "../_demos";
 import { CodeBlock } from "../_shell/code-block";
 import { TickToc, type TocItem } from "../_shell/tick-toc";
@@ -72,6 +74,8 @@ async function Entry({ params }: { params: PageProps<"/docs/[slug]">["params"] }
   const demos = DEMOS[slug];
   if (!entry || !demos) notFound();
   const { Demos } = demos;
+  const item = registry.items.find((i) => i.name === (entry.item ?? slug));
+  if (!item) notFound();
 
   return (
     <>
@@ -109,10 +113,11 @@ async function Entry({ params }: { params: PageProps<"/docs/[slug]">["params"] }
 
       <Section id="installation" title="Installation">
         <p className="text-sm text-muted">
-          Copy these files into your project, keeping the folders. The shared core and the tokens are needed once; see{" "}
+          One command brings in the component and everything it needs. The tokens are imported once; see{" "}
           <Link href="/docs/installation" className="font-medium underline decoration-line underline-offset-2 hover:decoration-fg">Installation</Link> for the setup.
         </p>
-        <CodeBlock label="Files" code={entry.files.join("\n")} />
+        <CodeBlock label="Command" code={addCommand(item.name)} />
+        <CodeBlock label="Files" code={item.files.map((f) => f.target).join("\n")} />
       </Section>
 
       <Section id="props" title="Props">

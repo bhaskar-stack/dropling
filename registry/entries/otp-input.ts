@@ -28,7 +28,7 @@ export const otpInputEntry: DocsEntry = {
     { name: "disabled", type: "boolean", default: "false", description: "Turns the field off, while a code is being checked, say." },
     { name: "autoFocus", type: "boolean", default: "false", description: "Focus the field on mount, when the code is the only thing on the screen." },
     { name: "name", type: "string", description: "Submits the code with a form." },
-    { name: "aria-label", type: "string", description: "Names the field, unless aria-labelledby points at a visible label." },
+    { name: "aria-label / aria-labelledby", type: "string", description: "Names the field." },
     { name: "aria-describedby", type: "string", description: "Points at the hint or the error, so it's read with the field." },
   ],
   keyboard: [
@@ -53,15 +53,4 @@ export const otpInputEntry: DocsEntry = {
   clip:
     "8 s loop on a sign-in screen: digits typed one at a time (the caret's bead swells into each and pulls a new bead out of it), " +
     "← picks a digit to change, a wrong code ripples while it's checked then drips into a red line and clears, and the right one ripples and zips into one pill, the digits melting into a tick and \"Signed in\".",
-  files: [
-    "components/otp-input/otp-input.tsx",
-    "components/otp-input/otp-input.css",
-    "engines/otp-input.js",
-    "core/spring.js",
-    "core/filter.js",
-    "core/lifecycle.js",
-    "core/neck.js",
-    "core/mount.js",
-    "theme/tokens.css",
-  ],
 };

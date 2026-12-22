@@ -345,9 +345,10 @@ export function DatePicker(props: DatePickerProps) {
         </span>
         <CalendarIcon />
       </button>}
-      {/* hidden until opened; the engine shows it and hides it again once it's back in the field */}
+      {/* hidden until opened; the engine shows it and hides it again once it's back in the field. While it folds away
+          it's already out of reach, so a quick Tab goes on to the next field and not into what's leaving */}
       <div {...(inline ? { role: "group", "aria-label": ariaLabel, "aria-labelledby": ariaLabel ? undefined : ariaLabelledby ?? monthId, "aria-disabled": disabled || undefined, inert: disabled || undefined }
-          : { role: "dialog", "aria-modal": false, "aria-labelledby": monthId, hidden: true })}
+          : { role: "dialog", "aria-modal": false, "aria-labelledby": monthId, hidden: true, inert: !open })}
         className={`${PREFIX}-calendar`} onKeyDown={onDialogKey}>
         <div className={`${PREFIX}-head`} style={{ ["--r" as string]: 0 }}>
           <button ref={prevRef} type="button" className={`${PREFIX}-turn`} aria-label="Previous month" disabled={!canTurn(-1)} onClick={() => turn(-1)}><Arrow back /></button>

@@ -36,16 +36,4 @@ export const dropTargetEntry: DocsEntry = {
   ],
   reducedMotion: "No arm and no wobble; a dropped item is simply gone and the count changes.",
   clip: "5 s loop: an email is grabbed and crumbles into a drop, the three places reach for it, it's pulled toward Trash and away (the arm snaps), then let go on Archive, which swallows it and its count pops.",
-  files: [
-    "components/drop-target/drop-target.tsx",
-    "components/drop-target/drop-target.css",
-    "engines/drop-target.js",
-    "core/reach.js",
-    "core/roving.js",
-    "core/spring.js",
-    "core/filter.js",
-    "core/neck.js",
-    "core/mount.js",
-    "theme/tokens.css",
-  ],
 };

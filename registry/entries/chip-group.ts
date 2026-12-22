@@ -33,15 +33,4 @@ export const chipGroupEntry: DocsEntry = {
   ],
   reducedMotion: "Chips are simply in their new place; the necks are there or not, with no stretch or growth.",
   clip: "5 s loop: a guest is dragged out of Going, its necks stretch and snap, and Maybe swallows it as the necks grow out to meet it.",
-  files: [
-    "components/chip-group/chip-group.tsx",
-    "components/chip-group/chip-group.css",
-    "engines/chip-group.js",
-    "core/roving.js",
-    "core/spring.js",
-    "core/filter.js",
-    "core/neck.js",
-    "core/mount.js",
-    "theme/tokens.css",
-  ],
 };

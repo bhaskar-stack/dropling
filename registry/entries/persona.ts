@@ -49,14 +49,4 @@ export const personaEntry: DocsEntry = {
     "10 s loop on a dark page: a lone blue head floats and looks at the pointer; it starts listening and, glowing teal, a drop runs " +
     "down from under its chin into a neck and spreads into shoulders, the head rising and settling onto it with a bob; then thinks, turning its head as purple and pink flow faster; " +
     "it speaks in amber; done, it nods and a wave of light runs down it in green; then it sags to sleep in grey.",
-  files: [
-    "components/persona/persona.tsx",
-    "components/persona/persona.css",
-    "engines/persona.js",
-    "engines/character.js",
-    "engines/mascot.js",
-    "core/body.js",
-    "core/spring.js",
-    "core/mount.js",
-  ],
 };

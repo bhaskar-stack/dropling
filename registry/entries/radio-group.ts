@@ -20,7 +20,7 @@ export const radioGroup: DocsEntry = {
     { name: "name", type: "string", description: "Submits the value with a form." },
     { name: "required", type: "boolean", default: "false", description: "Marks the group as needing a choice (aria-required)." },
     { name: "disabled", type: "boolean", default: "false", description: "Turns every option off." },
-    { name: "aria-label", type: "string", description: "Names the group, unless aria-labelledby points at a visible label." },
+    { name: "aria-label / aria-labelledby", type: "string", description: "Names the group." },
   ],
   keyboard: [
     { keys: "Tab", action: "Move focus to the chosen option (or the first one, if none is chosen), or past the group. The group is one stop." },
@@ -33,23 +33,11 @@ export const radioGroup: DocsEntry = {
     "Each option is named by its label and described by its description (aria-labelledby and aria-describedby), so the second line is read as a hint, not part of the name.",
     "Name the group with aria-label or aria-labelledby.",
     "Only one option is in the tab order (a roving tabindex); the arrows choose as they move, the way native radios do.",
-    "The rings and the dot are aria-hidden; the choice is announced through the options themselves. The focus ring is on the ring, for keyboard focus only.",
+    "The rings and the dot are aria-hidden; the choice is announced through the options themselves. Keyboard focus is the kit's focus bead (a drop of ink beside the row, stretching to the next on a neck), never a ring.",
   ],
   reducedMotion:
     "The dot appears in the new ring at once, with no neck, melt or squash, and the first pick shows the dot without budding.",
   clip:
     "6 s loop on a checkout's shipping options: Standard to Express (the dot leaves on a neck that pinches off), " +
     "then Express to Overnight to Standard in one long pull, then clear and pick again so the dot buds in.",
-  files: [
-    "components/radio-group/radio-group.tsx",
-    "components/radio-group/radio-group.css",
-    "engines/radio-group.js",
-    "core/spring.js",
-    "core/filter.js",
-    "core/neck.js",
-    "core/lifecycle.js",
-    "core/mount.js",
-    "core/roving.js",
-    "theme/tokens.css",
-  ],
 };

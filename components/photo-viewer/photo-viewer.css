@@ -91,7 +91,7 @@
 }
 .gk-photo-viewer-count {
   flex: none;
-  font-family: var(--font-mono, ui-monospace, monospace);
+  font-family: var(--gk-font-mono, var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace));
   font-size: 11px;
   letter-spacing: .08em;
   color: var(--gk-color-muted);

@@ -34,15 +34,4 @@ export const groupSelectEntry: DocsEntry = {
   ],
   reducedMotion: "The group is simply in its new place; seats appear and go without budding or melting.",
   clip: "5 s loop: a party of three glides along a cinema row as one, a fourth seat buds onto its end, and one melts off again.",
-  files: [
-    "components/group-select/group-select.tsx",
-    "components/group-select/group-select.css",
-    "engines/group-select.js",
-    "core/spring.js",
-    "core/filter.js",
-    "core/neck.js",
-    "core/lifecycle.js",
-    "core/mount.js",
-    "theme/tokens.css",
-  ],
 };

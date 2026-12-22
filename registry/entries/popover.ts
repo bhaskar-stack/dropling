@@ -44,16 +44,4 @@ export const popoverEntry: DocsEntry = {
   clip:
     "6 s on a file list: the ⋯ on Launch notes grows a menu out of it on a neck that thins and lets go; Star, Duplicate and Delete bud in. " +
     "The ink follows the pointer to Duplicate, lifts into a drop that's drawn back into the button, and a copy of the file appears below.",
-  files: [
-    "components/popover/popover.tsx",
-    "components/popover/popover.css",
-    "components/popover/hints.css",
-    "engines/select.js",
-    "engines/popover-hints.js",
-    "core/spring.js",
-    "core/filter.js",
-    "core/neck.js",
-    "core/mount.js",
-    "theme/tokens.css",
-  ],
 };

@@ -63,7 +63,7 @@
 }
 .gk-drop-target-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 11px 16px 10px; }
 .gk-drop-target-heading { font-size: 13px; font-weight: 500; color: var(--gk-color-muted); }
-.gk-drop-target-status { font-family: var(--gk-font-mono, ui-monospace, monospace); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--gk-drop-target-status); }
+.gk-drop-target-status { font-family: var(--gk-font-mono, var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace)); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--gk-drop-target-status); }
 .gk-drop-target-items { display: flex; flex-direction: column; border-radius: 16px; }
 /* the surface sits 1px inside the frame's edge, its corners 1px tighter so the two run parallel */
 .gk-drop-target-list:has(.gk-drop-target-head) .gk-drop-target-items { margin: 0 1px 1px; border-radius: 15px; }

@@ -34,22 +34,4 @@ export const composerEntry: DocsEntry = {
   clip:
     "8 s loop on a chat: + is pressed and the kinds rise and run along over the field; Photos is picked and a tray pours up out of the button, held to it on a neck; " +
     "two photos are picked and added, and each buds off the tray and drops into the field, which grows a pocket to hold them; Send, and a drop lifts off the field as the photos join the thread.",
-  files: [
-    "components/composer/composer.tsx",
-    "components/composer/composer.css",
-    "engines/composer.js",
-    "components/action-button/action-button.tsx",
-    "components/checkbox-list/checkbox-list.tsx",
-    "components/checkbox-list/checkbox-list.css",
-    "engines/checkbox-list.js",
-    "components/action-button/action-button.css",
-    "engines/action-button.js",
-    "engines/popover-hints.js",
-    "components/popover/hints.css",
-    "core/spring.js",
-    "core/filter.js",
-    "core/neck.js",
-    "core/mount.js",
-    "theme/tokens.css",
-  ],
 };
