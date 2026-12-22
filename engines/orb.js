@@ -4,9 +4,9 @@
   they can be told apart by outline alone:
 
     swarm   a flock of fine grains on a ball     orb-swarm.js
-    taffy   a ball of pulled goo, finely pleated orb-taffy.js
+    taffy   a pulled ball, in a cloth of grains  orb-taffy.js
     spike   one solid mass that grows points     orb-spike.js
-    shell   a ball in pieces, held on by goo     orb-shell.js
+    shell   a ball in plates, ringed with grains orb-shell.js
     bead    a ball of threads strung with beads  orb-bead.js
     lava    globs of grains in a glass ball      orb-lava.js
 

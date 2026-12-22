@@ -83,18 +83,18 @@ export const taffyEntry = orbPage({
   slug: "taffy",
   title: "Taffy",
   relationships: ["Attraction", "Commitment"],
-  summary: "A ball of pulled goo, lit from within, calm in the middle and finely pleated at its edge, for a voice agent. How the pleats lie says what it's doing.",
+  summary: "A pleated ball of fine grains for a voice agent. Its folds say what it's doing.",
   whenToUse: ["A voice call, or anywhere it's the main thing on screen: its pleats are fine, so give it 96px or more."],
   does: {
     Listening: "Pleats ring out from the side the voice is on, deeper the louder it is.",
-    Thinking: "It's pulled and folded: pleats gather round one side, then another, with a light folded between them.",
-    Searching: "One comb of pleats sweeps from end to end, with a light ahead of it.",
-    Speaking: "Its voice goes out through the edge, which stands up in a fringe, higher the louder it is, and lights it up from inside.",
-    Done: "They lie combed and even, and the light settles, with a pulse.",
-    Error: "The pleats lie even but for one snag that drags them towards it. It nearly smooths out, and catches again.",
+    Thinking: "It's wrung: the pleats wind round it like a twisted sweet, and keep winding.",
+    Searching: "One comb of pleats sweeps from end to end.",
+    Speaking: "It stands up in a ruffle all round its edge, higher the louder it is.",
+    Done: "The cloth lies in even flutes from top to bottom, with a pulse.",
+    Error: "It eats itself: one side folds in and the cloth pours down its own throat, until it chokes, pops back, and tries again.",
   },
-  reducedMotion: "rings from the voice's side (listening), crossing folds (thinking), one comb (searching), a fringe all round the edge (speaking), even pleats (done), snagged, and grey there (error).",
-  clip: "8 s loop on the call: pleats ring out from your voice, fold over as it thinks, sweep as it looks, fringe its edge as it answers, and lie even when the table's booked.",
+  reducedMotion: "rings from the voice's side (listening), wrung (thinking), one comb (searching), a ruffle all round the edge (speaking), even flutes (done), half swallowed (error).",
+  clip: "8 s loop on the call: pleats ring out from your voice, wind up as it thinks, sweep as it looks, ruffle as it answers, and lie even when the table's booked.",
 });
 
 export const spikeEntry = orbPage({
@@ -119,18 +119,18 @@ export const shellEntry = orbPage({
   slug: "shell",
   title: "Shell",
   relationships: ["Belonging", "Letting go"],
-  summary: "A ball in pieces, held on by goo from the middle, for a voice agent. It comes apart to work, and shuts when it's sure.",
-  whenToUse: ["An agent that digs through things: files, mail, a long list. It opens piece by piece to look."],
+  summary: "A ball in plates, each ringed with fine grains like a tortoise's, for a voice agent. It comes apart to work, and shuts when it's sure.",
+  whenToUse: ["An agent that digs through things: files, mail, a long list. It parts its plates to look underneath."],
   does: {
-    Listening: "Pieces open on the side the voice is on.",
+    Listening: "The plates draw back on the side the voice is on, wider the louder it gets.",
     Thinking: "The halves lift apart and turn against each other.",
-    Searching: "Pieces push out in turn, as if it were checking under each.",
-    Speaking: "The sound blows it apart, and it draws back between words.",
+    Searching: "A gap travels round it, as if it were looking under one place, then the next.",
+    Speaking: "Each word blows the plates apart, some further than others, and they draw back between words.",
     Done: "Every seam shuts, with a pulse.",
-    Error: "The bottom half drops and hangs from the top by its goo. It hauls itself up, nearly shuts, and drops again.",
+    Error: "The bottom half drops and hangs from the top by its core. It hauls itself up, nearly shuts, and drops again.",
   },
-  reducedMotion: "open on the voice's side (listening), halves apart (thinking), one piece out (searching), apart (speaking), shut (done), the bottom half hanging (error).",
-  clip: "8 s loop on finding a file: it opens to your voice, pushes pieces out as it looks, falls to bits when the file isn't there, gathers, looks again, and shuts when it's found.",
+  reducedMotion: "open on the voice's side (listening), halves apart (thinking), a gap at one place (searching), apart (speaking), shut (done), the bottom half hanging (error).",
+  clip: "8 s loop on finding a file: it opens to your voice, parts its plates as it looks, drops its bottom half when the file isn't there, gathers, looks again, and shuts when it's found.",
 });
 
 export const beadEntry = orbPage({
