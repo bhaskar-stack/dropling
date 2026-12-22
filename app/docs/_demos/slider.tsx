@@ -1,10 +1,10 @@
 "use client";
 
-/* Live demos for Goo Slider: the hero on the overview, and the scenes on its
+/* Live demos for Slider: the hero on the overview, and the scenes on its
    own page, each one a place the value has somewhere to go. */
 
 import { useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { GooSlider } from "../../../components/goo-slider/goo-slider";
+import { Slider } from "../../../components/slider/slider";
 import { DemoStage } from "../_shell/demo-stage";
 
 const money = (n: number) => "$" + n.toFixed(2);
@@ -28,7 +28,7 @@ function TipSlider() {
         <span className="text-right text-muted tabular-nums">Total <b ref={total} className="inline-block font-semibold text-fg">{money(ORDER * (1 + tip / 100))}</b>
           <small className="mt-0.5 block text-xs">{tip ? `${tip}% tip` : "No tip"}</small></span>
       </div>
-      <GooSlider aria-label="Tip" min={0} max={30} value={tip} onValueChange={setTip} stops={STOPS} marks={marks} detach onDetach={bump}
+      <Slider aria-label="Tip" min={0} max={30} value={tip} onValueChange={setTip} stops={STOPS} marks={marks} detach onDetach={bump}
         style={{ marginTop: -40 }}
         formatValue={(v) => <><span>{money(ORDER * v / 100)}</span><small>{v}%</small></>}
         getAriaValueText={(v) => `${v}%, ${money(ORDER * v / 100)}`} />
@@ -38,7 +38,7 @@ function TipSlider() {
 
 /* on the stage, each slider fills the scene's width, so it lines up with the heading and total above it */
 function Fill({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`w-full max-w-md ${className}`} style={{ "--gk-goo-slider-width": "100%" } as CSSProperties}>{children}</div>;
+  return <div className={`w-full max-w-md ${className}`} style={{ "--gk-slider-width": "100%" } as CSSProperties}>{children}</div>;
 }
 
 /* the hero: a tip whose amount floats up into the total when you let go */
@@ -50,7 +50,7 @@ function Volume() {
   const [log, setLog] = useState<string[]>([]);
   return (
     <Fill className="flex flex-col items-center gap-2">
-      <GooSlider aria-label="Volume" defaultValue={40} marks={[{ value: 0, label: "0", major: true }, { value: 50, label: "50", major: true }, { value: 100, label: "100", major: true }]}
+      <Slider aria-label="Volume" defaultValue={40} marks={[{ value: 0, label: "0", major: true }, { value: 50, label: "50", major: true }, { value: 100, label: "100", major: true }]}
         formatValue={(v) => `${v}%`} onValueCommit={(v) => setLog((l) => [`committed ${v}`, ...l].slice(0, 3))} name="volume" />
       <p className="h-4 font-mono text-xs text-muted">{log[0] ?? " "}</p>
     </Fill>
@@ -63,7 +63,7 @@ function Chapters() {
   const chapter = (s: number) => [...CHAPTERS].reverse().find(([at]) => s >= at)![1];
   return (
     <Fill>
-      <GooSlider aria-label="Video position" min={0} max={540} defaultValue={120} segments={CHAPTERS.slice(1).map(([at]) => at)}
+      <Slider aria-label="Video position" min={0} max={540} defaultValue={120} segments={CHAPTERS.slice(1).map(([at]) => at)}
         stops={CHAPTERS.slice(1).map(([at]) => at)}
         formatValue={(v) => <><span>{time(v)}</span><small>{chapter(v)}</small></>}
         getAriaValueText={(v) => `${time(v)}, ${chapter(v)}`} />
@@ -79,7 +79,7 @@ export function Demos() {
       { name: "Chapters", demo: <Chapters /> },
       { name: "Disabled", demo: (
         <Fill>
-          <GooSlider aria-label="Locked" defaultValue={30} disabled marks={[{ value: 0, label: "0", major: true }, { value: 100, label: "100", major: true }]} />
+          <Slider aria-label="Locked" defaultValue={30} disabled marks={[{ value: 0, label: "0", major: true }, { value: 100, label: "100", major: true }]} />
         </Fill>
       ) },
     ]} />

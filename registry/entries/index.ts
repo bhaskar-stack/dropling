@@ -4,7 +4,7 @@
    component means writing its entry and moving it from PLANNED to READY. */
 
 import type { Category, DocsEntry, Relationship } from "./types";
-import { gooSlider } from "./goo-slider";
+import { slider } from "./slider";
 import { switchEntry } from "./switch";
 import { segmentedControl } from "./segmented-control";
 import { tabs } from "./tabs";
@@ -61,7 +61,7 @@ export const RELATIONSHIPS: { name: Relationship; meaning: string }[] = [
   { name: "Letting go", meaning: "No longer together." },
 ];
 
-export const READY: DocsEntry[] = [gooSlider, switchEntry, rangeSlider, stepperEntry, otpInputEntry, ratingEntry, swipeToConfirm, selectEntry, searchFieldEntry, fileUploadEntry, checkboxListEntry, passwordFieldEntry, tagInputEntry, colourSwatchesEntry, dialEntry, reactionPickerEntry, datePickerEntry, composerEntry, toggleGroupEntry, rangeCalendarEntry, chipGroupEntry, dropTargetEntry, sortableListEntry, groupSelectEntry, addToCartEntry, avatarGroupEntry, segmentedControl, tabs, radioGroup, paginationDots, progressStepsEntry, pullToRefreshEntry, toastStackEntry, badgeEntry, popoverEntry, deleteItemsEntry, actionButtonEntry, photoViewerEntry, expandableCardEntry, blobEntry, mascotEntry, personaEntry, swarmEntry, taffyEntry, spikeEntry, shellEntry, beadEntry, lavaEntry];
+export const READY: DocsEntry[] = [slider, switchEntry, rangeSlider, stepperEntry, otpInputEntry, ratingEntry, swipeToConfirm, selectEntry, searchFieldEntry, fileUploadEntry, checkboxListEntry, passwordFieldEntry, tagInputEntry, colourSwatchesEntry, dialEntry, reactionPickerEntry, datePickerEntry, composerEntry, toggleGroupEntry, rangeCalendarEntry, chipGroupEntry, dropTargetEntry, sortableListEntry, groupSelectEntry, addToCartEntry, avatarGroupEntry, segmentedControl, tabs, radioGroup, paginationDots, progressStepsEntry, pullToRefreshEntry, toastStackEntry, badgeEntry, popoverEntry, deleteItemsEntry, actionButtonEntry, photoViewerEntry, expandableCardEntry, blobEntry, mascotEntry, personaEntry, swarmEntry, taffyEntry, spikeEntry, shellEntry, beadEntry, lavaEntry];
 
 export type PlannedEntry = Pick<DocsEntry, "slug" | "title" | "category" | "relationships" | "summary">;
 

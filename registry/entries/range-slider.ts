@@ -10,7 +10,7 @@ export const rangeSlider: DocsEntry = {
     "Filtering by a range: price, dates, duration.",
     "When the gap between the two ends matters as much as the ends.",
   ],
-  notFor: "A single value: use Goo Slider.",
+  notFor: "A single value: use Slider.",
   props: [
     { name: "value", type: "[number, number]", description: "Controlled values, low then high. Pair it with onValueChange." },
     { name: "defaultValue", type: "[number, number]", default: "[min, max]", description: "Starting values when uncontrolled." },
