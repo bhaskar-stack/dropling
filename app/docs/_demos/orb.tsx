@@ -3,7 +3,7 @@
 /* Live demos for the Orbs, a page each. Every page opens on its states to pick from, then the orb where it
    belongs: Swarm reading through a pile of sources; Taffy on a call, running through a real exchange and
    failing once; Spike taking dictation, where you start and stop it; Shell looking for a file, coming apart to
-   search; Bead small, as the agent's avatar in a chat; Lava in a meeting, its rings coming from whoever's talking. */
+   search; Bead small, as the agent's avatar in a chat; Lava in a meeting, pooling toward whoever's talking. */
 
 import { useEffect, useRef, useState } from "react";
 import { File02Icon, Mic01Icon, StopIcon } from "@hugeicons/core-free-icons";
@@ -196,7 +196,7 @@ function Meeting() {
   );
 }
 
-/* ---- research: every drop is something it's reading, and they come together on an answer ---- */
+/* ---- research: the flock races along lines as it reads, and settles on an answer ---- */
 
 type Look = { state: OrbState; ms: number; line: string };
 const SOURCES = 46;
