@@ -77,6 +77,9 @@ button.gk-progress-steps-hit { cursor: pointer; border-radius: 12px; }
 /* on the bar: the goo draws the node, so the ring goes and the number turns to sit on the ink once it has budded in */
 .gk-progress-steps-step:not([data-state="upcoming"]) .gk-progress-steps-node { border-color: transparent; color: var(--gk-progress-steps-on-ink); transition-delay: 0s, .12s; }
 .gk-progress-steps-step[data-state="done"] .gk-progress-steps-number { opacity: 0; scale: .5; }
+/* the bar is drawing back over this one: its ring and number come in once it's past */
+.gk-progress-steps-step[data-covered] .gk-progress-steps-node { border-color: transparent; transition: none; }
+.gk-progress-steps-step[data-covered] .gk-progress-steps-number { opacity: 0; transition: none; }
 .gk-progress-steps-step[data-state="done"] .gk-progress-steps-tick { opacity: 1; scale: 1; transition-delay: .18s; }
 
 /* before the engine runs, the nodes on the bar fill themselves, so the first paint is right */

@@ -30,7 +30,7 @@
     api.place();    // after the steps themselves change
 */
 
-import { spring, requestPaint } from "../core/spring.js";
+import { spring, requestPaint, reduced } from "../core/spring.js";
 import { ensureGooFilter } from "../core/filter.js";
 import { neck } from "../core/neck.js";
 
@@ -38,6 +38,7 @@ const NS = "http://www.w3.org/2000/svg";
 
 const NODE_R = 12;              // px: a 24px node, so its number or tick sits inside it
 const BAR_W = 8;                // px: the bar between finished nodes, thinner than a node so each one still shows as a knot
+const CLEAR = 0.25;             // share of a pitch: the bar's end this far short of a node has left it
 const NECK_W = 3.5;             // px: the thread from the bar's end to the step you're on
 const BUD_DELAY_MS = 150;       // the next node waits for the neck to start out before it buds, and staggers on a jump
 const GULP = 3;                 // the swell as the bar swallows a node (a kick on its size, per second)
@@ -124,11 +125,18 @@ export function progressSteps(root, scope) {
     const now = Math.floor(e + 0.04);
     if (now > reached) for (let k = reached + 1; k <= now; k++) dots[k]?.r.kick(GULP);
     reached = now;
+    // drawing back, the bar still lies over the steps it's leaving: their numbers wait until it's past, or it would
+    // run straight through them
+    nodes().forEach((n, i) => {
+      const step = n.closest(".gk-progress-steps-step"), under = i > at && end.target < i - 0.5 && e > i - CLEAR;
+      if (step && step.hasAttribute("data-covered") !== under) step.toggleAttribute("data-covered", under);
+    });
   }
 
   measure();
   scope.frame(paint);
   scope.attr(root, "data-mounted", "");
+  scope.defer(() => nodes().forEach((n) => n.closest(".gk-progress-steps-step")?.removeAttribute("data-covered")));
   paint();
   scope.resize(root, () => { measure(); paint(); requestPaint(); });
   document.fonts?.ready.then(() => { if (scope.alive()) { measure(); paint(); } });
@@ -148,6 +156,8 @@ export function progressSteps(root, scope) {
         const want = i <= at;
         if (!want) { d.r.set(0); return; }
         if (d.r.target > 0.5) return;
+        // with motion off it's simply there: waiting its turn would only leave a gap where the step should be
+        if (reduced()) { d.r.set(1); return; }
         // a node that's new to the bar buds once the neck is on its way, one after another on a jump
         scope.timeout(() => { if (i <= at) d.r.set(1); }, BUD_DELAY_MS * Math.max(1, i - was));
       });
