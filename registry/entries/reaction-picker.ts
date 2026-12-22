@@ -37,15 +37,4 @@ export const reactionPickerEntry: DocsEntry = {
   clip:
     "7 s loop on a chat message: the pointer rests on the reaction button and the row rises out of it, the reactions budding one after another; " +
     "Haha and Love swell as the pointer passes, and Love is picked: it's tossed into the button on an arc, the button squashes as it swallows it, and the heart bounces into place as the count goes from 3 to 4.",
-  files: [
-    "components/reaction-picker/reaction-picker.tsx",
-    "components/reaction-picker/reaction-picker.css",
-    "engines/reaction-picker.js",
-    "core/spring.js",
-    "core/filter.js",
-    "core/neck.js",
-    "core/lifecycle.js",
-    "core/mount.js",
-    "theme/tokens.css",
-  ],
 };

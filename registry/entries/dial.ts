@@ -30,7 +30,7 @@ export const dialEntry: DocsEntry = {
     { name: "getValueText", type: "(stop) => string", default: "the label", description: "What's read out for a stop (\"15 minutes\")." },
     { name: "name", type: "string", description: "Submits the stop's value with a form." },
     { name: "disabled", type: "boolean", default: "false", description: "Can't be turned or focused." },
-    { name: "aria-label", type: "string", description: "Names the dial, unless aria-labelledby points at a visible label." },
+    { name: "aria-label / aria-labelledby", type: "string", description: "Names the dial." },
   ],
   keyboard: [
     { keys: "Tab", action: "Move focus to the dial. It's one stop." },
@@ -49,14 +49,4 @@ export const dialEntry: DocsEntry = {
   clip:
     "8 s loop on the oven panel: the mode knob is turned, its grip turning with the glowing marker, which clings to Fan bake, " +
     "stretches out of it, then lets go and snaps to Top and bottom; a tap on 250° sends the temperature round its channel.",
-  files: [
-    "components/dial/dial.tsx",
-    "components/dial/dial.css",
-    "engines/dial.js",
-    "core/spring.js",
-    "core/filter.js",
-    "core/lifecycle.js",
-    "core/mount.js",
-    "theme/tokens.css",
-  ],
 };

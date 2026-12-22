@@ -1,5 +1,6 @@
-@import "tailwindcss";
+/* the tokens come first, so the kit's own reset sits under Tailwind's layers */
 @import "../theme/tokens.css";
+@import "tailwindcss";
 
 /* The site around the components is black and white, in both themes, so the
    only colour on a page is the components' own: the rose belongs to the goo.

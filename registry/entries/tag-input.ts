@@ -20,7 +20,7 @@ export const tagInputEntry: DocsEntry = {
     { name: "placeholder", type: "string", description: "A hint in the empty field, shown until the first tag." },
     { name: "disabled", type: "boolean", default: "false", description: "Turns the field and the tags' buttons off." },
     { name: "name", type: "string", description: "Submits each tag under this name with a form." },
-    { name: "aria-label", type: "string", description: "Names the field, unless a <label> or aria-labelledby does." },
+    { name: "aria-label / aria-labelledby", type: "string", description: "Names the field. A <label> pointing at its id works too." },
   ],
   keyboard: [
     { keys: "Enter / ,", action: "Turn the text into a tag. A comma-separated paste becomes several." },
@@ -38,14 +38,4 @@ export const tagInputEntry: DocsEntry = {
   clip:
     "6 s loop on an email field: two addresses typed and each buds out of the text, the field gliding along; a third wraps to a new row; " +
     "Backspace melts the last back into the text, and a tag's × melts it into its neighbour.",
-  files: [
-    "components/tag-input/tag-input.tsx",
-    "components/tag-input/tag-input.css",
-    "engines/tag-input.js",
-    "core/spring.js",
-    "core/filter.js",
-    "core/lifecycle.js",
-    "core/mount.js",
-    "theme/tokens.css",
-  ],
 };

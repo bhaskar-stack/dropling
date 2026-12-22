@@ -30,14 +30,4 @@ export const badgeEntry: DocsEntry = {
   clip:
     "5 s on a phone's tab bar: two messages arrive and a badge buds out of Chats on a neck of goo, popping 1, 2; an alert buds onto Alerts. " +
     "A tap on Chats and its badge slides back into the icon.",
-  files: [
-    "components/badge/badge.tsx",
-    "components/badge/badge.css",
-    "engines/badge.js",
-    "core/spring.js",
-    "core/filter.js",
-    "core/neck.js",
-    "core/mount.js",
-    "theme/tokens.css",
-  ],
 };

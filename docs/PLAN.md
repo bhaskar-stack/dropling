@@ -45,7 +45,8 @@ core/           plain JS, no framework: what every component shares
   mount.js      run an engine and undo everything it attached
 engines/        one per component, plain JS: geometry and motion
 components/     React 19 shells: refs, props, ARIA, CSS (component-prefixed classes)
-registry/       shadcn registry JSON, built from the docs entries
+registry/       docs entries, examples, and the script that builds registry.json and the agent guide
+skills/         the agent guide
 site/           landing, docs, live demos (Next.js App Router)
 ```
 
@@ -137,7 +138,8 @@ The Inputs added on Dec 8 are built in the order listed (Select, Search Field, F
 Specs to settle per component before building: props, states (idle, hover, pressed, dragging, disabled, invalid), the keyboard map, ARIA roles, the reduced-motion behaviour, and what the X clip shows (a 6–10s loop).
 
 ### Phase 3: site and registry
-- [ ] Docs entries (one file per component) drive both the docs pages and `registry.json`. Build `public/r/*.json` with `shadcn build`.
+- [x] Docs entries (one file per component) drive the docs pages, `registry.json` and the agent guide in `skills/goo-kit`. Installs straight from the GitHub repo, private or public.
+- [ ] When the site is live: serve `registry.json` and each item from it (`shadcn build` into `public/r/`), so agents can browse it through shadcn's MCP server, and each docs page as Markdown with an `llms.txt`.
 - [ ] **Landing:** the thesis in one line, then a grid of live components. Each card says the relationship it shows ("Belonging", "Attraction" and so on): that's the story. Then the install command and an email list.
 - [ ] **Docs:** install, theming, each component with a live demo, props, the keyboard map and an accessibility note.
 - [ ] Recorders for the site's posters and the X clips. Transparent takes for the portfolio.

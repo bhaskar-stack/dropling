@@ -52,14 +52,4 @@ export const mascotEntry: DocsEntry = {
     "10 s loop: idle and watching; text is typed below and it leans in, reaching toward it; sent, it thinks, drops starting to circle " +
     "faster as intensity rises; the reply streams in and its mouth talks, popping drops; done, it gulps and the tick draws itself; a short " +
     "error shudders and drips red; then it sags and falls asleep, bubbles floating off.",
-  files: [
-    "components/mascot/mascot.tsx",
-    "components/mascot/mascot.css",
-    "engines/mascot.js",
-    "engines/character.js",
-    "core/body.js",
-    "core/spring.js",
-    "core/filter.js",
-    "core/mount.js",
-  ],
 };

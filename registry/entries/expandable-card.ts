@@ -39,13 +39,4 @@ export const expandableCardEntry: DocsEntry = {
     "8 s loop on the settings: a tap swells the Notifications row, its face melts and its surface lifts out as an ink blob on a thick neck that stretches and snaps, " +
     "leaving a drop in the slot; the blob floods out over the list, drips running ahead of its edge, pales to a panel and the switches come up in it; " +
     "quiet hours is switched off, then Esc and the controls sink, it gathers back into ink and drips home, filling its slot back out as the row, its summary now without quiet hours, with a pop.",
-  files: [
-    "components/expandable-card/expandable-card.tsx",
-    "components/expandable-card/expandable-card.css",
-    "engines/expandable-card.js",
-    "core/spring.js",
-    "core/filter.js",
-    "core/mount.js",
-    "theme/tokens.css",
-  ],
 };

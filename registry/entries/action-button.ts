@@ -41,17 +41,4 @@ export const actionButtonEntry: DocsEntry = {
   clip:
     "7 s loop on a journal: the add button in the middle of the tab bar is pressed and bursts, four entry kinds flying out of it round a half-circle on necks that let go, a spray of small drops thrown out between them; " +
     "the pointer moves over Photo and Voice, each swelling and growing its name outward, and picks Voice: the rest are drawn back in, then Voice, and the button squashes as a new voice entry appears at the top of the journal.",
-  files: [
-    "components/action-button/action-button.tsx",
-    "components/action-button/action-button.css",
-    "engines/action-button.js",
-    "engines/popover-hints.js",
-    "components/popover/hints.css",
-    "core/spring.js",
-    "core/filter.js",
-    "core/neck.js",
-    "core/lifecycle.js",
-    "core/mount.js",
-    "theme/tokens.css",
-  ],
 };

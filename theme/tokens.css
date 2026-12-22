@@ -60,3 +60,25 @@
 [data-gk-theme="dark"] {
   color-scheme: dark;
 }
+
+/*
+  The browser's own look, taken off the kit's elements: its button padding, its
+  Arial in fields, its list bullets, and boxes that grow by their padding. A
+  project with a CSS reset has done this already; this is so the components
+  look the same in one that hasn't. It only touches elements with a gk- class,
+  and sits in a layer, so anything a component or the project says wins.
+*/
+@layer gk {
+  :where([class^="gk-"], [class*=" gk-"]),
+  :where([class^="gk-"], [class*=" gk-"])::before,
+  :where([class^="gk-"], [class*=" gk-"])::after { box-sizing: border-box; }
+
+  :where(button, input, textarea):where([class^="gk-"], [class*=" gk-"]) {
+    margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent;
+    font: inherit; letter-spacing: inherit; color: inherit;
+  }
+  :where(ul, ol, p, h1, h2, h3, h4, dl, dd, figure):where([class^="gk-"], [class*=" gk-"]) { margin: 0; padding: 0; list-style: none; font: inherit; }
+  :where(svg, img):where([class^="gk-"], [class*=" gk-"]),
+  :where([class^="gk-"], [class*=" gk-"]) > :where(svg, img) { display: block; }
+  :where([class^="gk-"], [class*=" gk-"])[hidden] { display: none !important; }
+}

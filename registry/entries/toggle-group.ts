@@ -32,16 +32,4 @@ export const toggleGroupEntry: DocsEntry = {
   ],
   reducedMotion: "Pressed buttons and the bands between them are simply there, with no pop or pinch.",
   clip: "5 s loop on the alarm: Thursday is pressed and the band from Monday runs through it to Friday; Wednesday is released and the band pinches in two.",
-  files: [
-    "components/toggle-group/toggle-group.tsx",
-    "components/toggle-group/toggle-group.css",
-    "engines/checkbox-list.js",
-    "core/roving.js",
-    "core/spring.js",
-    "core/filter.js",
-    "core/neck.js",
-    "core/lifecycle.js",
-    "core/mount.js",
-    "theme/tokens.css",
-  ],
 };

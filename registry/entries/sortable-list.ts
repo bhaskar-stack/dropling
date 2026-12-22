@@ -32,16 +32,4 @@ export const sortableListEntry: DocsEntry = {
   ],
   reducedMotion: "Rows are simply in their new order; no glide, lean or neck.",
   clip: "5 s loop: a stop is carried down the list, the rows glide aside and the two either side of the gap lean in and bridge to it; it's let go and the gap closes behind it.",
-  files: [
-    "components/sortable-list/sortable-list.tsx",
-    "components/sortable-list/sortable-list.css",
-    "engines/sortable-list.js",
-    "core/reach.js",
-    "core/roving.js",
-    "core/spring.js",
-    "core/filter.js",
-    "core/neck.js",
-    "core/mount.js",
-    "theme/tokens.css",
-  ],
 };

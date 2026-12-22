@@ -13,7 +13,7 @@ export const datePickerEntry: DocsEntry = {
   ],
   notFor: "A date people know by heart and would rather type, or a range that should stay on the page (Range Calendar).",
   props: [
-    { name: "mode", type: "\"single\" | \"range\"", default: "\"single\"", description: "One date, or a range: the first press is the start, the second the end (either way round)." },
+    { name: "mode", type: "\"single\" | \"range\"", default: "\"single\"", description: "One date, or a range: the first press is the start, the second the end (either way round). Picking one day twice gives a range that starts and ends on it, so check for that where a stay needs a night." },
     { name: "value", type: "Date | null  ·  { start: Date; end: Date } | null", description: "Controlled value (a range in range mode). Pair it with onValueChange; null for none." },
     { name: "defaultValue", type: "Date | null  ·  { start: Date; end: Date } | null", default: "null", description: "Starting value when uncontrolled." },
     { name: "onValueChange", type: "(value: Date) => void  ·  (value: { start: Date; end: Date }) => void", description: "Every new pick, by pointer or key; a range once both ends are picked. Dates are at local midnight." },
@@ -47,15 +47,4 @@ export const datePickerEntry: DocsEntry = {
     "7 s loop on the booking: the field is pressed and the calendar drips out of it and wobbles; the pointer rests on a day, " +
     "the next month slides in, and a Friday is picked: the ink stretches over from the old day and snaps on, " +
     "and the calendar is drawn back up into the field, which gulps it down as the date melts into the new one.",
-  files: [
-    "components/date-picker/date-picker.tsx",
-    "components/date-picker/date-picker.css",
-    "engines/date-picker.js",
-    "core/spring.js",
-    "core/filter.js",
-    "core/neck.js",
-    "core/lifecycle.js",
-    "core/mount.js",
-    "theme/tokens.css",
-  ],
 };

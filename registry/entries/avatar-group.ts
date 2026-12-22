@@ -41,16 +41,4 @@ export const avatarGroupEntry: DocsEntry = {
   clip:
     "7 s loop: a stack of five Blobs and a \"+3\", one soft body. The pointer arrives and they fan out on necks, one after another; " +
     "it slides along and each face lifts out of the row in turn, its name pill above, the neighbours leaning back. The pointer leaves and they gather into the stack.",
-  files: [
-    "components/avatar-group/avatar-group.tsx",
-    "components/avatar-group/avatar-group.css",
-    "engines/avatar-group.js",
-    "components/blob/blob.tsx",
-    "components/blob/blob.css",
-    "engines/blob.js",
-    "core/neck.js",
-    "core/spring.js",
-    "core/filter.js",
-    "core/mount.js",
-  ],
 };

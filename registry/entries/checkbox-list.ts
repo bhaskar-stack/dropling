@@ -19,7 +19,7 @@ export const checkboxListEntry: DocsEntry = {
     { name: "selectAll", type: "boolean | ReactNode", description: "A row on top that ticks or clears every option at once, ticked, clear or mixed; true labels it \"Select all\". Options that are off keep what they had." },
     { name: "name", type: "string", description: "Submits each ticked value under this name with a form." },
     { name: "disabled", type: "boolean", default: "false", description: "Turns every option off." },
-    { name: "aria-label", type: "string", description: "Names the list, unless aria-labelledby points at a visible label." },
+    { name: "aria-label / aria-labelledby", type: "string", description: "Names the list." },
   ],
   keyboard: [
     { keys: "Tab / Shift+Tab", action: "Move between the options; each is a stop, as checkboxes are." },
@@ -37,15 +37,4 @@ export const checkboxListEntry: DocsEntry = {
   clip:
     "6 s loop on a notifications list: Comments and Mentions joined, Select all ripples the rest in and the ribbon runs to the bottom, " +
     "Mentions unticked pinches it in two, then ticked again it heals.",
-  files: [
-    "components/checkbox-list/checkbox-list.tsx",
-    "components/checkbox-list/checkbox-list.css",
-    "engines/checkbox-list.js",
-    "core/spring.js",
-    "core/filter.js",
-    "core/neck.js",
-    "core/lifecycle.js",
-    "core/mount.js",
-    "theme/tokens.css",
-  ],
 };
