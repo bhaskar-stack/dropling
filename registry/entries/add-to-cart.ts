@@ -29,14 +29,4 @@ export const addToCartEntry: DocsEntry = {
   ],
   reducedMotion: "No flight: the item is added at once and the count changes without popping.",
   clip: "5 s loop: Add to cart is pressed, a drop pulls out of the button and arcs up into the bag in the header, which gulps it down as the count pops from 0 to 1, then twice more quickly.",
-  files: [
-    "components/add-to-cart/add-to-cart.tsx",
-    "components/add-to-cart/add-to-cart.css",
-    "engines/add-to-cart.js",
-    "core/spring.js",
-    "core/filter.js",
-    "core/neck.js",
-    "core/mount.js",
-    "theme/tokens.css",
-  ],
 };

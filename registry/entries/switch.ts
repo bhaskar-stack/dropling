@@ -10,7 +10,7 @@ export const switchEntry: DocsEntry = {
     "On and off settings that take effect straight away.",
     "Preferences and feature toggles in a settings list.",
   ],
-  notFor: "Choices that wait for a Save button: use a checkbox.",
+  notFor: "Choices that wait for a Save button: use a checkbox (a Checkbox List with one option).",
   props: [
     { name: "checked", type: "boolean", description: "Controlled state. Pair it with onCheckedChange." },
     { name: "defaultChecked", type: "boolean", default: "false", description: "Starting state when uncontrolled." },
@@ -20,6 +20,7 @@ export const switchEntry: DocsEntry = {
     { name: "name", type: "string", description: "Submits value with a form while it's on, like a checkbox." },
     { name: "value", type: "string", default: "\"on\"", description: "What's submitted under name." },
     { name: "id", type: "string", description: "For a <label htmlFor> elsewhere on the page." },
+    { name: "aria-label / aria-labelledby", type: "string", description: "Names the switch. A <label> around it, or pointing at its id, works too." },
   ],
   keyboard: [
     { keys: "Space / Enter", action: "Flip it." },
@@ -36,15 +37,4 @@ export const switchEntry: DocsEntry = {
   clip:
     "6 s loop on a settings list: flip Notifications on (stretch, pinch, squash, the track turns rose), then Auto-save, " +
     "then flip Notifications back off mid-way through its move so it turns around.",
-  files: [
-    "components/switch/switch.tsx",
-    "components/switch/switch.css",
-    "engines/switch.js",
-    "core/spring.js",
-    "core/filter.js",
-    "core/neck.js",
-    "core/lifecycle.js",
-    "core/mount.js",
-    "theme/tokens.css",
-  ],
 };

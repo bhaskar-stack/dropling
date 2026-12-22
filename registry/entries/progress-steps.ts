@@ -17,7 +17,7 @@ export const progressStepsEntry: DocsEntry = {
     { name: "progress", type: "number", default: "0", description: "How far into the current step, 0 to 1: the bar's end creeps towards it, for work you can measure (a build, an upload, a scroll). Shows from the second step on." },
     { name: "orientation", type: "\"horizontal\" | \"vertical\"", default: "\"horizontal\"", description: "A row with the labels under the nodes, or a column with them beside." },
     { name: "onStepSelect", type: "(index: number) => void", description: "Makes the finished steps buttons that go back to them." },
-    { name: "aria-label", type: "string", description: "Names the steps, unless aria-labelledby points at a visible heading." },
+    { name: "aria-label / aria-labelledby", type: "string", description: "Names the steps." },
   ],
   keyboard: [
     { keys: "Tab", action: "With onStepSelect, moves through the finished steps. Without it, the steps aren't in the tab order." },
@@ -35,14 +35,4 @@ export const progressStepsEntry: DocsEntry = {
   clip:
     "5 s on a checkout card: Continue twice (the bar pours on and gulps each step), Back once (it draws in and the step melts), " +
     "then Place order so the whole bar ripples.",
-  files: [
-    "components/progress-steps/progress-steps.tsx",
-    "components/progress-steps/progress-steps.css",
-    "engines/progress-steps.js",
-    "core/spring.js",
-    "core/filter.js",
-    "core/neck.js",
-    "core/mount.js",
-    "theme/tokens.css",
-  ],
 };

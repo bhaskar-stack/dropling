@@ -40,13 +40,4 @@ export const photoViewerEntry: DocsEntry = {
     "8 s loop on the album: a tap swells Tram 28's thumbnail and a blob of it lifts out on a thick neck that stretches and snaps, " +
     "leaving a drop in the slot; the blob floods out into the full photo, drips running ahead of its edge, and settles sharp; " +
     "→ gathers it back and drips it home as the harbour pours out of its own slot; Esc and it drips home and settles back into its thumbnail with a pop.",
-  files: [
-    "components/photo-viewer/photo-viewer.tsx",
-    "components/photo-viewer/photo-viewer.css",
-    "engines/photo-viewer.js",
-    "core/spring.js",
-    "core/filter.js",
-    "core/mount.js",
-    "theme/tokens.css",
-  ],
 };

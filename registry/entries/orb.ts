@@ -20,12 +20,12 @@ interface Material {
 }
 
 const orbPage = ({ slug, title, relationships, summary, whenToUse, does, reducedMotion, clip }: Material): DocsEntry => ({
-  slug, title, category: SOLID.includes(slug) ? "Goo orbs" : "Dot orbs", relationships, summary, clip,
+  slug, title, item: "orb", category: SOLID.includes(slug) ? "Goo orbs" : "Dot orbs", relationships, summary, clip,
   whenToUse: [...whenToUse, "All ten orbs take the same props, so one can stand in for another."],
   notFor: "An agent with a face and moods beside a chat (use Mascot), or one that's the whole page (Persona).",
   states: STATES.map((name) => ({ name, color: "var(--gk-color-goo)", does: does[name] })),
   props: [
-    { name: "material", type: "\"swarm\" | \"taffy\" | \"spike\" | \"urchin\" | \"shell\" | \"bead\" | \"lava\" | \"huddle\" | \"glaze\" | \"knot\"", default: "\"swarm\"", description: `Which orb it is: "${slug}" for this one. The files below hold all ten.` },
+    { name: "material", type: "\"swarm\" | \"taffy\" | \"spike\" | \"urchin\" | \"shell\" | \"bead\" | \"lava\" | \"huddle\" | \"glaze\" | \"knot\"", default: "\"swarm\"", description: `Which orb it is: "${slug}" for this one. Installing one brings all ten.` },
     { name: "state", type: "\"thinking\" | \"searching\" | \"listening\" | \"speaking\" | \"done\" | \"error\"", default: "\"listening\"", description: "What the agent is doing. Done is also how it rests between jobs." },
     { name: "level", type: "number | (() => number)", default: "0", description: "The voice, 0 to 1: how far it reacts to what it hears while listening, and to its own voice while speaking. A function is read every frame, for a mic's or a player's level." },
     { name: "toward", type: "\"down\" | \"up\" | \"left\" | \"right\"", default: "\"down\"", description: "Where the voice is, so it turns that way while listening." },
@@ -45,28 +45,6 @@ const orbPage = ({ slug, title, relationships, summary, whenToUse, does, reduced
     "The state is never told by colour: each state gathers, moves or opens differently, and holds a pose of its own when motion is reduced.",
   ],
   reducedMotion: `Each state is a still pose, and changes cut from one to the next: ${reducedMotion} It doesn't follow the pointer.`,
-  files: [
-    "components/orb/orb.tsx",
-    "components/orb/orb.css",
-    "engines/orb.js",
-    "engines/orb-swarm.js",
-    "engines/orb-taffy.js",
-    "engines/orb-spike.js",
-    "engines/orb-urchin.js",
-    "engines/orb-shell.js",
-    "engines/orb-bead.js",
-    "engines/orb-lava.js",
-    "engines/orb-huddle.js",
-    "engines/orb-glaze.js",
-    "engines/orb-knot.js",
-    "engines/orb-solid.js",
-    "engines/orb-gpu.js",
-    "engines/orb-math.js",
-    "core/filter.js",
-    "core/spring.js",
-    "core/mount.js",
-    "theme/tokens.css",
-  ],
 });
 
 export const swarmEntry = orbPage({

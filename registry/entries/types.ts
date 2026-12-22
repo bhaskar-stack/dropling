@@ -1,5 +1,6 @@
-/* A component's docs entry: one file per component drives its docs page now,
-   and its registry item in Phase 3. */
+/* A component's docs entry: one file per component drives its docs page, its
+   registry item and its page in the agent guide (registry/build.mjs). Its files
+   aren't listed here: they're found by following the component's imports. */
 
 export type Relationship = "Belonging" | "Attraction" | "Commitment" | "Growth" | "Removal" | "Origin" | "Letting go";
 
@@ -26,6 +27,6 @@ export interface DocsEntry {
   reducedMotion: string;
   /** The launch clip: what a 6–10 s loop shows. */
   clip: string;
-  /** Source files, for the registry item. */
-  files: string[];
+  /** What it installs as, when that isn't its slug: the orbs have a page each and install as one. */
+  item?: string;
 }

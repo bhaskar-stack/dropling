@@ -19,7 +19,7 @@ export const segmentedControl: DocsEntry = {
     { name: "name", type: "string", description: "Submits the value with a form." },
     { name: "disabled", type: "boolean", default: "false", description: "Turns every option off." },
     { name: "orientation", type: "\"horizontal\" | \"vertical\"", default: "\"horizontal\"", description: "A row, or a stacked column; the capsule travels, stretches and lets go along whichever way they run." },
-    { name: "aria-label", type: "string", description: "Names the group, unless aria-labelledby points at a visible label." },
+    { name: "aria-label / aria-labelledby", type: "string", description: "Names the group." },
   ],
   keyboard: [
     { keys: "Tab", action: "Move focus to the chosen option, or past the group. The group is one stop." },
@@ -38,16 +38,4 @@ export const segmentedControl: DocsEntry = {
   clip:
     "6 s loop on a pricing card: Monthly to Yearly (stretch, pinch, squash, the price changes), then Day to Year on a calendar " +
     "for the long stretch, then a quick Yearly, Monthly, Yearly so it turns around mid-way.",
-  files: [
-    "components/segmented-control/segmented-control.tsx",
-    "components/segmented-control/segmented-control.css",
-    "engines/segmented-control.js",
-    "core/spring.js",
-    "core/filter.js",
-    "core/neck.js",
-    "core/lifecycle.js",
-    "core/mount.js",
-    "core/roving.js",
-    "theme/tokens.css",
-  ],
 };

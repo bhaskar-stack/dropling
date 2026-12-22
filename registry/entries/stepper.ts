@@ -26,7 +26,7 @@ export const stepperEntry: DocsEntry = {
     { name: "showSlots", type: "boolean", default: "false", description: "Show every place up to max, faintly, so the count reads against what it could be." },
     { name: "disabled", type: "boolean", default: "false", description: "Turns the buttons and the keys off." },
     { name: "name", type: "string", description: "Submits the value with a form." },
-    { name: "aria-label", type: "string", description: "Names the stepper, unless aria-labelledby points at a visible label." },
+    { name: "aria-label / aria-labelledby", type: "string", description: "Names the stepper." },
   ],
   keyboard: [
     { keys: "Tab", action: "Move focus to the number. The buttons are for the pointer, so the stepper is one stop." },
@@ -47,14 +47,4 @@ export const stepperEntry: DocsEntry = {
   clip:
     "6 s loop on a table booking: 2 to 5 guests a press at a time (each unit buds off the last and fuses in), " +
     "a press at the limit (the bar bumps), then back down to 3 as units melt into their neighbours.",
-  files: [
-    "components/stepper/stepper.tsx",
-    "components/stepper/stepper.css",
-    "engines/stepper.js",
-    "core/spring.js",
-    "core/filter.js",
-    "core/lifecycle.js",
-    "core/mount.js",
-    "theme/tokens.css",
-  ],
 };

@@ -19,7 +19,7 @@ export const paginationDots: DocsEntry = {
     { name: "getLabel", type: "(page: number, count: number) => string", default: "\"Page 2 of 5\"", description: "Each dot's accessible name." },
     { name: "getControlsId", type: "(page: number) => string", description: "The id of the panel each dot shows, for aria-controls." },
     { name: "disabled", type: "boolean", default: "false", description: "Turns every dot off." },
-    { name: "aria-label", type: "string", description: "Names the dots, unless aria-labelledby points at a visible label." },
+    { name: "aria-label / aria-labelledby", type: "string", description: "Names the dots." },
   ],
   keyboard: [
     { keys: "Tab", action: "Move focus to the current page's dot, or past the dots. The row is one stop." },
@@ -37,17 +37,4 @@ export const paginationDots: DocsEntry = {
   clip:
     "6 s loop on a workout card: Next, Next (the dot stretches over a page at a time and snaps), " +
     "then a click on the first dot so it leaves on a long neck back across the row.",
-  files: [
-    "components/pagination-dots/pagination-dots.tsx",
-    "components/pagination-dots/pagination-dots.css",
-    "engines/pagination-dots.js",
-    "engines/radio-group.js",
-    "core/spring.js",
-    "core/filter.js",
-    "core/neck.js",
-    "core/lifecycle.js",
-    "core/mount.js",
-    "core/roving.js",
-    "theme/tokens.css",
-  ],
 };

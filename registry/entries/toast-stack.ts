@@ -19,7 +19,7 @@ export const toastStackEntry: DocsEntry = {
     { name: "toast({ tone })", type: "\"default\" | \"danger\"", default: "\"default\"", description: "danger is said at once (role=\"alert\") and its icon takes the danger colour." },
     { name: "toast({ duration })", type: "number", default: "5000", description: "How long it stays while nothing is being read, in ms; 0 keeps it until dismissed." },
     { name: "toast({ action })", type: "{ label, onClick }", description: "One action, such as Undo or Retry; the toast goes once it's used. Keep it a word that can't be read as closing the toast (not Remove or Close): the × already does that." },
-    { name: "placement", type: "\"page\" | \"panel\"", default: "\"page\"", description: "page: over the bottom of the window. panel: over the nearest positioned parent, such as a card." },
+    { name: "placement", type: "\"page\" | \"panel\"", default: "\"page\"", description: "page: over the bottom of the window, in the middle, up to 360px wide, so nearly all of a phone's width; keep anything that has to stay in reach clear of there. panel: over the nearest positioned parent, such as a card." },
     { name: "duration", type: "number", default: "5000", description: "The default for every toast." },
     { name: "label", type: "string", default: "\"Notifications\"", description: "Names the list the toasts are in." },
     { name: "hotkey", type: "string | null", default: "\"alt+KeyT\"", description: "Moves focus to the newest toast from anywhere; null for none." },
@@ -41,13 +41,4 @@ export const toastStackEntry: DocsEntry = {
   clip:
     "6 s on a settings table: three switches flip; each toast rises out of the bottom edge into the last, the count ticking 2, 3 with a wobble, " +
     "the older cards showing as layers behind. The pointer moves over it and it pulls apart into three, joined by necks; one Undo, and the rest melt back into one.",
-  files: [
-    "components/toast-stack/toast-stack.tsx",
-    "components/toast-stack/toast-stack.css",
-    "engines/toast-stack.js",
-    "core/spring.js",
-    "core/filter.js",
-    "core/mount.js",
-    "theme/tokens.css",
-  ],
 };

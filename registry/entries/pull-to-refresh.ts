@@ -39,14 +39,4 @@ export const pullToRefreshEntry: DocsEntry = {
   clip:
     "6 s on a feed: a \"3 new posts\" pill buds out of the top edge while you read; a tap and it pours, three buds dropping into the list " +
     "and a row growing out of each, pushing the rest down, as the pill goes back into the edge.",
-  files: [
-    "components/pull-to-refresh/pull-to-refresh.tsx",
-    "components/pull-to-refresh/pull-to-refresh.css",
-    "engines/pull-to-refresh.js",
-    "core/spring.js",
-    "core/filter.js",
-    "core/neck.js",
-    "core/mount.js",
-    "theme/tokens.css",
-  ],
 };

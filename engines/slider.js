@@ -30,7 +30,6 @@ import { spring, SPRINGS, reduced } from "../core/spring.js";
 import { ensureGooFilter, GOO } from "../core/filter.js";
 
 const NS = "http://www.w3.org/2000/svg";
-const PAD_PX = 60;          // the goo layer reaches past each end of the track, so the bubble isn't clipped there
 const THUMB_Y = 60;         // the thumb's centre in the goo layer
 const THUMB_R = 8;
 const RISE_PX = 36;         // how far above the thumb the bubble floats
@@ -83,7 +82,7 @@ export function slider(root, scope, opts) {
   const measure = () => { W = track.offsetWidth; };
 
   function paint() {
-    const x = PAD_PX + tx.x * W, r = Math.max(0, rise.x);
+    const x = tx.x * W, r = Math.max(0, rise.x);
     const at = o.min + tx.x * span;
     segs.forEach((s, i) => {
       const a = bounds[i], b = bounds[i + 1];
@@ -100,7 +99,7 @@ export function slider(root, scope, opts) {
     const a = Math.max(0, Math.min(1, away.x));
     const k = (0.35 + 0.65 * Math.min(1, r)) * (1 - 0.45 * a), q = sq.x;
     const w = bw.x * k * (1 + 0.08 * q), h = BH * k * (1 - 0.12 * q);
-    const cx = PAD_PX + bx.x * W, cy = THUMB_Y - RISE_PX * r - (BH - 26) / 2 * r - AWAY_PX * a;
+    const cx = bx.x * W, cy = THUMB_Y - RISE_PX * r - (BH - 26) / 2 * r - AWAY_PX * a;
     bub.setAttribute("x", (cx - w / 2).toFixed(2)); bub.setAttribute("y", (cy - h / 2).toFixed(2));
     bub.setAttribute("width", w.toFixed(2)); bub.setAttribute("height", h.toFixed(2));
     bub.setAttribute("rx", (Math.min(h, w) / 2).toFixed(2));
@@ -109,7 +108,7 @@ export function slider(root, scope, opts) {
     neck.setAttribute("stroke-width", (NECK_PX * Math.min(1, r * 1.6) * Math.max(0, 1 - a * 3)).toFixed(2));   // a let-go bubble pinches off first
     bub.style.opacity = (1 - a).toFixed(3);
     label.style.opacity = (Math.max(0, (r - 0.35) / 0.65) * (1 - a)).toFixed(3);
-    label.style.transform = `translate(${(cx - PAD_PX).toFixed(2)}px, ${cy.toFixed(2)}px) translate(-50%, -50%) scale(${(0.7 + 0.3 * Math.min(1, r)).toFixed(3)})`;
+    label.style.transform = `translate(${cx.toFixed(2)}px, ${cy.toFixed(2)}px) translate(-50%, -50%) scale(${(0.7 + 0.3 * Math.min(1, r)).toFixed(3)})`;
   }
   scope.frame(paint);
 

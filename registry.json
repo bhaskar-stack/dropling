@@ -1,0 +1,2837 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "goo-kit",
+  "homepage": "https://github.com/bhaskar-stack/goo-kit",
+  "items": [
+    {
+      "name": "action-button",
+      "type": "registry:item",
+      "title": "Action Button",
+      "description": "A floating button for a few actions; they come out of it, so you see where they belong. Use for: The add button in the middle of a tab bar, bursting into the kinds of thing you can add. A corner button on a map or a photo, fanning out what you can do with it. Attaching to a message from a button by the field: the actions rise and run along over it, never on it. The few things you can make on a screen, in a column with their names: a note, a checklist, a voice memo. Not for: One action (use a plain button), or a long list of them (use Popover's menu).",
+      "dependencies": [
+        "@hugeicons/core-free-icons@^4.5.0",
+        "@hugeicons/react@^1.1.11"
+      ],
+      "files": [
+        {
+          "path": "components/action-button/action-button.tsx",
+          "type": "registry:file",
+          "target": "goo/components/action-button/action-button.tsx"
+        },
+        {
+          "path": "components/action-button/action-button.css",
+          "type": "registry:file",
+          "target": "goo/components/action-button/action-button.css"
+        },
+        {
+          "path": "components/popover/hints.css",
+          "type": "registry:file",
+          "target": "goo/components/popover/hints.css"
+        },
+        {
+          "path": "engines/action-button.js",
+          "type": "registry:file",
+          "target": "goo/engines/action-button.js"
+        },
+        {
+          "path": "engines/popover-hints.js",
+          "type": "registry:file",
+          "target": "goo/engines/popover-hints.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "goo/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "goo/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "goo/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "goo/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "goo/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "goo/theme/tokens.css"
+        }
+      ],
+      "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { Calendar03Icon, Image01Icon, Note01Icon } from \"@hugeicons/core-free-icons\";\nimport { ActionButton } from \"@/goo/components/action-button/action-button\";\n\nexport function NewButton({ onCreate }: { onCreate: (kind: \"note\" | \"photo\" | \"event\") => void }) {\n  return (\n    <ActionButton\n      label=\"Create\"\n      actions={[\n        { label: \"Note\", icon: Note01Icon, onSelect: () => onCreate(\"note\") },\n        { label: \"Photo\", icon: Image01Icon, onSelect: () => onCreate(\"photo\") },\n        { label: \"Event\", icon: Calendar03Icon, onSelect: () => onCreate(\"event\") },\n      ]}\n    />\n  );\n}"
+    },
+    {
+      "name": "add-to-cart",
+      "type": "registry:item",
+      "title": "Add to Cart",
+      "description": "Shows where the item went: it flies into the cart and the count confirms it, no toast needed. Use for: Adding something to a cart, a basket, a list or a bag that sits somewhere else on the page. When it helps to see where the thing went, so people know where to find it. Not for: Saving something in place, such as a favourite (use a toggle), or anything the person carries themselves (use Drop Target).",
+      "files": [
+        {
+          "path": "components/add-to-cart/add-to-cart.tsx",
+          "type": "registry:file",
+          "target": "goo/components/add-to-cart/add-to-cart.tsx"
+        },
+        {
+          "path": "components/add-to-cart/add-to-cart.css",
+          "type": "registry:file",
+          "target": "goo/components/add-to-cart/add-to-cart.css"
+        },
+        {
+          "path": "engines/add-to-cart.js",
+          "type": "registry:file",
+          "target": "goo/engines/add-to-cart.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "goo/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "goo/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "goo/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "goo/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "goo/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "goo/theme/tokens.css"
+        }
+      ],
+      "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useRef, useState } from \"react\";\nimport { AddToCart, CartCount } from \"@/goo/components/add-to-cart/add-to-cart\";\n\nexport function Product() {\n  const cart = useRef<HTMLButtonElement>(null);\n  const [count, setCount] = useState(0);\n  return (\n    <>\n      {/* the drop travels to whatever cart points at */}\n      <button ref={cart} type=\"button\">Cart <CartCount count={count} /></button>\n      <AddToCart cart={cart} onAdd={() => setCount((n) => n + 1)} />\n    </>\n  );\n}"
+    },
+    {
+      "name": "avatar-group",
+      "type": "registry:item",
+      "title": "Avatar Group",
+      "description": "A stack of faces that fans out to show who's there, and shows people joining and leaving as it happens. Use for: Who's here: people viewing a doc, members of a channel, guests on an invite. A small group shown in little space, with the names a hover or a key away. Not for: Long member lists: show a list with names written out.",
+      "files": [
+        {
+          "path": "components/avatar-group/avatar-group.tsx",
+          "type": "registry:file",
+          "target": "goo/components/avatar-group/avatar-group.tsx"
+        },
+        {
+          "path": "components/avatar-group/avatar-group.css",
+          "type": "registry:file",
+          "target": "goo/components/avatar-group/avatar-group.css"
+        },
+        {
+          "path": "components/blob/blob.css",
+          "type": "registry:file",
+          "target": "goo/components/blob/blob.css"
+        },
+        {
+          "path": "components/blob/blob.tsx",
+          "type": "registry:file",
+          "target": "goo/components/blob/blob.tsx"
+        },
+        {
+          "path": "engines/avatar-group.js",
+          "type": "registry:file",
+          "target": "goo/engines/avatar-group.js"
+        },
+        {
+          "path": "engines/blob.js",
+          "type": "registry:file",
+          "target": "goo/engines/blob.js"
+        },
+        {
+          "path": "engines/character.js",
+          "type": "registry:file",
+          "target": "goo/engines/character.js"
+        },
+        {
+          "path": "core/body.js",
+          "type": "registry:file",
+          "target": "goo/core/body.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "goo/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "goo/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "goo/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "goo/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "goo/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "goo/theme/tokens.css"
+        }
+      ],
+      "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { AvatarGroup } from \"@/goo/components/avatar-group/avatar-group\";\n\nexport function Attendees() {\n  return (\n    <AvatarGroup\n      label=\"Going\"\n      max={4}\n      people={[{ name: \"Ana Ruiz\" }, { name: \"Tom Becker\" }, { name: \"Mei Lin\" }, { name: \"Omar Said\" }, { name: \"Priya Nair\" }]}\n    />\n  );\n}"
+    },
+    {
+      "name": "badge",
+      "type": "registry:item",
+      "title": "Badge",
+      "description": "A count that grows out of its icon, so a new count is noticed without anything else moving. Use for: How many of something are waiting on a control: unread messages on a tab. A dot, for a state rather than a number: someone online, out of the bottom of their face. Not for: Status labels or tags with words in them (use a chip), or the only place a count is said: put it in the control's name too.",
+      "files": [
+        {
+          "path": "components/badge/badge.tsx",
+          "type": "registry:file",
+          "target": "goo/components/badge/badge.tsx"
+        },
+        {
+          "path": "components/badge/badge.css",
+          "type": "registry:file",
+          "target": "goo/components/badge/badge.css"
+        },
+        {
+          "path": "engines/badge.js",
+          "type": "registry:file",
+          "target": "goo/engines/badge.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "goo/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "goo/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "goo/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "goo/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "goo/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "goo/theme/tokens.css"
+        }
+      ],
+      "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { Badge } from \"@/goo/components/badge/badge\";\n\nexport function InboxButton({ unread }: { unread: number }) {\n  return (\n    <Badge count={unread}>\n      <button type=\"button\" aria-label={unread ? `Inbox, ${unread} unread` : \"Inbox\"}>Inbox</button>\n    </Badge>\n  );\n}"
+    },
+    {
+      "name": "blob",
+      "type": "registry:item",
+      "title": "Blob",
+      "description": "A goo character to give an empty state or an assistant some life: it breathes, blinks and watches the pointer. Use for: Avatars for agents, bots or people without a photo: a name always gives the same Blob. Empty states and placeholders that should feel alive. Not for: Showing what an agent is doing: use Mascot.",
+      "files": [
+        {
+          "path": "components/blob/blob.tsx",
+          "type": "registry:file",
+          "target": "goo/components/blob/blob.tsx"
+        },
+        {
+          "path": "components/blob/blob.css",
+          "type": "registry:file",
+          "target": "goo/components/blob/blob.css"
+        },
+        {
+          "path": "engines/blob.js",
+          "type": "registry:file",
+          "target": "goo/engines/blob.js"
+        },
+        {
+          "path": "engines/character.js",
+          "type": "registry:file",
+          "target": "goo/engines/character.js"
+        },
+        {
+          "path": "core/body.js",
+          "type": "registry:file",
+          "target": "goo/core/body.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "goo/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "goo/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "goo/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "goo/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "goo/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "goo/theme/tokens.css"
+        }
+      ],
+      "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { Blob } from \"@/goo/components/blob/blob\";\n\n/* the same seed always gives the same character, so use something that stays put, like an id */\nexport function Author({ id, name }: { id: string; name: string }) {\n  return (\n    <span>\n      <Blob seed={id} size={32} /> {name}\n    </span>\n  );\n}"
+    },
+    {
+      "name": "checkbox-list",
+      "type": "registry:item",
+      "title": "Checkbox List",
+      "description": "Ticked neighbours fuse into one ribbon. Untick one and it pinches in two. Use for: Picking several from a short list: notification types, filters, toppings. When the ticked options form a set you want people to see at a glance. Not for: One choice from many: use Radio Group. Long lists: add search or use a multi-select.",
+      "files": [
+        {
+          "path": "components/checkbox-list/checkbox-list.tsx",
+          "type": "registry:file",
+          "target": "goo/components/checkbox-list/checkbox-list.tsx"
+        },
+        {
+          "path": "components/checkbox-list/checkbox-list.css",
+          "type": "registry:file",
+          "target": "goo/components/checkbox-list/checkbox-list.css"
+        },
+        {
+          "path": "engines/checkbox-list.js",
+          "type": "registry:file",
+          "target": "goo/engines/checkbox-list.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "goo/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "goo/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "goo/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "goo/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "goo/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "goo/theme/tokens.css"
+        }
+      ],
+      "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { CheckboxList } from \"@/goo/components/checkbox-list/checkbox-list\";\n\nexport function Packing() {\n  const [packed, setPacked] = useState<string[]>([\"passport\"]);\n  return (\n    <CheckboxList\n      aria-label=\"Packing list\"\n      selectAll=\"Everything\"\n      options={[\n        { value: \"passport\", label: \"Passport\" },\n        { value: \"charger\", label: \"Charger\" },\n        { value: \"raincoat\", label: \"Raincoat\", description: \"Rain on Tuesday\" },\n      ]}\n      value={packed}\n      onValueChange={setPacked}\n    />\n  );\n}"
+    },
+    {
+      "name": "chip-group",
+      "type": "registry:item",
+      "title": "Chip Group",
+      "description": "Chips grouped by kind; drag one onto another group to move it there. Use for: Sorting a few things into a few kinds: guests by their answer, tickets by state, people into teams. When which kind each one is in matters more than the order inside it. Not for: Tags typed into a field (use Tag Input), or a long list sorted in order (use Sortable List).",
+      "files": [
+        {
+          "path": "components/chip-group/chip-group.tsx",
+          "type": "registry:file",
+          "target": "goo/components/chip-group/chip-group.tsx"
+        },
+        {
+          "path": "components/chip-group/chip-group.css",
+          "type": "registry:file",
+          "target": "goo/components/chip-group/chip-group.css"
+        },
+        {
+          "path": "engines/chip-group.js",
+          "type": "registry:file",
+          "target": "goo/engines/chip-group.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "goo/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "goo/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "goo/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "goo/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/roving.js",
+          "type": "registry:file",
+          "target": "goo/core/roving.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "goo/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "goo/theme/tokens.css"
+        }
+      ],
+      "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { ChipGroup, type ChipSet } from \"@/goo/components/chip-group/chip-group\";\n\nexport function Tables() {\n  const [sets, setSets] = useState<ChipSet[]>([\n    { id: \"window\", label: \"Window table\", chips: [{ id: \"ana\", label: \"Ana\" }, { id: \"tom\", label: \"Tom\" }] },\n    { id: \"garden\", label: \"Garden table\", chips: [{ id: \"mei\", label: \"Mei\" }] },\n  ]);\n  return <ChipGroup aria-label=\"Seating\" value={sets} onValueChange={setSets} />;\n}"
+    },
+    {
+      "name": "colour-swatches",
+      "type": "registry:item",
+      "title": "Colour Swatches",
+      "description": "Pick a colour and see it land on the thing it colours, not just a ring on the swatch. Use for: Picking a colour for something on screen: a product, a cover, a note, a theme. When the thing being coloured is in view, so the pour has somewhere to land. Not for: Choices that aren't colours: use Radio Group or Segmented Control. Any colour at all: use a colour picker.",
+      "files": [
+        {
+          "path": "components/colour-swatches/colour-swatches.tsx",
+          "type": "registry:file",
+          "target": "goo/components/colour-swatches/colour-swatches.tsx"
+        },
+        {
+          "path": "components/colour-swatches/colour-swatches.css",
+          "type": "registry:file",
+          "target": "goo/components/colour-swatches/colour-swatches.css"
+        },
+        {
+          "path": "engines/colour-swatches.js",
+          "type": "registry:file",
+          "target": "goo/engines/colour-swatches.js"
+        },
+        {
+          "path": "engines/segmented-control.js",
+          "type": "registry:file",
+          "target": "goo/engines/segmented-control.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "goo/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "goo/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "goo/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "goo/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/roving.js",
+          "type": "registry:file",
+          "target": "goo/core/roving.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "goo/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "goo/theme/tokens.css"
+        }
+      ],
+      "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useRef, type CSSProperties } from \"react\";\nimport { ColourSwatches } from \"@/goo/components/colour-swatches/colour-swatches\";\n\nconst COLOURS = [\n  { value: \"sand\", label: \"Sand\", color: \"#d8c3a5\" },\n  { value: \"moss\", label: \"Moss\", color: \"#6b7f5c\" },\n  { value: \"ink\", label: \"Ink\", color: \"#2a2f45\" },\n];\n\nexport function MugColour() {\n  const mug = useRef<HTMLDivElement>(null);\n  return (\n    <>\n      {/* pourInto is optional. With this class the element is painted for you: say what colour it starts, and each pick floods in */}\n      <div ref={mug} className=\"gk-colour-swatches-target\" style={{ width: 120, height: 120, borderRadius: 16, \"--gk-colour-swatches-from\": \"#d8c3a5\" } as CSSProperties} />\n      <ColourSwatches aria-label=\"Mug colour\" options={COLOURS} defaultValue=\"sand\" pourInto={mug} />\n    </>\n  );\n}"
+    },
+    {
+      "name": "composer",
+      "type": "registry:item",
+      "title": "Composer",
+      "description": "A message field that takes attachments: what you pick pours out of its button into a tray, then drops into the field and stays joined to it. Use for: A chat or comment field where people attach photos, files or where they are. An assistant's prompt that takes something to ask about. Not for: A plain text field with nothing to attach (use an input), or uploading many files at once (use File Upload).",
+      "dependencies": [
+        "@hugeicons/core-free-icons@^4.5.0",
+        "@hugeicons/react@^1.1.11"
+      ],
+      "files": [
+        {
+          "path": "components/composer/composer.tsx",
+          "type": "registry:file",
+          "target": "goo/components/composer/composer.tsx"
+        },
+        {
+          "path": "components/composer/composer.css",
+          "type": "registry:file",
+          "target": "goo/components/composer/composer.css"
+        },
+        {
+          "path": "components/action-button/action-button.css",
+          "type": "registry:file",
+          "target": "goo/components/action-button/action-button.css"
+        },
+        {
+          "path": "components/action-button/action-button.tsx",
+          "type": "registry:file",
+          "target": "goo/components/action-button/action-button.tsx"
+        },
+        {
+          "path": "components/checkbox-list/checkbox-list.css",
+          "type": "registry:file",
+          "target": "goo/components/checkbox-list/checkbox-list.css"
+        },
+        {
+          "path": "components/checkbox-list/checkbox-list.tsx",
+          "type": "registry:file",
+          "target": "goo/components/checkbox-list/checkbox-list.tsx"
+        },
+        {
+          "path": "components/popover/hints.css",
+          "type": "registry:file",
+          "target": "goo/components/popover/hints.css"
+        },
+        {
+          "path": "engines/action-button.js",
+          "type": "registry:file",
+          "target": "goo/engines/action-button.js"
+        },
+        {
+          "path": "engines/checkbox-list.js",
+          "type": "registry:file",
+          "target": "goo/engines/checkbox-list.js"
+        },
+        {
+          "path": "engines/composer.js",
+          "type": "registry:file",
+          "target": "goo/engines/composer.js"
+        },
+        {
+          "path": "engines/popover-hints.js",
+          "type": "registry:file",
+          "target": "goo/engines/popover-hints.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "goo/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "goo/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "goo/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "goo/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "goo/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "goo/theme/tokens.css"
+        }
+      ],
+      "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { File01Icon, Image01Icon } from \"@hugeicons/core-free-icons\";\nimport { Composer, ComposerFiles, ComposerPhotos } from \"@/goo/components/composer/composer\";\n\nexport function MessageBox({ onSend }: { onSend: (text: string, attached: string[]) => void }) {\n  return (\n    <Composer\n      placeholder=\"Message Ana\"\n      onSend={({ text, attachments }) => onSend(text, attachments.map((a) => a.id))}\n      kinds={[\n        {\n          label: \"Photos\",\n          icon: Image01Icon,\n          tray: (t) => <ComposerPhotos {...t} photos={[{ id: \"p1\", label: \"Harbour\", thumb: <img src=\"/harbour.jpg\" alt=\"\" /> }]} />,\n        },\n        {\n          label: \"Files\",\n          icon: File01Icon,\n          tray: (t) => <ComposerFiles {...t} files={[{ id: \"f1\", name: \"Lease.pdf\", meta: \"240 KB\", type: \"PDF\", tint: \"#c2410c\" }]} />,\n        },\n      ]}\n    />\n  );\n}"
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:item",
+      "title": "Date Picker",
+      "description": "A date or a range, picked in a calendar that opens out of its field; a range reads as one band across the weeks. Use for: One date: a table booking, a due date, a date of birth. A range, with mode=\"range\": a stay, a trip, a report's period. When the days around it matter, so seeing the month helps: weekends, closed days, what's free. Not for: A date people know by heart and would rather type, or a range that should stay on the page (Range Calendar).",
+      "files": [
+        {
+          "path": "components/date-picker/date-picker.tsx",
+          "type": "registry:file",
+          "target": "goo/components/date-picker/date-picker.tsx"
+        },
+        {
+          "path": "components/date-picker/date-picker.css",
+          "type": "registry:file",
+          "target": "goo/components/date-picker/date-picker.css"
+        },
+        {
+          "path": "engines/date-picker.js",
+          "type": "registry:file",
+          "target": "goo/engines/date-picker.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "goo/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "goo/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "goo/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "goo/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "goo/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "goo/theme/tokens.css"
+        }
+      ],
+      "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { DatePicker } from \"@/goo/components/date-picker/date-picker\";\n\nexport function Appointment() {\n  const [day, setDay] = useState<Date | null>(null);\n  return (\n    <DatePicker\n      aria-label=\"Appointment day\"\n      value={day}\n      onValueChange={setDay}\n      isDateUnavailable={(date) => date.getDay() === 0}\n    />\n  );\n}\n\n/* mode=\"range\" picks a start and an end, and changes the value's type to match */\nexport function Stay() {\n  const [stay, setStay] = useState<{ start: Date; end: Date } | null>(null);\n  return <DatePicker mode=\"range\" aria-label=\"Your stay\" value={stay} onValueChange={setStay} />;\n}"
+    },
+    {
+      "name": "delete-items",
+      "type": "registry:item",
+      "title": "Delete Items",
+      "description": "Delete in one press, no confirm dialog: you see what went and where, and Undo brings it back. Use for: Deleting with one press, where a way back matters more than a question first: a voice memo from its own row, photos picked out of an album, a list of notifications. Several at once: they pour in one after another, so it's plain how many went and from where. Not for: Deleting what can't come back (ask first, in a dialog), or a press that should be held to confirm. The bin is for a quick delete with an Undo.",
+      "files": [
+        {
+          "path": "components/delete-items/delete-items.tsx",
+          "type": "registry:file",
+          "target": "goo/components/delete-items/delete-items.tsx"
+        },
+        {
+          "path": "components/delete-items/delete-items.css",
+          "type": "registry:file",
+          "target": "goo/components/delete-items/delete-items.css"
+        },
+        {
+          "path": "engines/delete-items.js",
+          "type": "registry:file",
+          "target": "goo/engines/delete-items.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "goo/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "goo/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "goo/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "goo/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "goo/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "goo/theme/tokens.css"
+        }
+      ],
+      "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useRef, useState } from \"react\";\nimport { DeleteItems, flip, type DeleteItemsHandle } from \"@/goo/components/delete-items/delete-items\";\n\nconst MEMOS = [{ id: \"m1\", name: \"Standup\" }, { id: \"m2\", name: \"Song idea\" }, { id: \"m3\", name: \"Groceries\" }];\n\nexport function Memos() {\n  const [memos, setMemos] = useState(MEMOS);\n  const list = useRef<HTMLUListElement>(null);\n  const bin = useRef<DeleteItemsHandle>(null);\n  const gone = useRef<{ memo: (typeof MEMOS)[number]; at: number } | null>(null);\n  const row = (id: string) => list.current!.querySelector<HTMLElement>(`[data-id=\"${id}\"]`)!;\n\n  /* take it out of the list in the last argument, which runs once the row has gone in, not before */\n  const remove = (memo: (typeof MEMOS)[number], at: number) => {\n    gone.current = { memo, at };\n    void bin.current?.swallow([row(memo.id)], `${memo.name} deleted`, () => setMemos((all) => all.filter((m) => m.id !== memo.id)));\n  };\n  /* put it back in the list first, then pour it out into its place */\n  const undo = () => {\n    if (!gone.current) return;\n    const { memo, at } = gone.current;\n    flip([list.current], () => setMemos((all) => all.toSpliced(at, 0, memo)));\n    void bin.current?.release([row(memo.id)]);\n  };\n\n  return (\n    <>\n      <DeleteItems ref={bin} onUndo={undo} />\n      <ul ref={list}>\n        {memos.map((m, i) => (\n          <li key={m.id} data-id={m.id}>\n            {m.name} <button type=\"button\" aria-label={`Delete ${m.name}`} onClick={() => remove(m, i)}>Delete</button>\n          </li>\n        ))}\n      </ul>\n    </>\n  );\n}"
+    },
+    {
+      "name": "dial",
+      "type": "registry:item",
+      "title": "Dial",
+      "description": "A stepped dial: each stop holds until you turn past it, so you feel every step. Use for: A handful of settings with an order, picked by turning: an oven's modes and temperature, a timer's minutes, a thermostat. Where the control should feel physical, each stop a click: put a knob on the face and it turns with the marker. A value something else moves too: a timer you wind round and let go of runs itself back down (position), a room catches up with its thermostat (ghost). Not for: A free number with no stops (use Slider), or choices with no order (use Radio Group or Segmented Control).",
+      "files": [
+        {
+          "path": "components/dial/dial.tsx",
+          "type": "registry:file",
+          "target": "goo/components/dial/dial.tsx"
+        },
+        {
+          "path": "components/dial/dial.css",
+          "type": "registry:file",
+          "target": "goo/components/dial/dial.css"
+        },
+        {
+          "path": "engines/dial.js",
+          "type": "registry:file",
+          "target": "goo/engines/dial.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "goo/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "goo/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "goo/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "goo/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "goo/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "goo/theme/tokens.css"
+        }
+      ],
+      "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { Dial } from \"@/goo/components/dial/dial\";\n\n/* values are strings: a dial turns through named stops, not a run of numbers */\nconst HEATS = [\"Off\", \"Low\", \"Medium\", \"High\"].map((label) => ({ value: label.toLowerCase(), label }));\n\nexport function Hob() {\n  const [heat, setHeat] = useState(\"low\");\n  return <Dial aria-label=\"Hob heat\" stops={HEATS} value={heat} onValueChange={setHeat} />;\n}"
+    },
+    {
+      "name": "drop-target",
+      "type": "registry:item",
+      "title": "Drop Target",
+      "description": "Drag and drop where targets show they can take the item before you let go. Use for: Filing things into a few places: emails into folders, photos into albums, tasks onto people. When the places stay put and the things go into them, rather than being reordered. Not for: Reordering a list (use Sortable List), sorting into groups you can see the contents of (use Chip Group), or files from the computer (use File Upload).",
+      "files": [
+        {
+          "path": "components/drop-target/drop-target.tsx",
+          "type": "registry:file",
+          "target": "goo/components/drop-target/drop-target.tsx"
+        },
+        {
+          "path": "components/drop-target/drop-target.css",
+          "type": "registry:file",
+          "target": "goo/components/drop-target/drop-target.css"
+        },
+        {
+          "path": "engines/drop-target.js",
+          "type": "registry:file",
+          "target": "goo/engines/drop-target.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "goo/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "goo/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "goo/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "goo/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/reach.js",
+          "type": "registry:file",
+          "target": "goo/core/reach.js"
+        },
+        {
+          "path": "core/roving.js",
+          "type": "registry:file",
+          "target": "goo/core/roving.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "goo/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "goo/theme/tokens.css"
+        }
+      ],
+      "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { DropTarget } from \"@/goo/components/drop-target/drop-target\";\n\nconst FILES = [\n  { id: \"lease\", name: \"Lease.pdf\", label: \"Lease.pdf\" },\n  { id: \"harbour\", name: \"Harbour.jpg\", label: \"Harbour.jpg\" },\n];\n\nexport function Sorter() {\n  const [placed, setPlaced] = useState<Record<string, string>>({});\n  const count = (folder: string) => Object.values(placed).filter((f) => f === folder).length;\n  return (\n    <DropTarget\n      aria-label=\"Sort your files\"\n      items={FILES.filter((f) => !placed[f.id])}\n      targets={[\n        { id: \"home\", label: \"Home\", count: count(\"home\") },\n        { id: \"photos\", label: \"Photos\", count: count(\"photos\") },\n      ]}\n      onDrop={(item, target) => setPlaced((all) => ({ ...all, [item]: target }))}\n    />\n  );\n}"
+    },
+    {
+      "name": "expandable-card",
+      "type": "registry:item",
+      "title": "Expandable Card",
+      "description": "A card that opens into its detail in place and closes back into the list, so you never lose your place. Use for: Something small that opens into more: an event on a week, a task on a board, a settings row. The detail is too much for the card but too little for a page of its own. A detail you do things in, not only read: the controls work right there, and the card can sum up what you set. Where coming back to the same place matters: the slot keeps a drop while the card's out, and it drips back into it. Cards can sit anywhere in a grid, such as by their time on a week. Opening over only part of a page, such as one column of a board: the detail opens over the component's own box. Or into a panel down the side, as a calendar's event does, so the rest stays in view and in reach. Not for: Photos (use Photo Viewer), choosing from a list (Select), or a detail that's a page in its own right, with its own address.",
+      "dependencies": [
+        "@hugeicons/core-free-icons@^4.5.0",
+        "@hugeicons/react@^1.1.11"
+      ],
+      "files": [
+        {
+          "path": "components/expandable-card/expandable-card.tsx",
+          "type": "registry:file",
+          "target": "goo/components/expandable-card/expandable-card.tsx"
+        },
+        {
+          "path": "components/expandable-card/expandable-card.css",
+          "type": "registry:file",
+          "target": "goo/components/expandable-card/expandable-card.css"
+        },
+        {
+          "path": "engines/expandable-card.js",
+          "type": "registry:file",
+          "target": "goo/engines/expandable-card.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "goo/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "goo/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "goo/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "goo/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "goo/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "goo/theme/tokens.css"
+        }
+      ],
+      "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { ExpandableCard } from \"@/goo/components/expandable-card/expandable-card\";\n\nexport function Trips() {\n  return (\n    <ExpandableCard\n      aria-label=\"Trips\"\n      columns={2}\n      items={[\n        { label: \"Lisbon\", card: <p>Lisbon, 3 nights</p>, title: \"Lisbon\", detail: <p>Alfama flat, 12 to 15 May. Check-in from 3 pm.</p> },\n        { label: \"Porto\", card: <p>Porto, 2 nights</p>, title: \"Porto\", detail: <p>Riverside room, 15 to 17 May. Breakfast included.</p> },\n      ]}\n    />\n  );\n}"
+    },
+    {
+      "name": "file-upload",
+      "type": "registry:item",
+      "title": "File Upload",
+      "description": "A drop zone that shows it will take the file, then adds it to the list where you can see it. Use for: Adding files to a form or a message: attachments, photos, documents. Several files at once, each with its own progress.",
+      "files": [
+        {
+          "path": "components/file-upload/file-upload.tsx",
+          "type": "registry:file",
+          "target": "goo/components/file-upload/file-upload.tsx"
+        },
+        {
+          "path": "components/file-upload/file-upload.css",
+          "type": "registry:file",
+          "target": "goo/components/file-upload/file-upload.css"
+        },
+        {
+          "path": "engines/file-upload.js",
+          "type": "registry:file",
+          "target": "goo/engines/file-upload.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "goo/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "goo/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "goo/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "goo/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/reach.js",
+          "type": "registry:file",
+          "target": "goo/core/reach.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "goo/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "goo/theme/tokens.css"
+        }
+      ],
+      "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { FileUpload, type FileUploadItem } from \"@/goo/components/file-upload/file-upload\";\n\n/* it shows the files and their progress; the uploading is yours. Set progress (0 to 1) as each one goes, or error if it fails */\nexport function Receipts({ upload }: { upload: (file: File, onProgress: (p: number) => void) => Promise<void> }) {\n  const [files, setFiles] = useState<FileUploadItem[]>([]);\n  const change = (id: string, to: Partial<FileUploadItem>) => setFiles((all) => all.map((f) => (f.id === id ? { ...f, ...to } : f)));\n\n  const add = (picked: File[]) => picked.forEach((file) => {\n    const id = crypto.randomUUID();\n    setFiles((all) => [{ id, name: file.name, size: file.size, type: file.type, progress: 0 }, ...all]);\n    upload(file, (progress) => change(id, { progress })).then(() => change(id, { progress: 1 }), () => change(id, { error: \"Didn't upload\" }));\n  });\n\n  return (\n    <FileUpload\n      files={files}\n      accept=\"image/*,.pdf\"\n      hint=\"Images or PDF\"\n      onFilesAdded={add}\n      onRemove={(id) => setFiles((all) => all.filter((f) => f.id !== id))}\n    />\n  );\n}"
+    },
+    {
+      "name": "group-select",
+      "type": "registry:item",
+      "title": "Group Select",
+      "description": "Pick seats or slots that must stay together: they move as one, and the group grows or shrinks a seat at a time. Use for: Choosing several neighbouring places at once: seats for a party, half-hours for a meeting, nights in a row. When they have to stay together, so moving one moves them all. Not for: Picks that needn't sit together (use Toggle Group or Checkbox List), or a span of days (use Range Calendar).",
+      "files": [
+        {
+          "path": "components/group-select/group-select.tsx",
+          "type": "registry:file",
+          "target": "goo/components/group-select/group-select.tsx"
+        },
+        {
+          "path": "components/group-select/group-select.css",
+          "type": "registry:file",
+          "target": "goo/components/group-select/group-select.css"
+        },
+        {
+          "path": "engines/group-select.js",
+          "type": "registry:file",
+          "target": "goo/engines/group-select.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "goo/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "goo/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "goo/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "goo/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "goo/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "goo/theme/tokens.css"
+        }
+      ],
+      "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { GroupSelect } from \"@/goo/components/group-select/group-select\";\n\n/* null leaves a gap, such as an aisle */\nconst ROWS = [\"A\", \"B\", \"C\"].map((row) => [1, 2, null, 3, 4].map((n) => (n ? { id: `${row}${n}`, label: `${row}${n}`, disabled: row === \"A\" && n === 1 } : null)));\n\nexport function Seats() {\n  const [picked, setPicked] = useState<string[]>([]);\n  return (\n    <>\n      <GroupSelect aria-label=\"Pick two seats together\" rows={ROWS} rowLabels={[\"A\", \"B\", \"C\"]} size={2} onValueChange={(_, seats) => setPicked(seats)} />\n      <p>{picked.length ? picked.join(\" and \") : \"No seats yet\"}</p>\n    </>\n  );\n}"
+    },
+    {
+      "name": "mascot",
+      "type": "registry:item",
+      "title": "Mascot",
+      "description": "A Blob that shows what an agent is doing by how its goo behaves. Use for: The face of an assistant or AI feature, beside a chat or an input. Showing what an agent is doing at a glance. Not for: Screens where the agent is the whole page: use Persona.",
+      "files": [
+        {
+          "path": "components/mascot/mascot.tsx",
+          "type": "registry:file",
+          "target": "goo/components/mascot/mascot.tsx"
+        },
+        {
+          "path": "components/mascot/mascot.css",
+          "type": "registry:file",
+          "target": "goo/components/mascot/mascot.css"
+        },
+        {
+          "path": "engines/character.js",
+          "type": "registry:file",
+          "target": "goo/engines/character.js"
+        },
+        {
+          "path": "engines/mascot.js",
+          "type": "registry:file",
+          "target": "goo/engines/mascot.js"
+        },
+        {
+          "path": "core/body.js",
+          "type": "registry:file",
+          "target": "goo/core/body.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "goo/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "goo/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "goo/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "goo/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "goo/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "goo/theme/tokens.css"
+        }
+      ],
+      "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { Mascot } from \"@/goo/components/mascot/mascot\";\n\nexport function ChatHeader({ status }: { status: \"ready\" | \"streaming\" | \"failed\" }) {\n  return <Mascot name=\"Pip\" size={56} state={status === \"streaming\" ? \"thinking\" : status === \"failed\" ? \"error\" : \"idle\"} />;\n}"
+    },
+    {
+      "name": "orb",
+      "type": "registry:item",
+      "title": "Orb",
+      "description": "The goo as a voice or chat agent's presence: how it gathers and moves says whether it's listening, thinking, searching, speaking, done or stuck. Ten looks, by material: bead, glaze, huddle, knot, lava, shell, spike, swarm, taffy, urchin. Not for: An agent with a face and moods beside a chat (use Mascot), or one that's the whole page (Persona).",
+      "files": [
+        {
+          "path": "components/orb/orb.tsx",
+          "type": "registry:file",
+          "target": "goo/components/orb/orb.tsx"
+        },
+        {
+          "path": "components/orb/orb.css",
+          "type": "registry:file",
+          "target": "goo/components/orb/orb.css"
+        },
+        {
+          "path": "engines/orb-bead.js",
+          "type": "registry:file",
+          "target": "goo/engines/orb-bead.js"
+        },
+        {
+          "path": "engines/orb-glaze.js",
+          "type": "registry:file",
+          "target": "goo/engines/orb-glaze.js"
+        },
+        {
+          "path": "engines/orb-gpu.js",
+          "type": "registry:file",
+          "target": "goo/engines/orb-gpu.js"
+        },
+        {
+          "path": "engines/orb-huddle.js",
+          "type": "registry:file",
+          "target": "goo/engines/orb-huddle.js"
+        },
+        {
+          "path": "engines/orb-knot.js",
+          "type": "registry:file",
+          "target": "goo/engines/orb-knot.js"
+        },
+        {
+          "path": "engines/orb-lava.js",
+          "type": "registry:file",
+          "target": "goo/engines/orb-lava.js"
+        },
+        {
+          "path": "engines/orb-math.js",
+          "type": "registry:file",
+          "target": "goo/engines/orb-math.js"
+        },
+        {
+          "path": "engines/orb-shell.js",
+          "type": "registry:file",
+          "target": "goo/engines/orb-shell.js"
+        },
+        {
+          "path": "engines/orb-solid.js",
+          "type": "registry:file",
+          "target": "goo/engines/orb-solid.js"
+        },
+        {
+          "path": "engines/orb-spike.js",
+          "type": "registry:file",
+          "target": "goo/engines/orb-spike.js"
+        },
+        {
+          "path": "engines/orb-swarm.js",
+          "type": "registry:file",
+          "target": "goo/engines/orb-swarm.js"
+        },
+        {
+          "path": "engines/orb-taffy.js",
+          "type": "registry:file",
+          "target": "goo/engines/orb-taffy.js"
+        },
+        {
+          "path": "engines/orb-urchin.js",
+          "type": "registry:file",
+          "target": "goo/engines/orb-urchin.js"
+        },
+        {
+          "path": "engines/orb.js",
+          "type": "registry:file",
+          "target": "goo/engines/orb.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "goo/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "goo/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "goo/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "goo/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "goo/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "goo/theme/tokens.css"
+        }
+      ],
+      "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { Orb } from \"@/goo/components/orb/orb\";\n\n/* one size and material for one agent, everywhere it shows. level takes a function, read every frame, so a mic's level never re-renders the page */\nexport function VoiceAgent({ state, micLevel }: { state: \"listening\" | \"thinking\" | \"speaking\"; micLevel: () => number }) {\n  return <Orb material=\"spike\" name=\"Assistant\" size={160} state={state} level={micLevel} />;\n}"
+    },
+    {
+      "name": "otp-input",
+      "type": "registry:item",
+      "title": "OTP Input",
+      "description": "A one-time code field that shows checking and success in the code itself, not in a spinner beside it. Use for: One-time codes sent by text or email, and two-factor sign-in. Short fixed-length codes people copy from somewhere else: a room code, a gift card PIN. A short PIN, with mask: each digit turns into a dot a moment after it's typed. Not for: Passwords or codes of unknown length: use a text field.",
+      "files": [
+        {
+          "path": "components/otp-input/otp-input.tsx",
+          "type": "registry:file",
+          "target": "goo/components/otp-input/otp-input.tsx"
+        },
+        {
+          "path": "components/otp-input/otp-input.css",
+          "type": "registry:file",
+          "target": "goo/components/otp-input/otp-input.css"
+        },
+        {
+          "path": "engines/otp-input.js",
+          "type": "registry:file",
+          "target": "goo/engines/otp-input.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "goo/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "goo/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "goo/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "goo/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "goo/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "goo/theme/tokens.css"
+        }
+      ],
+      "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { OtpInput } from \"@/goo/components/otp-input/otp-input\";\n\nexport function Verify({ check }: { check: (code: string) => Promise<boolean> }) {\n  const [status, setStatus] = useState<\"typing\" | \"checking\" | \"valid\" | \"invalid\">(\"typing\");\n  return (\n    <OtpInput\n      aria-label=\"6-digit code\"\n      onValueChange={() => setStatus(\"typing\")}\n      onComplete={async (code) => {\n        setStatus(\"checking\");\n        setStatus((await check(code)) ? \"valid\" : \"invalid\");\n      }}\n      checking={status === \"checking\"}\n      valid={status === \"valid\"}\n      invalid={status === \"invalid\"}\n      invalidLabel=\"That code didn't match\"\n    />\n  );\n}"
+    },
+    {
+      "name": "pagination-dots",
+      "type": "registry:item",
+      "title": "Pagination Dots",
+      "description": "Dots for a carousel or onboarding: the current one stretches toward the next, so you see which way you moved. Use for: Carousels, galleries and onboarding steps. Showing where you are in a short sequence. Not for: Many pages: use numbered pagination.",
+      "files": [
+        {
+          "path": "components/pagination-dots/pagination-dots.tsx",
+          "type": "registry:file",
+          "target": "goo/components/pagination-dots/pagination-dots.tsx"
+        },
+        {
+          "path": "components/pagination-dots/pagination-dots.css",
+          "type": "registry:file",
+          "target": "goo/components/pagination-dots/pagination-dots.css"
+        },
+        {
+          "path": "engines/pagination-dots.js",
+          "type": "registry:file",
+          "target": "goo/engines/pagination-dots.js"
+        },
+        {
+          "path": "engines/radio-group.js",
+          "type": "registry:file",
+          "target": "goo/engines/radio-group.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "goo/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "goo/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "goo/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "goo/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/roving.js",
+          "type": "registry:file",
+          "target": "goo/core/roving.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "goo/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "goo/theme/tokens.css"
+        }
+      ],
+      "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { PaginationDots } from \"@/goo/components/pagination-dots/pagination-dots\";\n\nconst TIPS = [\"Swipe a memo to delete it\", \"Hold a row to move it\", \"Pull down to refresh\"];\n\n/* pages count from 0 */\nexport function Tour() {\n  const [page, setPage] = useState(0);\n  return (\n    <>\n      <p>{TIPS[page]}</p>\n      <PaginationDots aria-label=\"Tour\" count={TIPS.length} value={page} onValueChange={setPage} />\n    </>\n  );\n}"
+    },
+    {
+      "name": "password-field",
+      "type": "registry:item",
+      "title": "Password Field",
+      "description": "Strength as one bar that fills as the password gets stronger, with no label to read. Use for: Making a new password: sign-up, reset, change password. Anywhere people need to see what they typed before they send it. Not for: Codes sent to people: use OTP Input. Signing in: turn the meter off.",
+      "files": [
+        {
+          "path": "components/password-field/password-field.tsx",
+          "type": "registry:file",
+          "target": "goo/components/password-field/password-field.tsx"
+        },
+        {
+          "path": "components/password-field/password-field.css",
+          "type": "registry:file",
+          "target": "goo/components/password-field/password-field.css"
+        },
+        {
+          "path": "engines/password-field.js",
+          "type": "registry:file",
+          "target": "goo/engines/password-field.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "goo/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "goo/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "goo/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "goo/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "goo/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "goo/theme/tokens.css"
+        }
+      ],
+      "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { PasswordField } from \"@/goo/components/password-field/password-field\";\n\nexport function NewPassword() {\n  const [password, setPassword] = useState(\"\");\n  return <PasswordField aria-label=\"New password\" name=\"password\" value={password} onValueChange={setPassword} />;\n}\n\n/* signing in: no strength to show */\nexport function CurrentPassword() {\n  return <PasswordField aria-label=\"Password\" name=\"password\" autoComplete=\"current-password\" meter={false} />;\n}"
+    },
+    {
+      "name": "persona",
+      "type": "registry:item",
+      "title": "Persona",
+      "description": "The agent's full figure: a goo bust that grows its body and glows in its state's colours. Use for: Screens where the agent is the whole page: an assistant's landing, voice mode, onboarding. A large, expressive presence that grows a body when it gets to work. Not for: Small spots beside a chat or an input: use Mascot.",
+      "files": [
+        {
+          "path": "components/persona/persona.tsx",
+          "type": "registry:file",
+          "target": "goo/components/persona/persona.tsx"
+        },
+        {
+          "path": "components/persona/persona.css",
+          "type": "registry:file",
+          "target": "goo/components/persona/persona.css"
+        },
+        {
+          "path": "engines/character.js",
+          "type": "registry:file",
+          "target": "goo/engines/character.js"
+        },
+        {
+          "path": "engines/mascot.js",
+          "type": "registry:file",
+          "target": "goo/engines/mascot.js"
+        },
+        {
+          "path": "engines/persona.js",
+          "type": "registry:file",
+          "target": "goo/engines/persona.js"
+        },
+        {
+          "path": "core/body.js",
+          "type": "registry:file",
+          "target": "goo/core/body.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "goo/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "goo/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "goo/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "goo/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "goo/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "goo/theme/tokens.css"
+        }
+      ],
+      "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { Persona } from \"@/goo/components/persona/persona\";\n\nexport function VoiceScreen({ state, level }: { state: \"idle\" | \"listening\" | \"thinking\" | \"speaking\"; level: number }) {\n  return <Persona name=\"Pip\" size={280} state={state} level={level} announce />;\n}"
+    },
+    {
+      "name": "photo-viewer",
+      "type": "registry:item",
+      "title": "Photo Viewer",
+      "description": "Open a photo full size out of its thumbnail, and close it back into its place in the grid. Use for: Photos that are small where they live, in a grid, a message or a listing, and worth seeing whole. Where it matters which one you opened: the slot keeps a drop while it's out, and it drips back into the same place. Anything flat and tall or wide that's read, not just looked at, such as receipts, scans or screenshots. It opens in its own shape. Not for: Paging through photos that are already big (use Pagination Dots), or content that isn't a picture (use Expandable Card).",
+      "dependencies": [
+        "@hugeicons/core-free-icons@^4.5.0",
+        "@hugeicons/react@^1.1.11"
+      ],
+      "files": [
+        {
+          "path": "components/photo-viewer/photo-viewer.tsx",
+          "type": "registry:file",
+          "target": "goo/components/photo-viewer/photo-viewer.tsx"
+        },
+        {
+          "path": "components/photo-viewer/photo-viewer.css",
+          "type": "registry:file",
+          "target": "goo/components/photo-viewer/photo-viewer.css"
+        },
+        {
+          "path": "engines/photo-viewer.js",
+          "type": "registry:file",
+          "target": "goo/engines/photo-viewer.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "goo/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "goo/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "goo/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "goo/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "goo/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "goo/theme/tokens.css"
+        }
+      ],
+      "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { PhotoViewer } from \"@/goo/components/photo-viewer/photo-viewer\";\n\nexport function Album() {\n  return (\n    <PhotoViewer\n      aria-label=\"Lisbon\"\n      photos={[\n        { src: \"/harbour.jpg\", alt: \"Boats in the harbour at dusk\", caption: \"Harbour\", width: 1600, height: 1200 },\n        { src: \"/tram.jpg\", alt: \"A yellow tram on a steep street\", caption: \"Tram 28\", width: 1600, height: 1200 },\n      ]}\n    />\n  );\n}"
+    },
+    {
+      "name": "popover",
+      "type": "registry:item",
+      "title": "Popover",
+      "description": "One component for a button's menu, submenu, panel or hint, each opening out of the button itself. Use for: A menu of actions on one thing: a file's ⋯ (Star, Duplicate, Delete). A small panel that belongs to a button: sharing a doc, a link and who can open it. Hints on icon-only buttons: the name and shortcut, out of the button on hover or focus. Not for: Picking one value from a list (use Select), or anything that must be answered before going on (use a dialog).",
+      "dependencies": [
+        "@hugeicons/core-free-icons@^4.5.0",
+        "@hugeicons/react@^1.1.11"
+      ],
+      "files": [
+        {
+          "path": "components/popover/popover.tsx",
+          "type": "registry:file",
+          "target": "goo/components/popover/popover.tsx"
+        },
+        {
+          "path": "components/popover/hints.css",
+          "type": "registry:file",
+          "target": "goo/components/popover/hints.css"
+        },
+        {
+          "path": "components/popover/popover.css",
+          "type": "registry:file",
+          "target": "goo/components/popover/popover.css"
+        },
+        {
+          "path": "engines/popover-hints.js",
+          "type": "registry:file",
+          "target": "goo/engines/popover-hints.js"
+        },
+        {
+          "path": "engines/select.js",
+          "type": "registry:file",
+          "target": "goo/engines/select.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "goo/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "goo/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "goo/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "goo/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "goo/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "goo/theme/tokens.css"
+        }
+      ],
+      "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { Copy01Icon, Delete02Icon, Share01Icon } from \"@hugeicons/core-free-icons\";\nimport { Popover, PopoverHints } from \"@/goo/components/popover/popover\";\n\n/* a menu */\nexport function MemoMenu({ onDelete }: { onDelete: () => void }) {\n  return (\n    <Popover\n      trigger=\"More\"\n      items={[\n        { label: \"Copy link\", icon: Copy01Icon },\n        { label: \"Share\", icon: Share01Icon, items: [{ label: \"Ana\" }, { label: \"Tom\" }] },\n        { label: \"Delete\", icon: Delete02Icon, tone: \"danger\", onSelect: onDelete },\n      ]}\n    />\n  );\n}\n\n/* a panel of your own */\nexport function Details() {\n  return <Popover trigger=\"Details\" panelLabel=\"Flight details\" width={240}><p>Gate 14, boarding at 9:20</p></Popover>;\n}\n\n/* one hint that slides between a row of buttons: one hint for each, in order */\nexport function Toolbar() {\n  return (\n    <PopoverHints role=\"toolbar\" aria-label=\"Format\" hints={[\"Bold\", \"Italic\"]}>\n      <button type=\"button\" aria-label=\"Bold\">B</button>\n      <button type=\"button\" aria-label=\"Italic\">I</button>\n    </PopoverHints>\n  );\n}"
+    },
+    {
+      "name": "progress-steps",
+      "type": "registry:item",
+      "title": "Progress Steps",
+      "description": "Finished steps fuse into one bar, and the step you're on hangs off its end. Use for: A checkout, sign-up or set-up that takes a few steps in order. Tracking something through fixed stages as it runs: a deploy, an upload, an order. progress moves the bar between them. Not for: Picking one of a few views: use Tabs or Segmented Control.",
+      "dependencies": [
+        "@hugeicons/core-free-icons@^4.5.0",
+        "@hugeicons/react@^1.1.11"
+      ],
+      "files": [
+        {
+          "path": "components/progress-steps/progress-steps.tsx",
+          "type": "registry:file",
+          "target": "goo/components/progress-steps/progress-steps.tsx"
+        },
+        {
+          "path": "components/progress-steps/progress-steps.css",
+          "type": "registry:file",
+          "target": "goo/components/progress-steps/progress-steps.css"
+        },
+        {
+          "path": "engines/progress-steps.js",
+          "type": "registry:file",
+          "target": "goo/engines/progress-steps.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "goo/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "goo/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "goo/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "goo/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "goo/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "goo/theme/tokens.css"
+        }
+      ],
+      "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { ProgressSteps } from \"@/goo/components/progress-steps/progress-steps\";\n\nconst STEPS = [{ label: \"Bag\" }, { label: \"Delivery\" }, { label: \"Payment\" }];\n\n/* value is the step you're on, from 0; STEPS.length means they're all done */\nexport function Checkout() {\n  const [step, setStep] = useState(1);\n  return (\n    <>\n      <ProgressSteps aria-label=\"Checkout\" steps={STEPS} value={step} onStepSelect={setStep} />\n      <button type=\"button\" onClick={() => setStep((s) => Math.min(s + 1, STEPS.length))}>Continue</button>\n    </>\n  );\n}"
+    },
+    {
+      "name": "pull-to-refresh",
+      "type": "registry:item",
+      "title": "Pull to Refresh",
+      "description": "Pull to load new items, or tap the pill of waiting ones; each arrives in the list where you can see it. Use for: A feed, an inbox or a list people check again and again, on touch screens first. Anywhere new content arrives at the top: show what's waiting with waiting, and let people take it when they're ready instead of moving the list under them. Not for: Content that changes on its own and should simply appear: a pull is for checking on demand.",
+      "files": [
+        {
+          "path": "components/pull-to-refresh/pull-to-refresh.tsx",
+          "type": "registry:file",
+          "target": "goo/components/pull-to-refresh/pull-to-refresh.tsx"
+        },
+        {
+          "path": "components/pull-to-refresh/pull-to-refresh.css",
+          "type": "registry:file",
+          "target": "goo/components/pull-to-refresh/pull-to-refresh.css"
+        },
+        {
+          "path": "engines/pull-to-refresh.js",
+          "type": "registry:file",
+          "target": "goo/engines/pull-to-refresh.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "goo/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "goo/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "goo/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "goo/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "goo/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "goo/theme/tokens.css"
+        }
+      ],
+      "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { PullToRefresh, PullToRefreshItem } from \"@/goo/components/pull-to-refresh/pull-to-refresh\";\n\n/* onRefresh returns a promise: the goo waits for it, then pours in the rows that are new. Each row needs a steady key */\nexport function Inbox({ load }: { load: () => Promise<{ id: string; subject: string }[]> }) {\n  const [mail, setMail] = useState([{ id: \"1\", subject: \"Dinner on Friday?\" }]);\n  return (\n    <PullToRefresh label=\"Inbox\" style={{ height: 420 }} onRefresh={async () => setMail(await load())}>\n      <ul>{mail.map((m) => <PullToRefreshItem key={m.id}>{m.subject}</PullToRefreshItem>)}</ul>\n    </PullToRefresh>\n  );\n}"
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:item",
+      "title": "Radio Group",
+      "description": "One choice from a few: the dot moves from the old choice to the new, so you see what changed. Use for: One choice from a few options that each need a line of detail: shipping, plans. Forms, where every option should stay in view. Not for: Long lists: use Select.",
+      "files": [
+        {
+          "path": "components/radio-group/radio-group.tsx",
+          "type": "registry:file",
+          "target": "goo/components/radio-group/radio-group.tsx"
+        },
+        {
+          "path": "components/radio-group/radio-group.css",
+          "type": "registry:file",
+          "target": "goo/components/radio-group/radio-group.css"
+        },
+        {
+          "path": "engines/radio-group.js",
+          "type": "registry:file",
+          "target": "goo/engines/radio-group.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "goo/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "goo/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "goo/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "goo/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/roving.js",
+          "type": "registry:file",
+          "target": "goo/core/roving.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "goo/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "goo/theme/tokens.css"
+        }
+      ],
+      "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { RadioGroup } from \"@/goo/components/radio-group/radio-group\";\n\nexport function Delivery() {\n  const [speed, setSpeed] = useState(\"standard\");\n  return (\n    <RadioGroup\n      aria-label=\"Delivery\"\n      name=\"delivery\"\n      value={speed}\n      onValueChange={setSpeed}\n      options={[\n        { value: \"standard\", label: \"Standard\", description: \"3 to 5 days, free\" },\n        { value: \"express\", label: \"Express\", description: \"Tomorrow, £6\" },\n      ]}\n    />\n  );\n}"
+    },
+    {
+      "name": "range-calendar",
+      "type": "registry:item",
+      "title": "Range Calendar",
+      "description": "The days in a range fuse into one band as you go, wrapping from one week to the next. Use for: Picking a span of days where the calendar is the main thing on screen: booking leave, a report's period, a stay. When seeing the month the whole time helps: weekends, closed days, what's free. Not for: A range in a form among other fields (use Date Picker with mode=\"range\", which folds into a field), or one date.",
+      "files": [
+        {
+          "path": "components/range-calendar/range-calendar.tsx",
+          "type": "registry:file",
+          "target": "goo/components/range-calendar/range-calendar.tsx"
+        },
+        {
+          "path": "components/date-picker/date-picker.css",
+          "type": "registry:file",
+          "target": "goo/components/date-picker/date-picker.css"
+        },
+        {
+          "path": "components/date-picker/date-picker.tsx",
+          "type": "registry:file",
+          "target": "goo/components/date-picker/date-picker.tsx"
+        },
+        {
+          "path": "engines/date-picker.js",
+          "type": "registry:file",
+          "target": "goo/engines/date-picker.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "goo/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "goo/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "goo/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "goo/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "goo/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "goo/theme/tokens.css"
+        }
+      ],
+      "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { RangeCalendar } from \"@/goo/components/range-calendar/range-calendar\";\n\nexport function Stay() {\n  const [stay, setStay] = useState<{ start: Date; end: Date } | null>(null);\n  return <RangeCalendar aria-label=\"Your stay\" min={new Date()} value={stay} onValueChange={setStay} />;\n}"
+    },
+    {
+      "name": "range-slider",
+      "type": "registry:item",
+      "title": "Range Slider",
+      "description": "A min and a max on one track; the thumbs join when they meet, so you can't lose one behind the other. Use for: Filtering by a range: price, dates, duration. When the gap between the two ends matters as much as the ends. Not for: A single value: use Slider.",
+      "files": [
+        {
+          "path": "components/range-slider/range-slider.tsx",
+          "type": "registry:file",
+          "target": "goo/components/range-slider/range-slider.tsx"
+        },
+        {
+          "path": "components/range-slider/range-slider.css",
+          "type": "registry:file",
+          "target": "goo/components/range-slider/range-slider.css"
+        },
+        {
+          "path": "engines/range-slider.js",
+          "type": "registry:file",
+          "target": "goo/engines/range-slider.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "goo/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "goo/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "goo/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "goo/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "goo/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "goo/theme/tokens.css"
+        }
+      ],
+      "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { RangeSlider } from \"@/goo/components/range-slider/range-slider\";\n\nexport function PriceFilter({ onFilter }: { onFilter: (range: [number, number]) => void }) {\n  const [price, setPrice] = useState<[number, number]>([40, 180]);\n  return (\n    <RangeSlider\n      aria-label=\"Price\"\n      thumbLabels={[\"Lowest price\", \"Highest price\"]}\n      max={300}\n      step={10}\n      minGap={20}\n      value={price}\n      onValueChange={setPrice}\n      onValueCommit={onFilter}\n      formatValue={(v) => `£${v}`}\n      getAriaValueText={(v) => `${v} pounds`}\n    />\n  );\n}"
+    },
+    {
+      "name": "rating",
+      "type": "registry:item",
+      "title": "Rating",
+      "description": "A star score where one star travels to the value, so the score reads as a single move. Use for: Giving a score out of five: reviews, feedback, a quick reaction. Not for: Showing an average nobody can change: show the number.",
+      "files": [
+        {
+          "path": "components/rating/rating.tsx",
+          "type": "registry:file",
+          "target": "goo/components/rating/rating.tsx"
+        },
+        {
+          "path": "components/rating/rating.css",
+          "type": "registry:file",
+          "target": "goo/components/rating/rating.css"
+        },
+        {
+          "path": "engines/rating.js",
+          "type": "registry:file",
+          "target": "goo/engines/rating.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "goo/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "goo/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "goo/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "goo/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/roving.js",
+          "type": "registry:file",
+          "target": "goo/core/roving.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "goo/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "goo/theme/tokens.css"
+        }
+      ],
+      "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { Rating } from \"@/goo/components/rating/rating\";\n\nexport function RateStay() {\n  const [stars, setStars] = useState(0);\n  return <Rating aria-label=\"Rate your stay\" value={stars} onValueChange={setStars} clearable />;\n}"
+    },
+    {
+      "name": "reaction-picker",
+      "type": "registry:item",
+      "title": "Reaction Picker",
+      "description": "Quick reactions from one button; your pick replaces the old one, with no menu to close. Use for: Reacting to a message, a post or a comment with one of a few emoji. A team's own quick responses on an update: ship it, looking, done. Not for: Choosing from many emoji (use a full emoji picker), or a score (use Rating).",
+      "files": [
+        {
+          "path": "components/reaction-picker/reaction-picker.tsx",
+          "type": "registry:file",
+          "target": "goo/components/reaction-picker/reaction-picker.tsx"
+        },
+        {
+          "path": "components/reaction-picker/reaction-picker.css",
+          "type": "registry:file",
+          "target": "goo/components/reaction-picker/reaction-picker.css"
+        },
+        {
+          "path": "engines/reaction-picker.js",
+          "type": "registry:file",
+          "target": "goo/engines/reaction-picker.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "goo/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "goo/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "goo/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "goo/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "goo/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "goo/theme/tokens.css"
+        }
+      ],
+      "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { ReactionPicker } from \"@/goo/components/reaction-picker/reaction-picker\";\n\n/* count is everyone else's; yours is added to it */\nexport function PostReactions({ others }: { others: number }) {\n  const [mine, setMine] = useState<string | null>(null);\n  return <ReactionPicker count={others} value={mine} onValueChange={setMine} />;\n}"
+    },
+    {
+      "name": "search-field",
+      "type": "registry:item",
+      "title": "Search Field",
+      "description": "A search field whose clear button appears only once there's text to clear. Use for: Search boxes and list filters. Anywhere people often clear and start again.",
+      "files": [
+        {
+          "path": "components/search-field/search-field.tsx",
+          "type": "registry:file",
+          "target": "goo/components/search-field/search-field.tsx"
+        },
+        {
+          "path": "components/search-field/search-field.css",
+          "type": "registry:file",
+          "target": "goo/components/search-field/search-field.css"
+        },
+        {
+          "path": "engines/search-field.js",
+          "type": "registry:file",
+          "target": "goo/engines/search-field.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "goo/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "goo/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "goo/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "goo/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "goo/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "goo/theme/tokens.css"
+        }
+      ],
+      "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { SearchField } from \"@/goo/components/search-field/search-field\";\n\nconst PLACES = [\"Lisbon\", \"Porto\", \"Faro\"];\n\nexport function PlaceSearch() {\n  const [query, setQuery] = useState(\"\");\n  return (\n    <>\n      <SearchField aria-label=\"Search places\" aria-controls=\"places\" value={query} onValueChange={setQuery} />\n      <ul id=\"places\">{PLACES.filter((p) => p.toLowerCase().includes(query.toLowerCase())).map((p) => <li key={p}>{p}</li>)}</ul>\n    </>\n  );\n}"
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:item",
+      "title": "Segmented Control",
+      "description": "A few options side by side, one chosen: the selection travels across, so you see where it went. Use for: Switching between two to five views or modes of the same thing. Short labels that fit on one row. Not for: Moving between pages or sections: use Tabs.",
+      "files": [
+        {
+          "path": "components/segmented-control/segmented-control.tsx",
+          "type": "registry:file",
+          "target": "goo/components/segmented-control/segmented-control.tsx"
+        },
+        {
+          "path": "components/segmented-control/segmented-control.css",
+          "type": "registry:file",
+          "target": "goo/components/segmented-control/segmented-control.css"
+        },
+        {
+          "path": "engines/segmented-control.js",
+          "type": "registry:file",
+          "target": "goo/engines/segmented-control.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "goo/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "goo/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "goo/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "goo/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/roving.js",
+          "type": "registry:file",
+          "target": "goo/core/roving.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "goo/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "goo/theme/tokens.css"
+        }
+      ],
+      "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { SegmentedControl } from \"@/goo/components/segmented-control/segmented-control\";\n\nexport function ViewPicker() {\n  const [view, setView] = useState(\"week\");\n  return (\n    <SegmentedControl\n      aria-label=\"Calendar view\"\n      options={[{ value: \"day\", label: \"Day\" }, { value: \"week\", label: \"Week\" }, { value: \"month\", label: \"Month\" }]}\n      value={view}\n      onValueChange={setView}\n    />\n  );\n}"
+    },
+    {
+      "name": "select",
+      "type": "registry:item",
+      "title": "Select",
+      "description": "One choice from a list that opens out of its trigger; your pick goes back into it, so you see it was taken. Use for: Picking one option from a list too long to show at once. Forms, filters and sort orders. Not for: Two to five options: show them all with Segmented Control or Radio Group.",
+      "files": [
+        {
+          "path": "components/select/select.tsx",
+          "type": "registry:file",
+          "target": "goo/components/select/select.tsx"
+        },
+        {
+          "path": "components/select/select.css",
+          "type": "registry:file",
+          "target": "goo/components/select/select.css"
+        },
+        {
+          "path": "engines/select.js",
+          "type": "registry:file",
+          "target": "goo/engines/select.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "goo/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "goo/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "goo/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "goo/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "goo/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "goo/theme/tokens.css"
+        }
+      ],
+      "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { Select } from \"@/goo/components/select/select\";\n\nexport function Country() {\n  const [country, setCountry] = useState<string | null>(null);\n  return (\n    <Select\n      aria-label=\"Country\"\n      placeholder=\"Choose a country\"\n      options={[{ value: \"pt\", label: \"Portugal\" }, { value: \"es\", label: \"Spain\" }, { value: \"fr\", label: \"France\" }]}\n      value={country}\n      onValueChange={setCountry}\n    />\n  );\n}"
+    },
+    {
+      "name": "slider",
+      "type": "registry:item",
+      "title": "Slider",
+      "description": "The value grows out of the thumb, so you see where it comes from. Use for: Values you tune by feel while you watch them: volume, price, size. A value that's used somewhere else on the page: with detach, it floats off toward it. Not for: Choosing from a few fixed options: use Segmented Control.",
+      "files": [
+        {
+          "path": "components/slider/slider.tsx",
+          "type": "registry:file",
+          "target": "goo/components/slider/slider.tsx"
+        },
+        {
+          "path": "components/slider/slider.css",
+          "type": "registry:file",
+          "target": "goo/components/slider/slider.css"
+        },
+        {
+          "path": "engines/slider.js",
+          "type": "registry:file",
+          "target": "goo/engines/slider.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "goo/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "goo/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "goo/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "goo/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "goo/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "goo/theme/tokens.css"
+        }
+      ],
+      "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { Slider } from \"@/goo/components/slider/slider\";\n\n/* onValueChange runs as it moves; onValueCommit once, when it's let go */\nexport function Tip({ onSave }: { onSave: (percent: number) => void }) {\n  const [tip, setTip] = useState(15);\n  return (\n    <Slider\n      aria-label=\"Tip\"\n      max={30}\n      stops={[10, 15, 20]}\n      value={tip}\n      onValueChange={setTip}\n      onValueCommit={onSave}\n      formatValue={(v) => `${v}%`}\n      getAriaValueText={(v) => `${v} percent`}\n    />\n  );\n}"
+    },
+    {
+      "name": "sortable-list",
+      "type": "registry:item",
+      "title": "Sortable List",
+      "description": "Reorder by dragging: the rest make room as you carry an item, so you see where it will land. Use for: Putting a short list in order: a route's stops, a ranking, steps, priorities. When the order is the point, and people need to see it while they change it. Not for: Sorting into groups (use Chip Group), or filing things away (use Drop Target).",
+      "files": [
+        {
+          "path": "components/sortable-list/sortable-list.tsx",
+          "type": "registry:file",
+          "target": "goo/components/sortable-list/sortable-list.tsx"
+        },
+        {
+          "path": "components/sortable-list/sortable-list.css",
+          "type": "registry:file",
+          "target": "goo/components/sortable-list/sortable-list.css"
+        },
+        {
+          "path": "engines/sortable-list.js",
+          "type": "registry:file",
+          "target": "goo/engines/sortable-list.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "goo/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "goo/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "goo/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "goo/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/reach.js",
+          "type": "registry:file",
+          "target": "goo/core/reach.js"
+        },
+        {
+          "path": "core/roving.js",
+          "type": "registry:file",
+          "target": "goo/core/roving.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "goo/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "goo/theme/tokens.css"
+        }
+      ],
+      "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { SortableList, type SortableItem } from \"@/goo/components/sortable-list/sortable-list\";\n\n/* name is what's read out; content is what's shown, if it's more than the name */\nexport function Stops() {\n  const [stops, setStops] = useState<SortableItem[]>([\n    { id: \"cafe\", name: \"Coffee\" },\n    { id: \"museum\", name: \"Museum\" },\n    { id: \"lunch\", name: \"Lunch by the river\" },\n  ]);\n  return <SortableList aria-label=\"Today's stops\" value={stops} onValueChange={setStops} />;\n}"
+    },
+    {
+      "name": "stepper",
+      "type": "registry:item",
+      "title": "Stepper",
+      "description": "A count you change by one, where each unit is visibly added or taken away instead of a number ticking over. Use for: Small counts changed one at a time: quantity, guests, seats. When the limits should be felt, not just greyed out. Not for: Large or exact numbers: let people type them.",
+      "files": [
+        {
+          "path": "components/stepper/stepper.tsx",
+          "type": "registry:file",
+          "target": "goo/components/stepper/stepper.tsx"
+        },
+        {
+          "path": "components/stepper/stepper.css",
+          "type": "registry:file",
+          "target": "goo/components/stepper/stepper.css"
+        },
+        {
+          "path": "engines/stepper.js",
+          "type": "registry:file",
+          "target": "goo/engines/stepper.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "goo/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "goo/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "goo/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "goo/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "goo/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "goo/theme/tokens.css"
+        }
+      ],
+      "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { Stepper } from \"@/goo/components/stepper/stepper\";\n\nexport function Guests() {\n  const [guests, setGuests] = useState(2);\n  return (\n    <Stepper aria-label=\"Guests\" min={1} max={8} value={guests} onValueChange={setGuests} getAriaValueText={(n) => `${n} ${n === 1 ? \"guest\" : \"guests\"}`} />\n  );\n}"
+    },
+    {
+      "name": "swipe-to-confirm",
+      "type": "registry:item",
+      "title": "Swipe to Confirm",
+      "description": "For an action that shouldn't happen by accident: drag the thumb all the way to confirm. Use for: Actions that should take deliberate effort: paying, deleting, sending. Touch screens, where a stray tap is easy. Not for: Everyday actions: a button is quicker.",
+      "files": [
+        {
+          "path": "components/swipe-to-confirm/swipe-to-confirm.tsx",
+          "type": "registry:file",
+          "target": "goo/components/swipe-to-confirm/swipe-to-confirm.tsx"
+        },
+        {
+          "path": "components/swipe-to-confirm/swipe-to-confirm.css",
+          "type": "registry:file",
+          "target": "goo/components/swipe-to-confirm/swipe-to-confirm.css"
+        },
+        {
+          "path": "engines/swipe-to-confirm.js",
+          "type": "registry:file",
+          "target": "goo/engines/swipe-to-confirm.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "goo/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "goo/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "goo/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "goo/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "goo/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "goo/theme/tokens.css"
+        }
+      ],
+      "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { SwipeToConfirm } from \"@/goo/components/swipe-to-confirm/swipe-to-confirm\";\n\nexport function PlaceOrder({ onOrder }: { onOrder: () => void }) {\n  const [placed, setPlaced] = useState(false);\n  return (\n    <SwipeToConfirm\n      label=\"Swipe to order\"\n      confirmedLabel=\"Order placed\"\n      confirmed={placed}\n      onConfirm={() => { setPlaced(true); onOrder(); }}\n    />\n  );\n}"
+    },
+    {
+      "name": "switch",
+      "type": "registry:item",
+      "title": "Switch",
+      "description": "On or off, with the change carried by the knob's move instead of a colour flip. Use for: On and off settings that take effect straight away. Preferences and feature toggles in a settings list. Not for: Choices that wait for a Save button: use a checkbox (a Checkbox List with one option).",
+      "files": [
+        {
+          "path": "components/switch/switch.tsx",
+          "type": "registry:file",
+          "target": "goo/components/switch/switch.tsx"
+        },
+        {
+          "path": "components/switch/switch.css",
+          "type": "registry:file",
+          "target": "goo/components/switch/switch.css"
+        },
+        {
+          "path": "engines/switch.js",
+          "type": "registry:file",
+          "target": "goo/engines/switch.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "goo/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "goo/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "goo/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "goo/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "goo/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "goo/theme/tokens.css"
+        }
+      ],
+      "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { Switch } from \"@/goo/components/switch/switch\";\n\nexport function Wifi() {\n  const [on, setOn] = useState(true);\n  return (\n    <label>\n      Wi-Fi <Switch checked={on} onCheckedChange={setOn} />\n    </label>\n  );\n}"
+    },
+    {
+      "name": "tabs",
+      "type": "registry:item",
+      "title": "Tabs",
+      "description": "Tabs whose underline moves to the one you pick, so you see where you came from. Use for: Switching between panels of related content on one page. Not for: Two or three modes of one view: Segmented Control reads better.",
+      "files": [
+        {
+          "path": "components/tabs/tabs.tsx",
+          "type": "registry:file",
+          "target": "goo/components/tabs/tabs.tsx"
+        },
+        {
+          "path": "components/tabs/tabs.css",
+          "type": "registry:file",
+          "target": "goo/components/tabs/tabs.css"
+        },
+        {
+          "path": "engines/segmented-control.js",
+          "type": "registry:file",
+          "target": "goo/engines/segmented-control.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "goo/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "goo/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "goo/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "goo/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/roving.js",
+          "type": "registry:file",
+          "target": "goo/core/roving.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "goo/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "goo/theme/tokens.css"
+        }
+      ],
+      "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { Tabs } from \"@/goo/components/tabs/tabs\";\n\nexport function Listing() {\n  return (\n    <Tabs\n      aria-label=\"About this flat\"\n      items={[\n        { value: \"about\", label: \"About\", content: <p>Two bedrooms above a bakery in Alfama.</p> },\n        { value: \"rules\", label: \"House rules\", content: <p>Quiet after 10 pm.</p> },\n      ]}\n    />\n  );\n}"
+    },
+    {
+      "name": "tag-input",
+      "type": "registry:item",
+      "title": "Tag Input",
+      "description": "Type and press Enter to turn text into tags; Backspace takes the last one back. Use for: Free-form lists people type: recipients, skills, labels, keywords. When the items should read as separate things while staying in one field. Not for: Picking from a fixed set: use Checkbox List or a multi-select.",
+      "files": [
+        {
+          "path": "components/tag-input/tag-input.tsx",
+          "type": "registry:file",
+          "target": "goo/components/tag-input/tag-input.tsx"
+        },
+        {
+          "path": "components/tag-input/tag-input.css",
+          "type": "registry:file",
+          "target": "goo/components/tag-input/tag-input.css"
+        },
+        {
+          "path": "engines/tag-input.js",
+          "type": "registry:file",
+          "target": "goo/engines/tag-input.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "goo/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "goo/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "goo/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "goo/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "goo/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "goo/theme/tokens.css"
+        }
+      ],
+      "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { TagInput } from \"@/goo/components/tag-input/tag-input\";\n\nexport function Skills() {\n  const [tags, setTags] = useState([\"Prototyping\"]);\n  return <TagInput aria-label=\"Skills\" placeholder=\"Add a skill\" max={5} value={tags} onValueChange={setTags} />;\n}"
+    },
+    {
+      "name": "toast-stack",
+      "type": "registry:item",
+      "title": "Toast Stack",
+      "description": "Toasts of a kind merge into one with a count, and pull apart to be read. Use for: Brief news about something that just happened, with a way back: a setting changed, an item added to a bag (Undo). Many of the same thing at once (a run of settings, a few adds to a bag, people joining): they merge instead of burying the screen. Not for: Anything that needs a decision before going on: use a dialog. Or the only place an error is shown.",
+      "dependencies": [
+        "@hugeicons/core-free-icons@^4.5.0",
+        "@hugeicons/react@^1.1.11"
+      ],
+      "files": [
+        {
+          "path": "components/toast-stack/toast-stack.tsx",
+          "type": "registry:file",
+          "target": "goo/components/toast-stack/toast-stack.tsx"
+        },
+        {
+          "path": "components/toast-stack/toast-stack.css",
+          "type": "registry:file",
+          "target": "goo/components/toast-stack/toast-stack.css"
+        },
+        {
+          "path": "engines/toast-stack.js",
+          "type": "registry:file",
+          "target": "goo/engines/toast-stack.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "goo/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "goo/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "goo/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "goo/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "goo/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "goo/theme/tokens.css"
+        }
+      ],
+      "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useRef } from \"react\";\nimport { Tick01Icon } from \"@hugeicons/core-free-icons\";\nimport { ToastStack, type ToastStackHandle } from \"@/goo/components/toast-stack/toast-stack\";\n\n/* one stack for the whole app, near its root. Toasts of the same kind merge into one, which summary words */\nexport function App() {\n  const toasts = useRef<ToastStackHandle>(null);\n  const saved = () => toasts.current?.toast({ kind: \"saved\", title: \"Photo saved\", icon: Tick01Icon, summary: (n) => `${n} photos saved` });\n  return (\n    <>\n      <button type=\"button\" onClick={saved}>Save photo</button>\n      <ToastStack ref={toasts} />\n    </>\n  );\n}"
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:item",
+      "title": "Toggle Group",
+      "description": "Neighbouring picks fuse into one band, like Monday to Wednesday in a week. Use for: Picking any number of a few short options that sit in a row: days of the week, text styles, filters. When which ones sit together matters, so seeing a run as one helps. Not for: Exactly one of a few (use Segmented Control), or a long list (use Checkbox List).",
+      "files": [
+        {
+          "path": "components/toggle-group/toggle-group.tsx",
+          "type": "registry:file",
+          "target": "goo/components/toggle-group/toggle-group.tsx"
+        },
+        {
+          "path": "components/toggle-group/toggle-group.css",
+          "type": "registry:file",
+          "target": "goo/components/toggle-group/toggle-group.css"
+        },
+        {
+          "path": "engines/checkbox-list.js",
+          "type": "registry:file",
+          "target": "goo/engines/checkbox-list.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "goo/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "goo/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "goo/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "goo/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/roving.js",
+          "type": "registry:file",
+          "target": "goo/core/roving.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "goo/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "goo/theme/tokens.css"
+        }
+      ],
+      "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { ToggleGroup } from \"@/goo/components/toggle-group/toggle-group\";\n\nexport function RepeatDays() {\n  const [days, setDays] = useState<string[]>([\"mon\", \"tue\"]);\n  return (\n    <ToggleGroup\n      aria-label=\"Repeat on\"\n      items={[\n        { value: \"mon\", label: \"M\", ariaLabel: \"Monday\" },\n        { value: \"tue\", label: \"T\", ariaLabel: \"Tuesday\" },\n        { value: \"wed\", label: \"W\", ariaLabel: \"Wednesday\" },\n      ]}\n      value={days}\n      onValueChange={setDays}\n    />\n  );\n}"
+    }
+  ]
+}

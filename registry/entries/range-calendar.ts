@@ -38,16 +38,4 @@ export const rangeCalendarEntry: DocsEntry = {
   ],
   reducedMotion: "The band and the ends are simply there; the months change without sliding.",
   clip: "5 s loop: a start is pressed and the band follows the pointer along a week, melts out of its end and buds into the next; the end is pressed.",
-  files: [
-    "components/range-calendar/range-calendar.tsx",
-    "components/date-picker/date-picker.tsx",
-    "components/date-picker/date-picker.css",
-    "engines/date-picker.js",
-    "core/spring.js",
-    "core/filter.js",
-    "core/neck.js",
-    "core/lifecycle.js",
-    "core/mount.js",
-    "theme/tokens.css",
-  ],
 };

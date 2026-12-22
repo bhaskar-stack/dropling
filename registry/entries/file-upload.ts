@@ -43,16 +43,4 @@ export const fileUploadEntry: DocsEntry = {
   clip:
     "8 s loop: a file is dragged in from the corner (the zone tints and reaches for it), over the zone (it swells), and dropped (it gulps); " +
     "two files bud out into the list, their bars run along at different paces, and each runs back into its icon to become the tick.",
-  files: [
-    "components/file-upload/file-upload.tsx",
-    "components/file-upload/file-upload.css",
-    "engines/file-upload.js",
-    "core/spring.js",
-    "core/filter.js",
-    "core/neck.js",
-    "core/reach.js",
-    "core/lifecycle.js",
-    "core/mount.js",
-    "theme/tokens.css",
-  ],
 };

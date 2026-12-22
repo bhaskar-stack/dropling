@@ -34,13 +34,4 @@ export const blobEntry: DocsEntry = {
     "8 s loop: a row of six Blobs; the pointer sweeps across and their eyes follow, then their bodies, the antennas swinging after. " +
     "One blinks twice; one is poked, squashes flat with its eyes squeezed and bounces two drops off its top. " +
     "Then a name is typed into a field and its Blob morphs letter by letter, lobes budding and melting.",
-  files: [
-    "components/blob/blob.tsx",
-    "components/blob/blob.css",
-    "engines/blob.js",
-    "core/body.js",
-    "core/spring.js",
-    "core/filter.js",
-    "core/mount.js",
-  ],
 };
