@@ -38,7 +38,7 @@ float near_(vec3 p, int skip, out int which) {
 }
 /* where two strands press together, they melt a little */
 float goo(vec3 p) { int one, two; float a = near_(p, -1, one); if (a > .08) return a; return smin(a, near_(p, one, two), .07); }`, {
-  size: SIZE, pace: 0.9,
+  size: SIZE, pace: 0.9, creases: false,
   begin: `{
     /* start where the line first comes near the rope, and not at all if it never does */
     float z = born * ${SIZE.toFixed(3)}, first = 9., last = -9.;
@@ -66,7 +66,7 @@ export function make() {
         roll = (roll + dt * (0.2 + 1.6 * w.thinking)) % TURN; runs = (runs + dt * 0.42 * w.searching) % 1;
         over = (over + dt * 1.5 * w.thinking) % TURN; over += (Math.round(over / TURN) * TURN - over) * ease(dt, 4) * (1 - w.thinking);   // it faces you again afterwards
       }
-      const to = { done: [0.55, 0.28, 0.205], speaking: [0.6 + 0.12 * k.lv, 0.3, 0.165], listening: [0.6, 0.29, 0.17] }[k.state] ?? [0.62, 0.3, 0.18];
+      const to = { done: [0.55, 0.3, 0.19], speaking: [0.6 + 0.12 * k.lv, 0.3, 0.165], listening: [0.6, 0.29, 0.17] }[k.state] ?? [0.62, 0.3, 0.18];
       ["big", "small", "fat"].forEach((n, i) => { lean[n] += (to[i] - lean[n]) * ease(dt, 7); });
       const turn = 0.4 * Math.sin(k.turn * 1.3 + 0.4) * (1 - w.thinking) + over;
       const on = (v) => { const u = v * TURN, c = 3 * u + roll, r = lean.big + lean.small * Math.cos(c); return seen([Math.cos(2 * u) * r, Math.sin(2 * u) * r, lean.small * Math.sin(c)], turn, 0.28); };
