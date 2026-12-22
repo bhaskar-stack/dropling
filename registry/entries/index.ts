@@ -43,12 +43,12 @@ import { fileUploadEntry } from "./file-upload";
 import { blobEntry } from "./blob";
 import { mascotEntry } from "./mascot";
 import { personaEntry } from "./persona";
-import { swarmEntry, taffyEntry, spikeEntry, shellEntry, beadEntry, lavaEntry } from "./orb";
+import { swarmEntry, taffyEntry, urchinEntry, shellEntry, beadEntry, lavaEntry, spikeEntry, huddleEntry, glazeEntry, knotEntry } from "./orb";
 import { photoViewerEntry } from "./photo-viewer";
 import { expandableCardEntry } from "./expandable-card";
 import { avatarGroupEntry } from "./avatar-group";
 
-export const CATEGORIES: Category[] = ["Inputs", "Selection", "Drag and drop", "Navigation", "Feedback and overlays", "Characters", "Orbs"];
+export const CATEGORIES: Category[] = ["Inputs", "Selection", "Drag and drop", "Navigation", "Feedback and overlays", "Dot orbs", "Goo orbs", "Characters"];
 
 /** In the order the story is told: being together, coming together, growing, and parting. */
 export const RELATIONSHIPS: { name: Relationship; meaning: string }[] = [
@@ -61,7 +61,7 @@ export const RELATIONSHIPS: { name: Relationship; meaning: string }[] = [
   { name: "Letting go", meaning: "No longer together." },
 ];
 
-export const READY: DocsEntry[] = [slider, switchEntry, rangeSlider, stepperEntry, otpInputEntry, ratingEntry, swipeToConfirm, selectEntry, searchFieldEntry, fileUploadEntry, checkboxListEntry, passwordFieldEntry, tagInputEntry, colourSwatchesEntry, dialEntry, reactionPickerEntry, datePickerEntry, composerEntry, toggleGroupEntry, rangeCalendarEntry, chipGroupEntry, dropTargetEntry, sortableListEntry, groupSelectEntry, addToCartEntry, avatarGroupEntry, segmentedControl, tabs, radioGroup, paginationDots, progressStepsEntry, pullToRefreshEntry, toastStackEntry, badgeEntry, popoverEntry, deleteItemsEntry, actionButtonEntry, photoViewerEntry, expandableCardEntry, blobEntry, mascotEntry, personaEntry, swarmEntry, taffyEntry, spikeEntry, shellEntry, beadEntry, lavaEntry];
+export const READY: DocsEntry[] = [slider, switchEntry, rangeSlider, stepperEntry, otpInputEntry, ratingEntry, swipeToConfirm, selectEntry, searchFieldEntry, fileUploadEntry, checkboxListEntry, passwordFieldEntry, tagInputEntry, colourSwatchesEntry, dialEntry, reactionPickerEntry, datePickerEntry, composerEntry, toggleGroupEntry, rangeCalendarEntry, chipGroupEntry, dropTargetEntry, sortableListEntry, groupSelectEntry, addToCartEntry, avatarGroupEntry, segmentedControl, tabs, radioGroup, paginationDots, progressStepsEntry, pullToRefreshEntry, toastStackEntry, badgeEntry, popoverEntry, deleteItemsEntry, actionButtonEntry, photoViewerEntry, expandableCardEntry, swarmEntry, taffyEntry, urchinEntry, shellEntry, beadEntry, lavaEntry, spikeEntry, huddleEntry, glazeEntry, knotEntry, blobEntry, mascotEntry, personaEntry];
 
 export type PlannedEntry = Pick<DocsEntry, "slug" | "title" | "category" | "relationships" | "summary">;
 

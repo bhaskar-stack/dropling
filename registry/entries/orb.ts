@@ -1,12 +1,15 @@
 import type { DocsEntry, Relationship } from "./types";
 
-/* The Orbs: one component with six bodies, a page each. What they share (props, access, files) is written
+/* The Orbs: one component with ten bodies, a page each, in two groups: the ones
+   laid in fine grains, and the ones that are solid goo. What they share (props, access, files) is written
    once here; each page says what its own goo does. */
 
 const STATES = ["Listening", "Thinking", "Searching", "Speaking", "Done", "Error"] as const;
 
+const SOLID: Material["slug"][] = ["spike", "huddle", "glaze", "knot"];
+
 interface Material {
-  slug: "swarm" | "taffy" | "spike" | "shell" | "bead" | "lava";
+  slug: "swarm" | "taffy" | "spike" | "urchin" | "shell" | "bead" | "lava" | "huddle" | "glaze" | "knot";
   title: string;
   relationships: Relationship[];
   summary: string;
@@ -17,12 +20,12 @@ interface Material {
 }
 
 const orbPage = ({ slug, title, relationships, summary, whenToUse, does, reducedMotion, clip }: Material): DocsEntry => ({
-  slug, title, category: "Orbs", relationships, summary, clip,
-  whenToUse: [...whenToUse, "All six orbs take the same props, so one can stand in for another."],
+  slug, title, category: SOLID.includes(slug) ? "Goo orbs" : "Dot orbs", relationships, summary, clip,
+  whenToUse: [...whenToUse, "All ten orbs take the same props, so one can stand in for another."],
   notFor: "An agent with a face and moods beside a chat (use Mascot), or one that's the whole page (Persona).",
   states: STATES.map((name) => ({ name, color: "var(--gk-color-goo)", does: does[name] })),
   props: [
-    { name: "material", type: "\"swarm\" | \"taffy\" | \"spike\" | \"shell\" | \"bead\" | \"lava\"", default: "\"swarm\"", description: `Which orb it is: "${slug}" for this one. The files below hold all six.` },
+    { name: "material", type: "\"swarm\" | \"taffy\" | \"spike\" | \"urchin\" | \"shell\" | \"bead\" | \"lava\" | \"huddle\" | \"glaze\" | \"knot\"", default: "\"swarm\"", description: `Which orb it is: "${slug}" for this one. The files below hold all ten.` },
     { name: "state", type: "\"thinking\" | \"searching\" | \"listening\" | \"speaking\" | \"done\" | \"error\"", default: "\"listening\"", description: "What the agent is doing. Done is also how it rests between jobs." },
     { name: "level", type: "number | (() => number)", default: "0", description: "The voice, 0 to 1: how far it reacts to what it hears while listening, and to its own voice while speaking. A function is read every frame, for a mic's or a player's level." },
     { name: "toward", type: "\"down\" | \"up\" | \"left\" | \"right\"", default: "\"down\"", description: "Where the voice is, so it turns that way while listening." },
@@ -49,9 +52,14 @@ const orbPage = ({ slug, title, relationships, summary, whenToUse, does, reduced
     "engines/orb-swarm.js",
     "engines/orb-taffy.js",
     "engines/orb-spike.js",
+    "engines/orb-urchin.js",
     "engines/orb-shell.js",
     "engines/orb-bead.js",
     "engines/orb-lava.js",
+    "engines/orb-huddle.js",
+    "engines/orb-glaze.js",
+    "engines/orb-knot.js",
+    "engines/orb-solid.js",
     "engines/orb-gpu.js",
     "engines/orb-math.js",
     "core/filter.js",
@@ -97,22 +105,22 @@ export const taffyEntry = orbPage({
   clip: "8 s loop on the call: pleats ring out from your voice, wind up as it thinks, sweep as it looks, ruffle as it answers, and lie even when the table's booked.",
 });
 
-export const spikeEntry = orbPage({
-  slug: "spike",
-  title: "Spike",
+export const urchinEntry = orbPage({
+  slug: "urchin",
+  title: "Urchin",
   relationships: ["Attraction", "Growth", "Letting go"],
-  summary: "One solid mass of goo that grows points, for a voice agent, the way iron-filled goo does near a magnet.",
-  whenToUse: ["Dictation, or anywhere it only has to hear you well: nothing shows how loud you are more plainly."],
+  summary: "A ball of fine grains that grows spines, for a voice agent. How they stand says what it's doing.",
+  whenToUse: ["An agent that works things you can't see, like a home or a server, and may have to try again: nothing shows a failed try more plainly."],
   does: {
-    Listening: "Points grow toward the voice, longer the louder it is.",
-    Thinking: "Folds chase each other across it, each with a row of points along its crest.",
-    Searching: "A crest of points runs round and round it.",
+    Listening: "Its spines grow toward the voice, longer the louder it is.",
+    Thinking: "The spines slide in to a belt round its middle, and the belt tumbles.",
+    Searching: "A crest of spines runs round and round it.",
     Speaking: "It bristles all over with the sound.",
-    Done: "The points settle from the top down, short and even all over, with a pulse.",
-    Error: "One side caves in. A single point stands up in the dent as it's pushed out, and goes under when it buckles again.",
+    Done: "The spines settle from the top down, short and even all over, with a pulse.",
+    Error: "Its spines go limp and hang. It pulls them nearly straight, and they drop again.",
   },
-  reducedMotion: "points on the voice's side (listening), rows of points along its folds (thinking), points on one side (searching), points all over (speaking), short even points (done), caved in on one side (error).",
-  clip: "7 s loop taking a note: points jump toward you with every word, folds chase across it as it tidies up, and they settle, short and even, when it's saved.",
+  reducedMotion: "spines on the voice's side (listening), a belt of them round its middle (thinking), spines on one side (searching), spines all over (speaking), short even spines (done), all of them hanging (error).",
+  clip: "8 s loop on warming a room: its spines reach for your voice, run round it as it looks for the heating, go limp when nothing answers, and settle short and even when the heating's on.",
 });
 
 export const shellEntry = orbPage({
@@ -156,7 +164,7 @@ export const lavaEntry = orbPage({
   title: "Lava",
   relationships: ["Belonging", "Letting go", "Origin"],
   summary: "Globs of fine grains in a glass ball, for a voice agent. They join when they meet and pinch apart again, as in a lava lamp.",
-  whenToUse: ["Where it's there for a while: a meeting, a long call, a screen left open. It's the calmest of the six."],
+  whenToUse: ["Where it's there for a while: a meeting, a long call, a screen left open. It's the calmest of the ten."],
   does: {
     Listening: "They pool on the side the voice is on. The pool swells with each sound, and small ones run down the glass into it.",
     Thinking: "They rise up one side and sink down the other, joining and parting as they pass.",
@@ -167,4 +175,76 @@ export const lavaEntry = orbPage({
   },
   reducedMotion: "pooled on the voice's side (listening), spread up and down (thinking), in a ring (searching), gathered up to the right with small ones leaving (speaking), one ball (done), one glob apart (error).",
   clip: "8 s loop in the meeting: it pools toward one person, then the other; the globs rise and part to think, small ones pour out as it sums up, and join into one ball.",
+});
+
+export const spikeEntry = orbPage({
+  slug: "spike",
+  title: "Spike",
+  relationships: ["Attraction", "Growth", "Letting go"],
+  summary: "One solid mass of goo that grows points, for a voice agent, the way iron-filled goo does near a magnet.",
+  whenToUse: ["Dictation, or anywhere it only has to hear you well: nothing shows how loud you are more plainly."],
+  does: {
+    Listening: "Points grow toward the voice, longer the louder it is.",
+    Thinking: "Folds chase each other across it, each with a row of points along its crest.",
+    Searching: "A crest of points runs round and round it.",
+    Speaking: "It bristles all over with the sound.",
+    Done: "The points settle from the top down, short and even all over, with a pulse.",
+    Error: "One side caves in. A single point stands up in the dent as it's pushed out, and goes under when it buckles again.",
+  },
+  reducedMotion: "points on the voice's side (listening), rows of points along its folds (thinking), points on one side (searching), points all over (speaking), short even points (done), caved in on one side (error).",
+  clip: "7 s loop taking a note: points jump toward you with every word, folds chase across it as it tidies up, and they settle, short and even, when it's saved.",
+});
+
+export const huddleEntry = orbPage({
+  slug: "huddle",
+  title: "Huddle",
+  relationships: ["Belonging", "Letting go"],
+  summary: "Twelve lobes of goo that stick together, for a voice agent. How they hold on to each other says what it's doing.",
+  whenToUse: ["An agent that works for a group, or keeps many things together: a shared calendar, a team, a trip."],
+  does: {
+    Listening: "The lobes on the voice's side swell toward it, further the louder it is.",
+    Thinking: "Two rings of lobes squeeze past each other, a place at a time.",
+    Searching: "One lobe goes round and round the outside on a neck.",
+    Speaking: "They puff apart and press back with every word.",
+    Done: "They pack in tight, with a pulse.",
+    Error: "One drops out and hangs by its neck. It's hauled nearly home, and drops again.",
+  },
+  reducedMotion: "swollen on the voice's side (listening), half way past each other (thinking), one lobe out to the side (searching), puffed apart (speaking), packed tight (done), one hanging underneath (error).",
+  clip: "8 s loop on finding an evening for five friends: lobes squeeze past each other as it compares calendars, one drops out when someone can't come, and they pack in tight when everyone can.",
+});
+
+export const glazeEntry = orbPage({
+  slug: "glaze",
+  title: "Glaze",
+  relationships: ["Attraction", "Commitment", "Letting go"],
+  summary: "Goo poured over a ball, for a voice agent. Where it has run to says what it's doing.",
+  whenToUse: ["Hands-free help seen from across a room, like a kitchen: each state covers the ball differently, so it can be told at a glance."],
+  does: {
+    Listening: "The goo pools on the voice's side, higher the louder it is.",
+    Thinking: "It winds round the ball in stripes.",
+    Searching: "A streak of it races round and thins out behind.",
+    Speaking: "It's a belt whose edges jump with the sound.",
+    Done: "It sets over the top like icing, with drips round the rim and a pulse.",
+    Error: "It slides off, leaving thin runs behind, and drips from the bottom. It climbs part of the way back, and slides again.",
+  },
+  reducedMotion: "a pool on the voice's side (listening), stripes (thinking), a streak with a tail (searching), a belt with peaks (speaking), a cap with drips (done), slid down one side (error).",
+  clip: "8 s loop in a kitchen: the goo pools toward your voice, winds round as it thinks, jumps as it answers, and sets like icing when the timer's on.",
+});
+
+export const knotEntry = orbPage({
+  slug: "knot",
+  title: "Knot",
+  relationships: ["Belonging", "Commitment", "Letting go"],
+  summary: "One thick rope of goo, tied, for a voice agent. How it turns, loosens and pulls tight says what it's doing.",
+  whenToUse: ["An agent that works through tangles: a bill that's wrong, a plan that clashes, a long thread."],
+  does: {
+    Listening: "The rope fattens and leans to the voice's side.",
+    Thinking: "It turns over and over, and rolls through itself.",
+    Searching: "A lump runs along the rope, like something swallowed.",
+    Speaking: "Its loops open, and the sound ripples along it.",
+    Done: "It pulls tight, with a pulse.",
+    Error: "It snaps, and the two ends hang. They reach for each other, and fall back.",
+  },
+  reducedMotion: "fat on the voice's side (listening), turned side on (thinking), a lump at one place (searching), open and rippled (speaking), pulled tight (done), snapped, with two ends hanging (error).",
+  clip: "8 s loop on a bill that was paid twice: a lump runs along the rope as it reads the invoices, the knot turns over as it works out why, and it pulls tight when the money's on its way back.",
 });
