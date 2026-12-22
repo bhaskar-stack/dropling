@@ -26,7 +26,7 @@
 
 import { spring, reduced } from "../core/spring.js";
 import { ensureGooFilter } from "../core/filter.js";
-import { TURN, clamp, ease, mix, shake, slip } from "./orb-math.js";
+import { TURN, clamp, ease, mix, shake, slip, touched } from "./orb-math.js";
 import * as swarm from "./orb-swarm.js";
 import * as taffy from "./orb-taffy.js";
 import * as spike from "./orb-spike.js";
@@ -108,10 +108,10 @@ export function orb(canvas, scope, { material, state: first, level, toward = () 
   /* ---- a frame ---- */
 
   function look(still = false) {
-    const a = (side * Math.PI) / 180, r = Math.min(1, Math.hypot(at.x, at.y));
+    const a = (side * Math.PI) / 180;
     return {
       state, w, t, turn, still, open, lv: heard, born, lit, ink, side: shade, rgb,
-      voice: [Math.cos(a), -Math.sin(a)], press: at.press, pt: [at.x, at.y], finger: [at.x, at.y, Math.sqrt(1 - r * r)],
+      voice: [Math.cos(a), -Math.sin(a)], press: at.press, pt: [at.x, at.y], finger: touched(at.x, at.y),
     };
   }
 
