@@ -5,9 +5,10 @@ import { SURFACES, amounts, rows } from "./orb-surface.js";
 import { drops, tone } from "./orb-drops.js";
 import { bend, crowd, home, make, place } from "./orb-swarm.js";
 import { pieces } from "./orb-shell.js";
+import { shake, slip } from "./orb-math.js";
 
 const only = (state) => Object.fromEntries(ORB_STATES.map((s) => [s, s === state ? 1 : 0]));
-const REST = { M: 12, turn: 0, tm: 1, phase: 1, front: 0, lit: 1, lv: 0.5, born: 1, poke: 0, pt: [0, 0], L: [-0.54, 0.6, 0.59], from: [0, -0.94, 0.33] };
+const REST = { M: 12, turn: 0, tm: 1, phase: 1, front: 0, lit: 1, lv: 0.5, born: 1, open: 1, poke: 0, pt: [0, 0], L: [-0.54, 0.6, 0.59], from: [0, -0.94, 0.33] };
 const look = (state) => ({ ...REST, ...amounts(only(state)) });
 const plain = { ...REST, ...amounts({}) };   // just a ball, lit
 const goo = (k) => { const all = drops(k); return all.reduce((n, d) => n + d.size, 0) / all.length; };
@@ -18,7 +19,7 @@ test("six bodies, each with its layers and a maker", () => {
   assert.deepEqual(Object.keys(SURFACES), ["bead", "lava"]);
 });
 
-const swarmed = (state, over = {}) => ({ state, t: 0, lv: 0, turn: 0, voice: [0, -1], press: 0, finger: [0, 0, 1], ...over });
+const swarmed = (state, over = {}) => ({ state, t: 0, lv: 0, turn: 0, open: 1, voice: [0, -1], press: 0, finger: [0, 0, 1], ...over });
 
 test("the swarm is one ball: no drop leaves it, in any state or on the way to one, however loud and with a pointer on it", () => {
   for (const size of [180, 72, 40]) {
@@ -32,7 +33,7 @@ test("the swarm is one ball: no drop leaves it, in any state or on the way to on
   }
 });
 
-test("the swarm's ball stays inside the frame, shaken as hard as it goes or sagging", () => {
+test("the swarm's ball stays inside the frame, shaken as hard as it goes", () => {
   for (const state of ORB_STATES) for (let t = 0; t < 12; t += 0.13) for (let a = 0; a < 6.3; a += 0.1) {
     const [x, y] = bend(1.07 * Math.cos(a), 1.07 * Math.sin(a), { t, lv: 1, w: only(state) });
     assert.ok(Math.max(Math.abs(x), Math.abs(y)) * 1.06 < 1.35, `${state}: ${x}, ${y}`);
@@ -74,15 +75,33 @@ test("goo gathers in the light when it's lighter than the page, and in the shade
   assert.ok(tone(top, { ...rest, lit: -1 }) < tone(under, { ...rest, lit: -1 }));
 });
 
-test("done has the most goo, thinking less than a plain ball, and an error's is all at the bottom", () => {
+test("done has the most goo, and thinking less than a plain ball", () => {
   const by = Object.fromEntries(ORB_STATES.map((s) => [s, goo(look(s))]));
   assert.equal(Object.keys(by).sort((a, b) => by[b] - by[a])[0], "done");
   assert.ok(by.thinking < goo(plain));
-  assert.ok(tone([0, -0.9, 0.4], look("error")) > 0.9 && tone([0, 0.9, 0.4], look("error")) < 0.1);
 });
 
 test("the search's front is where the goo is, and wraps round the back without a seam", () => {
   const at = (a, front) => tone([Math.sin(a), 0, Math.cos(a)], { ...look("searching"), front });
   assert.ok(at(0.5, 0.5) > 1 && at(1.2, 0.5) < 0.2);
   assert.ok(Math.abs(at(-3, 3.2) - at(-3, 3.2 - 2 * Math.PI)) < 1e-9);
+});
+
+test("an error tries, again and again, and never closes", () => {
+  let low = 2, high = 0;
+  for (let t = 0.3; t < 40; t += 0.01) { low = Math.min(low, slip(t)); high = Math.max(high, slip(t)); assert.ok(Math.abs(slip(t + 0.001) - slip(t)) < 0.03, `it jumps at ${t}`); }
+  assert.ok(low > 0.35 && low < 0.5 && high > 1 && high < 1.25, `${low} to ${high}`);
+  assert.ok(shake(0.1) !== 0 && shake(0.6) === 0 && shake(9) === 0);
+});
+
+test("failed, it's done everywhere but one place", () => {
+  /* Bead: a bare patch up to the right, even at the closest it comes */
+  for (const open of [1, 0.42]) { const k = { ...look("error"), open }; assert.ok(tone([0.5, 0.42, 0.757], k) < 0.7 && tone([-0.5, -0.42, 0.757], k) > 1); }
+  /* Lava: whole on top, a gap, and the glob under it */
+  const k = { ...look("error"), hangs: true };
+  assert.ok(tone([0, 0.6, 0.8], k) > 1 && tone([0, -0.16, 0.987], k) < 0.3 && tone([0, -0.66, 0.751], k) > 1);
+  /* Swarm: the net, with a hole nothing big is in */
+  const hole = [0.499, 0.419, 0.758], all = crowd(180), drops = all.map((d) => place(d, swarmed("error"), 0)), off = ([p]) => Math.acos(p[0] * hole[0] + p[1] * hole[1] + p[2] * hole[2]);
+  assert.ok(drops.every((d) => off(d) > 0.4 || d[1] < 0.08));
+  assert.ok(drops.every((d, i) => off(d) < 1.2 || Math.abs(d[1] - place(all[i], swarmed("done"), 0)[1]) < 0.01));
 });

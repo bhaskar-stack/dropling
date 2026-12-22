@@ -4,7 +4,8 @@
   it's doing. Listening, they ring out from the voice; thinking, they're pulled
   and folded, over and over; searching, one comb of them sweeps across; speaking,
   its voice shakes the whole skin into dimples. Done, they lie combed and even.
-  Failed, it sags, creased all over, and its colour drains.
+  Failed, they do but for one snag, which puckers the skin and drags them towards
+  it, its colour gone; it nearly smooths out, and catches again.
 
   A pleat is smooth on one side and drops off on the other. Facing you, that
   hardly shows; near the edge the drop turns away and catches the light as a thin
@@ -25,8 +26,10 @@ const FRAGMENT = `#version 300 es
 precision highp float;
 out vec4 o;
 uniform vec2 res, pt;
-uniform float tm, lv, listen, think, seek, speak, done, err, inward, outward, sweep, flow, lit, poke, born, fine, plain;
+uniform float tm, lv, listen, think, seek, speak, done, err, inward, outward, sweep, flow, lit, poke, born, fine, plain, open;
 uniform vec3 one, two, warm, line_, from, axis;
+
+const vec3 SNAG = vec3(.55, .4, .733);     /* where it catches: up to the right */
 
 /* a pleat: a slow rise, then a softer or sharper drop */
 float pleat(float x, float soft) { float f = fract(x); return f * (1. - smoothstep(1. - soft, 1., f)) - .4; }
@@ -69,15 +72,19 @@ float skin(vec3 d) {
   if (speak > .01) h += speak * (.045 + .085 * lv) * dimples(pulled(d, .1) * (3. + 4.6 * fine) + vec3(0, 0, outward));
   /* combed, all the way round the edge */
   if (done > .01) { vec3 c = vec3(.2, .3, .933); h += done * .07 * round_(pulled(d, .08), c, 7., .1) * smoothstep(.5, 1.05, off(d, c)); }
-  /* creased, every way at once */
-  if (err > .01) { vec3 m = d + .5 * sin(d.zxy * 4.3 + vec3(0, 2, 4)); h += err * (.055 * pleat(m.x * 1.9 * fine + m.y * 1.3, .35) * patchy(m, vec3(1, 2, 0)) + .05 * pleat(m.y * 2.1 * fine - m.z * 1.2 + .5, .35) * patchy(m, vec3(-2, .6, 1))); }
+  /* combed the same, but caught at one place: they're dragged towards it, and it's puckered round, like cloth on a pulled thread */
+  if (err > .01) {
+    vec3 c = vec3(.2, .3, .933), t = normalize(cross(SNAG, vec3(0, 1, 0))), v = cross(t, SNAG);
+    float a = off(d, SNAG), near = exp(-a * a * 4.5) * open, b = off(pulled(d, .08), c) - .42 * near, g = atan(dot(d, v), dot(d, t));
+    h += err * (.07 * pleat(b * 7. * fine + .55 * sin(b * 2.7 + 1.) - .1, .4) * smoothstep(.5, 1.05, off(d, c) + near)
+      + open * (.05 * sin(g * 9. + 2. * sin(g * 2.)) * smoothstep(.05, .22, a) * exp(-a * a * 6.) - .16 * exp(-a * a * 36.)));
+  }
   /* a finger on it: a dent, and a ring round it */
   float r = length(d.xy - pt);
   return h + poke * step(0., d.z) * (-.2 * exp(-r * r * 16.) + .03 * exp(-(r - .4) * (r - .4) * 70.));
 }
 
-vec3 sag(vec3 p) { p.y += .08 * err; return p * vec3(1. - .07 * err, 1. + .12 * err, 1. - .05 * err); }
-float away(vec3 p) { p = sag(p); float l = length(p); return l - .97 - skin(p / max(l, 1e-4)); }
+float away(vec3 p) { float l = length(p); return l - .97 - skin(p / max(l, 1e-4)); }
 
 void main() {
   vec2 uv = (gl_FragCoord.xy / res * 2. - 1.) * 1.35 / (.4 + .6 * born);
@@ -96,13 +103,12 @@ void main() {
   if (cover <= 0.) { o = vec4(0); return; }
   p.z = at;
   /* the outline is the real, pleated one, but the pleats are lit as if drawn on the plain ball: behind a real one the next line would come and go */
-  vec3 b0 = sag(vec3(uv, 0));
-  float in_ = .97 * .97 - dot(b0.xy, b0.xy);
-  if (in_ > 0.) p.z = sqrt(in_) / (1. - .05 * err);
+  float in_ = .97 * .97 - dot(uv, uv);
+  if (in_ > 0.) p.z = sqrt(in_);
   /* felt out no finer than a pixel, so small ones blur their pleats rather than sparkle */
   vec2 e = vec2(1, -1) * max(.006, px * .9);
   vec3 n = normalize(e.xyy * away(p + e.xyy) + e.yyx * away(p + e.yyx) + e.yxy * away(p + e.yxy) + e.xxx * away(p + e.xxx));
-  vec3 d = normalize(sag(p)), q = pulled(d, .5);
+  vec3 d = normalize(p), q = pulled(d, .5);
 
   /* the colours inside, drifting */
   float blend = .5 + .5 * sin(q.x * 2.1 - q.y * 1.4 + 1.2 * sin(q.y * 2.2 + tm * .35) + tm * .22);
@@ -120,7 +126,7 @@ void main() {
   light += poke * .8 * exp(-dot(d.xy - pt, d.xy - pt) * 11.);
   c = mix(c, warm, clamp(light, 0., .95));
   float grey = dot(c, vec3(.3, .55, .15));
-  c = mix(c, plain > .5 ? vec3(mix(grey, .55, .7)) : grey * vec3(.98, .97, 1.02), .8 * err);
+  c = mix(c, plain > .5 ? vec3(mix(grey, .55, .7)) : grey * vec3(.98, .97, 1.02), err * mix(.3, .95, exp(-pow(off(d, SNAG), 2.) * 2.) * min(open, 1.)));
 
   /* white where the skin turns away (dark, on a white ball): that's every pleat's far side, and the rim */
   float turned = 1. - clamp(n.z, 0., 1.), rim = 1. - sqrt(max(0., 1. - dot(d.xy, d.xy)));
@@ -175,20 +181,20 @@ export function make(size) {
       const line = plain && k.lit > 0 ? k.rgb.page : [1, 1, 1];       // on a white ball the pleats are the page's dark
       const lean = 0.9 + 0.35 * Math.sin(roll * 0.7);
       const how = drawShader(front, "taffy", FRAGMENT, px, {
-        tm: k.t, lv: k.lv, listen: w.listening, think: w.thinking, seek: w.searching, speak: w.speaking, done: w.done, err: w.error, inward, outward, sweep, flow, fine,
+        tm: k.t, lv: k.lv, listen: w.listening, think: w.thinking, seek: w.searching, speak: w.speaking, done: w.done, err: w.error, inward, outward, sweep, flow, fine, open: k.open,
         from: [k.voice[0] / out, k.voice[1] / out, 0.35 / out], axis: [Math.sin(lean) * Math.cos(roll), Math.sin(lean) * Math.sin(roll), Math.cos(lean)],
         lit: k.lit, poke: k.press, pt: k.pt, born: k.born, one, two, warm, line_: line, plain: plain ? 1 : 0,
       });
       if (how !== "none") return how;
 
       /* flat, without a card: the same ball and colours, its pleats as pale lines */
-      const wide = (1 + 0.07 * w.error) * 0.97, tall = (1 - 0.1 * w.error) * 0.97, low = 0.08 * w.error, shake = w.speaking * (0.01 + 0.02 * k.lv);
-      const css = (c) => { const g = c[0] * 0.3 + c[1] * 0.55 + c[2] * 0.15; return `rgb(${c.map((v) => Math.round(255 * (v + (g - v) * 0.8 * w.error)))})`; };
+      const wide = 0.97, shake = w.speaking * (0.01 + 0.02 * k.lv);
+      const css = (c) => { const g = c[0] * 0.3 + c[1] * 0.55 + c[2] * 0.15; return `rgb(${c.map((v) => Math.round(255 * (v + (g - v) * 0.5 * w.error)))})`; };
       const paint = front.createLinearGradient(-s * 0.8, -s * 0.6, s * 0.8, s * 0.6);
       paint.addColorStop(0, css(two)); paint.addColorStop(0.45, css(warm)); paint.addColorStop(0.75, css(one));
       front.save();
       front.beginPath();
-      for (let i = 0; i <= 160; i++) { const a = (i / 160) * TURN, q = 1 + shake * (Math.sin(a * 23 + outward * 5) + Math.sin(a * 14 - outward * 3)); front.lineTo(Math.cos(a) * wide * q * s, (Math.sin(a) * tall * q + low) * s); }
+      for (let i = 0; i <= 160; i++) { const a = (i / 160) * TURN, q = 1 + shake * (Math.sin(a * 23 + outward * 5) + Math.sin(a * 14 - outward * 3)); front.lineTo(Math.cos(a) * wide * q * s, Math.sin(a) * wide * q * s); }
       front.fillStyle = paint; front.fill(); front.clip();
       front.strokeStyle = `rgb(${line.map((v) => Math.round(v * 255))})`; front.globalAlpha = 0.85; front.lineWidth = Math.max(1, s * 0.025);
       const ring = (x, y, q) => { if (q <= 0) return; front.beginPath(); front.arc(x * s, -y * s, q * s, 0, 7); front.stroke(); };
@@ -203,7 +209,7 @@ export function make(size) {
       }
       if (w.thinking > 0.5) across(4, (x, i) => i * 0.3 + x * 0.6 + 0.13 * Math.sin(x * 4 + i * 0.8 + flow * 4));
       if (w.done > 0.5) across(3, (x, i) => i * 0.27 + 0.2 * x * x - 0.1);
-      if (w.error > 0.5) { across(2, (x, i) => i * 0.36 + 0.16 * Math.sin(x * 7 + i * 2)); across(1, (x, i) => i * 0.4 + x * 1.3 + 0.12 * Math.sin(x * 9 + i)); }
+      if (w.error > 0.5) across(3, (x, i) => { const y = i * 0.27 + 0.2 * x * x - 0.1, near = Math.exp(-((x - 0.5) ** 2 + (y + 0.4) ** 2) * 3); return y + (-0.4 - y) * 0.95 * near * Math.min(1, k.open); });   // all drawn to the snag
       front.restore();
       return "flat";
     },

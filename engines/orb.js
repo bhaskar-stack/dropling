@@ -4,7 +4,7 @@
   they can be told apart by outline alone:
 
     swarm   a ball of many loose drops           orb-swarm.js
-    taffy     a ball of pulled goo, finely pleated orb-taffy.js
+    taffy   a ball of pulled goo, finely pleated orb-taffy.js
     spike   one solid mass that grows points     orb-spike.js
     shell   a ball in pieces, held on by goo     orb-shell.js
     bead    a ball covered in drops              orb-surface.js
@@ -13,7 +13,8 @@
   All take the same states (listening, thinking, searching, speaking,
   done, error), so one can stand in for another. This file is what they share:
   the frame loop, the voice, how far along a change of state is, the colours,
-  the pulse when it's done, and holding still under reduced motion.
+  the pulse when it's done, the shake and the trying again when it's failed, and
+  holding still under reduced motion.
 
   The level (0 to 1) is read every frame, so listening and speaking move with
   what's actually said.
@@ -21,7 +22,7 @@
 
 import { spring, reduced } from "../core/spring.js";
 import { ensureGooFilter } from "../core/filter.js";
-import { TURN, clamp, ease, mix } from "./orb-math.js";
+import { TURN, clamp, ease, mix, shake, slip } from "./orb-math.js";
 import * as swarm from "./orb-swarm.js";
 import * as taffy from "./orb-taffy.js";
 import * as spike from "./orb-spike.js";
@@ -53,7 +54,7 @@ export function orb(canvas, scope, { material, state: first, level, toward = () 
 
   const pulse = spring(1, { stiffness: 220, damping: 11 });
   const w = Object.fromEntries(ORB_STATES.map((s) => [s, s === first ? 1 : 0]));   // how much of each state it's in; they add up to 1
-  let state = first, t = 0, turn = 0, heard = 0, born = 0, side = toward(), body = null, wide = 0, px = 0;
+  let state = first, t = 0, turn = 0, heard = 0, born = 0, side = toward(), since = 0, open = 1, body = null, wide = 0, px = 0;
   const at = { on: false, x: 0, y: 0, press: 0 };
 
   /* ---- colour: read off the page, so it follows the accent and the theme ---- */
@@ -100,7 +101,7 @@ export function orb(canvas, scope, { material, state: first, level, toward = () 
   function look(still = false) {
     const a = (side * Math.PI) / 180, r = Math.min(1, Math.hypot(at.x, at.y));
     return {
-      state, w, t, turn, still, lv: heard, born, lit, ink, side: shade, rgb,
+      state, w, t, turn, still, open, lv: heard, born, lit, ink, side: shade, rgb,
       voice: [Math.cos(a), -Math.sin(a)], press: at.press, pt: [at.x, at.y], finger: [at.x, at.y, Math.sqrt(1 - r * r)],
     };
   }
@@ -118,10 +119,14 @@ export function orb(canvas, scope, { material, state: first, level, toward = () 
     canvas.setAttribute("data-live", how);
     return true;
   }
-  const size = () => { for (const c of sheets) c.style.scale = pulse.x === 1 ? "" : pulse.x.toFixed(4); };
+  const size = () => {
+    const aside = state === "error" && !reduced() ? shake(since) : 0;
+    for (const c of sheets) { c.style.scale = pulse.x === 1 ? "" : pulse.x.toFixed(4); c.style.translate = aside ? `${(aside * 100).toFixed(2)}% 0` : ""; }
+  };
 
   function step(dt) {
-    t += dt;
+    t += dt; since += dt;
+    if (state === "error") open = slip(since);                  // kept as it was on the way out, so it closes from there
     let sum = 0;
     for (const s of ORB_STATES) { w[s] += ((s === state ? 1 : 0) - w[s]) * ease(dt, 4.4); sum += w[s]; }
     for (const s of ORB_STATES) w[s] /= sum;
@@ -143,7 +148,9 @@ export function orb(canvas, scope, { material, state: first, level, toward = () 
     const dt = Math.min(0.033, Math.max(0, now - last) / 1000);
     last = now;
     if (looks++ % 12 === 0) colours();
-    if (paint(step(dt))) born += (1 - born) * ease(dt, 4);     // the goo swells up out of nothing the first time
+    const k = step(dt);
+    size();
+    if (paint(k)) born += (1 - born) * ease(dt, 4);     // the goo swells up out of nothing the first time
     raf = requestAnimationFrame(loop);
   };
   const run = () => {
@@ -159,7 +166,7 @@ export function orb(canvas, scope, { material, state: first, level, toward = () 
   function hold() {
     pulse.jump(1); size();
     for (const s of ORB_STATES) w[s] = s === state ? 1 : 0;
-    t = 1.6; turn = 0.35; born = 1; side = toward(); at.press = 0;
+    t = 1.6; turn = 0.35; open = 1; born = 1; side = toward(); at.press = 0;
     heard = TALKS[state] ? 0.55 : 0;
     colours();
     const k = look(true);
@@ -192,14 +199,14 @@ export function orb(canvas, scope, { material, state: first, level, toward = () 
   scope.resize(canvas, () => { measure(); run(); });
   const io = scope.observe(new IntersectionObserver(([entry]) => { shown = entry.isIntersecting; run(); }));
   io.observe(canvas);
-  scope.defer(() => { cancelAnimationFrame(raf); canvas.removeAttribute("data-live"); canvas.style.scale = canvas.style.filter = ""; });
+  scope.defer(() => { cancelAnimationFrame(raf); canvas.removeAttribute("data-live"); canvas.style.scale = canvas.style.translate = canvas.style.filter = ""; });
   run();
 
   return {
     /** Move to another state. */
     setState(s) {
       if (s === state) return;
-      state = s;
+      state = s; since = 0;
       if (s === "done") pulse.kick(1.5);
       if (reduced()) hold();
     },

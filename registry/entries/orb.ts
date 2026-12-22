@@ -73,9 +73,9 @@ export const swarmEntry = orbPage({
     Searching: "They gather into slanted lines and run along them, as if reading.",
     Speaking: "Evenly spread, they swell with its voice until neighbours touch.",
     Done: "Dead even, each just touches the next: one closed net, with a pulse.",
-    Error: "It sags, and they lose their grip and slide to the bottom. One keeps climbing, and slipping back.",
+    Error: "The net joins up but for one hole. The drops round it reach in, can't meet, and spring back.",
   },
-  reducedMotion: "crowded on the voice's side (listening), mixed up (thinking), in slanted lines (searching), evenly spread (speaking), a closed net (done), pooled at the bottom (error).",
+  reducedMotion: "crowded on the voice's side (listening), mixed up (thinking), in slanted lines (searching), evenly spread (speaking), a closed net (done), a net with a hole in it (error).",
   clip: "8 s loop on the research: the rows mix and line up as it plans, run in lines as it reads, swell with its answer, and close into a net when it's saved.",
 });
 
@@ -91,9 +91,9 @@ export const taffyEntry = orbPage({
     Searching: "One comb of pleats sweeps from end to end, with a light ahead of it.",
     Speaking: "Its voice shakes the whole skin into dimples, deeper the louder it is, and lights it up from inside.",
     Done: "They lie combed and even, and the light settles, with a pulse.",
-    Error: "It sags, creased all over, and its colour drains.",
+    Error: "The pleats lie even but for one snag that drags them towards it. It nearly smooths out, and catches again.",
   },
-  reducedMotion: "rings from the voice's side (listening), crossing folds (thinking), one comb (searching), dimpled all over with a pale rim (speaking), even pleats (done), sagging, creased and grey (error).",
+  reducedMotion: "rings from the voice's side (listening), crossing folds (thinking), one comb (searching), dimpled all over with a pale rim (speaking), even pleats (done), snagged, and grey there (error).",
   clip: "8 s loop on the call: pleats ring out from your voice, fold over as it thinks, sweep as it looks, dimple as it answers, and lie even when the table's booked.",
 });
 
@@ -109,9 +109,9 @@ export const spikeEntry = orbPage({
     Searching: "A crest of points runs round and round it.",
     Speaking: "It bristles all over with the sound.",
     Done: "The points settle from the top down, short and even all over, with a pulse.",
-    Error: "It slumps, and the points go limp and hang. Now and then one tries to stand, and can't.",
+    Error: "One side caves in. A single point stands up in the dent as it's pushed out, and goes under when it buckles again.",
   },
-  reducedMotion: "points on the voice's side (listening), rows of points along its folds (thinking), points on one side (searching), points all over (speaking), short even points (done), slumped, its points hanging (error).",
+  reducedMotion: "points on the voice's side (listening), rows of points along its folds (thinking), points on one side (searching), points all over (speaking), short even points (done), caved in on one side (error).",
   clip: "7 s loop taking a note: points jump toward you with every word, folds chase across it as it tidies up, and they settle, short and even, when it's saved.",
 });
 
@@ -127,9 +127,9 @@ export const shellEntry = orbPage({
     Searching: "Pieces push out in turn, as if it were checking under each.",
     Speaking: "The sound blows it apart, and it draws back between words.",
     Done: "Every seam shuts, with a pulse.",
-    Error: "It falls to bits and lies in a heap.",
+    Error: "The bottom half drops and hangs from the top by its goo. It hauls itself up, nearly shuts, and drops again.",
   },
-  reducedMotion: "open on the voice's side (listening), halves apart (thinking), one piece out (searching), apart (speaking), shut (done), in bits (error).",
+  reducedMotion: "open on the voice's side (listening), halves apart (thinking), one piece out (searching), apart (speaking), shut (done), the bottom half hanging (error).",
   clip: "8 s loop on finding a file: it opens to your voice, pushes pieces out as it looks, falls to bits when the file isn't there, gathers, looks again, and shuts when it's found.",
 });
 
@@ -145,9 +145,9 @@ export const beadEntry = orbPage({
     Searching: "A band of joined drops sweeps round it.",
     Speaking: "The rings go back out, and the outline shakes with the sound.",
     Done: "Every drop runs into the next: one whole ball, with a pulse.",
-    Error: "It sags, and the drops pool at the bottom.",
+    Error: "It fills but for one patch. The drops there swell, nearly meet, and shrink back.",
   },
-  reducedMotion: "a ring across it (listening), lit from the front (thinking), a band down the front (searching), rings with an uneven outline (speaking), whole (done), pooled at the bottom (error).",
+  reducedMotion: "a ring across it (listening), lit from the front (thinking), a band down the front (searching), rings with an uneven outline (speaking), whole (done), whole but for a patch (error).",
   clip: "6 s loop in the chat: the light goes round as it thinks, the drops swell with each word of the reply, and close into one ball when it's sent.",
 });
 
@@ -163,8 +163,8 @@ export const lavaEntry = orbPage({
     Searching: "They swell into a band that sweeps round it.",
     Speaking: "The rings go back out, and the outline shakes with the sound.",
     Done: "They all join into one whole ball, with a pulse.",
-    Error: "It sags, and they sink to the bottom.",
+    Error: "They join, but the lowest slips off. It dangles on a neck, nearly joins, and pinches away.",
   },
-  reducedMotion: "swollen in a ring (listening and speaking), lit from the front (thinking), a band down the front (searching), whole (done), sunk (error).",
+  reducedMotion: "swollen in a ring (listening and speaking), lit from the front (thinking), a band down the front (searching), whole (done), the lowest one off (error).",
   clip: "8 s loop in the meeting: rings come in from one person, then the other; the globs part to think, swell as it sums up, and join into one ball.",
 });
