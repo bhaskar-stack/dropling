@@ -324,7 +324,7 @@ function useStory<T extends Line>(story: T[]) {
   return { now, level: now.state === "listening" || now.state === "speaking" ? level : 0, status: now.status ?? name(now.state) };
 }
 
-/* an evening for five: the lobe that drops out is the friend who can't come */
+/* an evening for five: the segment that falls away is the friend who can't come */
 const FRIENDS = ["Ada", "Max", "Ines", "Tom", "Noor"];
 const EVENING: (Line & { out?: string })[] = [
   { state: "listening", ms: 2600, line: "“Find an evening for the five of us.”" },
