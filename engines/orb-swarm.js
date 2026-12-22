@@ -44,12 +44,13 @@ export function crowd(size) {
     mine.forEach((d, k) => { d.line = { lat, l, train: Math.floor(k / each) / trains, f: (k % each) / each, long: (TURN / trains) * 0.78 }; });
     from = to;
   });
-  drops[drops.length >> 1].tries = true;                        // the one that won't give up when the rest have
   return drops;
 }
 
+const HOLE = unit([0.5, 0.42, 0.76]);                           // where it won't close: up to the right, facing you
+
 /** Where a drop wants to be, as a direction, and how big. since: seconds in this state. */
-export function place(d, { state, t, lv, turn, voice }, since) {
+export function place(d, { state, t, lv, turn, voice, open }, since) {
   const big = d.gap / 0.449, even = home(d, turn);
   if (state === "listening") {
     /* they crowd to the side the voice is on, thick there and thin round the back, and each sound runs back through them as a ripple */
@@ -71,12 +72,9 @@ export function place(d, { state, t, lv, turn, voice }, since) {
   }
   if (state === "speaking") return [even, (0.085 + 0.105 * lv) * big];   // they swell with its voice, until neighbours touch
   if (state === "done") return [even, 0.182 * big];                      // dead even, each just touching the next: one closed net
-  /* error: lost their grip, slid to the bottom and lying there. One keeps climbing, and slipping back */
-  if (d.tries) {
-    const f = (t / 3.4) % 1, a = mix(0.7, 2.25, smooth(0.05, 0.72, f) * (1 - smooth(0.8, 0.93, f)));
-    return [[Math.sin(a) * 0.5, -Math.cos(a), Math.sin(a) * 0.866], 0.17 * big];
-  }
-  return [gathered(even, [0, -1, 0], (a) => Math.acos(1 - ((1 - Math.cos(a)) / 2) * 0.56))[0], (0.15 + 0.04 * chance(d.i)) * big];
+  /* error: the same net, but for a hole it can't close. The drops round it draw back from it, or reach in over it, and the few inside are too small to join */
+  const c = dot(even, HOLE), a = Math.acos(clamp(c, -1, 1)), give = Math.max(0, 1 - a / (0.8 + d.gap * 0.8)) * open, out = unit(even.map((v, j) => v - HOLE[j] * c));
+  return [unit(even.map((v, j) => v + out[j] * 0.46 * give)), mix(0.182, a < Math.max(0.4, d.gap) ? 0.06 : 0.19, clamp(give * 1.5)) * big];
 }
 
 /** Slide a place round the ball, nearer to V or further, by what `to` makes of the angle between them. */
@@ -85,11 +83,11 @@ function gathered(p, V, to) {
   return [V.map((v, j) => v * Math.cos(a) + side[j] * Math.sin(a)), a];
 }
 
-/** The ball's own give, as Bead's: its voice shakes the outline, in three waves of different lengths so it never repeats itself, and an error lets it sag. */
+/** The ball's own give, as Bead's: its voice shakes the outline, in three waves of different lengths so it never repeats itself. */
 export function bend(x, y, { t, lv, w }) {
-  const a = Math.atan2(y, x), rough = w.speaking + 0.3 * w.listening, e = w.error;
+  const a = Math.atan2(y, x), rough = w.speaking + 0.3 * w.listening;
   const r = 1 + rough * (0.012 + 0.05 * lv) * (Math.sin(a * 3 + t * 4.1) + 0.7 * Math.sin(a * 5 - t * 5.3) + 0.5 * Math.sin(a * 2 + t * 2.7));
-  return [(x * r) / (1 - 0.07 * e), (y * r) / (1 + 0.1 * e) - 0.07 * e];
+  return [x * r, y * r];
 }
 const BALL = 1.07;                                              // a little past the drops, so they sit inside its edge
 
@@ -109,7 +107,7 @@ export function make(size) {
           const c = dot(to, k.finger), away = 0.5 * k.press * smooth(0.72, 1, c), side = unit(to.map((v, j) => v - k.finger[j] * c));
           to = unit(to.map((v, j) => v + side[j] * away));
         }
-        const go = ease(dt, k.state === "error" ? 2.2 + 3 * chance(d.i) : 6 + 5 * chance(d.i));   // each at its own pace
+        const go = ease(dt, k.state === "error" ? 9 + 9 * chance(d.i) : 6 + 5 * chance(d.i));   // each at its own pace
         if (!d.at || go > 0.999) d.at = to;
         else {
           /* a step toward it, put back on the ball; for a place right opposite, a nudge says which way round */
