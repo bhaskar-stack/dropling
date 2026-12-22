@@ -48,7 +48,8 @@ void main() {
   float s = -b - inside, end = -b + inside, px = 2.7 / res.x, closest = 9., at = s, cover = 0.;
   ${begin}
   float was = s;
-  for (int i = 0; i < 110; i++) {
+  /* enough steps that a line skimming along the goo still gets past it */
+  for (int i = 0; i < 200; i++) {
     float d = at_(from + way * s);
     if (d < closest) { closest = d; at = s; }
     if (d < .002) {
