@@ -10,7 +10,7 @@
     shell   a ball in plates, ringed with grains orb-shell.js
     bead    a ball of threads strung with beads  orb-bead.js
     lava    globs of grains in a glass ball      orb-lava.js
-    huddle  twelve lobes that stick together     orb-huddle.js
+    huddle  seven segments round one middle      orb-huddle.js
     glaze   goo poured over a ball               orb-glaze.js
     knot    one thick rope, tied                 orb-knot.js
 

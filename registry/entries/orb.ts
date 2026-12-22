@@ -199,18 +199,18 @@ export const huddleEntry = orbPage({
   slug: "huddle",
   title: "Huddle",
   relationships: ["Belonging", "Letting go"],
-  summary: "Twelve lobes of goo that stick together, for a voice agent. How they hold on to each other says what it's doing.",
+  summary: "Seven fat segments of goo round one middle, for a voice agent. How tightly they hold together says what it's doing.",
   whenToUse: ["An agent that works for a group, or keeps many things together: a shared calendar, a team, a trip."],
   does: {
-    Listening: "The lobes on the voice's side swell toward it, further the louder it is.",
-    Thinking: "Two rings of lobes squeeze past each other, a place at a time.",
-    Searching: "One lobe goes round and round the outside on a neck.",
-    Speaking: "They puff apart and press back with every word.",
-    Done: "They pack in tight, with a pulse.",
-    Error: "One drops out and hangs by its neck. It's hauled nearly home, and drops again.",
+    Listening: "It turns to the voice and opens like a flower, wider the louder it is.",
+    Thinking: "The segments wind round each other, then back.",
+    Searching: "One segment after another leans out for a look, all the way round.",
+    Speaking: "They jump apart and press back with every word.",
+    Done: "It turns to face you, shut tight, with a pulse.",
+    Error: "One peels away and hangs. It's hauled nearly home, and drops again.",
   },
-  reducedMotion: "swollen on the voice's side (listening), half way past each other (thinking), one lobe out to the side (searching), puffed apart (speaking), packed tight (done), one hanging underneath (error).",
-  clip: "8 s loop on finding an evening for five friends: lobes squeeze past each other as it compares calendars, one drops out when someone can't come, and they pack in tight when everyone can.",
+  reducedMotion: "open toward the voice (listening), wound round (thinking), one segment leaning out (searching), a little apart (speaking), shut tight and facing you (done), one hanging loose (error).",
+  clip: "8 s loop on finding an evening for five friends: segments wind round each other as it compares calendars, one falls away when someone can't come, and they shut tight when everyone can.",
 });
 
 export const glazeEntry = orbPage({
