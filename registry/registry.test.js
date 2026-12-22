@@ -1,0 +1,44 @@
+/* What agents install and read is written from the entries (registry/build.mjs).
+   These keep it true: nothing written is out of date, and every import a
+   component makes is in its install. */
+
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+import path from "node:path";
+import { addCommand } from "./address.js";
+import { build, filesFor, loadItems } from "./build.mjs";
+
+const root = path.resolve(import.meta.dirname, "..");
+const read = (file) => readFileSync(path.join(root, file), "utf8");
+
+test("registry.json and the agent guide match the entries, examples and imports", async () => {
+  const out = await build();
+  const stale = [...out].filter(([file, text]) => { try { return read(file) !== text; } catch { return true; } }).map(([file]) => file);
+  assert.deepEqual(stale, [], "out of date: run `npm run registry`");
+  const pages = readdirSync(path.join(root, "skills/goo-kit/components")).map((f) => `skills/goo-kit/components/${f}`);
+  assert.deepEqual(pages.filter((p) => !out.has(p)), [], "a page for a component that's gone");
+});
+
+test("every component on disk can be installed, and has an example that uses it", async () => {
+  const items = await loadItems();
+  const folders = readdirSync(path.join(root, "components"), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort();
+  assert.deepEqual(items.map((i) => i.name).sort(), folders);
+  for (const { name, example } of items) assert.ok(example.includes(`"@/goo/components/${name}/${name}"`), `${name}'s example doesn't import it`);
+});
+
+test("an install brings what's needed several imports deep, and no tests", () => {
+  const { files, packages } = filesFor("avatar-group");
+  /* its faces are Blobs, whose body is in an engine only Blob's engine imports */
+  for (const f of ["components/blob/blob.tsx", "components/blob/blob.css", "engines/character.js", "core/focus-bead.js", "theme/tokens.css"]) assert.ok(files.includes(f), f);
+  assert.deepEqual(files.filter((f) => f.includes(".test.")), []);
+  assert.deepEqual(packages, []);
+  assert.deepEqual(filesFor("popover").packages, ["@hugeicons/core-free-icons", "@hugeicons/react"]);
+});
+
+test("the guide installs from the same address as everything else, and its links lead somewhere", () => {
+  assert.ok(read("skills/goo-kit/SKILL.md").includes(addCommand("slider", "switch")), "SKILL.md has an old address");
+  for (const file of ["skills/goo-kit/SKILL.md", "skills/goo-kit/components.md"]) {
+    for (const [, to] of read(file).matchAll(/\]\(([^)#]+)\)/g)) assert.ok(read(path.join(path.dirname(file), to)).length, `${file} → ${to}`);
+  }
+});

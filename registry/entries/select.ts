@@ -44,15 +44,4 @@ export const selectEntry: DocsEntry = {
   clip:
     "7 s loop in a checkout card: open Delivery (the menu drips out of the field), run the pointer down the options (the ink follows, leaving a share behind), " +
     "pick Express (the ink is drawn up into the field with a pop, the menu goes back up), then open it again and close it.",
-  files: [
-    "components/select/select.tsx",
-    "components/select/select.css",
-    "engines/select.js",
-    "core/spring.js",
-    "core/filter.js",
-    "core/neck.js",
-    "core/lifecycle.js",
-    "core/mount.js",
-    "theme/tokens.css",
-  ],
 };

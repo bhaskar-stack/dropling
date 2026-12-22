@@ -1,0 +1,54 @@
+# Blob
+
+A goo character to give an empty state or an assistant some life: it breathes, blinks and watches the pointer.
+
+```bash
+npx shadcn@latest add bhaskar-stack/goo-kit/blob
+```
+
+## Example
+
+```tsx
+import { Blob } from "@/goo/components/blob/blob";
+
+/* the same seed always gives the same character, so use something that stays put, like an id */
+export function Author({ id, name }: { id: string; name: string }) {
+  return (
+    <span>
+      <Blob seed={id} size={32} /> {name}
+    </span>
+  );
+}
+```
+
+## When to use
+
+- Avatars for agents, bots or people without a photo: a name always gives the same Blob.
+- Empty states and placeholders that should feel alive.
+
+**Not for:** Showing what an agent is doing: use Mascot.
+
+## Props
+
+| Prop | Type | Default | What it does |
+|---|---|---|---|
+| `seed` | `string \| number` | – | Who it is: the same seed always gives the same Blob. A name, an id, a number. |
+| `size` | `number` | `48` | Width and height in px: 24–40 for avatars, 96 and up for empty states. |
+| `watch` | `boolean` | `true` | Follow the pointer with its eyes, then its body, and fidget when left alone. Turn it off for long lists. |
+| `label` | `string` | – | Names it as an image ("Ada's avatar"). Without one it's decorative and hidden from screen readers. |
+
+## Keyboard
+
+- **Tab:** Passes over it: it isn't a control, so it never takes focus.
+
+## Accessibility
+
+- With a label it's an image (role="img") named by the label, so an avatar is announced as whose it is.
+- Without a label it's decoration and hidden from screen readers, as it should be beside a name that's already written out.
+- The goo is drawn in an aria-hidden svg; nothing in it is focusable.
+- A poke (click or tap) is only for delight and does nothing else, so there's nothing a keyboard user misses.
+- Its eyes are in the colour that sits on the accent, so they keep their contrast on every shade.
+
+## Reduced motion
+
+It holds still: no breathing, blinking, fidgeting or reacting to hover and pokes; the eyes look straight ahead and it doesn't follow the pointer. A new seed cuts to the new Blob. The sheen and the floor glow stay.

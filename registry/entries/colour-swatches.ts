@@ -21,7 +21,7 @@ export const colourSwatchesEntry: DocsEntry = {
     { name: "size", type: '"md" | "sm"', default: '"md"', description: "28px swatches, or 20px for tight rows." },
     { name: "name", type: "string", description: "Submits the value with a form." },
     { name: "disabled", type: "boolean", default: "false", description: "Turns every swatch off." },
-    { name: "aria-label", type: "string", description: "Names the group, unless aria-labelledby points at a visible label." },
+    { name: "aria-label / aria-labelledby", type: "string", description: "Names the group." },
   ],
   keyboard: [
     { keys: "Tab", action: "Move to the picked swatch (or the first). The row is one stop." },
@@ -37,17 +37,4 @@ export const colourSwatchesEntry: DocsEntry = {
   reducedMotion: "No pour: the target takes the new colour at once.",
   clip:
     "6 s loop on a product card: the tile travels to Cobalt on goo as its paint pours up into the T-shirt, splashes on the chest and floods the shirt, which turns once; then Clay pours in on a curve and splashes over it.",
-  files: [
-    "components/colour-swatches/colour-swatches.tsx",
-    "components/colour-swatches/colour-swatches.css",
-    "engines/colour-swatches.js",
-    "engines/segmented-control.js",
-    "core/neck.js",
-    "core/lifecycle.js",
-    "core/spring.js",
-    "core/filter.js",
-    "core/roving.js",
-    "core/mount.js",
-    "theme/tokens.css",
-  ],
 };

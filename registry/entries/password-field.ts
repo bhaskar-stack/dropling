@@ -22,7 +22,7 @@ export const passwordFieldEntry: DocsEntry = {
     { name: "placeholder", type: "string", description: "A hint in the empty field." },
     { name: "disabled", type: "boolean", default: "false", description: "Turns the field and its button off." },
     { name: "name", type: "string", description: "Submits the password with a form." },
-    { name: "aria-label", type: "string", description: "Names the field, unless a <label> or aria-labelledby does." },
+    { name: "aria-label / aria-labelledby", type: "string", description: "Names the field. A <label> pointing at its id works too." },
   ],
   keyboard: [
     { keys: "Tab", action: "Move to the field, then to the show-password button." },
@@ -39,14 +39,4 @@ export const passwordFieldEntry: DocsEntry = {
   clip:
     "6 s loop on a sign-up form: a password typed in (the bar buds a segment at a time, red to rose), a few characters deleted (the last segment melts back), " +
     "then a suggested password fills it and the rest come out one after another into one bar.",
-  files: [
-    "components/password-field/password-field.tsx",
-    "components/password-field/password-field.css",
-    "engines/password-field.js",
-    "core/spring.js",
-    "core/filter.js",
-    "core/lifecycle.js",
-    "core/mount.js",
-    "theme/tokens.css",
-  ],
 };

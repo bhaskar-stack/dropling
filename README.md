@@ -11,7 +11,8 @@ It grows out of the gooey screens in an earlier project lab. Start with [docs/RE
 | `core/` | Plain JS shared by every component: springs, the goo filter, neck, reach, lifecycle, mount |
 | `engines/` | One plain-JS engine per component: geometry and motion |
 | `components/` | React 19 shells: refs, props, ARIA, CSS |
-| `registry/` | shadcn registry items, built into `public/r/` |
+| `registry/` | One docs entry and one example per component, and the script that builds `registry.json` and the agent guide from them |
+| `skills/` | The agent guide: how an AI coding agent picks, installs and uses the components |
 | `theme/` | `tokens.css`: the colour tokens for light and dark |
 | `app/` | The site: landing, docs, live demos (Next.js App Router, Tailwind) |
 | `playground/` | Plain HTML pages for tuning each primitive, and the rebuilds next to the originals |
@@ -27,11 +28,26 @@ The site is at `http://localhost:3000`, the docs at `/docs`, and the tuning play
 
 ## Adding a component to the docs
 
-1. Write its entry in `registry/entries/<slug>.ts` (props, keyboard, accessibility, reduced motion, files).
+1. Write its entry in `registry/entries/<slug>.ts` (props, keyboard, accessibility, reduced motion).
 2. Write its demos in `app/docs/_demos/<slug>.tsx`, exporting `Hero` (the overview card) and `Demos` (its page: a `DemoStage` with one scene per way it gets used).
 3. In `registry/entries/index.ts`, move it from `PLANNED` to `READY`; in `app/docs/_demos/index.ts`, add its demos.
 
+4. Write a short example in `registry/examples/<slug>.tsx`, the way someone using it would, importing from `@/goo/…`. It's type-checked with everything else.
+5. Run `npm run registry`. It finds the component's files by its imports and writes `registry.json` and its page in the agent guide. `npm test` fails if this is forgotten.
+
 The sidebar, the overview and the page at `/docs/<slug>` follow from that.
+
+## Using it from another project
+
+```bash
+npx shadcn@latest add bhaskar-stack/goo-kit/slider
+```
+
+The files land in `goo/` (or `src/goo/`), with everything the component needs. While the repo is private, sign in with `gh auth login` first. To give a coding agent the guide too:
+
+```bash
+npx skills add bhaskar-stack/goo-kit
+```
 
 ## Naming
 

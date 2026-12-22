@@ -13,7 +13,7 @@ export const swipeToConfirm: DocsEntry = {
   notFor: "Everyday actions: a button is quicker.",
   props: [
     { name: "label", type: "string", default: "\"Swipe to confirm\"", description: "What the track says: the action (\"Swipe to pay €24.90\"). It's the button's accessible name." },
-    { name: "confirmedLabel", type: "string", default: "\"Confirmed\"", description: "What it says once confirmed (\"Paid\"). It's announced too." },
+    { name: "confirmedLabel", type: "string", default: "\"Confirmed\"", description: "What it says once confirmed (\"Paid\"). It's announced too, so a toast saying the same would be heard twice." },
     { name: "confirmed", type: "boolean", description: "Controlled state. Pair it with onConfirm; set it back to false to undo." },
     { name: "defaultConfirmed", type: "boolean", default: "false", description: "Starting state when uncontrolled." },
     { name: "onConfirm", type: "() => void", description: "Called once, the moment it's confirmed, by any of the three ways in." },
@@ -37,15 +37,4 @@ export const swipeToConfirm: DocsEntry = {
   clip:
     "8 s loop on a checkout card: drag the thumb half-way and let go (it springs home, the arm snaps), " +
     "then all the way (the end reaches, joins and swallows it, Paid), then Book another (it buds back out and goes home).",
-  files: [
-    "components/swipe-to-confirm/swipe-to-confirm.tsx",
-    "components/swipe-to-confirm/swipe-to-confirm.css",
-    "engines/swipe-to-confirm.js",
-    "core/spring.js",
-    "core/filter.js",
-    "core/neck.js",
-    "core/lifecycle.js",
-    "core/mount.js",
-    "theme/tokens.css",
-  ],
 };

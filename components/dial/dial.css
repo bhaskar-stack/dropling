@@ -133,7 +133,7 @@
   transform: translate(
     calc(sin(var(--gk-dial-angle)) * var(--gk-dial-out) + (clamp(-1, sin(var(--gk-dial-angle)) * 1.4, 1) - 1) * 50%),
     calc(cos(var(--gk-dial-angle)) * var(--gk-dial-out) * -1 - (clamp(-1, cos(var(--gk-dial-angle)) * 1.4, 1) + 1) * 50%));
-  font-family: var(--font-mono, ui-monospace, monospace);
+  font-family: var(--gk-font-mono, var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace));
   font-size: 11px;
   line-height: 1;
   white-space: nowrap;

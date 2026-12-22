@@ -12,7 +12,7 @@ export const deleteItemsEntry: DocsEntry = {
   ],
   notFor: "Deleting what can't come back (ask first, in a dialog), or a press that should be held to confirm. The bin is for a quick delete with an Undo.",
   props: [
-    { name: "ref", type: "Ref<DeleteItemsHandle>", description: "swallow(elements, words) draws them in and says the words with Undo; take them out of your list once it resolves. release(elements) pours them back out, once they're back in the page." },
+    { name: "ref", type: "Ref<DeleteItemsHandle>", description: "swallow(elements, words, remove) draws them in, calls remove so you take them out of your list, and says the words with Undo. release(elements) pours them back out, once they're back in the page." },
     { name: "onUndo", type: "() => void", description: "Undo: put the things back in your list, then call release() with their elements. Leave it out for no Undo bar, as when each delete gets its own Undo in a Toast Stack (Voice memos does). The bin goes once its lid shuts either way." },
     { name: "undoIn", type: "HTMLElement | null", description: "Where the Undo bar goes: by the control that deleted, such as a card's footer. Left out, it sits beside the bin." },
     { name: "undoFor", type: "number", default: "5000", description: "How long Undo is offered, in ms. It waits while the pointer or focus is on it." },
@@ -36,13 +36,4 @@ export const deleteItemsEntry: DocsEntry = {
   clip:
     "5 s on a list of voice memos: a memo's delete is pressed, and a bin buds in at the card's corner with its lid swinging open on the left. " +
     "The row lifts, slides into a funnel at its left end and pours into the bin on an arc; the lid shuts and the rows close up. Two more go the same way, and their toasts stack into \"3 memos deleted\"; hover fans it out, Undo on one, and that memo pours back into its place.",
-  files: [
-    "components/delete-items/delete-items.tsx",
-    "components/delete-items/delete-items.css",
-    "engines/delete-items.js",
-    "core/spring.js",
-    "core/filter.js",
-    "core/mount.js",
-    "theme/tokens.css",
-  ],
 };

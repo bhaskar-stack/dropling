@@ -19,7 +19,7 @@ export const ratingEntry: DocsEntry = {
     { name: "getLabel", type: "(value: number, max: number) => string", default: "\"3 stars\"", description: "Each star's accessible name." },
     { name: "name", type: "string", description: "Submits the score with a form." },
     { name: "disabled", type: "boolean", default: "false", description: "Turns every star off." },
-    { name: "aria-label", type: "string", description: "Names the rating, unless aria-labelledby points at a visible label." },
+    { name: "aria-label / aria-labelledby", type: "string", description: "Names the rating." },
   ],
   keyboard: [
     { keys: "Tab", action: "Move focus to the chosen star (or the first, with no score yet), or past the stars. The row is one stop." },
@@ -38,15 +38,4 @@ export const ratingEntry: DocsEntry = {
   clip:
     "6 s loop on a recipe card: a tap on the fourth star (the star buds, then travels, filling the stars it passes), " +
     "then down to two (the stars it leaves melt), then up to five.",
-  files: [
-    "components/rating/rating.tsx",
-    "components/rating/rating.css",
-    "engines/rating.js",
-    "core/spring.js",
-    "core/filter.js",
-    "core/neck.js",
-    "core/mount.js",
-    "core/roving.js",
-    "theme/tokens.css",
-  ],
 };
