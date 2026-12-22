@@ -43,7 +43,7 @@ export default function Overview() {
           );
         })}
 
-        <h2 className="pt-6 text-lg font-semibold">Coming next</h2>
+        {PLANNED.length > 0 && <h2 className="pt-6 text-lg font-semibold">Coming next</h2>}
         {CATEGORIES.map((kind) => {
           const planned = PLANNED.filter((e) => e.category === kind);
           if (!planned.length) return null;

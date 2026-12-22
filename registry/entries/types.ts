@@ -4,7 +4,7 @@
 export type Relationship = "Belonging" | "Attraction" | "Commitment" | "Growth" | "Removal" | "Origin" | "Letting go";
 
 /** What kind of thing it is: how someone looking for a component would look for it. */
-export type Category = "Inputs" | "Selection" | "Drag and drop" | "Navigation" | "Feedback and overlays" | "Characters";
+export type Category = "Inputs" | "Selection" | "Drag and drop" | "Navigation" | "Feedback and overlays" | "Characters" | "Orbs";
 
 export interface DocsEntry {
   slug: string;
@@ -18,7 +18,7 @@ export interface DocsEntry {
   whenToUse: string[];
   /** Where it doesn't, and what to use instead. */
   notFor?: string;
-  /** For the characters: each state, its dot colour, and what it does in a few words. */
+  /** For the characters and orbs: each state, its dot colour, and what it does in a few words. */
   states?: { name: string; color: string; does: string }[];
   props: { name: string; type: string; default?: string; description: string }[];
   keyboard: { keys: string; action: string }[];

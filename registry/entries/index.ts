@@ -43,11 +43,12 @@ import { fileUploadEntry } from "./file-upload";
 import { blobEntry } from "./blob";
 import { mascotEntry } from "./mascot";
 import { personaEntry } from "./persona";
+import { swarmEntry, taffyEntry, spikeEntry, shellEntry, beadEntry, lavaEntry } from "./orb";
 import { photoViewerEntry } from "./photo-viewer";
 import { expandableCardEntry } from "./expandable-card";
 import { avatarGroupEntry } from "./avatar-group";
 
-export const CATEGORIES: Category[] = ["Inputs", "Selection", "Drag and drop", "Navigation", "Feedback and overlays", "Characters"];
+export const CATEGORIES: Category[] = ["Inputs", "Selection", "Drag and drop", "Navigation", "Feedback and overlays", "Characters", "Orbs"];
 
 /** In the order the story is told: being together, coming together, growing, and parting. */
 export const RELATIONSHIPS: { name: Relationship; meaning: string }[] = [
@@ -60,19 +61,12 @@ export const RELATIONSHIPS: { name: Relationship; meaning: string }[] = [
   { name: "Letting go", meaning: "No longer together." },
 ];
 
-export const READY: DocsEntry[] = [gooSlider, switchEntry, rangeSlider, stepperEntry, otpInputEntry, ratingEntry, swipeToConfirm, selectEntry, searchFieldEntry, fileUploadEntry, checkboxListEntry, passwordFieldEntry, tagInputEntry, colourSwatchesEntry, dialEntry, reactionPickerEntry, datePickerEntry, composerEntry, toggleGroupEntry, rangeCalendarEntry, chipGroupEntry, dropTargetEntry, sortableListEntry, groupSelectEntry, addToCartEntry, avatarGroupEntry, segmentedControl, tabs, radioGroup, paginationDots, progressStepsEntry, pullToRefreshEntry, toastStackEntry, badgeEntry, popoverEntry, deleteItemsEntry, actionButtonEntry, photoViewerEntry, expandableCardEntry, blobEntry, mascotEntry, personaEntry];
+export const READY: DocsEntry[] = [gooSlider, switchEntry, rangeSlider, stepperEntry, otpInputEntry, ratingEntry, swipeToConfirm, selectEntry, searchFieldEntry, fileUploadEntry, checkboxListEntry, passwordFieldEntry, tagInputEntry, colourSwatchesEntry, dialEntry, reactionPickerEntry, datePickerEntry, composerEntry, toggleGroupEntry, rangeCalendarEntry, chipGroupEntry, dropTargetEntry, sortableListEntry, groupSelectEntry, addToCartEntry, avatarGroupEntry, segmentedControl, tabs, radioGroup, paginationDots, progressStepsEntry, pullToRefreshEntry, toastStackEntry, badgeEntry, popoverEntry, deleteItemsEntry, actionButtonEntry, photoViewerEntry, expandableCardEntry, blobEntry, mascotEntry, personaEntry, swarmEntry, taffyEntry, spikeEntry, shellEntry, beadEntry, lavaEntry];
 
 export type PlannedEntry = Pick<DocsEntry, "slug" | "title" | "category" | "relationships" | "summary">;
 
 /* in build order within each kind; the sidebar keeps this order */
-export const PLANNED: PlannedEntry[] = [
-
-
-
-
-
-  { slug: "orb", title: "Orb", category: "Characters", relationships: ["Origin", "Attraction", "Letting go"], summary: "A ball of goo for a voice agent: it thinks, searches, listens, speaks, finishes and fails by what its goo does." },
-];
+export const PLANNED: PlannedEntry[] = [];
 
 export const entryBySlug = (slug: string) => READY.find((e) => e.slug === slug);
 
