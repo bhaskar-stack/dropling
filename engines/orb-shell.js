@@ -1,132 +1,189 @@
 /*
-  Shell: a ball in pieces, held on by goo from the middle. It comes apart to
-  work, and shuts when it's sure. When it fails, the bottom half drops and hangs
-  from the top by its goo; it hauls itself up, nearly shuts, and drops again.
+  Shell: a ball in plates, like a tortoise's, each drawn as rings of fine grains
+  that follow its own edge. Under them is a core of the same grains. It comes
+  apart to work and shuts when it's sure. When it fails, the bottom half drops
+  and hangs from the top by a neck of the core; it hauls itself up, nearly
+  shuts, and drops again.
 
-  The pieces are the ball cut halfway between evenly spread points, so shut,
-  they meet edge to edge with nothing missing. Each has a face and paler sides;
-  behind them a drop sits in the middle with a neck to every piece, thinning as
-  a piece is pulled away.
+  The plates are the ball cut halfway between scattered points, so shut, they
+  meet all round with only a seam between. Their corners are rounded, more
+  so toward the middle, which is what makes them look grown and not cut.
 */
 
+import { drawGrains, tint } from "./orb-gpu.js";
 import { TURN, chance, clamp, ease, mix, near, seen, spread } from "./orb-math.js";
 
-export const layers = { back: 1, goo: ["back"] };
+export const layers = { back: 0, goo: [] };
 
+const LIGHT = [-0.54, 0.6, 0.59], CORE = 0.6;
+const smooth = (a, b, v) => { const k = clamp((v - a) / (b - a)); return k * k * (3 - 2 * k); };
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const unit = (v) => { const l = Math.hypot(...v); return v.map((x) => x / l); };
 
-/** The ball cut into n pieces: each its middle, and its outline on the ball, anticlockwise from outside. */
-export function pieces(n) {
-  const middles = Array.from({ length: n }, (_, i) => spread(i, n));
+/** The ball cut into n plates: each its middle, the ones it could touch, and how far its edge is from the middle, any way you go. */
+export function plates(n) {
+  /* nudged off even, so some are broad and some are small: all alike, they'd be a football's */
+  const middles = Array.from({ length: n }, (_, i) => unit(spread(i, n).map((v, j) => v + (chance(i * 3 + j + 11) - 0.5) * 1.5 / Math.sqrt(n))));
   return middles.map((c) => {
     const a = unit([-c[2], 0, c[0]]), b = [c[1] * a[2] - c[2] * a[1], c[2] * a[0] - c[0] * a[2], c[0] * a[1] - c[1] * a[0]];
-    let shape = [[-3, -3], [3, -3], [3, 3], [-3, 3]];           // a flat sheet on the ball at this point, trimmed by every neighbour
-    for (const other of middles) {
-      if (other === c) continue;
-      const d = other.map((v, j) => v - c[j]), over = ([x, y]) => dot(d, a) * x + dot(d, b) * y + dot(d, c), kept = [];
-      shape.forEach((p, i) => {
-        const q = shape[(i + 1) % shape.length], at = over(p), to = over(q);
-        if (at <= 0) kept.push(p);
-        if (at * to < 0) kept.push([mix(p[0], q[0], at / (at - to)), mix(p[1], q[1], at / (at - to))]);
-      });
-      shape = kept;
-    }
-    /* back onto the ball, with points along each edge so it curves */
-    const outline = shape.flatMap((p, i) => {
-      const q = shape[(i + 1) % shape.length];
-      return [0, 0.2, 0.4, 0.6, 0.8].map((k) => unit(c.map((v, j) => v + a[j] * mix(p[0], q[0], k) + b[j] * mix(p[1], q[1], k))));
-    });
-    return { c, outline };
+    const edges = middles.filter((o) => o !== c).map((o) => { const d = o.map((v, j) => v - c[j]), x = dot(d, a), y = dot(d, b), l = Math.hypot(x, y); return { x: x / l, y: y / l, far: -dot(d, c) / l, d }; })
+      .filter((e) => e.far > 0 && e.far < 3);
+    /* to the nearest edge this way; with a lower "sharp" it cuts the corners */
+    const reach = (angle, sharp) => {
+      let sum = 0;
+      for (const e of edges) { const v = (Math.cos(angle) * e.x + Math.sin(angle) * e.y) / e.far; if (v > 0) sum += v ** sharp; }
+      return sum ** (-1 / sharp);
+    };
+    /** A place on the ball, from one on a flat sheet laid against the plate's middle. */
+    const on = (x, y) => unit(c.map((v, j) => v + a[j] * x + b[j] * y));
+    return { c, edges, reach, on };
   });
 }
 
+/** The grains of one plate: rings from its edge in, "gap" apart. Each is a place on the ball, and how far in it is, 0 at the edge to 1. */
+export function rings(plate, gap, seam) {
+  const out = [], turns = 160;
+  let mean = 0;
+  for (let i = 0; i < turns; i++) mean += plate.reach((i / turns) * TURN, 14) / turns;
+  const many = Math.max(1, Math.round((mean - seam) / (gap * 1.18)));
+  for (let r = 0; r < many; r++) {
+    const f = r / many, big = (1 - seam / mean) * (1 - f), sharp = mix(16, 4, f);
+    const line = Array.from({ length: turns + 1 }, (_, i) => { const a = (i / turns) * TURN, l = plate.reach(a, sharp) * big; return [Math.cos(a) * l, Math.sin(a) * l]; });
+    const along = [0];
+    for (let i = 1; i <= turns; i++) along.push(along[i - 1] + Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1]));
+    const count = Math.max(1, Math.round(along[turns] / (gap * 0.86)));
+    for (let i = 0, j = 0; i < count; i++) {
+      const at = ((i + (r % 2) / 2) / count) * along[turns];
+      while (j < turns - 1 && along[j + 1] < at) j++;
+      const k = (at - along[j]) / (along[j + 1] - along[j] || 1);
+      out.push({ q: plate.on(mix(line[j][0], line[j + 1][0], k), mix(line[j][1], line[j + 1][1], k)), in: f });
+    }
+  }
+  return out;
+}
+
+const PER = 6;                                                  // what's sent for each: x, y, half its length, half its width, which way it lies, how solid
+/* px between grains */
+const apart = (size) => clamp(2.1 + size * 0.0062, 2.3, 3.5);
+
 export function make(size) {
-  const n = size > 150 ? 18 : size > 50 ? 14 : 10;
-  const all = pieces(n).map((p) => ({ ...p, open: 0, turn: 0, at: p.c }));
+  const R0 = size / 2.7, gap = apart(size) / R0, many = size > 130 ? 22 : size > 50 ? 15 : 9;
+  const all = plates(many).map((p, i) => ({ ...p, i, up: p.c[1] > 0, grains: rings(p, gap, gap * 0.95), open: 0, side: [0, 0, 0], turn: 0, at: p.c, off: [0, 0, 0], walls: p.edges.map((e) => e.d), wide: 0 }));
+  for (const p of all) { p.rim = p.grains.filter((g) => g.in === 0); p.wide = Math.min(...p.rim.map((g) => dot(g.q, p.c))) - 0.01; }
+  const heart = Math.round(clamp((4 * Math.PI * (CORE * R0) ** 2) / (apart(size) * 1.12) ** 2, 50, 1700)), core = Array.from({ length: heart }, (_, i) => spread(i, heart));
+  const sent = new Float32Array((heart + all.reduce((n, p) => n + p.grains.length + p.rim.length * 2, 0)) * PER);
   let twist = 0;
 
-  /* how far out a piece is, from the middle */
-  const opened = (p, i, k) => {
-    const h = chance(i);
-    if (k.state === "listening") return 0.05 + Math.max(0, p.at[0] * k.voice[0] + p.at[1] * k.voice[1] + 0.15) * (0.1 + 0.4 * k.lv);   // open on the voice's side
-    if (k.state === "searching") { const f = ((k.t * 0.3) % 1) * n, d = Math.min(Math.abs(i - f), n - Math.abs(i - f)); return 0.03 + 0.52 * Math.exp(-d * d * 1.6); }   // out in turn, as if checking under each
-    if (k.state === "speaking") return 0.06 + k.lv * (0.08 + 0.42 * h);   // blown apart, some further than others
-    if (k.state === "error") return 0.022 + (p.c[1] > 0 ? 0 : 0.07 * k.open);   // the half that dropped is shaken a little loose
-    return { thinking: 0.03, done: 0.022 }[k.state];
+  /* how far out a plate is, from where it sits */
+  const opened = (p, k) => {
+    if (k.state === "speaking") return 0.13 + (0.04 + 0.2 * chance(p.i + 5)) * k.lv + 0.035 * Math.sin(k.t * 3 + p.i * 2.4);   // each word blows them all out, some further than others
+    if (k.state === "error") return p.up ? 0 : 0.035 * k.open;     // the half that dropped is shaken a little loose
+    return { listening: 0.02, thinking: 0.025, searching: 0.015, done: 0 }[k.state];
+  };
+  /* where they part, and how wide: the plates round that place draw back from it and lift, and the core shows through */
+  const breach = { at: [0, 0, 1], wide: 0 };
+  const parted = (k) => {
+    if (k.state === "listening") { breach.at = unit([k.voice[0], k.voice[1], 0.75]); breach.wide = 0.16 + 0.19 * k.lv; }   // open to the voice, wider the louder it is
+    else if (k.state === "searching") { const a = k.t * 1.25; breach.at = unit([Math.sin(a) * 0.85, Math.sin(a * 1.7 + 0.6) * 0.62, 0.55 + 0.25 * Math.cos(a)]); breach.wide = 0.3; }   // looking in one place, then the next
+    else breach.wide = 0;
+    return breach;
   };
 
   return {
+    sent,
     step(dt, k) {
       /* thinking, the two halves turn against each other; after, they go on round to where they fit */
-      twist = k.still ? 0.5 * k.w.thinking : twist + dt * 1.5 * k.w.thinking;
+      twist = k.still ? 0.5 * k.w.thinking : twist + dt * 1.15 * k.w.thinking;
       if (!k.still) twist += (Math.round(twist / TURN) * TURN - twist) * ease(dt, 3 * (1 - k.w.thinking));
-      all.forEach((p, i) => {
-        p.turn = k.turn + (p.c[1] > 0 ? twist : -twist);
+      const quick = k.state === "speaking" || k.state === "listening" ? 15 : 6.5;
+      const g = parted(k);
+      for (const p of all) {
+        p.turn = k.turn + (p.up ? twist : -twist);
         p.at = seen(p.c, p.turn);
-        const out = opened(p, i, k) + 0.25 * k.press * Math.max(0, dot(p.at, k.finger)) ** 8;   // a piece lifts to a pointer over it
-        p.open += (out - p.open) * ease(dt, k.state === "speaking" || k.state === "listening" ? 16 : 7);
-      });
-    },
-    draw(front, back, s, k) {
-      const R = 0.7, lift = 0.27 * k.w.thinking * (1 + 0.15 * Math.sin(k.t * 2.6));
-      /* dropped: the top half goes up a little, relieved of it, and the bottom swings from it */
-      const drop = k.open * k.w.error, up = 0.1 * drop, down = -0.46 * drop, sway = drop * (0.1 + 0.07 * Math.sin(k.t * 2.1));
-      const hang = ([x, y, z], top) => { const a = top ? -sway * 0.3 : sway; return [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a) + (top ? up : down), z]; };
-      const drawn = all.map((p) => {
-        const top = p.c[1] > 0, out = p.at.map((v, j) => v * p.open + (j === 1 ? Math.sign(p.c[1]) * lift : 0));
-        const put = (q, deep) => {
-          const v = hang(seen(q, p.turn).map((x, j) => x * R * deep + out[j]), top);
-          const big = near(v[2]) * s;
-          return [v[0] * big, -v[1] * big];
-        };
-        return { p, z: p.at[2] * (R + p.open), outer: p.outline.map((q) => put(q, 1)), inner: p.outline.map((q) => put(q, 0.8)), root: put(p.c, 0.7) };
-      }).sort((a, b) => a.z - b.z);
-
-      back.fillStyle = back.strokeStyle = k.side;
-      back.lineCap = "round";
-      /* the drop in the middle parts in two, one kept in each half */
-      const heart = [hang([0, 0.2 * drop, 0], true), hang([0, -0.2 * drop, 0], false)], big = 0.3 - 0.06 * drop;
-      back.beginPath();
-      for (const [x, y] of heart) { back.moveTo((x + big) * s, -y * s); back.arc(x * s, -y * s, big * s, 0, 7); }
-      back.fill();
-      for (const d of drawn) {
-        const [x, y] = heart[d.p.c[1] > 0 ? 0 : 1];
-        back.lineWidth = Math.max(0.5, s * (0.2 - 0.16 * Math.min(1, d.p.open))); back.beginPath(); back.moveTo(x * s, -y * s); back.lineTo(d.root[0], d.root[1]); back.stroke();
-      }
-      /* what it hangs by: three necks, thinner the further it's dropped, seen in front of the far pieces and behind the near ones */
-      const necks = () => {
-        front.fillStyle = k.side;
-        /* a pool of it in the bottom half, that they come up out of */
-        const [px, py] = hang([0, -0.34, 0], false);
-        front.beginPath(); front.ellipse(px * s, -py * s, 0.56 * s, 0.17 * s, -sway, 0, 7); front.fill();
-        for (const [x, wide] of [[-0.4, 0.12], [-0.02, 0.17], [0.38, 0.13]]) {
-          const a = hang([x, 0.3, 0], true), b = hang([x, -0.3, 0], false), thin = wide * mix(0.9, 0.16, clamp(drop)), side = (p, r) => [(p[0] + r) * s, -p[1] * s];
-          const curve = (from, to, r) => { const y = (from[1] + to[1]) / 2, x0 = ((a[0] + b[0]) / 2 + r) * s; front.bezierCurveTo(x0, mix(from[1], y, 0.75), x0, mix(to[1], y, 0.75), ...to); };
-          front.beginPath();
-          front.moveTo(...side(a, -wide)); curve(side(a, -wide), side(b, -wide), -thin);
-          front.lineTo(...side(b, wide)); curve(side(b, wide), side(a, wide), thin);
-          front.fill();
+        p.open += (opened(p, k) - p.open) * ease(dt, quick);
+        /* plates slide out from under a pointer, and what's inside looks up at it */
+        let x = 0, y = 0, z = 0;
+        for (const [to, wide] of [[g.at, g.wide], [k.finger, 0.32 * k.press]]) {
+          if (wide < 0.005) continue;
+          const c = dot(p.at, to), l = Math.sqrt(Math.max(1e-4, 1 - c * c)), by = wide * smooth(0.1, 0.85, c), lift = by * 0.35;
+          x += ((p.at[0] - to[0] * c) / l) * by + p.at[0] * lift;
+          y += ((p.at[1] - to[1] * c) / l) * by + p.at[1] * lift;
+          z += ((p.at[2] - to[2] * c) / l) * by + p.at[2] * lift;
         }
+        const go = ease(dt, k.state === "listening" ? 14 : 8);
+        p.side[0] += (x - p.side[0]) * go; p.side[1] += (y - p.side[1]) * go; p.side[2] += (z - p.side[2]) * go;
+      }
+    },
+    draw(front, _back, s, k, px) {
+      const grain = (px / size) * (0.27 + 0.125 * apart(size)), up = Math.min(1, k.born * 2), { t, lv } = k, R = 0.98 - 0.1 * k.w.thinking - 0.16 * k.w.error - 0.1 * (k.w.listening + k.w.speaking) - 0.05 * k.w.searching;
+      const lift = 0.2 * k.w.thinking * (1 + 0.12 * Math.sin(t * 2.6));
+      /* dropped: the top half goes up a little, relieved of it, and the bottom swings from it */
+      const drop = k.open * k.w.error, rise = 0.16 * drop, fall = -0.36 * drop, sway = drop * (0.1 + 0.07 * Math.sin(t * 2.1));
+      const ct = Math.cos(-sway * 0.3), st = Math.sin(-sway * 0.3), cb = Math.cos(sway), sb = Math.sin(sway);
+      let m = 0;
+      const add = (x, y, z, r, solid) => { const f = near(z) * s; sent[m] = x * f; sent[m + 1] = -y * f; sent[m + 2] = sent[m + 3] = r; sent[m + 4] = 0; sent[m + 5] = solid; m += PER; };
+      const lamp = (x, y, z) => { const v = (x * LIGHT[0] + y * LIGHT[1] + z * LIGHT[2]) * 0.5 + 0.5; return k.lit > 0 ? smooth(0.22, 0.98, v) : smooth(0.82, 0.05, v); };
+
+      /* the plates as they stand this frame: where each has gone, and its walls turned with it, to tell what it hides */
+      const room = Math.max(0.05, 1.27 - R - 0.42 * drop - 0.8 * lift);                 // it can come apart as far as the canvas goes, and no further
+      const stood = all.map((p) => {
+        const go = p.at.map((v, j) => v * p.open + p.side[j]), far = Math.hypot(...go), kept = far > 1e-4 ? (room * Math.tanh(far / room)) / far : 1;
+        const off = [go[0] * kept, go[1] * kept + (p.up ? lift : -lift), go[2] * kept];
+        return { p, off, walls: p.walls.map((w) => seen(w, p.turn)) };
+      });
+      const place = (q, o) => { const x = q[0] * R + o.off[0], y = q[1] * R + o.off[1], c = o.p.up ? ct : cb, v = o.p.up ? st : sb; return [x * c - y * v, x * v + y * c + (o.p.up ? rise : fall), q[2] * R + o.off[2]]; };
+      /* whether a plate nearer than this has it covered: looked straight at, so it can be worked out from the plate's own ball */
+      const covered = (x, y, z, own) => {
+        for (const o of stood) {
+          if (o === own) continue;
+          const c = o.p.up ? ct : cb, v = o.p.up ? st : sb, yy = y - (o.p.up ? rise : fall), a = (x * c + yy * v - o.off[0]) / R, b = (yy * c - x * v - o.off[1]) / R, in2 = 1 - a * a - b * b;
+          if (in2 <= 0) continue;
+          const f = Math.sqrt(in2);
+          if (f * R + o.off[2] < z + 0.012 || a * o.p.at[0] + b * o.p.at[1] + f * o.p.at[2] < o.p.wide) continue;
+          let inside = true;
+          for (const w of o.walls) if (a * w[0] + b * w[1] + f * w[2] > 0) { inside = false; break; }
+          if (inside) return true;
+        }
+        return false;
       };
 
-      const path = (points) => { front.beginPath(); points.forEach(([x, y], i) => (i ? front.lineTo(x, y) : front.moveTo(x, y))); front.closePath(); };
-      front.lineJoin = "round";
-      front.lineWidth = s * 0.02;
-      /* hanging open, you see into it: the far pieces' insides are darker, so the goo stands out from them */
-      const inside = drop > 0.01 ? `rgb(${k.rgb.side.map((v, i) => Math.round(255 * mix(v, k.rgb.page[i], 0.6 * clamp(drop)))).join(" ")})` : k.side;
-      let hung = drop <= 0.01;
-      for (const d of drawn) {
-        if (!hung && d.z > 0) { necks(); hung = true; }
-        if (d.z < -0.25 && d.p.open < 0.09 && drop < 0.05) continue;   // round the back of a shut ball
-        front.fillStyle = front.strokeStyle = d.z > 0 ? k.side : inside;
-        d.outer.forEach((q, i) => { const j = (i + 1) % d.outer.length; path([q, d.outer[j], d.inner[j], d.inner[i]]); front.fill(); front.stroke(); });
-        const facing = d.outer.reduce((sum, [x, y], i) => { const [u, v] = d.outer[(i + 1) % d.outer.length]; return sum + x * v - u * y; }, 0) < 0;
-        if (facing) front.fillStyle = k.ink;
-        path(facing ? d.outer : d.inner);
-        front.fill();
+      /* the core. Dropped, it's drawn out into a neck between the halves, thin in the middle */
+      const swell = CORE * (1 + 0.2 * lv * (k.w.speaking + k.w.listening) + 0.08 * (k.w.searching + k.w.thinking) - 0.05 * drop), spin = -k.turn * 1.4 - t * 0.25;
+      for (const g of core) {
+        const v = g[1], pull = smooth(-0.5, 0.5, v), thin = 1 - 0.72 * drop * Math.exp(-((v / 0.34) ** 2)), tilt = 0.42 * (1 - 0.75 * drop);
+        let [x, y, z] = seen([g[0] * swell * thin, v * swell, g[2] * swell * thin], spin, tilt);
+        const nz = z / swell;
+        if (nz < -0.05) continue;
+        y += mix(fall, rise, pull) * 1.05; x += sway * 0.35 * (1 - pull) * 1.6;
+        if (covered(x, y, z, null)) continue;
+        add(x, y, z, grain * mix(0.6, 1.2, lamp(x / swell, (y - mix(fall, rise, pull)) / swell, nz)), up * 0.9 * smooth(-0.05, 0.25, nz));
       }
-      return "goo";
+
+      for (const o of stood) {
+        const { p } = o, n = p.at, far = n[2] < -0.35, own = mix(0.86, 1.1, chance(p.i + 31));
+        const apartNow = clamp(p.open * 6 + drop + k.w.thinking + Math.hypot(...p.side) * 5);
+        /* its thickness, two fainter lines under the edge, seen once it has come away from the rest */
+        if (apartNow > 0.02) for (const deep of [0.945, 0.89]) for (const g of p.rim) {
+          const q = seen(g.q, p.turn), [x, y, z] = place([q[0] * deep, q[1] * deep, q[2] * deep], o);
+          if (z < -0.2 || covered(x, y, z, null)) continue;
+          add(x, y, z, grain * 0.62, up * 0.5 * apartNow * smooth(-0.2, 0.15, z));
+        }
+        for (const g of p.grains) {
+          const q = seen(g.q, p.turn), face = q[2];
+          /* round the back there's only the inside of it, faint, where a gap lets you see in */
+          if (face < 0.0 && (far ? g.in > 0 : false)) continue;
+          const [x, y, z] = place(q, o);
+          if (covered(x, y, z, o)) continue;
+          if (face < 0) { if (Math.hypot(x, y) < CORE * 0.98 * (1 - drop)) continue; add(x, y, z, grain * 0.55, up * 0.22); continue; }
+          /* each plate takes the light as one, a little, so they read as plates and not one ball */
+          const tone = lamp(mix(q[0], n[0], 0.55), mix(q[1], n[1], 0.55), mix(face, n[2], 0.55)) * own;
+          const wave = 1 + 0.35 * lv * (k.w.listening + k.w.speaking) * Math.sin(g.in * 9 + (k.state === "speaking" ? -1 : 1) * t * 12);
+          add(x, y, z, grain * mix(k.lit > 0 ? 0.42 : 0.55, 1.34, clamp(tone)) * (g.in === 0 ? 1.12 : 1) * wave, up * smooth(0, 0.16, face));
+        }
+      }
+      const how = drawGrains(front, px, sent.subarray(0, m), m / PER);
+      tint(front, px, k.ink);
+      return how;
     },
   };
 }

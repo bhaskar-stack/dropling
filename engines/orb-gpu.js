@@ -172,3 +172,70 @@ function flatGrains(to, px, grains, n) {
   }
   to.restore();
 }
+
+/* the same grain, but where it goes is worked out on the card, from its place on a ball turned and seen from a little above */
+const CLOTH = (shader) => `#version 300 es
+precision highp float;
+layout(location = 0) in vec3 place;
+uniform vec2 res;
+uniform float scale, turn;
+out vec2 at;
+flat out vec2 reach;
+flat out float solid;
+${shader}
+void main() {
+  float c = cos(turn), s = sin(turn);
+  vec3 d = vec3(place.x * c + place.z * s, place.y, place.z * c - place.x * s);
+  vec4 g = grain(vec3(d.x, d.y * .913 - d.z * .408, d.y * .408 + d.z * .913));
+  if (g.w <= .004) { gl_Position = vec4(2, 2, 2, 1); return; }      // out of sight: put off the canvas
+  reach = max(vec2(g.z), .5);
+  solid = g.w * min(1., g.z / .5);
+  at = (vec2(gl_VertexID % 2, gl_VertexID / 2) * 2. - 1.) * (reach + 1.);
+  vec2 p = vec2(g.x, -g.y) * scale + at;
+  gl_Position = vec4(p.x / res.x * 2., -p.y / res.y * 2., 0, 1);
+}`;
+const LISTS = 6;                                                 // how many sizes of cloth are kept on the card at once
+
+/**
+ * Many small grains, in white, moved by the card: far more of them than could be worked out one by one.
+ * @param {CanvasRenderingContext2D} to
+ * @param {string} kind  its name, to find its program again
+ * @param {string} shader  with a grain(vec3 d) that takes a place on the ball and gives x, y, its size in real pixels, and how solid it is
+ * @param {number} px
+ * @param {Float32Array} places  three numbers each; the same array every frame, as it's only sent once
+ * @param {Record<string, number | number[]>} uniforms  by name; "scale" (real pixels to the ball's radius) and "turn" among them
+ * @returns {"goo" | "waiting" | "none"}
+ */
+export function drawCloth(to, kind, shader, px, places, uniforms) {
+  if (!context() || gl.isContextLost()) return "none";
+  const p = program(kind, GRAIN_INK, CLOTH(shader));
+  if (p.ready === undefined) return "waiting";
+  if (!p.ready) return "none";
+  if (sheet.width < px) sheet.width = sheet.height = px;
+  p.lists ??= new Map();
+  let list = p.lists.get(places);
+  if (!list) {
+    list = { is: gl.createVertexArray(), store: gl.createBuffer() };
+    gl.bindVertexArray(list.is); gl.bindBuffer(gl.ARRAY_BUFFER, list.store);
+    gl.bufferData(gl.ARRAY_BUFFER, places, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 12, 0); gl.vertexAttribDivisor(0, 1);
+  }
+  /* the one drawn longest ago makes room for a new one */
+  p.lists.delete(places); p.lists.set(places, list);
+  if (p.lists.size > LISTS) { const [old, { is, store }] = p.lists.entries().next().value; gl.deleteVertexArray(is); gl.deleteBuffer(store); p.lists.delete(old); }
+  gl.useProgram(p.id);
+  gl.viewport(0, 0, px, px);
+  gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+  for (const [name, v] of Object.entries({ ...uniforms, res: [px, px] })) {
+    const at = (p.at[name] ??= gl.getUniformLocation(p.id, name));
+    if (typeof v === "number") gl.uniform1f(at, v);
+    else if (v.length === 2) gl.uniform2f(at, v[0], v[1]);
+    else gl.uniform3f(at, v[0], v[1], v[2]);
+  }
+  gl.bindVertexArray(list.is);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, places.length / 3);
+  gl.disable(gl.BLEND); gl.bindVertexArray(null);
+  copy(to, px);
+  return "goo";
+}
