@@ -4,6 +4,8 @@
   and a program per kind of goo, built the first time it's asked for.
 */
 
+import { TURN } from "./orb-math.js";
+
 const CORNERS = `#version 300 es
 void main() { gl_Position = vec4(vec2(gl_VertexID % 2, gl_VertexID / 2) * 4. - 1., 0, 1); }`;
 
@@ -15,14 +17,14 @@ function context() {
   if (gl !== undefined) return gl;
   sheet = document.createElement("canvas");
   sheet.width = sheet.height = 1;                  // square from the start: a canvas is 300 by 150 until told otherwise
-  /* no emulated card: that's slower than drawing drops on a 2D canvas */
+  /* no emulated card: that's slower than drawing on a 2D canvas */
   gl = sheet.getContext("webgl2", { premultipliedAlpha: true, antialias: false, failIfMajorPerformanceCaveat: true });
   /* the browser can take the card away (a laptop switching GPUs); drops stand in until it's back */
   sheet.addEventListener("webglcontextlost", (e) => { e.preventDefault(); programs = {}; });
   return gl;
 }
 
-function program(kind, fragment) {
+function program(kind, fragment, vertex = CORNERS) {
   const had = programs[kind];
   if (had) {
     if (had.ready === undefined) {
@@ -34,7 +36,7 @@ function program(kind, fragment) {
     return had;
   }
   const id = gl.createProgram();
-  for (const [type, source] of [[gl.VERTEX_SHADER, CORNERS], [gl.FRAGMENT_SHADER, fragment]]) {
+  for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]]) {
     const shader = gl.createShader(type);
     gl.shaderSource(shader, source);
     gl.compileShader(shader);
@@ -69,11 +71,104 @@ export function drawShader(to, kind, fragment, px, uniforms) {
     else gl.uniform4fv(at, v);
   }
   gl.drawArrays(gl.TRIANGLES, 0, 3);
-  /* copied over in the same breath: the sheet is wiped once the browser gets to it */
+  copy(to, px);
+  return "goo";
+}
+
+/* copied over in the same breath: the sheet is wiped once the browser gets to it */
+function copy(to, px) {
   to.save();
   to.setTransform(1, 0, 0, 1, 0, 0);
   to.clearRect(0, 0, px, px);
   to.drawImage(sheet, 0, sheet.height - px, px, px, 0, 0, px, px);
   to.restore();
+}
+
+/** Colour in what's been drawn in white: this way it can be any colour css can. */
+export function tint(to, px, colour) {
+  to.save();
+  to.setTransform(1, 0, 0, 1, 0, 0);
+  to.globalCompositeOperation = "source-in";
+  to.fillStyle = colour;
+  to.fillRect(0, 0, px, px);
+  to.restore();
+}
+
+/* a grain: a small square with an ellipse in it, soft for one pixel at its edge. Not a gl point: how big those may be is up to the device, and 1px is allowed */
+const GRAIN = `#version 300 es
+layout(location = 0) in vec4 a;
+layout(location = 1) in vec2 b;
+uniform vec2 res;
+out vec2 at;
+flat out vec2 reach;
+flat out float solid;
+void main() {
+  reach = max(a.zw, .5);
+  solid = b.y * min(1., a.w / .5);
+  at = (vec2(gl_VertexID % 2, gl_VertexID / 2) * 2. - 1.) * (reach + 1.);   // lying along its own length
+  vec2 p = a.xy + vec2(at.x * cos(b.x) - at.y * sin(b.x), at.x * sin(b.x) + at.y * cos(b.x));
+  gl_Position = vec4(p.x / res.x * 2., -p.y / res.y * 2., 0, 1);
+}`;
+const GRAIN_INK = `#version 300 es
+precision highp float;
+in vec2 at;
+flat in vec2 reach;
+flat in float solid;
+out vec4 o;
+void main() {
+  /* how far this pixel is from the ellipse's edge, near enough */
+  float d = length(at / reach), e = d < .001 ? -reach.y : (d - 1.) * d / length(at / (reach * reach));
+  o = vec4(clamp(.5 - e, 0., 1.) * solid);
+}`;
+
+/**
+ * Many small grains, in white. Six numbers each: x and y from the middle, half its length, half its width, the angle it
+ * lies at, and how solid it is, 0 to 1; all but the last two in real pixels.
+ * @param {CanvasRenderingContext2D} to
+ * @param {number} px
+ * @param {Float32Array} grains
+ * @param {number} n
+ * @returns {"goo" | "flat"}  flat when they were drawn without the card
+ */
+export function drawGrains(to, px, grains, n) {
+  const p = context() && !gl.isContextLost() ? program("grains", GRAIN_INK, GRAIN) : null;
+  if (!p?.ready) { flatGrains(to, px, grains, n); return "flat"; }
+  if (sheet.width < px) sheet.width = sheet.height = px;
+  if (!p.list) {
+    p.list = gl.createVertexArray(); p.store = gl.createBuffer();
+    gl.bindVertexArray(p.list); gl.bindBuffer(gl.ARRAY_BUFFER, p.store);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 24, 0); gl.vertexAttribDivisor(0, 1);
+    gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 24, 16); gl.vertexAttribDivisor(1, 1);
+  }
+  gl.useProgram(p.id);
+  gl.viewport(0, 0, px, px);
+  gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.uniform2f((p.at.res ??= gl.getUniformLocation(p.id, "res")), px, px);
+  gl.bindVertexArray(p.list); gl.bindBuffer(gl.ARRAY_BUFFER, p.store);
+  gl.bufferData(gl.ARRAY_BUFFER, grains, gl.STREAM_DRAW);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, n);
+  gl.disable(gl.BLEND); gl.bindVertexArray(null);
+  copy(to, px);
   return "goo";
+}
+
+/* without the card: the same grains as ellipses, in a few steps from faint to solid */
+const STEPS = 5;
+function flatGrains(to, px, grains, n) {
+  to.save();
+  to.setTransform(1, 0, 0, 1, 0, 0);
+  to.clearRect(0, 0, px, px);
+  to.translate(px / 2, px / 2);
+  for (let step = 1; step <= STEPS; step++) {
+    to.fillStyle = `rgb(255 255 255 / ${step / STEPS})`;
+    to.beginPath();
+    for (let o = 0; o < n * 6; o += 6) {
+      if (Math.max(1, Math.round(grains[o + 5] * STEPS)) !== step) continue;
+      to.moveTo(grains[o] + Math.cos(grains[o + 4]) * grains[o + 2], grains[o + 1] + Math.sin(grains[o + 4]) * grains[o + 2]);
+      to.ellipse(grains[o], grains[o + 1], grains[o + 2], grains[o + 3], grains[o + 4], 0, TURN);
+    }
+    to.fill();
+  }
+  to.restore();
 }
