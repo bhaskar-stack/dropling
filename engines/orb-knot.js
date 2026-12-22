@@ -21,23 +21,38 @@ export const SIZE = 0.79;
 const KNOT = solid(`uniform vec4 P[${LONG}]; uniform float cut;   /* each place on it, and how thick it is there; and whether it's snapped */`, `
 int close_[${LONG}]; int many = 0;      /* the bits this pixel's line goes near: only these need looking at */
 vec4 bit(int i) { return cut > .5 ? P[clamp(i, 0, ${LONG - 1})] : P[(i + ${LONG}) % ${LONG}]; }
-/* go to the nearest bit, then slide along the curve to the very nearest place. skip: a bit to stay away from, to find the next strand */
-float near_(vec3 p, int skip, out int which) {
-  float best = 1e3, h = 0.; which = 0;
+/* how far apart two places are along the rope */
+float apart_(float a, float b) { float g = abs(a - b); return cut > .5 ? g : min(g, ${LONG}. - g); }
+/* go to the nearest bit, then slide along the curve, from bit to bit if need be, to the very nearest place. where: how far along the rope that is. skip: a place to stay away from, to find the next strand */
+float near_(vec3 p, float skip, out float where) {
+  float best = 1e3, h = 0.; int which = 0; where = 0.;
   for (int n = 0; n < many; n++) {
     int i = close_[n];
-    if (skip >= 0) { int g = abs(i - skip); if (cut < .5) g = min(g, ${LONG} - g); if (g < 7) continue; }
+    if (skip >= 0. && apart_(float(i) + .5, skip) < 6.) continue;
     vec4 a = P[i], b = i == ${LONG - 1} ? P[0] : P[i + 1]; float k, d = rod(p, a.xyz, b.xyz, k) - mix(a.w, b.w, k); if (d < best) { best = d; which = i; h = k; }
   }
+  where = float(which) + h;
   if (best > .07) return best - .03;
-  vec4 a = bit(which - 1), b = bit(which), c = bit(which + 1), e = bit(which + 2), C;
-  vec4 c1 = .5 * (c - a), c2 = a - 2.5 * b + 2. * c - .5 * e, c3 = 1.5 * (b - c) + .5 * (e - a);
-  for (int j = 0; j < 3; j++) { C = b + h * (c1 + h * (c2 + h * c3)); vec4 T = c1 + h * (2. * c2 + 3. * h * c3); h -= (dot(C.xyz - p, T.xyz) - T.w * length(C.xyz - p)) / max(dot(T.xyz, T.xyz), 1e-5); h = clamp(h, cut > .5 && which == 0 ? 0. : -.3, cut > .5 && which == ${LONG - 2} ? 1. : 1.3); }
-  C = b + h * (c1 + h * (c2 + h * c3));
+  vec4 C;
+  for (int j = 0; j < 6; j++) {
+    vec4 a = bit(which - 1), b = bit(which), c = bit(which + 1), e = bit(which + 2);
+    vec4 c1 = .5 * (c - a), c2 = a - 2.5 * b + 2. * c - .5 * e, c3 = 1.5 * (b - c) + .5 * (e - a);
+    C = b + h * (c1 + h * (c2 + h * c3));
+    if (j == 5) break;
+    /* how it bends counts too: on the inside of a tight loop, going by its direction alone never settles */
+    vec4 T = c1 + h * (2. * c2 + 3. * h * c3); vec3 off = C.xyz - p; float tt = dot(T.xyz, T.xyz);
+    h -= (dot(off, T.xyz) - T.w * length(off)) / max(tt + dot(off, 2. * c2.xyz + 6. * h * c3.xyz), .3 * tt + 1e-5);
+    if (h < 0.) { if (cut > .5 && which == 0) h = 0.; else { which = (which + ${LONG - 1}) % ${LONG}; h = max(h + 1., 0.); } }
+    else if (h > 1.) { if (cut > .5 && which == ${LONG - 2}) h = 1.; else { which = (which + 1) % ${LONG}; h = min(h - 1., 1.); } }
+  }
+  where = float(which) + h;
   return length(p - C.xyz) - C.w;
 }
-/* where two strands press together, they melt a little */
-float goo(vec3 p) { int one, two; float a = near_(p, -1, one); if (a > .08) return a; return smin(a, near_(p, one, two), .07); }`, {
+/* where two strands press together, they melt a little; not where one strand only bends back beside itself */
+float goo(vec3 p) {
+  float one, two, a = near_(p, -1., one); if (a > .08) return a;
+  float b = near_(p, one, two); return smin(a, b + .08 * smoothstep(12., 7.5, apart_(one, two)), .07);
+}`, {
   size: SIZE, pace: 0.9, creases: false,
   begin: `{
     /* start where the line first comes near the rope, and not at all if it never does */

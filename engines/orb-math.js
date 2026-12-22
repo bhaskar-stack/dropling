@@ -1,6 +1,9 @@
 /* What the Orb's bodies share: places on a ball, turned and seen from a little above. x is right, y up, z toward you. */
 
 export const TURN = 2 * Math.PI;
+
+/** Where on the ball a pointer is touching. Off the ball, it's the nearest place on its rim: a pull that kept growing as the pointer left would throw the goo out of the frame. */
+export const touched = (x, y) => { const r = Math.max(1, Math.hypot(x, y)); return [x / r, y / r, Math.sqrt(Math.max(0, 1 - (x * x + y * y) / (r * r)))]; };
 export const mix = (a, b, t) => a + (b - a) * t;
 export const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
 

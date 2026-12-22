@@ -11,7 +11,7 @@ import { SIZE as HUDDLE, make as huddle } from "./orb-huddle.js";
 import { edge, make as glaze } from "./orb-glaze.js";
 import { SIZE as KNOT, make as knot } from "./orb-knot.js";
 import { seenAt } from "./orb-solid.js";
-import { shake, slip, spread } from "./orb-math.js";
+import { shake, slip, spread, touched } from "./orb-math.js";
 
 test("ten bodies, each with its layers and a maker", () => {
   assert.deepEqual(Object.keys(BODIES), ["swarm", "taffy", "spike", "urchin", "shell", "bead", "lava", "huddle", "glaze", "knot"]);
@@ -209,6 +209,15 @@ test("glaze always covers some of its ball and never all of it, and each state c
     return last;
   });
   for (let a = 0; a < 6; a++) for (let b = a + 1; b < 6; b++) assert.ok(maps[a].filter((v, i) => v !== maps[b][i]).length > 60, `${ORB_STATES[a]} and ${ORB_STATES[b]} look the same`);
+});
+
+test("a pointer always touches the ball itself, however far off it goes", () => {
+  for (const [x, y] of [[0, 0], [0.4, -0.55], [0.9, 0.3], [1, 0], [1.1, -1.2], [-3, 2]]) {
+    const at = touched(x, y);
+    assert.ok(Math.abs(Math.hypot(...at) - 1) < 1e-9, `${x}, ${y}: ${at}`);
+    if (Math.hypot(x, y) <= 1) assert.deepEqual(at.slice(0, 2), [x, y]);
+    else assert.ok(Math.abs(at[0] * y - at[1] * x) < 1e-9 && at[2] < 1e-6, "it should be on the rim, the same way");
+  }
 });
 
 test("a bead never leaves its thread: every thread is a whole ring, unbroken all the way round, but for the ones that snap in an error", () => {
