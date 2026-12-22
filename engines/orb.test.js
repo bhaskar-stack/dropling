@@ -7,7 +7,7 @@ import { EYE, flock, make, place } from "./orb-swarm.js";
 import { make as shell, plates, rings } from "./orb-shell.js";
 import { eaten, gulp, plain, sown, woven } from "./orb-taffy.js";
 import { line, make as urchin } from "./orb-urchin.js";
-import { SIZE as HUDDLE, make as huddle } from "./orb-huddle.js";
+import { SIZE as HUDDLE, bow, make as huddle } from "./orb-huddle.js";
 import { edge, make as glaze } from "./orb-glaze.js";
 import { SIZE as KNOT, make as knot } from "./orb-knot.js";
 import { seenAt } from "./orb-solid.js";
@@ -173,15 +173,19 @@ const lived = (make, state, look, over = {}) => {
   for (let i = 0; i < 240; i++) { body.step(1 / 60, { ...swarmed(state, { t: i / 60, turn: i / 90, lv: Math.abs(Math.sin(i / 9)), open: 1.1, ...over }), w }); if (i > 40) look(body.goo); }
 };
 
-test("a huddle sticks together and stays in the frame: every lobe touches the middle, or hangs on its neck", () => {
-  for (const state of ORB_STATES) for (const press of [0, 1]) lived(huddle, state, ({ B, N, soft }) => {
-    for (let i = 0; i < 12; i++) {
-      const [x, y, z, r] = B.subarray(i * 4, i * 4 + 4), far = Math.hypot(x, y, z);
-      assert.ok((Math.max(Math.abs(x), Math.abs(y)) + r) * HUDDLE * seenAt(z * HUDDLE) < 1.32, `${state}: lobe ${i} at ${x}, ${y}`);
-      const held = (state === "searching" && i === 0) || (state === "error" && i === 11);
-      if (held) assert.ok(Math.hypot(x - N[4], y - N[5], z - N[6]) < 1e-6 && N[3] > 0.1, `${state}: lobe ${i} let go`);
-      else assert.ok(far - r - 0.42 < soft * 1.39, `${state}: lobe ${i} is ${far - r - 0.42} off`);
+test("a huddle stays in the frame, held at the foot, and only what has come loose is far from shut", () => {
+  for (const state of ORB_STATES) for (const press of [0, 1]) lived(huddle, state, (goo) => {
+    const tops = [];
+    for (let i = 0; i < 7; i++) {
+      for (let j = 0; j <= 20; j++) {
+        const [x, y, z, r] = bow(goo, i, j / 20);
+        assert.ok([x, y, z, r].every(Number.isFinite) && (Math.max(Math.abs(x), Math.abs(y)) + r) * HUDDLE * seenAt(z * HUDDLE) < 1.32, `${state}: segment ${i} at ${x}, ${y}`);
+      }
+      const [a, b] = [bow(goo, i, 1), bow(goo, (i + 1) % 7, 1)]; tops.push(Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]));
     }
+    const wide = tops.filter((d) => d > 0.3).length;
+    if (state === "done" || state === "thinking") assert.ok(Math.max(...tops) < 0.05, `${state}: open by ${Math.max(...tops)}`);
+    if (state === "error") assert.equal(wide, 2, "one has fallen away, so there's a gap either side of it");
   }, { press });
 });
 
