@@ -91,6 +91,9 @@ export function composer(root, scope, { prefix = "gk-composer", onTrayAway, onRe
   let top = spring(rel(field).y, EDGE);
   const pour = spring(0, POUR);
   let trayOpen = false, trayShown = false;
+  // how far the tray's foot sits above the button, noted as it closes: the field may grow under it as it goes,
+  // and it should pour back down from where you left it, not get bumped up first
+  let trayRise = 0;
 
   /** @type {Map<string, { el: HTMLElement, slab: SVGRectElement, necks: [SVGLineElement, SVGLineElement], f: ReturnType<typeof spring>, melt: ReturnType<typeof spring> | null, from: { x: number, y: number, w: number, h: number } | null, origin: { x: number, y: number } | null }>} */
   const chips = new Map();
@@ -128,8 +131,12 @@ export function composer(root, scope, { prefix = "gk-composer", onTrayAway, onRe
     const p = pour.x;
     if (trayShown && p > 0.002) {
       const t = rel(tray), q = clamp01(p);
+      const held = trayOpen ? 0 : btn.y - trayRise - (t.y + t.h);
+      t.y += held;
+      tray.style.translate = held ? `0 ${held.toFixed(2)}px` : "";
       const w = lerp(btn.w * 0.5, t.w, smooth(q)), h = lerp(btn.h * 0.5, t.h, q);
-      const x = lerp(bx - w / 2, t.x, smooth(q)), y = lerp(by - h / 2, t.y, Math.min(1, p));
+      // the button is near the field's left end, so half way out the drop would bulge past it: it stops at the edge
+      const x = Math.max(t.x, lerp(bx - w / 2, t.x, smooth(q))), y = lerp(by - h / 2, t.y, Math.min(1, p));
       box(trayRect, x, y, w, h);
       neck(/** @type {SVGLineElement} */ (trayNeck), { x: bx, y: by }, { x: bx, y: y + h - 6 }, TRAY_NECK_PX * smooth(clamp01(p * 2)));
       tray.style.opacity = smooth(clamp01((p - 0.7) / 0.3)).toFixed(3);
@@ -140,7 +147,7 @@ export function composer(root, scope, { prefix = "gk-composer", onTrayAway, onRe
     if (trayShown && !trayOpen && p < 0.02) {
       trayShown = false;
       root.removeAttribute("data-tray");
-      tray.style.opacity = "";
+      tray.style.opacity = tray.style.translate = "";
       onTrayAway?.();
     }
 
@@ -180,7 +187,7 @@ export function composer(root, scope, { prefix = "gk-composer", onTrayAway, onRe
   scope.resize(root, paint);
   scope.attr(root, "data-mounted", "");
   scope.defer(() => { for (const id of [...chips.keys()]) drop(id); });
-  scope.defer(() => { tray.style.opacity = ""; root.removeAttribute("data-tray"); });
+  scope.defer(() => { tray.style.opacity = tray.style.translate = ""; root.removeAttribute("data-tray"); });
   // attachments already there at mount are simply in place
   root.querySelectorAll(`.${prefix}-chip`).forEach((el) => adopt(/** @type {HTMLElement} */ (el).dataset.id ?? ""));
   paint();
@@ -188,6 +195,7 @@ export function composer(root, scope, { prefix = "gk-composer", onTrayAway, onRe
   return {
     /** Open the tray (React has rendered its content) or pour it back into the button; away: gone at once. */
     pour(open, away = false) {
+      if (!open && trayOpen) { const t = rel(tray); trayRise = button().y - (t.y + t.h); }
       trayOpen = open;
       // away: what was in the tray has gone somewhere else (into the chat), so the tray is simply gone
       if (!open && away) { pour.jump(0); paint(); return; }

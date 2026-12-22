@@ -202,9 +202,10 @@
 /* Location: the map, with the soft drop finding you over it */
 .gk-composer-map { position: relative; height: 176px; overflow: hidden; border-radius: 12px; }
 .gk-composer-map > svg:first-child { position: absolute; inset: 0; width: 100%; height: 100%; }
-.gk-composer-map .gk-composer-tray-close { position: absolute; top: 8px; right: 8px; background: var(--gk-composer-surface); }
+.gk-composer-map .gk-composer-tray-close { position: absolute; z-index: 1; top: 8px; right: 8px; background: var(--gk-composer-surface); }
 /* where you are, on its own patch, so no road runs behind the words */
-.gk-composer-map-status { position: absolute; top: 8px; left: 8px; display: flex; flex-direction: column; padding: 5px 9px; border-radius: 8px; background: var(--gk-composer-surface); font-size: 12px; line-height: 1.35; color: var(--gk-color-muted); }
+/* the words and the close button sit over the circle, or its edge would run through them */
+.gk-composer-map-status { position: absolute; z-index: 1; top: 8px; left: 8px; display: flex; flex-direction: column; padding: 5px 9px; border-radius: 8px; background: var(--gk-composer-surface); font-size: 12px; line-height: 1.35; color: var(--gk-color-muted); }
 .gk-composer-map-status strong { font-size: 13px; font-weight: 600; color: var(--gk-color-fg); }
 .gk-composer-locate-goo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .gk-composer-locate-goo g { fill: var(--gk-color-accent); opacity: .24; }
