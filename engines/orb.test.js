@@ -4,8 +4,9 @@ import { BODIES, ORB_STATES } from "./orb.js";
 import * as bead from "./orb-bead.js";
 import * as lava from "./orb-lava.js";
 import { EYE, flock, make, place } from "./orb-swarm.js";
-import { pieces } from "./orb-shell.js";
-import { shake, slip } from "./orb-math.js";
+import { make as shell, plates, rings } from "./orb-shell.js";
+import { eaten, gulp, plain, sown, woven } from "./orb-taffy.js";
+import { shake, slip, spread } from "./orb-math.js";
 
 test("six bodies, each with its layers and a maker", () => {
   assert.deepEqual(Object.keys(BODIES), ["swarm", "taffy", "spike", "shell", "bead", "lava"]);
@@ -61,14 +62,78 @@ test("listening, the swarm crowds to whichever side the voice is on", () => {
   }
 });
 
-test("the shell's pieces meet edge to edge: together they're the whole ball", () => {
-  for (const n of [10, 14, 18]) {
-    const area = pieces(n).reduce((sum, { c, outline }) => sum + outline.reduce((a, p, i) => {
-      const q = outline[(i + 1) % outline.length], cross = [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]];
-      const d = (u, v) => u[0] * v[0] + u[1] * v[1] + u[2] * v[2];
-      return a + 2 * Math.atan2(d(c, cross), 1 + d(c, p) + d(p, q) + d(q, c));
-    }, 0), 0);
-    assert.ok(Math.abs(area - 4 * Math.PI) < 1e-6, `${n}: ${area}`);
+test("the shell's plates leave no hole and never overlap: every grain is on its own plate, and each plate is ringed right up to its seam", () => {
+  const d = (u, v) => u[0] * v[0] + u[1] * v[1] + u[2] * v[2];
+  for (const n of [9, 15, 22]) {
+    const all = plates(n);
+    for (const p of all) {
+      const grains = rings(p, 0.05, 0.048);
+      assert.ok(grains.length > 8, `${n}: only ${grains.length} grains`);
+      for (const { q } of grains) {
+        assert.ok(Math.abs(Math.hypot(...q) - 1) < 1e-6);
+        const own = d(q, p.c);
+        for (const o of all) assert.ok(d(q, o.c) <= own + 1e-6, `${n}: a grain is on its neighbour`);
+      }
+    }
+    /* anywhere on the ball is on some plate, and never far from a grain of it */
+    const grains = all.flatMap((p) => rings(p, 0.05, 0.048));
+    for (let i = 0; i < 400; i++) { const at = spread(i, 400), near = Math.max(...grains.map(({ q }) => d(q, at))); assert.ok(Math.acos(Math.min(1, near)) < 0.17, `${n}: a hole ${Math.acos(near)} wide`); }
+  }
+});
+
+test("however loud it gets, and with a pointer on it, no plate of the shell is thrown out of the frame", () => {
+  const nothing = new Proxy({}, { get: (t, key) => t[key] ?? (() => {}), set: () => true }), was = globalThis.document;
+  globalThis.document = /** @type {any} */ ({ createElement: () => ({ getContext: () => null, addEventListener() {} }) });
+  try {
+    for (const size of [200, 44]) for (const press of [0, 1]) for (const state of ORB_STATES) {
+      const body = shell(size), s = size / 2.7, w = Object.fromEntries(ORB_STATES.map((o) => [o, +(o === state)]));
+      for (let i = 0; i < 160; i++) {
+        const a = i / 12, k = { ...swarmed(state, { t: i / 12, turn: i / 40, lv: 1, open: 1.2, press, voice: [Math.cos(a), Math.sin(a)], finger: [0.3, 0.2, 0.93] }), w, born: 1, lit: 1, ink: "#fff" };
+        body.step(0.1, k); body.draw(nothing, null, s, k, size * 2);
+      }
+      const far = body.sent.reduce((m, v, i) => (i % 6 < 2 ? Math.max(m, Math.abs(v)) : m), 0) / s;
+      assert.ok(far < 1.35, `${state} at ${size}${press ? ", pressed" : ""}: ${far}`);
+    }
+  } finally { globalThis.document = was; }
+});
+
+test("taffy's cloth covers the whole ball, with no hole and no pile, at any size", () => {
+  for (const size of [320, 180, 44, 24]) {
+    const cloth = woven(size), n = cloth.length / 3, even = Math.sqrt((4 * Math.PI) / n);
+    for (let i = 0; i < 300; i++) {
+      const at = spread(i, 300);
+      let near = -1;
+      for (let j = 0; j < cloth.length; j += 3) near = Math.max(near, at[0] * cloth[j] + at[1] * cloth[j + 1] + at[2] * cloth[j + 2]);
+      assert.ok(Math.acos(Math.min(1, near)) < even * 1.1, `${size}: ${Math.acos(near)} to the nearest grain, usually ${even}`);
+    }
+  }
+});
+
+test("taffy's pleats stay in the frame and never fold through the middle, however loud it gets", () => {
+  for (const state of ORB_STATES) for (const press of [0, 1]) for (let f = 0; f < 40; f++) {
+    const w = Object.fromEntries(ORB_STATES.map((o) => [o, +(o === state)])), k = { ...swarmed(state, { t: f / 6, lv: 1, open: 1.2, press }), w, pt: [0.2, 0.1] };
+    const at = { fine: 1, inward: f / 7, outward: f / 5, sweep: f / 13, flow: f / 9, from: [0, -0.94, 0.33] };
+    for (let i = 0; i < 400; i++) { const r = 0.97 + plain(spread(i, 400), k, at); assert.ok(r > 0.3 && r < 1.3, `${state}: ${r}`); }
+  }
+});
+
+test("taffy can eat itself for ever: no jump where the loop meets, and the seeds still meet when they've gone round", () => {
+  const a = gulp(4.8 - 1e-6), b = gulp(4.8);
+  for (const key of ["fold", "gone", "throat", "swell"]) assert.ok(Math.abs(a[key] - b[key]) < 0.01, `${key}: ${a[key]} then ${b[key]}`);
+  for (const size of [320, 180, 44, 24]) {
+    const n = woven(size).length / 3, [seeds, stride] = sown(n), turn = seeds * ((Math.sqrt(5) - 1) / 2);
+    assert.ok(seeds > n * 0.95 && Math.abs(turn - stride) < 0.05, `${size}: ${seeds} of ${n}, ${turn - stride} out`);
+  }
+});
+
+test("taffy swallowing itself stays in the frame, and never comes out through its own back", () => {
+  const seeds = sown(2000);
+  for (let v = 0; v < 9.6; v += 0.06) {
+    const now = gulp(v);
+    for (let i = 0; i < seeds[0]; i += 7) {
+      const { at, inside } = eaten(i, seeds, now), far = Math.hypot(...at) * now.swell;
+      assert.ok(far < 1.25 && (!inside || far < 1.12), `${v}: ${far}`);
+    }
   }
 });
 
