@@ -21,7 +21,7 @@ export type OrbState = "thinking" | "searching" | "listening" | "speaking" | "do
 export type OrbMaterial = "swarm" | "taffy" | "spike" | "shell" | "bead" | "lava";
 
 export interface OrbProps {
-  /** What it's made of: loose drops, pulled goo with fine pleats, a solid that grows points, a ball in pieces, or a ball covered in drops or in rising globs. */
+  /** What it's made of: a flock of fine grains, pulled goo with fine pleats, a solid that grows points, a ball in pieces, a ball of threads strung with beads, or globs of grains in a glass ball. */
   material?: OrbMaterial;
   /** What it's doing. */
   state?: OrbState;
