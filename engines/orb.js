@@ -1,14 +1,18 @@
 /*
   Orb: a faceless body of goo for a voice agent. What it's doing is told by the
-  shape it takes. There are six, and they differ in what they're made of, so
+  shape it takes. There are ten, and they differ in what they're made of, so
   they can be told apart by outline alone:
 
     swarm   a flock of fine grains on a ball     orb-swarm.js
     taffy   a pulled ball, in a cloth of grains  orb-taffy.js
     spike   one solid mass that grows points     orb-spike.js
+    urchin  a ball of spines, laid in grains     orb-urchin.js
     shell   a ball in plates, ringed with grains orb-shell.js
     bead    a ball of threads strung with beads  orb-bead.js
     lava    globs of grains in a glass ball      orb-lava.js
+    huddle  twelve lobes that stick together     orb-huddle.js
+    glaze   goo poured over a ball               orb-glaze.js
+    knot    one thick rope, tied                 orb-knot.js
 
   All take the same states (listening, thinking, searching, speaking,
   done, error), so one can stand in for another. This file is what they share:
@@ -26,12 +30,16 @@ import { TURN, clamp, ease, mix, shake, slip } from "./orb-math.js";
 import * as swarm from "./orb-swarm.js";
 import * as taffy from "./orb-taffy.js";
 import * as spike from "./orb-spike.js";
+import * as urchin from "./orb-urchin.js";
 import * as shell from "./orb-shell.js";
 import * as bead from "./orb-bead.js";
 import * as lava from "./orb-lava.js";
+import * as huddle from "./orb-huddle.js";
+import * as glaze from "./orb-glaze.js";
+import * as knot from "./orb-knot.js";
 
-/** @typedef {"swarm" | "taffy" | "spike" | "shell" | "bead" | "lava"} Material */
-export const BODIES = { swarm, taffy, spike, shell, bead, lava };
+/** @typedef {"swarm" | "taffy" | "spike" | "urchin" | "shell" | "bead" | "lava" | "huddle" | "glaze" | "knot"} Material */
+export const BODIES = { swarm, taffy, spike, urchin, shell, bead, lava, huddle, glaze, knot };
 
 export const ORB_STATES = ["listening", "thinking", "searching", "speaking", "done", "error"];
 /* how fast it turns in each, in radians a second */

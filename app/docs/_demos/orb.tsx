@@ -2,11 +2,12 @@
 
 /* Live demos for the Orbs, a page each. Every page opens on its states to pick from, then the orb where it
    belongs: Swarm reading through a pile of sources; Taffy on a call, running through a real exchange and
-   failing once; Spike taking dictation, where you start and stop it; Shell looking for a file, coming apart to
-   search; Bead small, as the agent's avatar in a chat; Lava in a meeting, pooling toward whoever's talking. */
+   failing once; Spike taking dictation, where you start and stop it; Urchin warming a room,
+   when the heating doesn't answer at first; Shell looking for a file, coming apart to search; Huddle
+   finding an evening for five friends; Glaze in a kitchen; Knot untangling a bill; Bead small, as the agent's avatar in a chat; Lava in a meeting, pooling toward whoever's talking. */
 
-import { useEffect, useRef, useState } from "react";
-import { File02Icon, Mic01Icon, StopIcon } from "@hugeicons/core-free-icons";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { File02Icon, Invoice01Icon, Mic01Icon, StopIcon, TemperatureIcon, Timer02Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Orb, type OrbMaterial, type OrbState } from "../../../components/orb/orb";
 import { Blob } from "../../../components/blob/blob";
@@ -157,6 +158,36 @@ function Find() {
   );
 }
 
+/* ---- the heating: it can't see the thing it's working, so when nothing answers it hangs, and tries again ---- */
+
+type Try = { state: OrbState; ms: number; line: string };
+const WARM: Try[] = [
+  { state: "listening", ms: 2600, line: "“Can you warm it up in here?”" },
+  { state: "searching", ms: 2400, line: "Finding the heating" },
+  { state: "error", ms: 3400, line: "The heating isn't answering" },
+  { state: "thinking", ms: 2400, line: "Restarting its hub" },
+  { state: "speaking", ms: 2600, line: "It's on. 21° in half an hour." },
+  { state: "done", ms: 3000, line: "Heating on until 11 PM" },
+];
+function Warm() {
+  const [at, setAt] = useState(0);
+  const [level] = useState(voice);
+  const step = WARM[at], on = at > 3;
+  useEffect(() => {
+    const id = setTimeout(() => setAt((i) => (i + 1) % WARM.length), step.ms);
+    return () => clearTimeout(id);
+  }, [at, step.ms]);
+  return (
+    <DemoFrame heading="Living room" status={step.state === "error" ? "No answer" : name(step.state)} className="w-full max-w-[440px]">
+      <div className="flex flex-col items-center gap-4 py-4">
+        <Orb material="urchin" state={step.state} level={step.state === "listening" || step.state === "speaking" ? level : 0} size={168} />
+        <p className="min-h-[20px] text-center text-sm" aria-live="polite">{step.line}</p>
+        <Tile icon={TemperatureIcon} label="Heating" value={on ? "17°, going up to 21°" : "17°, off"} />
+      </div>
+    </DemoFrame>
+  );
+}
+
 /* ---- a meeting: it takes the notes, and turns to whoever's talking ---- */
 
 type Turn = { state: OrbState; ms: number; from?: "Ada" | "Max"; line: string };
@@ -279,14 +310,116 @@ function Dictate({ auto = false }: { auto?: boolean }) {
   );
 }
 
+/* ---- three short stories, each on a loop ---- */
+
+type Line = { state: OrbState; ms: number; line: string; status?: string };
+function useStory<T extends Line>(story: T[]) {
+  const [at, setAt] = useState(0);
+  const [level] = useState(voice);
+  const now = story[at];
+  useEffect(() => {
+    const id = setTimeout(() => setAt((i) => (i + 1) % story.length), now.ms);
+    return () => clearTimeout(id);
+  }, [at, now.ms, story.length]);
+  return { now, level: now.state === "listening" || now.state === "speaking" ? level : 0, status: now.status ?? name(now.state) };
+}
+
+/* an evening for five: the lobe that drops out is the friend who can't come */
+const FRIENDS = ["Ada", "Max", "Ines", "Tom", "Noor"];
+const EVENING: (Line & { out?: string })[] = [
+  { state: "listening", ms: 2600, line: "“Find an evening for the five of us.”" },
+  { state: "thinking", ms: 3000, line: "Comparing five calendars" },
+  { state: "error", ms: 3200, line: "Ines can't do Friday", status: "Friday", out: "Ines" },
+  { state: "searching", ms: 2800, line: "Trying the weekend" },
+  { state: "done", ms: 3200, line: "Saturday at 8. Everyone's free", status: "Saturday" },
+];
+function Evening() {
+  const { now, level, status } = useStory(EVENING);
+  return (
+    <DemoFrame heading="Dinner" status={status} className="w-full max-w-[440px]">
+      <div className="flex flex-col items-center gap-4 py-4">
+        <Orb material="huddle" state={now.state} level={level} size={168} />
+        <p className="min-h-[20px] text-center text-sm" aria-live="polite">{now.line}</p>
+        <div className="flex gap-3">
+          {FRIENDS.map((f) => (
+            <span key={f} className={`flex flex-col items-center gap-1 text-xs text-muted transition-opacity duration-300 ${now.out === f ? "opacity-40" : ""}`}>
+              <Blob seed={f} size={36} />{f}
+            </span>
+          ))}
+        </div>
+      </div>
+    </DemoFrame>
+  );
+}
+
+/* in a kitchen, with your hands full */
+const KITCHEN: Line[] = [
+  { state: "listening", ms: 2600, line: "“My caramel's gone grainy. Help!”" },
+  { state: "thinking", ms: 2600, line: "Working out a fix" },
+  { state: "speaking", ms: 3600, line: "Add water, then warm it slowly." },
+  { state: "done", ms: 4200, line: "I'll tell you when it's ready", status: "Timer on" },
+];
+function Kitchen() {
+  const { now, level, status } = useStory(KITCHEN);
+  const on = now.state === "done";
+  return (
+    <DemoFrame heading="Kitchen" status={status} className="w-full max-w-[440px]">
+      <div className="flex flex-col items-center gap-4 py-4">
+        <Orb material="glaze" state={now.state} level={level} size={168} />
+        <p className="min-h-[20px] text-center text-sm" aria-live="polite">{now.line}</p>
+        <Tile icon={Timer02Icon} label="Timer" value={on ? <Countdown from={240} /> : "Off"} />
+      </div>
+    </DemoFrame>
+  );
+}
+function Countdown({ from }: { from: number }) {
+  const [left, setLeft] = useState(from);
+  useEffect(() => { const id = setInterval(() => setLeft((n) => Math.max(0, n - 1)), 1000); return () => clearInterval(id); }, []);
+  return <>{Math.floor(left / 60)}:{String(left % 60).padStart(2, "0")}</>;
+}
+
+/* a bill to untangle */
+const BILL: Line[] = [
+  { state: "listening", ms: 2600, line: "“Why did I pay twice in March?”" },
+  { state: "searching", ms: 2800, line: "Reading your last six invoices" },
+  { state: "thinking", ms: 3000, line: "Working out what happened" },
+  { state: "speaking", ms: 3600, line: "Your old card and new one both paid." },
+  { state: "done", ms: 3200, line: "You'll have it back by Monday", status: "Refunded" },
+];
+function Bill() {
+  const { now, level, status } = useStory(BILL);
+  return (
+    <DemoFrame heading="Billing" status={status} className="w-full max-w-[440px]">
+      <div className="flex flex-col items-center gap-4 py-4">
+        <Orb material="knot" state={now.state} level={level} size={168} />
+        <p className="min-h-[20px] text-center text-sm" aria-live="polite">{now.line}</p>
+        <Tile icon={Invoice01Icon} label="March" value={now.state === "done" ? "$24 on its way back" : "$24, paid twice"} />
+      </div>
+    </DemoFrame>
+  );
+}
+function Tile({ icon, label, value }: { icon: typeof Timer02Icon; label: string; value: ReactNode }) {
+  return (
+    <div className="flex w-full max-w-[300px] items-center gap-3 rounded-xl bg-bg px-3 py-2.5 text-sm">
+      <HugeiconsIcon icon={icon} size={20} aria-hidden="true" />
+      <span className="font-medium">{label}</span>
+      <span className="ml-auto text-muted tabular-nums">{value}</span>
+    </div>
+  );
+}
+
 /* ---- the pages ---- */
 
 export function SwarmHero() { return <Research />; }
 export function TaffyHero() { return <Call size={140} />; }
 export function SpikeHero() { return <Dictate auto />; }
+export function UrchinHero() { return <Warm />; }
 export function ShellHero() { return <Find />; }
 export function BeadHero() { return <Chat />; }
 export function LavaHero() { return <Meeting />; }
+export function HuddleHero() { return <Evening />; }
+export function GlazeHero() { return <Kitchen />; }
+export function KnotHero() { return <Bill />; }
 
 export function SwarmDemos() {
   return <DemoStage tall scenes={[{ name: "States", demo: <States material="swarm" /> }, { name: "Research", demo: <Research /> }]} />;
@@ -297,6 +430,9 @@ export function TaffyDemos() {
 export function SpikeDemos() {
   return <DemoStage tall scenes={[{ name: "States", demo: <States material="spike" /> }, { name: "Dictation", demo: <Dictate /> }]} />;
 }
+export function UrchinDemos() {
+  return <DemoStage tall scenes={[{ name: "States", demo: <States material="urchin" /> }, { name: "Heating", demo: <Warm /> }]} />;
+}
 export function ShellDemos() {
   return <DemoStage tall scenes={[{ name: "States", demo: <States material="shell" /> }, { name: "Find", demo: <Find /> }]} />;
 }
@@ -305,4 +441,13 @@ export function BeadDemos() {
 }
 export function LavaDemos() {
   return <DemoStage tall scenes={[{ name: "States", demo: <States material="lava" /> }, { name: "Meeting", demo: <Meeting /> }]} />;
+}
+export function HuddleDemos() {
+  return <DemoStage tall scenes={[{ name: "States", demo: <States material="huddle" /> }, { name: "Dinner", demo: <Evening /> }]} />;
+}
+export function GlazeDemos() {
+  return <DemoStage tall scenes={[{ name: "States", demo: <States material="glaze" /> }, { name: "Kitchen", demo: <Kitchen /> }]} />;
+}
+export function KnotDemos() {
+  return <DemoStage tall scenes={[{ name: "States", demo: <States material="knot" /> }, { name: "Billing", demo: <Bill /> }]} />;
 }

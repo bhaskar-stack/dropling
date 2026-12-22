@@ -203,7 +203,7 @@ const LISTS = 6;                                                 // how many siz
  * @param {string} shader  with a grain(vec3 d) that takes a place on the ball and gives x, y, its size in real pixels, and how solid it is
  * @param {number} px
  * @param {Float32Array} places  three numbers each; the same array every frame, as it's only sent once
- * @param {Record<string, number | number[]>} uniforms  by name; "scale" (real pixels to the ball's radius) and "turn" among them
+ * @param {Record<string, number | number[] | Float32Array>} uniforms  by name (a Float32Array is a list of vec4s); "scale" (real pixels to the ball's radius) and "turn" among them
  * @returns {"goo" | "waiting" | "none"}
  */
 export function drawCloth(to, kind, shader, px, places, uniforms) {
@@ -229,6 +229,7 @@ export function drawCloth(to, kind, shader, px, places, uniforms) {
   for (const [name, v] of Object.entries({ ...uniforms, res: [px, px] })) {
     const at = (p.at[name] ??= gl.getUniformLocation(p.id, name));
     if (typeof v === "number") gl.uniform1f(at, v);
+    else if (v instanceof Float32Array) gl.uniform4fv(at, v);
     else if (v.length === 2) gl.uniform2f(at, v[0], v[1]);
     else gl.uniform3f(at, v[0], v[1], v[2]);
   }

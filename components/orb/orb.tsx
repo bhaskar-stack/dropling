@@ -18,10 +18,10 @@ import "./orb.css";
 
 export type OrbState = "thinking" | "searching" | "listening" | "speaking" | "done" | "error";
 
-export type OrbMaterial = "swarm" | "taffy" | "spike" | "shell" | "bead" | "lava";
+export type OrbMaterial = "swarm" | "taffy" | "spike" | "urchin" | "shell" | "bead" | "lava" | "huddle" | "glaze" | "knot";
 
 export interface OrbProps {
-  /** What it's made of: a flock of fine grains, pulled goo with fine pleats, a solid that grows points, a ball in pieces, a ball of threads strung with beads, or globs of grains in a glass ball. */
+  /** What it's made of: a flock of fine grains, pulled goo with fine pleats, a solid that grows points, a ball of fine grains that grows spines, a ball in pieces, a ball of threads strung with beads, globs of grains in a glass ball, lobes of goo that stick together, goo poured over a ball, or a rope of goo in a knot. */
   material?: OrbMaterial;
   /** What it's doing. */
   state?: OrbState;
