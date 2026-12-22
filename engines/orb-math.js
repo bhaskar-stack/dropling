@@ -21,3 +21,21 @@ export const near = (z) => 1 / (1 - z * 0.2);
 
 /** How far to go toward a target this frame: the same journey however long the frame is, and all of it at once for a very long one. */
 export const ease = (dt, rate) => 1 - Math.exp(-dt * rate);
+
+/* An error is a done that won't close. Every orb gets as far as finishing, but for
+   one place that won't take. This is how far open that place is, by the seconds since
+   it went wrong: 0 would be shut, and it never gets there. It gives, hauls itself nearly
+   shut, strains there trembling, and slips back with a bounce; then again. */
+const TRY = 3.3;
+export function slip(since) {
+  const soft = (a, b, v) => { const k = clamp((v - a) / (b - a)); return k * k * (3 - 2 * k); };
+  const bounce = (v) => 1 + 0.2 * Math.exp(-v * 6) * Math.sin(v * 16);
+  if (since < 0.25) return soft(0, 0.25, since);
+  const v = (since - 0.25) % TRY;
+  if (v < 1) return bounce(v + (since < 1.25 ? 0 : TRY - 2.87));
+  if (v < 2.2) return mix(1, 0.42, soft(1, 2.2, v));
+  if (v < 2.75) return 0.42 + 0.035 * Math.sin((v - 2.2) * 70);
+  return v < 2.87 ? mix(0.42, 1, soft(2.75, 2.87, v)) : bounce(v - 2.87);
+}
+/** And the moment it goes wrong it shakes its head: how far aside, as a part of its width. */
+export const shake = (since) => (since < 0.6 ? Math.sin(since * 26) * (1 - since / 0.6) * 0.045 : 0);

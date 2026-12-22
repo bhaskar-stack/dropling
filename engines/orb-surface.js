@@ -13,7 +13,8 @@
     searching  a front sweeps round it, over and over
     speaking   rings go back out toward the voice, and the outline shakes
     done       the goo closes over into one whole ball
-    error      it sags, and the goo slides to the bottom
+    error      it closes, all but one place. Bead has a patch that won't fill;
+               Lava's lowest glob has slipped off, and dangles from the rest
 
   The goo is one flat colour: the shader draws only where it is, in white, and
   it's coloured in after. All the depth comes from the marks shrinking and
@@ -32,13 +33,16 @@ const COMMON = `#version 300 es
 precision highp float;
 out vec4 o;
 uniform vec2 res, pt;
-uniform float M, turn, tm, phase, front, lit, wave, lv, sweep, flood, pool, base, rough, boil, poke, born;
+uniform float M, turn, tm, phase, front, lit, wave, lv, sweep, flood, fail, open, base, rough, boil, poke, born;
 uniform vec3 L, from;
 const float PI = 3.14159265;
 
 mat3 rx(float a) { float c = cos(a), s = sin(a); return mat3(1, 0, 0, 0, c, s, 0, -s, c); }
 mat3 ry(float a) { float c = cos(a), s = sin(a); return mat3(c, 0, -s, 0, 1, 0, s, 0, c); }
 vec3 h3(vec3 p) { p = fract(p * vec3(.1031, .1030, .0973)); p += dot(p, p.yxz + 33.33); return fract((p.xxy + p.yxx) * p.zyx); }
+
+/* and how much when it's failed: each has its own way */
+float failed(vec3 n);
 
 /* how much goo there is here, 0 to a little over 1 */
 float tone(vec3 n) {
@@ -53,7 +57,7 @@ float tone(vec3 n) {
   float a = mod(atan(n.x, n.z) - front + PI, 2. * PI) - PI;
   t = mix(t, .14 + 1.05 * exp(-a * a * (a < 0. ? 2.2 : 26.)), sweep);
   t = mix(t, t * .35 + .8, flood);
-  t = mix(t, smoothstep(.35, -.62, n.y + .12 * sin(n.x * 7. + tm * .6) + .06 * sin(n.x * 15. - tm)), pool);
+  t = mix(t, failed(n), fail);
   t += poke * exp(-dot(n.xy - pt, n.xy - pt) * 7.);
   return clamp((t + base) * born, 0., 1.15);
 }
@@ -63,9 +67,6 @@ float goo(vec3 q, vec3 n, mat3 V);
 
 void main() {
   vec2 p = (gl_FragCoord.xy / res * 2. - 1.) * 1.24;
-  /* an error lets it sag */
-  p.y += pool * .07;
-  p *= vec2(1. - .07 * pool, 1. + .1 * pool);
   /* and its own voice shakes the outline: three waves of different lengths, so it never repeats itself */
   float a = atan(p.y, p.x);
   p /= 1. + rough * (.012 + .05 * lv) * (sin(a * 3. + tm * 4.1) + .7 * sin(a * 5. - tm * 5.3) + .5 * sin(a * 2. + tm * 2.7));
@@ -83,6 +84,9 @@ void main() {
 `;
 
 const BEAD = `
+/* flooded, but for a patch up to the right: its drops swell, nearly meet, and shrink back. Wider on a small ball, whose drops are bigger */
+float failed(vec3 n) { float w = .4 * smoothstep(9., 5., M); return 1.15 - 1.06 * min(1., .42 + .6 * open) * (1. - smoothstep(.4 + w, 1.05 + w, acos(clamp(dot(n, vec3(.499, .419, .758)), -1., 1.)))); }
+
 float goo(vec3 q, vec3 n, mat3 V) {
   float la = asin(clamp(q.y, -1., 1.)), lo = atan(q.x, q.z), st = PI / M, k = st * .2, s = 0., row = floor(la / st + .5 * M);
   for (float i = -1.; i <= 1.; i++) {
@@ -93,13 +97,17 @@ float goo(vec3 q, vec3 n, mat3 V) {
     for (float j = -1.; j <= 1.; j++) {
       float g = (c + j) * dl + off;
       vec3 at = vec3(sin(g) * cos(lt), sin(lt), cos(g) * cos(lt));
-      s += exp(-(distance(q, at) - st * (.07 + (.43 + .2 * flood) * tone(V * at))) / k);
+      s += exp(-(distance(q, at) - st * (.07 + (.43 + .2 * max(flood, fail)) * tone(V * at))) / k);
     }
   }
   return -k * log(s);
 }`;
 
 const LAVA = `
+/* joined up, down to a ragged edge below the middle, where the last glob should be */
+float edge(vec3 n) { return n.y + .02 + .07 * sin(n.x * 7. + tm * .7) + .04 * sin(n.x * 13. - tm); }
+float failed(vec3 n) { return 1.15 * smoothstep(-.12, .12, edge(n)); }
+
 float goo(vec3 q, vec3 n, mat3 V) {
   /* small balls get more globs than their share: two alone look like eyes */
   float F = .9 + M * .11, k = .1, s = 0., T = tone(n);
@@ -109,7 +117,16 @@ float goo(vec3 q, vec3 n, mat3 V) {
     vec3 at = c + .5 + .3 * sin(tm * (.45 + boil * .7) + 6.28 * h);
     s += exp(-(distance(u, at) - (.17 + .17 * h.x + .36 * T + .55 * flood)) / k);
   }
-  return -k * log(s) / F;
+  float d = -k * log(s) / F;
+  if (fail < .01) return d;
+  /* the glob, and the neck it hangs by, which thins as it drops and parts at the bottom of its fall */
+  float low = .36 + .36 * open, x = .07 * sin(tm * 2.1) * open, neck = .15 * (1. - smoothstep(.5, .97, open));
+  float glob = distance(n, normalize(vec3(x, -sin(low), cos(low)))) - .32;
+  float to = clamp(-n.y / max(sin(low), .01), 0., 1.);
+  float line = n.y < .1 && n.y > -sin(low) ? abs(n.x - x * to) - neck * (.75 + .7 * pow(abs(to * 2. - 1.), 2.)) : 1.;
+  if (neck > .004) { float m = clamp(.5 + .5 * (line - glob) / .12, 0., 1.); glob = mix(line, glob, m) - .12 * m * (1. - m); }
+  float whole = -edge(n), m = clamp(.5 + .5 * (glob - whole) / .07, 0., 1.);
+  return mix(d, mix(glob, whole, m) - .07 * m * (1. - m), fail);
 }`;
 
 export const SURFACES = { bead: COMMON + BEAD, lava: COMMON + LAVA };
@@ -117,10 +134,10 @@ export const SURFACES = { bead: COMMON + BEAD, lava: COMMON + LAVA };
 /* each state is the same few amounts at different settings, eased from one to the next */
 const AMOUNTS = {
   listening: { wave: 1, rough: 0.3 }, thinking: { base: -0.07, boil: 1, orbit: 1 }, searching: { sweep: 1 },
-  speaking: { wave: 1, rough: 1, base: 0.04 }, done: { flood: 1 }, error: { pool: 1 },
+  speaking: { wave: 1, rough: 1, base: 0.04 }, done: { flood: 1 }, error: { fail: 1 },
 };
 export const amounts = (w) => {
-  const sum = { wave: 0, rough: 0, base: 0, boil: 0, orbit: 0, sweep: 0, flood: 0, pool: 0 };
+  const sum = { wave: 0, rough: 0, base: 0, boil: 0, orbit: 0, sweep: 0, flood: 0, fail: 0 };
   for (const s in w) for (const k in AMOUNTS[s]) sum[k] += AMOUNTS[s][k] * w[s];
   return sum;
 };
@@ -154,11 +171,11 @@ export const surface = (kind) => ({
         const out = Math.hypot(1, 0.35);
         const look = {
           ...now, M: rows(size), turn: k.turn, tm: k.t, phase, front: ((front + 1.9) % 5.2) - 1.9, lit: k.lit, lv: k.lv, born: k.born,
-          L: L.map((n) => n / long), from: [k.voice[0] / out, k.voice[1] / out, 0.35 / out], poke: k.press * 0.75, pt: k.pt,
+          L: L.map((n) => n / long), from: [k.voice[0] / out, k.voice[1] / out, 0.35 / out], poke: k.press * 0.75, pt: k.pt, open: k.open,
         };
         let how = drawShader(to, kind, SURFACES[kind], px, look);
         if (how === "waiting") return how;
-        if (how === "none") { drawDrops(to, px, look); how = "flat"; }
+        if (how === "none") { drawDrops(to, px, { ...look, hangs: kind === "lava" }); how = "flat"; }
         /* white goo, coloured in: this way it can be any colour css can */
         to.save();
         to.setTransform(1, 0, 0, 1, 0, 0);
