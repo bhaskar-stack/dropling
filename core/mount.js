@@ -8,7 +8,7 @@
   write its own teardown, it attaches things through a scope that records
   them, and unmount() walks the record backwards.
 
-  const { api, unmount } = mount(el, gooSliderEngine, { value: 15 });
+  const { api, unmount } = mount(el, sliderEngine, { value: 15 });
   // in React: useEffect(() => mount(ref.current, engine, opts).unmount, []);
 
   The scope also says whether the engine is still alive, for anything that

@@ -1,7 +1,7 @@
 "use client";
 
 /*
-  Goo Slider, the React shell. It renders every part on the server (the track
+  Slider, the React shell. It renders every part on the server (the track
   filled to the value, the ruler, a plain dot where the thumb is) so the first
   paint is already right, then hands the motion to the engine, which adopts
   those parts. Props, ARIA and the label's content stay with React; springs,
@@ -10,12 +10,12 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { mount } from "../../core/mount.js";
-import { gooSlider } from "../../engines/goo-slider.js";
-import "./goo-slider.css";
+import { slider } from "../../engines/slider.js";
+import "./slider.css";
 
-export type GooSliderMark = { value: number; label?: ReactNode; major?: boolean };
+export type SliderMark = { value: number; label?: ReactNode; major?: boolean };
 
-export interface GooSliderProps {
+export interface SliderProps {
   /** Controlled value. Pair with onValueChange. */
   value?: number;
   /** Starting value when uncontrolled. Defaults to min. */
@@ -35,7 +35,7 @@ export interface GooSliderProps {
   /** Magnetic values: they pull the thumb onto them, with a squash as it lands. */
   stops?: number[];
   /** Ticks under the track, with optional labels. */
-  marks?: GooSliderMark[];
+  marks?: SliderMark[];
   /** Values where the track breaks into chapters. */
   segments?: number[];
   /** On release the bubble pinches off and floats away instead of sinking back. */
@@ -52,14 +52,14 @@ export interface GooSliderProps {
   "aria-labelledby"?: string;
 }
 
-type Api = ReturnType<typeof gooSlider>;
+type Api = ReturnType<typeof slider>;
 
-export function GooSlider({
+export function Slider({
   value, defaultValue, min = 0, max = 100, step = 1,
   onValueChange, onValueCommit, formatValue, getAriaValueText,
   stops, marks, segments, detach = false, onDetach,
   disabled = false, name, id, className, style, ...aria
-}: GooSliderProps) {
+}: SliderProps) {
   const root = useRef<HTMLDivElement>(null);
   const api = useRef<Api | null>(null);
   const controlled = value !== undefined;
@@ -78,7 +78,7 @@ export function GooSlider({
     const el = root.current;
     if (!el) return;
     const near = (held: boolean) => (held ? 0.9 : 0.5) * step;
-    const { api: slider, unmount } = mount(el, gooSlider, {
+    const { api: made, unmount } = mount(el, slider, {
       min, max, step, value: reported.current, detach, stops, segments, bubbleH: 26,
       disabled,
       // stops pull the thumb onto them as it passes; elsewhere it glides while held and settles on a step when let go
@@ -96,7 +96,7 @@ export function GooSlider({
       onCommit: (v: number) => latest.current.onValueCommit?.(latest.current.snap(v)),
       onDetach: () => latest.current.onDetach?.(),
     });
-    api.current = slider;
+    api.current = made;
     return () => { unmount(); api.current = null; };
     // the engine is rebuilt only when the slider's shape changes; values and callbacks flow in through refs
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -127,30 +127,30 @@ export function GooSlider({
       aria-valuetext={getAriaValueText?.(first)}
       aria-disabled={disabled || undefined}
       data-disabled={disabled ? "" : undefined}
-      className={["gk-goo-slider", className].filter(Boolean).join(" ")}
+      className={["gk-slider", className].filter(Boolean).join(" ")}
       style={style}
       {...aria}
     >
-      <svg className="gk-goo-slider-goo" aria-hidden="true">
+      <svg className="gk-slider-goo" aria-hidden="true">
         <g>
-          <line className="gk-goo-slider-neck" />
-          <rect className="gk-goo-slider-bubble" />
-          <circle className="gk-goo-slider-thumb" r={8} />
+          <line className="gk-slider-neck" />
+          <rect className="gk-slider-bubble" />
+          <circle className="gk-slider-thumb" r={8} />
         </g>
       </svg>
-      <span className="gk-goo-slider-thumb-static" style={{ "--p": frac(first) } as CSSProperties} aria-hidden="true" />
-      <div className="gk-goo-slider-track">
+      <span className="gk-slider-thumb-static" style={{ "--p": frac(first) } as CSSProperties} aria-hidden="true" />
+      <div className="gk-slider-track">
         {bounds.slice(1).map((b, i) => (
-          <span key={i} className="gk-goo-slider-segment"
+          <span key={i} className="gk-slider-segment"
             style={{ "--len": b - bounds[i], "--f": Math.max(0, Math.min(1, (first - bounds[i]) / (b - bounds[i]))) } as CSSProperties}>
             <i />
           </span>
         ))}
       </div>
-      <div className="gk-goo-slider-label" aria-hidden="true">{formatValue ? formatValue(shown) : shown}</div>
-      <div className="gk-goo-slider-ruler" aria-hidden="true">
+      <div className="gk-slider-label" aria-hidden="true">{formatValue ? formatValue(shown) : shown}</div>
+      <div className="gk-slider-ruler" aria-hidden="true">
         {marks?.map((m) => (
-          <span key={m.value} className="gk-goo-slider-tick" data-v={m.value}
+          <span key={m.value} className="gk-slider-tick" data-v={m.value}
             data-major={m.major ? "" : undefined} data-on={m.value <= first ? "" : undefined}
             style={{ left: `${(frac(m.value) * 100).toFixed(3)}%` }}>
             {m.label != null && <b>{m.label}</b>}

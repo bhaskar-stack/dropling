@@ -13,7 +13,7 @@ import {
 import { ExpandableCard, type ExpandableItem } from "../../../components/expandable-card/expandable-card";
 import { Switch } from "../../../components/switch/switch";
 import { SegmentedControl } from "../../../components/segmented-control/segmented-control";
-import { GooSlider } from "../../../components/goo-slider/goo-slider";
+import { Slider } from "../../../components/slider/slider";
 import { CheckboxList } from "../../../components/checkbox-list/checkbox-list";
 import { DemoStage } from "../_shell/demo-stage";
 import { DemoFrame } from "../_shell/demo-frame";
@@ -254,7 +254,7 @@ function Settings() {
           <SegmentedControl aria-labelledby={`${id}-v`} value={quality} onValueChange={setQuality}
             options={[{ value: "auto", label: "Auto" }, { value: "high", label: "High" }, { value: "saver", label: "Data saver" }]} />
           <div className={`${muted} flex justify-between tabular-nums mt-auto pt-2`}><span id={`${id}-vol`}>Volume</span><span aria-hidden="true">{`${volume}%`}</span></div>
-          <GooSlider className="[--gk-goo-slider-width:100%]" aria-labelledby={`${id}-vol`} value={volume} onValueChange={setVolume} min={0} max={100} step={5} formatValue={(v) => `${v}%`} />
+          <Slider className="[--gk-slider-width:100%]" aria-labelledby={`${id}-vol`} value={volume} onValueChange={setVolume} min={0} max={100} step={5} formatValue={(v) => `${v}%`} />
         </div>
       ),
     },
@@ -264,7 +264,7 @@ function Settings() {
       detail: (
         <div className="flex min-h-full flex-col">
           <div className={`${muted} flex justify-between tabular-nums`}><span id={`${id}-c`}>Offline cache</span><span aria-hidden="true">{`${cache} GB`}</span></div>
-          <GooSlider className="[--gk-goo-slider-width:100%]" aria-labelledby={`${id}-c`} value={cache} onValueChange={setCache} min={1} max={10} step={1} formatValue={(v) => `${v} GB`} />
+          <Slider className="[--gk-slider-width:100%]" aria-labelledby={`${id}-c`} value={cache} onValueChange={setCache} min={1} max={10} step={1} formatValue={(v) => `${v} GB`} />
           <div className="mt-auto pt-3"><Line id={`${id}-x`} control={<Switch checked={clear} onCheckedChange={setClear} aria-labelledby={`${id}-x`} />}>Clear it when I close the app</Line></div>
         </div>
       ),

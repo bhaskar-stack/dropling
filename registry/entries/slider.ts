@@ -1,8 +1,8 @@
 import type { DocsEntry } from "./types";
 
-export const gooSlider: DocsEntry = {
-  slug: "goo-slider",
-  title: "Goo Slider",
+export const slider: DocsEntry = {
+  slug: "slider",
+  title: "Slider",
   category: "Inputs",
   relationships: ["Origin"],
   summary: "The value grows out of the thumb, so you see where it comes from.",
@@ -47,9 +47,9 @@ export const gooSlider: DocsEntry = {
     "8 s loop on a checkout tip: drag from 15% to 22%, glide back onto the 20% stop (squash), let go. " +
     "The bubble pinches off and floats up into the total, which bumps. Then 10% → 25%.",
   files: [
-    "components/goo-slider/goo-slider.tsx",
-    "components/goo-slider/goo-slider.css",
-    "engines/goo-slider.js",
+    "components/slider/slider.tsx",
+    "components/slider/slider.css",
+    "engines/slider.js",
     "core/spring.js",
     "core/filter.js",
     "core/mount.js",

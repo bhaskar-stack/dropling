@@ -11,7 +11,7 @@ export const dialEntry: DocsEntry = {
     "Where the control should feel physical, each stop a click: put a knob on the face and it turns with the marker.",
     "A value something else moves too: a timer you wind round and let go of runs itself back down (position), a room catches up with its thermostat (ghost).",
   ],
-  notFor: "A free number with no stops (use Goo Slider), or choices with no order (use Radio Group or Segmented Control).",
+  notFor: "A free number with no stops (use Slider), or choices with no order (use Radio Group or Segmented Control).",
   props: [
     { name: "stops", type: "{ value: string; label: string; icon?: ReactNode; firm?: boolean }[]", description: "The stops, in order round the dial. Two or more. The label is read out; an icon shows round the dial in its place. A firm stop holds on harder (you turn further before it lets go) and has a bigger pip: every fifth minute of a timer, a mixer's 0." },
     { name: "value", type: "string", description: "Controlled stop, by its value. Pair it with onValueChange." },

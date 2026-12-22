@@ -75,7 +75,7 @@ A component makes the list only if its goo shows a relationship. Button, Input, 
 
 | Kind | Component | Relationship | What the goo does |
 |---|---|---|---|
-| Inputs | **Goo Slider** (done) | Origin | The value grows out of the thumb, with magnetic stops and a squash on landing; optionally it detaches and floats to where it's used. From Tip Slider, Scrub Slider. |
+| Inputs | **Slider** (done) | Origin | The value grows out of the thumb, with magnetic stops and a squash on landing; optionally it detaches and floats to where it's used. From Tip Slider, Scrub Slider. |
 | | **Switch** (built, in review) | Letting go | The knob stretches across, pinches off one side and lands on the other. |
 | | **Range Slider** (built, in review) | Belonging, Letting go | Two thumbs join on a neck when they're close, and snap apart when pulled. |
 | | **Stepper** (built, in review) | Growth, Removal | Each unit buds out of the last and fuses in; minus melts one back. From Table for N. |

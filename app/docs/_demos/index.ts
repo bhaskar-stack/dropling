@@ -2,7 +2,7 @@
    overview shows; Demos is the full set on the component's own page. */
 
 import type { ComponentType } from "react";
-import * as gooSlider from "./goo-slider";
+import * as slider from "./slider";
 import * as switchDemos from "./switch";
 import * as segmentedControl from "./segmented-control";
 import * as tabs from "./tabs";
@@ -47,7 +47,7 @@ import * as personaDemos from "./persona";
 import * as avatarGroupDemos from "./avatar-group";
 
 export const DEMOS: Record<string, { Hero: ComponentType; Demos: ComponentType }> = {
-  "goo-slider": gooSlider,
+  "slider": slider,
   switch: switchDemos,
   "range-slider": rangeSlider,
   stepper,

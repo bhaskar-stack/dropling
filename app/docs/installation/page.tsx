@@ -58,10 +58,10 @@ export default function Installation() {
       <Section id="component" title="3. A component">
         <p className={step}>
           Each component is a React file, its CSS, and the plain-JS engine that runs its motion. The full list is under Installation on the
-          component&apos;s page. For example, <Link href="/docs/goo-slider#installation" className="font-medium underline decoration-line underline-offset-2 hover:decoration-fg">Goo Slider</Link>:
+          component&apos;s page. For example, <Link href="/docs/slider#installation" className="font-medium underline decoration-line underline-offset-2 hover:decoration-fg">Slider</Link>:
         </p>
-        <CodeBlock label="Goo Slider" code={["components/goo-slider/goo-slider.tsx", "components/goo-slider/goo-slider.css", "engines/goo-slider.js"].join("\n")} />
-        <CodeBlock label="Use it" code={`import { GooSlider } from "@/components/goo-slider/goo-slider";\n\n<GooSlider aria-label="Volume" defaultValue={40} />`} />
+        <CodeBlock label="Slider" code={["components/slider/slider.tsx", "components/slider/slider.css", "engines/slider.js"].join("\n")} />
+        <CodeBlock label="Use it" code={`import { Slider } from "@/components/slider/slider";\n\n<Slider aria-label="Volume" defaultValue={40} />`} />
       </Section>
 
       <Section id="theming" title="Theming">

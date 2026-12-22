@@ -1,5 +1,5 @@
 /*
-  Goo Slider: a value that grows out of the control.
+  Slider: a value that grows out of the control.
 
   Press and a bubble rises up out of the thumb on a gooey neck, made of the same
   ink, trailing the thumb a little as you drag. Common values can be magnetic
@@ -10,7 +10,7 @@
   Ported from Tip Slider's gooSlider() with the same numbers; the springs,
   filter and cleanup now come from core/. Run it with mount():
 
-    mount(el, gooSlider, { min: 0, max: 30, value: 15, fmt: (v) => `${v}%` })
+    mount(el, slider, { min: 0, max: 30, value: 15, fmt: (v) => `${v}%` })
 
   Options: min, max, value, step, fmt(v) → label HTML, text(v) → aria-valuetext,
   ariaValue(v) → the number to report as aria-valuenow, ticks [{ v, major,
@@ -41,35 +41,35 @@ const KEY_LINGER_MS = 900;  // the bubble stays up this long after the last key
 const LABEL_PAD_PX = 20;
 
 /** @param {HTMLElement} root  @param {import("../core/mount.js").Scope} scope */
-export function gooSlider(root, scope, opts) {
+export function slider(root, scope, opts) {
   const o = { step: 1, bubbleH: 26, round: (v) => v, ...opts };
   const span = o.max - o.min, frac = (v) => (v - o.min) / span;
 
   /* the parts: the goo layer (thumb, neck and bubble as one blob), the track, the label on top, the ruler.
      Adopted if they're already there, built (and removed again on unmount) if not. */
   const own = (cls, make) => root.querySelector(`:scope > .${cls}`) || scope.append(root, make());
-  const goo = own("gk-goo-slider-goo", () => {
+  const goo = own("gk-slider-goo", () => {
     const svg = document.createElementNS(NS, "svg");
-    svg.setAttribute("class", "gk-goo-slider-goo");
+    svg.setAttribute("class", "gk-slider-goo");
     svg.setAttribute("aria-hidden", "true");
-    svg.innerHTML = `<g><line class="gk-goo-slider-neck"/><rect class="gk-goo-slider-bubble"/><circle class="gk-goo-slider-thumb" r="${THUMB_R}"/></g>`;
+    svg.innerHTML = `<g><line class="gk-slider-neck"/><rect class="gk-slider-bubble"/><circle class="gk-slider-thumb" r="${THUMB_R}"/></g>`;
     return svg;
   });
   const ink = goo.querySelector("g");
-  scope.attr(ink, "filter", ensureGooFilter("gk-goo-slider-filter", GOO.slider));
-  const neck = goo.querySelector(".gk-goo-slider-neck");
-  const bub = goo.querySelector(".gk-goo-slider-bubble");
-  const thumb = goo.querySelector(".gk-goo-slider-thumb");
-  const track = own("gk-goo-slider-track", () => el("div", "gk-goo-slider-track"));
-  const label = own("gk-goo-slider-label", () => el("div", "gk-goo-slider-label"));
-  const ruler = own("gk-goo-slider-ruler", () => el("div", "gk-goo-slider-ruler"));
+  scope.attr(ink, "filter", ensureGooFilter("gk-slider-filter", GOO.slider));
+  const neck = goo.querySelector(".gk-slider-neck");
+  const bub = goo.querySelector(".gk-slider-bubble");
+  const thumb = goo.querySelector(".gk-slider-thumb");
+  const track = own("gk-slider-track", () => el("div", "gk-slider-track"));
+  const label = own("gk-slider-label", () => el("div", "gk-slider-label"));
+  const ruler = own("gk-slider-ruler", () => el("div", "gk-slider-ruler"));
 
   /* the track: a segment per chapter (or one); the ruler's ticks */
   const bounds = [o.min, ...(o.segments || []), o.max];
-  if (!track.children.length) track.innerHTML = bounds.slice(1).map((b, i) => `<span class="gk-goo-slider-segment" style="--len:${b - bounds[i]}"><i></i></span>`).join("");
+  if (!track.children.length) track.innerHTML = bounds.slice(1).map((b, i) => `<span class="gk-slider-segment" style="--len:${b - bounds[i]}"><i></i></span>`).join("");
   const segs = [...track.children];
   if (!ruler.children.length) ruler.innerHTML = (o.ticks || []).map((t) =>
-    `<span class="gk-goo-slider-tick" data-v="${t.v}"${t.major ? " data-major" : ""} style="left:${(frac(t.v) * 100).toFixed(3)}%">${t.label ? `<b>${t.label}</b>` : ""}</span>`).join("");
+    `<span class="gk-slider-tick" data-v="${t.v}"${t.major ? " data-major" : ""} style="left:${(frac(t.v) * 100).toFixed(3)}%">${t.label ? `<b>${t.label}</b>` : ""}</span>`).join("");
   const ticks = [...ruler.children];
 
   let value = o.value, pressed = false, disabled = !!o.disabled, W = 0;
