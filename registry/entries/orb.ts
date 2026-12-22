@@ -83,18 +83,18 @@ export const taffyEntry = orbPage({
   slug: "taffy",
   title: "Taffy",
   relationships: ["Attraction", "Commitment"],
-  summary: "A ball of pulled goo, soft in the middle and finely pleated at its edge, for a voice agent. How the pleats lie says what it's doing.",
+  summary: "A ball of pulled goo, lit from within, calm in the middle and finely pleated at its edge, for a voice agent. How the pleats lie says what it's doing.",
   whenToUse: ["A voice call, or anywhere it's the main thing on screen: its pleats are fine, so give it 96px or more."],
   does: {
     Listening: "Pleats ring out from the side the voice is on, deeper the louder it is.",
-    Thinking: "It's pulled and folded: two lots of pleats turn and slide over each other.",
+    Thinking: "It's pulled and folded: pleats gather round one side, then another, with a light folded between them.",
     Searching: "One comb of pleats sweeps from end to end, with a light ahead of it.",
-    Speaking: "Its voice shakes the whole skin into dimples, deeper the louder it is, and lights it up from inside.",
+    Speaking: "Its voice goes out through the edge, which stands up in a fringe, higher the louder it is, and lights it up from inside.",
     Done: "They lie combed and even, and the light settles, with a pulse.",
     Error: "The pleats lie even but for one snag that drags them towards it. It nearly smooths out, and catches again.",
   },
-  reducedMotion: "rings from the voice's side (listening), crossing folds (thinking), one comb (searching), dimpled all over with a pale rim (speaking), even pleats (done), snagged, and grey there (error).",
-  clip: "8 s loop on the call: pleats ring out from your voice, fold over as it thinks, sweep as it looks, dimple as it answers, and lie even when the table's booked.",
+  reducedMotion: "rings from the voice's side (listening), crossing folds (thinking), one comb (searching), a fringe all round the edge (speaking), even pleats (done), snagged, and grey there (error).",
+  clip: "8 s loop on the call: pleats ring out from your voice, fold over as it thinks, sweep as it looks, fringe its edge as it answers, and lie even when the table's booked.",
 });
 
 export const spikeEntry = orbPage({
