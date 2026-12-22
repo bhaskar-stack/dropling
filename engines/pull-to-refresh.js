@@ -46,15 +46,18 @@ const MAX_PX = 120;             // the pull gives less and less towards here (a 
 const HOLD_PX = 52;             // the gap held open while it fetches
 const DROP_R = 9;               // the drop at full size
 const SOURCE_R = 18;            // the swell at the edge, mostly above it, that the drop and the pill hang from
-const NECK_W = 8;               // the neck at its thickest, thinning as it stretches (never so thin the blur loses it)
-const PILL_Y = 22;              // where the pill hangs at rest: its middle, below the edge
+const NECK_W = 10;              // the neck at its thickest, thinning as it stretches
+const NECK_THIN = 0.36;         // and by how much at full stretch: any more and the blur eats it, leaving a faint hair
+const PILL_Y = 24;              // where the pill hangs at rest: its middle, below the edge, far enough for its neck to show
+const PILL_SWELL = 1.5;         // how far the swell shows over a pill at rest: only enough to flare the neck where it leaves the edge
 const HINT_MARGIN = 12;         // the word keeps this far from the sides
 const NUB_PX = 5;               // how far the swell peeks out of the edge at rest
 const NUB_HOT = 1.8;            // and how much more when it's pointed at or focused
-const PILL_GAP = 44;            // the room the content makes for the pill while it hangs
+const PILL_GAP = 46;            // the room the content makes for the pill while it hangs
 const BUD_R = 6;                // a bud on its way to its row
-const POUR_MS = 140;            // between one bud setting off and the next
-const BUD_TRAVEL_MS = 260;      // a bud's trip before its row starts to grow out of it
+const BUD_GAP_MS = 60;          // between one bud setting off and the next
+const BUD_TRAVEL_MS = 240;      // a bud's trip to the top
+const ROW_GAP_MS = 110;         // between one row opening and the next
 const POUR_WINDOW_MS = 600;     // rows that appear this long after a refresh still count as poured
 const START_PX = 6;             // a mouse has to move this far down before it's a pull, so a click stays a click
 const WHEEL_REST_MS = 160;      // a trackpad pull ends when the scrolling stops for this long
@@ -109,7 +112,7 @@ export function pullToRefresh(root, scope, { onRefresh, onState, threshold = THR
 
   let state = /** @type {"idle" | "pulling" | "refreshing" | "settling"} */ ("idle");
   let side = 1, sided = false, swallowClick = false;  // which side of the drop its word sits on, chosen once a pull
-  let raw = 0, armed = false, shake = 0, pourUntil = 0, pourFrom = 0, lastDown = 0;
+  let raw = 0, armed = false, shake = 0, pourUntil = 0, pourFrom = 0;
   const waiting = () => Number(root.dataset.waiting) > 0;
   const pull = spring(0, BACK);                     // how far the content is down, px
   const size = spring(0, SIZE);                     // the drop, 0 to 1
@@ -117,6 +120,7 @@ export function pullToRefresh(root, scope, { onRefresh, onState, threshold = THR
   let hot = false;                                  // the bump is pointed at or focused
   const nubAt = () => (waiting() || !tap ? 0 : hot ? NUB_HOT : 1);
   const nub = spring(nubAt(), SQUASH);              // the bump at the edge: a little wobble as it swells
+  const room = spring(waiting() ? 1 : 0, BACK);     // the gap the content leaves for the pill, 0 to 1: it outlasts the pill, until what poured has landed
   const squash = spring(0, SQUASH);
   const lean = spring(0, LEAN_BACK);                // how far the drop leans toward the finger, px
   const hintX = spring(0, GLIDE);                   // where the word is anchored: the drop, without its wobble
@@ -137,11 +141,12 @@ export function pullToRefresh(root, scope, { onRefresh, onState, threshold = THR
     const d = Math.max(0, pull.x), w = root.clientWidth, cx = w / 2 + shake;
     const k = Math.max(0, size.x), p = Math.max(0, pill.x), there = Math.max(k, p);
     // the content makes room for the pill while it hangs, and follows a pull
-    const down = d + PILL_GAP * Math.min(1, p);
+    const down = d + PILL_GAP * Math.max(0, Math.min(1, room.x));
     scroller.style.transform = down > 0.2 ? `translateY(${down.toFixed(2)}px)` : "";
-    lastDown = down;
     // the swell at the edge sinks into view a little as anything hangs from it
-    const sy = -SOURCE_R + Math.max(Math.max(0, nub.x) * NUB_PX, Math.min(SOURCE_R * 0.55, 6 + d * 0.35) * Math.min(1, there * 1.5));
+    // (over a pill it hardly shows until it's pulled: any lower and it meets the pill's flat top as a square stub, not a neck)
+    const shows = p > k ? PILL_SWELL : 6;
+    const sy = -SOURCE_R + Math.max(Math.max(0, nub.x) * NUB_PX, Math.min(SOURCE_R * 0.55, shows + d * 0.35) * Math.min(1, there * 1.5));
     source.setAttribute("cx", cx.toFixed(2));
     source.setAttribute("cy", sy.toFixed(2));
     source.setAttribute("r", (there > 0.01 || nub.x > 0.01 ? SOURCE_R : 0).toFixed(2));
@@ -184,7 +189,7 @@ export function pullToRefresh(root, scope, { onRefresh, onState, threshold = THR
       const roomy = Math.min(1, Math.max(0, 1 - over / 8));
       hint.style.opacity = p < 0.02 && k > 0.35 ? (Math.min(1, (k - 0.35) * 3) * roomy).toFixed(2) : "0";
     }
-    neck(line, { x: cx, y: sy }, { x: p > 0.02 ? cx : dx, y }, there > 0.05 ? NECK_W * Math.min(1, there) * (1 - stretch * 0.45) : 0);
+    neck(line, { x: cx, y: sy }, { x: p > 0.02 ? cx : dx, y }, there > 0.05 ? NECK_W * Math.min(1, there) * (1 - stretch * NECK_THIN) : 0);
     // the buds on their way down, and the rows growing out of them
     for (const b of buds) {
       b.c.setAttribute("cx", b.x.x.toFixed(2));
@@ -217,7 +222,10 @@ export function pullToRefresh(root, scope, { onRefresh, onState, threshold = THR
   const seen = new WeakSet();
   root.querySelectorAll("[data-pull-item]").forEach((el) => seen.add(el));
   let pourAt = 0;                                   // when the next bud may set off
-  /** Pour a new row in: a bud falls from where the drop or pill hangs to its place, and the row grows out of it. */
+  let landing = 0;                                  // when the last bud under way lands
+  /** Pour a new row in: a bud leaves the drop or pill for the top of the list, through the gap the content is still
+      holding open, so it never crosses the words; once they've all landed the content glides up and the rows grow
+      out of the top, one after another. */
   function pour(/** @type {HTMLElement} */ el) {
     const full = el.offsetHeight, reach = Math.hypot(el.offsetWidth / 2, full) + 4;
     if (reduced() || !full) return;
@@ -227,27 +235,24 @@ export function pullToRefresh(root, scope, { onRefresh, onState, threshold = THR
     el.style.clipPath = "circle(0px at 50% 0)";
     const row = { el, h: spring(0, ROW), c: spring(0, ROW), full, reach, pt, pb };
     rows.push(row);
-    const now = performance.now(), delay = Math.max(0, pourAt - now);
-    pourAt = Math.max(now, pourAt) + POUR_MS;
+    const now = performance.now(), delay = Math.max(0, pourAt - now), nth = rows.length - 1;
+    pourAt = Math.max(now, pourAt) + BUD_GAP_MS;
+    landing = now + delay + BUD_TRAVEL_MS;
     const cx = root.clientWidth / 2, from = pourFrom;
     scope.timeout(() => {
-      const o = root.getBoundingClientRect(), at = el.getBoundingClientRect();
       const c = scope.append(ink, /** @type {SVGCircleElement} */ (document.createElementNS(NS, "circle")));
       const bud = { c, x: spring(cx, BUD), y: spring(from, BUD), r: spring(BUD_R, SIZE) };
       buds.push(bud);
-      // aim for where the row will be once the content has glided back up
-      bud.y.set(at.top - o.top - lastDown + 4);
+      bud.y.set(4);
       scope.timeout(() => {
-        // it lands: the row grows out of it, and it melts into the row
-        row.h.set(full);
-        row.c.set(reach);
+        // it lands, and melts into the top; its row opens in its turn, once they're all down
         bud.r.set(0);
+        scope.timeout(() => { c.remove(); buds = buds.filter((b) => b !== bud); }, 400);
         scope.timeout(() => {
-          c.remove();
-          buds = buds.filter((b) => b !== bud);
-          rows = rows.filter((r) => r !== row);
-          clear(el);
-        }, 700);
+          row.h.set(full);
+          row.c.set(reach);
+          scope.timeout(() => { rows = rows.filter((r) => r !== row); clear(el); }, 700);
+        }, Math.max(0, landing - performance.now()) + nth * ROW_GAP_MS);
       }, BUD_TRAVEL_MS);
     }, delay);
     requestPaint();
@@ -337,8 +342,8 @@ export function pullToRefresh(root, scope, { onRefresh, onState, threshold = THR
       if (!reduced()) scope.timeout(bob, 260);
     } else {
       // the pill pours: it gives up its ink to the buds and goes back into the edge
+      // (the content stays where it is until they've landed)
       pourFrom = holderY();
-      pull.set(0);
       pill.set(0);
     }
     const started = performance.now();
@@ -350,7 +355,7 @@ export function pullToRefresh(root, scope, { onRefresh, onState, threshold = THR
     }
     bobbing = false;
     if (!scope.alive()) return;
-    if (!hadPill) { pourFrom = holderY(); pull.set(0); }    // the content glides back up as the rows come in
+    if (!hadPill) pourFrom = holderY();
     pourUntil = performance.now() + POUR_WINDOW_MS;
     await new Promise((r) => setTimeout(r, 60));    // let the rows the app just added be committed and seen
     const back = () => {
@@ -359,6 +364,7 @@ export function pullToRefresh(root, scope, { onRefresh, onState, threshold = THR
       pull.set(0);
       size.set(0);
       pill.set(waiting() ? 1 : 0);
+      room.set(waiting() ? 1 : 0);
       nub.set(nubAt());
       scope.timeout(() => { if (state === "settling") state = "idle"; }, 400);
     };
@@ -368,8 +374,8 @@ export function pullToRefresh(root, scope, { onRefresh, onState, threshold = THR
       return;
     }
     tell(ok ? "done" : "failed", arrived.length);
-    // the drop (or the pill) lasts as long as it's still pouring, then the edge takes what's left
-    scope.timeout(back, arrived.length ? Math.min(900, arrived.length * POUR_MS + 120) : 0);
+    // the gap stays open until the last bud is down, then the edge takes what's left and the content glides up
+    scope.timeout(back, arrived.length ? Math.max(0, landing - performance.now()) : 0);
   }
 
   /* ---- the gestures ---- */
@@ -437,7 +443,7 @@ export function pullToRefresh(root, scope, { onRefresh, onState, threshold = THR
   return {
     /** The waiting count changed: the pill buds out of the edge, or goes back into it. */
     sync() {
-      if (state === "idle" || state === "settling") pill.set(waiting() ? 1 : 0);
+      if (state === "idle" || state === "settling") { pill.set(waiting() ? 1 : 0); room.set(waiting() ? 1 : 0); }
       nub.set(nubAt());
       requestPaint();
     },

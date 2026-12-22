@@ -23,9 +23,9 @@ const accent = { background: "var(--gk-color-accent)", color: "var(--gk-color-ac
 
 /* ---- a week: tinted blocks placed by their hour, each pouring into a panel down the side ---- */
 
-const DAYS: [string, number][] = [["Mon", 15], ["Tue", 16], ["Wed", 17], ["Thu", 18], ["Fri", 19]];
-const TODAY = 3, NOW = "14:20";
-const HALF = 20;                       // px to half an hour, from 8:30 (so 9 AM's label has room above it) to 5 PM
+const DAYS: [string, number][] = [["Mon", 14], ["Tue", 15], ["Wed", 16], ["Thu", 17], ["Fri", 18]];
+const TODAY = 3, NOW = "14:30";
+const HALF = 22;                       // px to half an hour, from 8:30 (so 9 AM's label has room above it) to 5 PM
 const ROWS = 17;
 const hours = (t: string) => { const [h, m] = t.split(":").map(Number); return h + m / 60; };
 const at = (t: string) => (hours(t) - 8.5) * 2 + 1;
@@ -59,11 +59,11 @@ function Guest({ id, said, organiser }: { id: keyof typeof PEOPLE; said: Answer 
   const [name, hue] = PEOPLE[id];
   return (
     <li className="flex items-center gap-2.5">
-      <span className="relative grid size-6 flex-none place-items-center rounded-full text-[9px] font-semibold"
+      <span className="relative mr-0.5 grid size-7 flex-none place-items-center rounded-full text-[10px] font-semibold"
         style={{ background: `oklch(0.86 0.07 ${hue})`, color: `oklch(0.32 0.08 ${hue})` }}>
         {name.split(" ").map((w) => w[0]).join("")}
         {said === "yes" && (
-          <span className="absolute -right-1 -bottom-1 grid size-4 place-items-center rounded-full" style={{ ...accent, border: "1.5px solid var(--gk-expandable-card-surface)" }}>
+          <span className="absolute -right-1.5 -bottom-1.5 grid size-4 place-items-center rounded-full" style={{ ...accent, border: "1.5px solid var(--gk-expandable-card-surface)" }}>
             <HugeiconsIcon icon={Tick02Icon} size={8} strokeWidth={3} />
           </span>
         )}
@@ -90,8 +90,9 @@ const item = (e: Ev, you: Answer | null, answer: (a: Answer) => void): Expandabl
   return {
     label: `${e.what}, ${DAYS[e.day].join(" ")}, ${clock(e.from)} to ${clock(e.to)}`,
     title: (
-      <span className="flex gap-2">
-        <span className="mt-[6px] size-2 flex-none rounded-full" style={{ background: t.ink }} />
+      <span className="flex gap-2.5">
+        {/* in a column as wide as the icons below it, so the title and the rest line up */}
+        <span className="mt-[6px] grid w-4 flex-none justify-items-center"><span className="size-2 rounded-full" style={{ background: t.ink }} /></span>
         <span><span className="block">{e.what}</span><span className="block text-[12px] font-normal text-muted">{when}</span></span>
       </span>
     ),
@@ -112,7 +113,7 @@ const item = (e: Ev, you: Answer | null, answer: (a: Answer) => void): Expandabl
           <div className="flex gap-2.5">
             <HugeiconsIcon icon={Video01Icon} size={16} strokeWidth={1.8} className="mt-0.5 flex-none text-muted" />
             <span className="min-w-0">
-              <button type="button" className="block font-medium" style={{ color: "var(--gk-color-accent-text)" }}>Join call</button>
+              <button type="button" className="-my-[3px] block py-[3px] font-medium" style={{ color: "var(--gk-color-accent-text)" }}>Join call</button>
               <span className="block truncate text-muted">{e.call}</span>
             </span>
           </div>
@@ -146,10 +147,10 @@ const item = (e: Ev, you: Answer | null, answer: (a: Answer) => void): Expandabl
 const TEAM_CALL: Ev["guests"] = [["ines", "yes"], ["tomas", "yes"], ["ama", null], ["leo", "yes"]];
 const WEEK: Ev[] = [
   { day: 0, from: "09:00", to: "09:30", hue: null, what: "Stand-up", call: "meet.studio.co/stand-up", guests: TEAM_CALL, you: "yes", note: "Blockers first, then what shipped." },
-  { day: 0, from: "13:00", to: "14:30", hue: 240, what: "Onboarding workshop", place: "Room 2, second floor", guests: [["ama", "yes"], ["kofi", "yes"], ["rui", null]], you: null, note: "Walk the new starters through the design system and where things live." },
+  { day: 0, from: "13:00", to: "14:30", hue: 240, what: "Onboarding", place: "Room 2, second floor", guests: [["ama", "yes"], ["kofi", "yes"], ["rui", null]], you: null, note: "Walk the new starters through the design system and where things live." },
   { day: 1, from: "10:00", to: "11:00", hue: 350, what: "Design review", place: "Room 2, second floor", guests: [["ines", "yes"], ["tomas", "maybe"]], you: "yes", note: "Two versions of the checkout's address step to pick between." },
   { day: 2, from: "09:00", to: "09:30", hue: null, what: "Stand-up", call: "meet.studio.co/stand-up", guests: TEAM_CALL, you: "yes", note: "Blockers first, then what shipped." },
-  { day: 2, from: "14:00", to: "16:00", hue: 220, what: "Focus: launch notes", note: "Draft the release notes and the post for Thursday. No meetings." },
+  { day: 2, from: "14:00", to: "16:00", hue: 220, what: "Launch notes", note: "Draft the release notes and the post for Thursday. No meetings." },
   { day: 3, from: "11:00", to: "12:00", hue: 290, what: "1:1 with Leo", place: "Café on the corner", guests: [["leo", "yes"]], you: null, note: "Roadmap for the new year, and the hiring plan." },
   { day: 4, from: "12:30", to: "13:30", hue: 155, what: "Team lunch", place: "Tasca do Chico", guests: [["tomas", "yes"], ["ines", "yes"], ["ama", "no"], ["leo", null]], you: "maybe", note: "Table booked under the studio." },
   { day: 4, from: "15:00", to: "16:00", hue: 85, what: "Demo day", call: "meet.studio.co/demo-day", guests: [["leo", "yes"], ["ines", "yes"], ["tomas", null]], you: null, note: "Five minutes each. Show the thing, not the slides." },
@@ -168,7 +169,7 @@ function Week() {
       } as CSSProperties}>
       {(cards) => (
         <DemoFrame heading="Week 51" status="8 events">
-          <div className="-mx-1 grid grid-cols-[44px_1fr]">
+          <div className="-mx-1 grid grid-cols-[52px_1fr]">
             <span />
             <div className="grid grid-cols-5 pb-2 text-center text-[11px] text-muted">
               {DAYS.map(([d, n], i) => (
@@ -180,7 +181,7 @@ function Week() {
               ))}
             </div>
             {/* the hours, each label centred on its line; and now, in the accent */}
-            <div className="relative text-right text-[10px] tabular-nums text-muted" style={{ height: HALF * ROWS }}>
+            <div className="relative text-right text-[11px] tabular-nums text-muted" style={{ height: HALF * ROWS }}>
               {[9, 10, 11, 12, 13, 14, 15, 16].map((h) => Math.abs(hours(NOW) - h) > 0.4 && (
                 <span key={h} className="absolute right-2 -translate-y-1/2 whitespace-nowrap" style={{ top: (h - 8.5) * HALF * 2 }}>{clock(`${h}:00`)}</span>
               ))}
@@ -196,8 +197,8 @@ function Week() {
                 {DAYS.map(([d]) => <span key={d} style={{ borderLeft: `1px solid ${LINE}` }} />)}
               </div>
               <div className="relative">{cards}</div>
-              {/* now: a dotted line across the week, with a bead where it starts */}
-              <div aria-hidden="true" className="pointer-events-none absolute inset-x-0" style={{ top: now, borderTop: "1.5px dotted var(--gk-color-accent)" }}>
+              {/* now: a dotted line across today only, so it never runs through another day's events, with a bead where it starts */}
+              <div aria-hidden="true" className="pointer-events-none absolute" style={{ top: now, left: `${TODAY * 20}%`, width: "20%", borderTop: "1.5px dotted var(--gk-color-accent)" }}>
                 <span className="absolute -top-[4px] -left-[3.5px] size-[6.5px] rounded-full" style={{ background: "var(--gk-color-accent)" }} />
               </div>
             </div>
@@ -235,10 +236,10 @@ function Settings() {
       label: "Notifications",
       card: face(BellIcon, "Notifications", !notify ? "Off" : `On${quiet ? " · quiet 22:00–07:00" : ""} · ${sound === "none" ? "silent" : sound}`),
       detail: (
-        <div className="flex flex-col gap-1">
+        <div className="flex min-h-full flex-col gap-1">
           <Line id={`${id}-n`} control={<Switch checked={notify} onCheckedChange={setNotify} aria-labelledby={`${id}-n`} />}>Allow notifications</Line>
           <Line id={`${id}-q`} control={<Switch checked={quiet} onCheckedChange={setQuiet} disabled={!notify} aria-labelledby={`${id}-q`} />}>Quiet 22:00–07:00</Line>
-          <p id={`${id}-s`} className={`${muted} mt-3 mb-1.5`}>Sound</p>
+          <p id={`${id}-s`} className={`${muted} mt-auto pt-3 pb-1.5`}>Sound</p>
           <SegmentedControl aria-labelledby={`${id}-s`} value={sound} onValueChange={setSound} disabled={!notify}
             options={[{ value: "chime", label: "Chime" }, { value: "pop", label: "Pop" }, { value: "none", label: "None" }]} />
         </div>
@@ -248,12 +249,12 @@ function Settings() {
       label: "Playback",
       card: face(PlayCircleIcon, "Playback", `${{ auto: "Auto", high: "High", saver: "Data saver" }[quality]} · volume ${volume}%`),
       detail: (
-        <div className="flex flex-col">
+        <div className="flex min-h-full flex-col">
           <p id={`${id}-v`} className={`${muted} mb-1`}>Video quality</p>
           <SegmentedControl aria-labelledby={`${id}-v`} value={quality} onValueChange={setQuality}
             options={[{ value: "auto", label: "Auto" }, { value: "high", label: "High" }, { value: "saver", label: "Data saver" }]} />
-          <p id={`${id}-vol`} className={`${muted} mt-2`}>Volume</p>
-          <GooSlider aria-labelledby={`${id}-vol`} value={volume} onValueChange={setVolume} min={0} max={100} step={5} formatValue={(v) => `${v}%`} />
+          <div className={`${muted} flex justify-between tabular-nums mt-auto pt-2`}><span id={`${id}-vol`}>Volume</span><span aria-hidden="true">{`${volume}%`}</span></div>
+          <GooSlider className="[--gk-goo-slider-width:100%]" aria-labelledby={`${id}-vol`} value={volume} onValueChange={setVolume} min={0} max={100} step={5} formatValue={(v) => `${v}%`} />
         </div>
       ),
     },
@@ -261,10 +262,10 @@ function Settings() {
       label: "Storage",
       card: face(Database01Icon, "Storage", `Cache up to ${cache} GB${clear ? " · cleared on exit" : ""}`),
       detail: (
-        <div className="flex flex-col">
-          <p id={`${id}-c`} className={muted}>Offline cache</p>
-          <GooSlider aria-labelledby={`${id}-c`} value={cache} onValueChange={setCache} min={1} max={10} step={1} formatValue={(v) => `${v} GB`} />
-          <div className="mt-3"><Line id={`${id}-x`} control={<Switch checked={clear} onCheckedChange={setClear} aria-labelledby={`${id}-x`} />}>Clear it when I close the app</Line></div>
+        <div className="flex min-h-full flex-col">
+          <div className={`${muted} flex justify-between tabular-nums`}><span id={`${id}-c`}>Offline cache</span><span aria-hidden="true">{`${cache} GB`}</span></div>
+          <GooSlider className="[--gk-goo-slider-width:100%]" aria-labelledby={`${id}-c`} value={cache} onValueChange={setCache} min={1} max={10} step={1} formatValue={(v) => `${v} GB`} />
+          <div className="mt-auto pt-3"><Line id={`${id}-x`} control={<Switch checked={clear} onCheckedChange={setClear} aria-labelledby={`${id}-x`} />}>Clear it when I close the app</Line></div>
         </div>
       ),
     },

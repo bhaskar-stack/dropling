@@ -38,6 +38,7 @@ const NARROW = 0.05;            // each layer back is this much narrower
 const RADIUS = 12;
 const RIM = 1;                  // each card's rim: the same goo, this much bigger, under it
 const RISE_FROM = 14;           // a new toast starts this far below the edge
+const OVER = 0.25;              // how much of its overshoot a landing toast shows sideways
 const CLOSE_DELAY_MS = 140;     // the pointer crossing a gap between toasts doesn't snap them back together
 const LEAVE_MS = 320;
 const TICK_MS = 100;
@@ -208,7 +209,9 @@ export function toastStack(root, scope, { onRemove, onPause, hotkey = "alt+KeyT"
   function paint() {
     const W = list.clientWidth, x0 = list.offsetLeft, y0 = list.offsetTop;
     for (const t of toasts.values()) {
-      const s = t.s.x, h = Math.max(0, t.h.x * (1 + s * 0.05)), w = Math.max(0, W * t.w.x * (1 - s * 0.03));
+      // it lands a touch wider than it rests, never so wide that it runs into the edges of what it's in
+      const s = t.s.x, wide = t.w.x > 1 ? 1 + (t.w.x - 1) * OVER : t.w.x;
+      const h = Math.max(0, t.h.x * (1 + s * 0.05)), w = Math.max(0, W * wide * (1 - s * 0.03));
       const y = t.top.x - (h - t.h.x) / 2;
       const x = x0 + (W - w) / 2, rx = Math.min(RADIUS, h / 2, w / 2), seen = h > 0.5 && w > 0.5 ? RIM : 0;
       t.rect.setAttribute("x", x.toFixed(2));
@@ -222,12 +225,17 @@ export function toastStack(root, scope, { onRemove, onPause, hotkey = "alt+KeyT"
       t.rim.setAttribute("height", (h + seen * 2).toFixed(2));
       t.rim.setAttribute("rx", (rx + seen).toFixed(2));
       t.el.style.transform = `translateY(${t.top.x.toFixed(2)}px)`;
-      t.el.style.opacity = Math.max(0, Math.min(1, t.o.x)).toFixed(3);
+      // one that has gone behind a newer toast loses its words at once, so they never show through or beside it
+      t.el.style.opacity = Math.max(0, Math.min(1, t.depth ? t.o.x * 4 - 3 : t.o.x)).toFixed(3);
+      // the words only ever show inside their own goo: they come out as it spreads and go in as it shrinks, so
+      // none are left hanging in the air for the next toast to slide over
+      const up = Math.max(0, y - t.top.x), down = Math.max(0, t.hNat - (y - t.top.x) - h), side = Math.max(0, (W - w) / 2);
+      t.el.style.clipPath = up + down + side > 1.5 ? `inset(${up.toFixed(1)}px ${side.toFixed(1)}px ${down.toFixed(1)}px round ${rx.toFixed(1)}px)` : "";
     }
   }
   scope.frame(paint);
   scope.attr(root, "data-mounted", "");
-  scope.defer(() => toasts.forEach((t) => { t.el.style.transform = t.el.style.opacity = ""; t.el.inert = false; }));
+  scope.defer(() => toasts.forEach((t) => { t.el.style.transform = t.el.style.opacity = t.el.style.clipPath = ""; t.el.inert = false; }));
 
   /* ---- leaving: back to a drop, then gone ---- */
 

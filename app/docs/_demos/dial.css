@@ -48,7 +48,7 @@
   --gk-dial-groove: #2b2e33;
   --gk-dial-pip: #6c727b;
   --gk-dial-face-inset: 27%;
-  --gk-dial-label-at: .43;
+  --gk-dial-label-at: .395;
   color: var(--steel-ink);
 }
 .oven .gk-dial-goo { filter: drop-shadow(0 0 3px rgb(255 122 26 / .75)); }
@@ -93,8 +93,8 @@
 
 @media (prefers-reduced-motion: reduce) { .oven-heat { transition: none; } }
 
-/* the oven keeps its own steel knob: no faint ring round its dials */
-.oven .gk-dial-halo, .oven .gk-dial-face::before { display: none; }
+/* the oven keeps its own steel knob: no well round it */
+.oven .gk-dial-face::before { display: none; }
 
 /* the timer's flip cards: flat, a card's tone, a seam of the page across the middle */
 .flaps { display: flex; align-items: center; gap: 4px; --w: 30px; --h: 42px; --fs: 27px; --r: 7px;

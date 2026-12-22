@@ -16,7 +16,7 @@
   --gk-dial-plate: color-mix(in srgb, var(--gk-color-fg) 3%, var(--gk-color-bg));
   --gk-dial-face-inset: 9%;    /* the plate's edge in from the dial's: the groove and the ticks are cut into it */
   --gk-dial-cap-inset: 22.5%;  /* the knob's edge in from the plate's: just inside the groove */
-  --gk-dial-label-at: .47;     /* the labels' distance from the centre, as a share of the size */
+  --gk-dial-label-at: .45;     /* where the labels begin: their near edge's distance from the centre, as a share of the size */
   --gk-focus-bead: none;
   /* depth, as on a real one: light catching the top edges, and shade under what stands up or down in what's sunk */
   --gk-dial-lift: light-dark(rgb(255 255 255 / .95), rgb(255 255 255 / .08));
@@ -111,8 +111,6 @@
 .gk-dial-tick { stroke: var(--gk-dial-pip); stroke-width: .7px; stroke-linecap: round; transition: stroke .2s ease; }
 .gk-dial-tick[data-firm] { stroke: var(--gk-dial-pip-firm); stroke-width: .8px; }
 .gk-dial-tick[data-on] { stroke: var(--gk-dial-ink); }
-/* a faint ring round it all, and the labels between it and the ticks */
-.gk-dial-halo { fill: none; stroke: color-mix(in srgb, var(--gk-color-fg) 8%, transparent); stroke-width: .35px; }
 .gk-dial-static-marker { fill: var(--gk-dial-ink); }
 .gk-dial-static-fill { fill: none; stroke: var(--gk-dial-ink); stroke-linecap: round; }
 .gk-dial[data-mounted] :is(.gk-dial-static-marker, .gk-dial-static-fill) { display: none; }
@@ -125,12 +123,16 @@
 .gk-dial-goo .gk-dial-ghost { fill: color-mix(in srgb, var(--gk-color-fg) 9%, var(--gk-color-bg)); stroke: var(--gk-dial-ink); stroke-width: 1.6px; transition: stroke .35s ease; }
 
 
-/* the labels round the outside, each at its stop's angle */
+/* the labels round the outside, each at its stop's angle and pushed out by its own size, so it's the near edge that
+   keeps the distance: a wide "16°" low on the side stands as clear of the plate as a "22°" on top */
 .gk-dial-label {
   position: absolute;
   left: 50%;
   top: 50%;
-  transform: translate(-50%, -50%) rotate(var(--gk-dial-angle)) translateY(calc(var(--gk-dial-size) * var(--gk-dial-label-at) * -1)) rotate(calc(-1 * var(--gk-dial-angle)));
+  --gk-dial-out: calc(var(--gk-dial-size) * var(--gk-dial-label-at));
+  transform: translate(
+    calc(sin(var(--gk-dial-angle)) * var(--gk-dial-out) + (clamp(-1, sin(var(--gk-dial-angle)) * 1.4, 1) - 1) * 50%),
+    calc(cos(var(--gk-dial-angle)) * var(--gk-dial-out) * -1 - (clamp(-1, cos(var(--gk-dial-angle)) * 1.4, 1) + 1) * 50%));
   font-family: var(--font-mono, ui-monospace, monospace);
   font-size: 11px;
   line-height: 1;

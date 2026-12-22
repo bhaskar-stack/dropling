@@ -64,7 +64,8 @@
 .gk-toast-stack-body { margin: 0; font-size: 12px; line-height: 17px; color: var(--gk-color-muted); }
 .gk-toast-stack-actions { flex: none; display: flex; align-items: center; gap: 12px; height: 20px; }
 .gk-toast-stack-action {
-  padding: 0;
+  margin: -3px -4px;   /* 24px tall to press, and no bigger to look at */
+  padding: 3px 4px;
   border: 0;
   background: none;
   color: var(--gk-color-accent-text);

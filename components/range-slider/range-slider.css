@@ -32,21 +32,22 @@
 
 /* each thumb's handle: a dot before the engine runs, then a clear target over the goo that takes focus */
 .gk-range-slider-thumb {
-  position: absolute; top: 52px; left: calc(var(--p, 0) * 100%); width: 16px; height: 16px; margin-left: -8px;
+  position: absolute; z-index: 2; top: 52px; left: calc(var(--p, 0) * 100%); width: 16px; height: 16px; margin-left: -8px;
   border-radius: 50%; background: var(--gk-range-slider-ink); outline: none;
 }
 .gk-range-slider-thumb::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
 .gk-range-slider[data-mounted] .gk-range-slider-thumb { background: transparent; }
 
 /* the goo layer reaches 60px past each end, so the bubble isn't clipped at the extremes */
-.gk-range-slider-goo { position: absolute; left: -60px; top: 0; width: calc(100% + 120px); height: 80px; overflow: visible; pointer-events: none; }
+.gk-range-slider-goo { position: absolute; z-index: 1;   /* over the track, or it shows as a slit through the thumbs */
+  left: -60px; top: 0; width: calc(100% + 120px); height: 80px; overflow: visible; pointer-events: none; }
 .gk-range-slider-goo g { fill: var(--gk-range-slider-ink); stroke: var(--gk-range-slider-ink); }
 .gk-range-slider-neck, .gk-range-slider-bond { stroke-linecap: round; fill: none; }
 
 /* text never goes inside the filter: the label rides on top and follows the bubble */
 .gk-range-slider-label {
   position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: center; gap: 1px;
-  white-space: nowrap; pointer-events: none; color: var(--gk-range-slider-on-ink); opacity: 0;
+  z-index: 2; white-space: nowrap; pointer-events: none; color: var(--gk-range-slider-on-ink); opacity: 0;
   font-weight: 600; font-size: 12.5px; line-height: 1; font-variant-numeric: tabular-nums;
 }
 
@@ -57,5 +58,8 @@
 .gk-range-slider-tick[data-major] { height: 8px; width: 1.5px; margin-left: -.75px; }
 .gk-range-slider-tick[data-on] { background: var(--gk-range-slider-ink); }
 .gk-range-slider-tick b { position: absolute; top: 13px; left: 50%; transform: translateX(-50%); font-weight: 400; font-size: 11px; color: var(--gk-range-slider-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* the two end labels sit inside the ends, in line with whatever's above and below the slider */
+.gk-range-slider-tick:first-child b { left: 0; transform: none; }
+.gk-range-slider-tick:last-child b { left: auto; right: 0; transform: none; }
 
 @media (prefers-reduced-motion: reduce) { .gk-range-slider-tick { transition: none; } }

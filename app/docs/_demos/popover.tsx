@@ -32,7 +32,6 @@ const START = [
   { name: "Budget.xlsx", size: "860 KB", folder: "Plans", star: false },
   { name: "Moodboard.png", size: "6.1 MB", folder: "Design", star: true },
   { name: "Kickoff notes.txt", size: "12 KB", folder: "Archive", star: false },
-  { name: "Invoice 0412.pdf", size: "180 KB", folder: "Archive", star: false },
 ];
 const FOLDERS = ["Plans", "Design", "Archive"];
 /* a copy's name: "Budget copy.xlsx", then "Budget copy 2.xlsx", and on, never one that's taken */
@@ -74,12 +73,12 @@ function Files() {
         {said || `${files.length} ${files.length === 1 ? "file" : "files"}`}
       </span>
     }>
-      {/* it scrolls once there are more than fit; a menu opens up or down to stay inside it (and the list scrolls
+      {/* five whole rows fit, never part of one; it scrolls once there are more than that; a menu opens up or down to stay inside it (and the list scrolls
           a little first, if it must). It reaches into the panel's padding at the sides, so a submenu fits beside a menu */}
-      <ul ref={rows} className="-mx-3 flex h-[316px] flex-col overflow-y-auto px-3 [scrollbar-width:thin]">
+      <ul ref={rows} className="-mx-3 -my-3 flex h-[340px] flex-col overflow-y-auto px-3 [scrollbar-width:thin]">
         {files.map((f) => (
-          <li key={f.name} data-file={f.name} className="flex shrink-0 items-center gap-3 border-t-[0.5px] border-fg/[0.16] py-3 first:border-t-0 first:pt-0">
-            <HugeiconsIcon icon={File01Icon} size={18} strokeWidth={1.6} className="mt-px shrink-0 self-start text-muted" />
+          <li key={f.name} data-file={f.name} className="flex h-[68px] shrink-0 items-center gap-3 border-t-[0.5px] border-fg/[0.16] first:border-t-0">
+            <HugeiconsIcon icon={File01Icon} size={18} strokeWidth={1.6} className="shrink-0 text-muted" />
             <span className="flex min-w-0 flex-1 flex-col">
               <span className="truncate text-[13px] font-medium">{f.name}{f.star && <span className="sr-only">, starred</span>}</span>
               <span className="text-[12px] text-muted">{f.size} · {f.folder}</span>
@@ -151,10 +150,11 @@ function Toolbar() {
   return (
     <DemoFrame heading="Editor" status={[on.bold && "Bold", on.italic && "Italic"].filter(Boolean).join(" · ") || "Plain"} className="w-96">
       <div className="flex h-[316px] flex-col justify-between gap-4">
-        <p className="text-[14px] leading-relaxed" style={{ fontWeight: on.bold ? 600 : 400, fontStyle: on.italic ? "italic" : "normal" }}>
-          Point along the toolbar, or Tab through it: one hint comes out and slides from button to button.
-        </p>
-        <PopoverHints role="toolbar" aria-label="Formatting" side="top" className="gap-1 self-end"
+        <div className="flex flex-col gap-3 text-[14px] leading-relaxed" style={{ fontWeight: on.bold ? 600 : 400, fontStyle: on.italic ? "italic" : "normal" }}>
+          <p>We land at nine and walk the harbour before breakfast. Ana has the map, Kofi has the keys, and the bakery on the corner opens at eight.</p>
+          <p>Lunch is at the market, then the ferry across. Bring a jacket for the way back.</p>
+        </div>
+        <PopoverHints role="toolbar" aria-label="Formatting" side="top" className="-mb-1 gap-1 self-center"
           hints={TOOLS.map((t) => <span key={t.key} className="flex items-center gap-2">{t.label}<kbd className="font-mono text-[11px] text-muted">{t.keys}</kbd></span>)}>
           {TOOLS.map((t) => (
             <button key={t.key} type="button" aria-label={t.label} aria-pressed={toggles(t.key) ? !!on[t.key] : undefined}

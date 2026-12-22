@@ -18,10 +18,12 @@ import {
 import { ActionButton } from "../../../components/action-button/action-button";
 import { DemoStage } from "../_shell/demo-stage";
 import { DemoFrame } from "../_shell/demo-frame";
+import { Veil } from "../_shell/veil";
 
 const plural = (n: number, one: string) => `${n} ${one}${n === 1 ? "" : "s"}`;
 /* while the actions are out, what's under them steps back */
-const dim = (open: boolean) => `transition-opacity duration-200 motion-reduce:transition-none ${open ? "opacity-25" : ""}`;
+const fade = (open: boolean, under = false) => `transition-opacity duration-200 motion-reduce:transition-none ${open ? (under ? "opacity-0" : "opacity-25") : "delay-150"}`;   // "under": right beneath one, so it goes altogether
+const dim = (open: boolean) => fade(open);
 const divided = "border-t-[0.5px] border-fg/[0.16] first:border-t-0";
 
 type Row = { id: number; icon: IconSvgElement; title: string; meta: string };
@@ -35,10 +37,10 @@ const KINDS: Record<string, { icon: IconSvgElement; title: string; meta: string 
 };
 const NOTES: Row[] = [
   { id: 1, icon: CheckListIcon, title: "Groceries", meta: "Today · 3 of 7" },
-  { id: 2, icon: Note01Icon, title: "Cabin weekend", meta: "Yesterday" },
-  { id: 3, icon: Mic01Icon, title: "Idea for the talk", meta: "Mon · 1:04" },
+  { id: 2, icon: Note01Icon, title: "Cabin trip", meta: "Yesterday" },
+  { id: 3, icon: Mic01Icon, title: "Talk idea", meta: "Mon · 1:04" },
   { id: 4, icon: Note01Icon, title: "Book list", meta: "12 Dec" },
-  { id: 5, icon: Image01Icon, title: "Whiteboard, sprint 9", meta: "9 Dec" },
+  { id: 5, icon: Image01Icon, title: "Whiteboard", meta: "9 Dec" },
 ];
 
 function List({ rows }: { rows: Row[] }) {
@@ -66,6 +68,7 @@ function Notes() {
     <DemoFrame heading="Notes" status={plural(count, "note")} className="w-[340px]">
       <div className="relative h-[304px] overflow-visible">
         <div className={`h-full overflow-hidden ${dim(open)}`}><List rows={rows} /></div>
+        <Veil on={open} from="right" size={196} />
         <ActionButton label="New note" className="!absolute right-0 bottom-0" onOpenChange={setOpen}
           actions={Object.entries(KINDS).map(([label, k]) => ({ label, icon: k.icon, onSelect: () => add(label) }))} />
       </div>
@@ -93,8 +96,8 @@ function Chat() {
   return (
     <DemoFrame heading="Maya" className="w-[340px]">
       <div className="flex h-[304px] flex-col justify-end gap-2">
-        {msgs.map((m) => (
-          <p key={m.id} className={`flex max-w-[78%] items-center gap-1.5 rounded-2xl px-3.5 py-2 text-sm ${dim(open)} ${m.mine ? "self-end rounded-br-md bg-fg text-bg" : "self-start rounded-bl-md bg-surface text-fg"}`}>
+        {msgs.map((m, i) => (
+          <p key={m.id} className={`flex max-w-[78%] items-center gap-1.5 rounded-2xl px-3.5 py-2 text-sm ${fade(open, i === msgs.length - 1)} ${m.mine ? "self-end rounded-br-md bg-fg text-bg" : "self-start rounded-bl-md bg-surface text-fg"}`}>
             {m.icon && <HugeiconsIcon icon={m.icon} size={16} />}{m.text}
           </p>
         ))}
@@ -132,10 +135,13 @@ function Journal() {
   return (
     <DemoFrame heading="Journal" status={`${count} entries`} className="w-[340px]">
       <div className="flex h-[304px] flex-col">
-        <div className={`flex-1 overflow-hidden ${dim(open)}`}><List rows={rows} /></div>
-        <nav className="flex items-center justify-between border-t-[0.5px] border-fg/[0.16] pt-3" aria-label="Tabs">
+        <div className="relative flex-1 overflow-hidden">
+          <div className={dim(open)}><List rows={rows} /></div>
+          <Veil on={open} size={116} />
+        </div>
+        <nav className={`flex items-center justify-between border-t-[0.5px] pt-3 transition-colors duration-200 motion-reduce:transition-none ${open ? "border-transparent" : "border-fg/[0.16]"}`} aria-label="Tabs">
           {TABS.map((icon, i) => icon
-            ? <span key={i} className={`grid size-10 place-items-center ${i === 0 ? "text-fg" : "text-muted"} ${dim(open)}`}><HugeiconsIcon icon={icon} size={22} /></span>
+            ? <span key={i} className={`grid size-10 place-items-center ${i === 0 ? "text-fg" : "text-muted"} ${fade(open, i === 1 || i === 3)}`}><HugeiconsIcon icon={icon} size={22} /></span>
             : <ActionButton key={i} label="New entry" spread={150} onOpenChange={setOpen}
                 actions={Object.entries(ENTRIES).map(([label, e]) => ({ label, icon: e.icon, onSelect: () => add(label) }))} />)}
         </nav>

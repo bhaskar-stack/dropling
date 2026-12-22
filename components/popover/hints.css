@@ -21,9 +21,10 @@
   overflow: visible;
   pointer-events: none;
   z-index: 2;
-  filter: drop-shadow(0 0 .7px light-dark(rgb(0 0 0 / .26), rgb(255 255 255 / .24)));
+  filter: drop-shadow(0 0 .7px var(--gk-hint-edge, light-dark(rgb(0 0 0 / .26), rgb(255 255 255 / .24))));
 }
-/* the hint's colour: a component can set --gk-hint-surface and --gk-hint-ink to match the buttons it names */
+/* the hint's colour: a component can set --gk-hint-surface and --gk-hint-ink to match the buttons it names, and then
+   --gk-hint-edge to transparent, so no line shows where the hint runs into its button */
 .gk-popover-hints-goo g { fill: var(--gk-hint-surface, var(--gk-popover-surface, light-dark(#ffffff, #1c1c1c))); stroke: var(--gk-hint-surface, var(--gk-popover-surface, light-dark(#ffffff, #1c1c1c))); }
 .gk-popover-hints-goo rect { stroke: none; }
 .gk-popover-hints-bubble {

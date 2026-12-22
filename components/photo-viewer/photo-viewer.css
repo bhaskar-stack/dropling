@@ -58,7 +58,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: color-mix(in srgb, var(--gk-color-bg) 92%, transparent);
+  background: var(--gk-color-bg);   /* solid once it's up: a hint of the thumbnails would show through the caption and the buttons */
   opacity: var(--gk-photo-viewer-scrim, 0);
   cursor: zoom-out;
 }

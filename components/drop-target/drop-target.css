@@ -7,10 +7,10 @@
 
 .gk-drop-target {
   --gk-drop-target-ink: light-dark(#ececef, #252525);
-  --gk-drop-target-near: var(--gk-color-accent);
+  --gk-drop-target-near: var(--gk-color-accent-text);
   --gk-drop-target-frame: light-dark(#f6f6f7, #1b1b1b);
   --gk-drop-target-rule: light-dark(rgba(0, 0, 0, .07), rgba(255, 255, 255, .07));
-  --gk-drop-target-status: var(--gk-color-accent);
+  --gk-drop-target-status: var(--gk-color-accent-text);
 
   position: relative;
   display: flex;

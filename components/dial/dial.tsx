@@ -68,8 +68,8 @@ export interface DialProps {
 const PREFIX = "gk-dial";
 /* the track is drawn in a 100-unit box, so it scales with the dial */
 const R = RING * 100, DOT_U = DOT * 100;
-/* the ticks stand just outside the groove, a firm stop's longer; a faint ring round it all */
-const TICK_IN = R + DOT_U + 2.6, TICK = 2.4, TICK_FIRM = 4, HALO = 49.5;
+/* the ticks stand just outside the groove, a firm stop's longer */
+const TICK_IN = R + DOT_U + 2.6, TICK = 2.4, TICK_FIRM = 4;
 /* the server and the browser can differ in a trig result's last digits, and the drawn SVG has to match exactly to
    hydrate: every point is kept to a thousandth of a unit, far finer than a pixel */
 const snap = (n: number) => Math.round(n * 1000) / 1000;
@@ -133,7 +133,6 @@ export function Dial({
             ? <circle className={`${PREFIX}-groove`} strokeWidth={DOT_U * 2 + 2.6} cx="50" cy="50" r={R} />
             : <path className={`${PREFIX}-groove`} strokeWidth={DOT_U * 2 + 2.6}
               d={`M${ends[0].x} ${ends[0].y}A${R} ${R} 0 ${sweep > 180 ? 1 : 0} 1 ${ends[1].x} ${ends[1].y}`} />}
-          <circle className={`${PREFIX}-halo`} cx="50" cy="50" r={HALO} />
           {stops.map((s, i) => {
             // a full ring's last stop sits on its first: one tick there
             if (ring && i === n - 1) return null;

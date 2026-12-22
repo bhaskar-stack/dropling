@@ -36,14 +36,15 @@
 }
 .gk-goo-slider[data-mounted] .gk-goo-slider-thumb-static { display: none; }
 
-/* the goo layer reaches 60px past each end, so the bubble isn't clipped at the extremes */
-.gk-goo-slider-goo { position: absolute; left: -60px; top: 0; width: calc(100% + 120px); height: 80px; overflow: visible; pointer-events: none; }
+/* the goo layer reaches 60px past each end, so the bubble isn't clipped at the extremes; it lies over the track, so
+   the track never shows through the thumb */
+.gk-goo-slider-goo { position: absolute; z-index: 1; left: -60px; top: 0; width: calc(100% + 120px); height: 80px; overflow: visible; pointer-events: none; }
 .gk-goo-slider-goo g { fill: var(--gk-goo-slider-ink); stroke: var(--gk-goo-slider-ink); }
 .gk-goo-slider-neck { stroke-linecap: round; fill: none; }
 
 /* text never goes inside the filter: the label rides on top and follows the bubble */
 .gk-goo-slider-label {
-  position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: center; gap: 1px;
+  position: absolute; z-index: 2; left: 0; top: 0; display: flex; flex-direction: column; align-items: center; gap: 1px;
   white-space: nowrap; pointer-events: none; color: var(--gk-goo-slider-on-ink); opacity: 0;
   font-weight: 600; font-size: 12.5px; line-height: 1; font-variant-numeric: tabular-nums;
 }
