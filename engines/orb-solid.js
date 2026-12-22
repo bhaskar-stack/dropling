@@ -18,9 +18,9 @@ export const facing = (turn, tilt) => ({ X: seen([1, 0, 0], turn, tilt), Y: seen
  * The fragment shader for a body of goo.
  * @param {string} uniforms
  * @param {string} goo  with a float goo(vec3 p): how far p is from it
- * @param {{ size: number, pace: number, begin?: string, look?: string }} how  size: how big it's drawn; pace: how much of that distance is safe to walk at once; begin: before the walk; look: its colour, into c
+ * @param {{ size: number, pace: number, begin?: string, creases?: boolean, look?: string }} how  size: how big it's drawn; pace: how much of that distance is safe to walk at once; begin: before the walk; creases: keep glints out of them; look: its colour, into c
  */
-export const solid = (uniforms, goo, { size, pace, begin = "", look = "c = tones(l, w);" }) => `#version 300 es
+export const solid = (uniforms, goo, { size, pace, begin = "", creases = true, look = "c = tones(l, w, shut);" }) => `#version 300 es
 precision highp float;
 out vec4 o;
 uniform vec2 res;
@@ -32,10 +32,11 @@ float smin(float a, float b, float k) { float h = max(k - abs(a - b), 0.) / k; r
 float rod(vec3 p, vec3 a, vec3 b, out float h) { vec3 ab = b - a; h = clamp(dot(p - a, ab) / max(dot(ab, ab), 1e-5), 0., 1.); return length(p - a - ab * h); }
 ${goo}
 float at_(vec3 p) { float z = born * ${size.toFixed(3)}; return goo(p / z) * z; }
-vec3 tones(float l, float w) {
+/* l: how squarely it faces the light; w: how soft the line between two tones is; shut: how far down in a crease, where nothing glints */
+vec3 tones(float l, float w, float shut) {
   vec3 c = mix(side, mid, smoothstep(.12 - w, .12 + w, l));
   c = mix(c, ink, smoothstep(.46 - w, .46 + w, l));
-  return mix(c, glint, smoothstep(.93 - w, .93 + w, l));
+  return mix(c, glint, smoothstep(.93 - w, .93 + w, l - shut));
 }
 void main() {
   vec2 uv = (gl_FragCoord.xy / res * 2. - 1.) * 1.35;
@@ -65,6 +66,7 @@ void main() {
   vec3 p = from + way * at; vec2 e = vec2(.01, 0);
   vec3 n = normalize(vec3(at_(p + e.xyy) - at_(p - e.xyy), at_(p + e.yxy) - at_(p - e.yxy), at_(p + e.yyx) - at_(p - e.yyx)));
   float l = dot(n, normalize(vec3(-.5, .75, .55))), w = clamp(fwidth(l), .002, .08);
+  float up = .05 * born, shut = ${creases ? "max(0., .94 - at_(p + n * up) / up)" : "0."};
   vec3 c; ${look}
   o = vec4(c * cover, cover);
 }`;
