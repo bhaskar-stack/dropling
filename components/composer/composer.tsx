@@ -105,7 +105,9 @@ export function Composer({ kinds, onSend, placeholder = "Message", label = "Mess
     const first = tray?.querySelector<HTMLElement>(`.${PREFIX}-cell, .gk-checkbox-list-item, .${PREFIX}-tray-action:not(:disabled)`) ?? tray?.querySelector<HTMLElement>("button:not(:disabled)");
     first?.focus({ preventScroll: true });
   }, [trayOpen, tray]);
-  useEffect(() => { onOverlayChange?.(kindsOpen || trayOpen); }, [kindsOpen, trayOpen, onOverlayChange]);
+  // between the kinds closing and the tray pouring up it still counts as covered, or the thread would flash back for a moment
+  const [pouring, setPouring] = useState(false);
+  useEffect(() => { onOverlayChange?.(kindsOpen || pouring || trayOpen); }, [kindsOpen, pouring, trayOpen, onOverlayChange]);
 
   // what a tray is handed: kept stable, and only ever called from its events, never while rendering
   const attach = useCallback<ComposerTray["attach"]>((list, from = []) => {
@@ -160,7 +162,7 @@ export function Composer({ kinds, onSend, placeholder = "Message", label = "Mess
             actions={kinds.map((k, i) => ({
               label: k.label, icon: k.icon,
               onSelect: () => {
-                if (k.tray) { clearTimeout(pourTimer.current); pourTimer.current = window.setTimeout(() => setTray(i), POUR_AFTER_MS); }
+                if (k.tray) { clearTimeout(pourTimer.current); setPouring(true); pourTimer.current = window.setTimeout(() => { setTray(i); setPouring(false); }, POUR_AFTER_MS); }
                 else k.onSelect?.(handle);
               },
             }))} />

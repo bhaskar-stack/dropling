@@ -170,8 +170,27 @@ export function deleteItems(root, scope) {
       if (t >= 1 && (d.pull == null || d.ret)) { d.parts.forEach((e) => e.remove()); d.done(); }
     }
     drops = drops.filter((d) => d.parts[0].isConnected);
+    behind();
     if (drops.length) raf = requestAnimationFrame(tick);
   }
+
+  /** While a row pours, the rows round it stand in front of the goo: the band passes behind their words, never
+      across them. Only for plain rows, the ones that are lifted to pour; between solid things (photos) it would
+      be lost behind them, so there it goes over. */
+  const front = new Set(/** @type {HTMLElement[]} */ ([]));
+  function behind() {
+    // the bin too: what pours in is seen inside its lines, not over them
+    icon.style.position = drops.length ? "relative" : "";
+    icon.style.zIndex = drops.length ? "61" : "";
+    const pouring = new Set(drops.map((d) => d.el)), want = new Set();
+    for (const d of drops) {
+      if (!d.lift) continue;
+      for (const n of d.el.parentElement?.children ?? []) if (!pouring.has(/** @type {HTMLElement} */ (n))) want.add(n);
+    }
+    for (const n of front) if (!want.has(n)) { n.style.position = n.style.zIndex = ""; front.delete(n); }
+    for (const n of want) if (!front.has(n)) { n.style.position = "relative"; n.style.zIndex = "61"; front.add(n); }   // the layer's own is 60
+  }
+  scope.defer(() => { drops = []; behind(); });
 
   /** One pour, starting now: its band, in its own colour, and the thing measured where it stands. */
   function begin(/** @type {HTMLElement} */ el, /** @type {boolean} */ back, /** @type {() => void} */ done) {
@@ -192,6 +211,7 @@ export function deleteItems(root, scope) {
     const shape = lift ? lift.box : { x0: 0, y0: 0, w: from.width, H: from.height };
     const d = { el, from, shape, lift: lift?.span, start: performance.now(), back, parts, colour, done, landed: false, pull: /** @type {number | null} */ (null), ret: /** @type {{ from: number, start: number } | null} */ (null) };
     drops.push(d);
+    behind();
     if (!raf) raf = requestAnimationFrame(tick);
     return d;
   }

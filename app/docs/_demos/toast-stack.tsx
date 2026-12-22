@@ -99,7 +99,7 @@ function Settings() {
 /* shop: adding to the bag is one kind, so a run of adds becomes one toast with a count */
 const ITEMS = [
   { name: "Linen shirt", price: 48, tint: "#e8e2d6" },
-  { name: "Canvas tote", price: 22, tint: "#d6e2e8" },
+  { name: "Canvas bag", price: 22, tint: "#d6e2e8" },
   { name: "Wool socks", price: 14, tint: "#e8d6dc" },
   { name: "Field cap", price: 26, tint: "#dce8d6" },
 ];
@@ -145,8 +145,8 @@ function Shop() {
    save fails until the connection comes back (a kind of its own, and it stays until then). One round, a rest, again. */
 const PEOPLE = ["Ana", "Kofi", "Mei", "Ravi", "Lena"];
 const SCRIPT = [
-  ["join", "Ana"], ["join", "Kofi"], ["mention", "Kofi", "Can you check the numbers in Q3?"], ["join", "Mei"],
-  ["fail"], ["mention", "Mei", "Love this intro"], ["join", "Ravi"], ["mention", "Ravi", "Added the chart you asked for"],
+  ["join", "Ana"], ["join", "Kofi"], ["mention", "Kofi", "Is Q3 final?"], ["join", "Mei"],
+  ["fail"], ["mention", "Mei", "Love this intro"], ["join", "Ravi"], ["mention", "Ravi", "Added the chart"],
   ["join", "Lena"], ["rest"], ["online"], ["rest"], ["rest"], ["rest"], ["rest"], ["rest"], ["rest"],
 ] as const;
 
@@ -175,7 +175,7 @@ function SharedDoc() {
         toasts.current?.toast({ kind: "mention", icon: AtIcon, title: `${line[1]} mentioned you`, body: `“${line[2]}”`, summary: (n) => `${n} mentions`, duration: 8000, action: { label: "Reply", onClick: () => {} } });
       } else {
         toasts.current?.toast({
-          kind: "fail", tone: "danger", icon: CloudOffIcon, title: "Couldn't save your changes", body: "You're offline. They're kept here until you're back.", duration: 0,
+          kind: "fail", tone: "danger", icon: CloudOffIcon, title: "Couldn't save your changes", body: "You're offline. They're safe here.", duration: 0,
           action: { label: "Retry", onClick: () => toasts.current?.toast({ icon: Tick02Icon, title: "All changes saved", duration: 3000 }) },
         });
       }

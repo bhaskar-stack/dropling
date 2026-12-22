@@ -274,7 +274,8 @@ export function photoViewer(root, scope, { index, src, aspect = () => undefined 
       } else n.neck.setAttribute("d", "");
       n.drop.setAttribute("cx", c0.x.toFixed(1));
       n.drop.setAttribute("cy", c0.y.toFixed(1));
-      n.drop.setAttribute("r", Math.max(0, d.x).toFixed(2));
+      // the scrim hides its slot once the photo's full, so the drop goes with it, and is back as the photo gathers
+      n.drop.setAttribute("r", (Math.max(0, d.x) * (1 - Math.max(0, Math.min(1, f.x)))).toFixed(2));
     }
     // the dim over the rest follows the photo: in as the blob flies and floods, out as it gathers, never on its own
     let dim = 0;
