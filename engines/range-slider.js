@@ -9,7 +9,7 @@
   flicker between the two.
 
   Press or use the keys and a bubble rises out of the thumb that's moving, on
-  a neck of the same ink, showing its value (the same bubble as Goo Slider).
+  a neck of the same ink, showing its value (the same bubble as Slider).
 
   Run it with mount():
 

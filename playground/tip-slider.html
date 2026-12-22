@@ -16,10 +16,10 @@
     })();
   </script>
   <link rel="stylesheet" href="../theme/tokens.css" />
-  <link rel="stylesheet" href="../components/goo-slider/goo-slider.css" />
+  <link rel="stylesheet" href="../components/slider/slider.css" />
   <style>
     /* Tip Slider's own look, kept exactly, so the rebuild can be laid next to the original.
-       The only change is where the motion comes from: engines/goo-slider.js on core/. */
+       The only change is where the motion comes from: engines/slider.js on core/. */
     :root {
       --bg: light-dark(#ffffff, #0b0b0f); --fg: light-dark(#1a1a1a, #f4f4f6); --muted: light-dark(#6b6b76, #9b9ba6);
     }
@@ -44,21 +44,21 @@
     .total b.bump { animation: bump .42s cubic-bezier(.3, 1.6, .5, 1); }
     @keyframes bump { 0% { transform: none; } 35% { transform: translateY(-2px) scale(1.08); } 100% { transform: none; } }
     .total small { display: block; margin-top: 3px; font-size: 12px; }
-    .tip .gk-goo-slider { margin-top: -40px; }
+    .tip .gk-slider { margin-top: -40px; }
     @media (max-width: 480px) { .tip { --rfs: 14px; } }
     .embedded .tip { --rfs: 12px; gap: 10px; }
     .embedded .who small, .embedded .total small { font-size: 10px; }
 
     /* the original's slider colours */
-    .gk-goo-slider {
-      --gk-goo-slider-ink: light-dark(#111113, #f4f4f6);
-      --gk-goo-slider-on-ink: light-dark(#ffffff, #0b0b0f);
-      --gk-goo-slider-track: light-dark(#e6e6e9, rgba(255, 255, 255, .14));
-      --gk-goo-slider-tick: light-dark(#d2d2d7, rgba(255, 255, 255, .2));
-      --gk-goo-slider-muted: var(--muted);
+    .gk-slider {
+      --gk-slider-ink: light-dark(#111113, #f4f4f6);
+      --gk-slider-on-ink: light-dark(#ffffff, #0b0b0f);
+      --gk-slider-track: light-dark(#e6e6e9, rgba(255, 255, 255, .14));
+      --gk-slider-tick: light-dark(#d2d2d7, rgba(255, 255, 255, .2));
+      --gk-slider-muted: var(--muted);
     }
-    .embedded .gk-goo-slider { --gk-goo-slider-width: 240px; }
-    .embedded .gk-goo-slider-tick b { font-size: 10px; }
+    .embedded .gk-slider { --gk-slider-width: 240px; }
+    .embedded .gk-slider-tick b { font-size: 10px; }
   </style>
 </head>
 <body>
@@ -69,14 +69,14 @@
       <span class="who">Tip for Ravi<small>Order $28.00</small></span>
       <span class="total">Total <b id="total">$32.20</b><small id="pct">15% tip</small></span>
     </div>
-    <div class="gk-goo-slider" id="tipper" aria-label="Tip"></div>
+    <div class="gk-slider" id="tipper" aria-label="Tip"></div>
   </div>
   <p class="hint">Press and slide to pick a tip</p>
 
   <script type="module">
     import { mount } from "../core/mount.js";
     import { reduced } from "../core/spring.js";
-    import { gooSlider } from "../engines/goo-slider.js";
+    import { slider } from "../engines/slider.js";
 
     const params = new URLSearchParams(location.search);
     const embedded = document.documentElement.classList.contains("embedded");
@@ -88,7 +88,7 @@
     for (let p = 0; p <= 30; p += 1) if (p % 2 === 0 || STOPS.includes(p)) ticks.push({ v: p, major: p % 10 === 0 || STOPS.includes(p), label: p % 10 === 0 || p === 15 || p === 25 ? p + "%" : "" });
     const totalEl = document.getElementById("total"), pctEl = document.getElementById("pct");
 
-    const { api: tipper } = mount(document.getElementById("tipper"), gooSlider, {
+    const { api: tipper } = mount(document.getElementById("tipper"), slider, {
       min: 0, max: 30, value: 15, bubbleH: 34, ticks, stops: STOPS, detach: true,
       onDetach: () => { totalEl.classList.remove("bump"); totalEl.offsetWidth; if (!reduced()) totalEl.classList.add("bump"); },
       // the common tips pull you onto them as you pass; anywhere else lands on a whole percent
