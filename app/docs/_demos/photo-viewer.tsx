@@ -14,20 +14,21 @@ import { LISBON } from "./lisbon";
 import "./photo-viewer.css";
 
 const by = (file: string) => LISBON.find((p) => p.file === file)!;
-const photo = (file: string): Photo => {
+// "brief" leaves the area out, for a narrow viewer: the credit is read whole rather than cut off
+const photo = (file: string, brief = false): Photo => {
   const p = by(file);
   return {
     src: `/demos/lisbon/${p.file}.webp`, alt: p.alt, width: 640, height: 480,
-    caption: <><span className="font-medium">{p.place}</span><span className="text-muted"> · {p.area} · Photo: {p.by}</span></>,
+    caption: <><span className="font-medium">{p.place}</span><span className="text-muted">{brief ? "" : ` · ${p.area}`} · Photo: {p.by}</span></>,
   };
 };
 
 /* ---- a trip's album ---- */
 
-const TRIP = ["tram", "harbour", "bookstall", "bridge", "castle", "viewpoint", "belem", "alfama"].map(photo);
+const TRIP = ["tram", "harbour", "bookstall", "bridge", "castle", "viewpoint", "belem", "alfama"].map((f) => photo(f));
 function Album({ columns = 3 }: { columns?: number }) {
   return (
-    <PhotoViewer photos={TRIP} columns={columns} aria-label="Lisbon, May" className="w-full max-w-[560px] rounded-2xl"
+    <PhotoViewer photos={TRIP} columns={columns} aria-label="Lisbon, May" className={`${columns === 3 ? "album " : ""}w-full max-w-[560px] rounded-2xl`}
       style={{ "--gk-photo-viewer-thumb-ratio": "4 / 3" } as CSSProperties}>
       {(thumbs) => <DemoFrame heading="Lisbon, May" status="8 photos">{thumbs}</DemoFrame>}
     </PhotoViewer>
@@ -36,7 +37,7 @@ function Album({ columns = 3 }: { columns?: number }) {
 
 /* ---- photos a friend sent: they open over the whole thread ---- */
 
-const SENT = ["bookstall", "tram", "harbour"].map(photo);
+const SENT = ["bookstall", "tram", "harbour"].map((f) => photo(f, true));
 const bubble = "max-w-[80%] rounded-2xl px-3 py-2 text-sm leading-snug";
 function Chat() {
   return (
@@ -63,7 +64,7 @@ function Chat() {
 
 /* ---- the mosaic at the top of a place to stay: one big, four small ---- */
 
-const STAY = ["alfama", "viewpoint", "castle", "belem", "bridge"].map(photo);
+const STAY = ["alfama", "viewpoint", "castle", "belem", "bridge"].map((f) => photo(f));
 function Stay() {
   return (
     <PhotoViewer photos={STAY} columns={3} aria-label="Photos of the flat and around" className="stay w-full max-w-[560px] rounded-2xl">
@@ -80,12 +81,12 @@ function Stay() {
   );
 }
 
-/* ---- receipts on an expense claim: tall paper, so each opens in its own shape ---- */
+/* ---- receipts on an expense claim: tall paper, shown whole, so nothing's cut off a total ---- */
 
 function receipt(shop: string, when: string, lines: [string, string][], total: string) {
   const W = 300, rows = lines.map(([a, b], i) =>
     `<text x="24" y="${150 + i * 26}">${a}</text><text x="${W - 24}" y="${150 + i * 26}" text-anchor="end">${b}</text>`).join("");
-  const y = 150 + lines.length * 26 + 18, H = y + 120;
+  const H = 420, y = H - 118;   // every receipt is the same paper, its total at the foot, so a thumbnail shows it whole
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="ui-monospace,Menlo,monospace" font-size="14" fill="#26262a">`
     + `<rect width="${W}" height="${H}" fill="#fbfaf6"/>`
     + `<text x="${W / 2}" y="56" text-anchor="middle" font-size="19" font-weight="700">${shop}</text>`
@@ -105,7 +106,7 @@ function Receipts() {
   return (
     <PhotoViewer photos={CLAIM.map((c) => ({ ...c.photo, caption: `${c.what} · ${c.amount}` }))} columns={3} aria-label="Receipts"
       className="receipts w-full max-w-[460px] rounded-2xl"
-      style={{ "--gk-photo-viewer-thumb-ratio": "3 / 4", "--gk-photo-viewer-radius": "6px" } as CSSProperties}>
+      style={{ "--gk-photo-viewer-thumb-ratio": "5 / 7", "--gk-photo-viewer-radius": "6px", "--gk-photo-viewer-gap": "10px" } as CSSProperties}>
       {(thumbs) => (
         <DemoFrame heading="Lisbon offsite" status="3 receipts">
           <ul className="flex flex-col gap-2 text-sm">
@@ -114,7 +115,7 @@ function Receipts() {
             ))}
             <li className="flex justify-between gap-3 border-t border-line pt-2 font-semibold"><span>Total</span><span className="font-mono tabular-nums">€189.40</span></li>
           </ul>
-          <div className="w-2/3">{thumbs}</div>
+          {thumbs}
         </DemoFrame>
       )}
     </PhotoViewer>

@@ -10,8 +10,9 @@ import { Camera01Icon, File01Icon, Image01Icon, Location01Icon } from "@hugeicon
 import { Composer, ComposerFiles, ComposerLocation, ComposerPhotos, type ComposerAttachment, type ComposerFileItem, type ComposerKind } from "../../../components/composer/composer";
 import { DemoStage } from "../_shell/demo-stage";
 import { DemoFrame } from "../_shell/demo-frame";
+import { Veil } from "../_shell/veil";
 
-const dim = (on: boolean) => `transition-opacity duration-200 motion-reduce:transition-none ${on ? "opacity-25" : ""}`;
+const dim = (on: boolean) => `transition-opacity duration-200 motion-reduce:transition-none ${on ? "opacity-25" : "delay-150"}`;
 
 /* photos are flat gradient tiles: only the shapes are goo, never the pictures */
 const tile = (from: string, to: string) => <span style={{ background: `linear-gradient(150deg, ${from}, ${to})` }} />;
@@ -75,7 +76,7 @@ function Place({ m }: { m: Msg }) {
     <div ref={el} className="relative aspect-[288/176] w-[200px] self-end overflow-hidden rounded-xl [&_svg]:absolute [&_svg]:inset-0 [&_svg]:size-full">
       {MAP}
       <span className="absolute top-1/2 left-1/2 -mt-1.5 -ml-1.5 size-3 rounded-full border-2 border-white bg-[color:var(--gk-color-accent)]" />
-      <span className="absolute top-2 left-2.5 text-[12px] font-semibold text-fg">{where}</span>
+      <span className="absolute top-2 left-2 rounded-lg px-2 py-1 text-[12px] leading-none font-semibold text-fg" style={{ background: "var(--gk-color-bg)" }}>{where}</span>
     </div>
   );
 }
@@ -96,19 +97,21 @@ function Bubble({ m }: { m: Msg }) {
 
 function Chat() {
   const [msgs, setMsgs] = useState<Msg[]>([
-    { id: 1, mine: false, text: "How's the new place? Send me some pics!" },
-    { id: 2, mine: false, text: "And where is it exactly?" },
+    { id: 2, mine: true, text: "Moved in this morning!" },
+    { id: 3, mine: false, text: "How's the new place? Send me some pics!" },
+    { id: 4, mine: false, text: "And where is it exactly?" },
   ]);
   const [over, setOver] = useState(false);
   const onOverlay = useCallback((on: boolean) => setOver(on), []);
   return (
     <DemoFrame heading="Maya" className="w-[340px]">
       <div className="flex h-[304px] flex-col justify-end gap-2">
-        <div className={`flex min-h-0 flex-col justify-end gap-2 overflow-hidden ${dim(over)}`}>
-          {msgs.map((m) => <Bubble key={m.id} m={m} />)}
+        <div className="relative flex min-h-0 flex-col justify-end overflow-hidden">
+          <div className={`flex flex-col gap-2 ${dim(over)}`}>{msgs.map((m) => <Bubble key={m.id} m={m} />)}</div>
+          <Veil on={over} size={120} />
         </div>
         <Composer className="mt-1" kinds={kinds()} onOverlayChange={onOverlay}
-          onSend={({ text, attachments, from }) => setMsgs((list) => [...list, { id: Date.now(), mine: true, text, files: attachments, from: from?.[0] }].slice(-3))} />
+          onSend={({ text, attachments, from }) => setMsgs((list) => [...list, { id: Date.now(), mine: true, text, files: attachments, from: from?.[0] }].slice(attachments.some((a) => a.id.startsWith("loc-")) ? -3 : -4))} />
       </div>
     </DemoFrame>
   );

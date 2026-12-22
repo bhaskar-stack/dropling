@@ -75,24 +75,24 @@
 /* remove: inside the thumb's corner on a dark glass disc, so it reads on any photo and in either theme */
 .gk-composer-remove {
   position: absolute;
-  top: 3px;
-  right: 3px;
+  top: 0;
+  right: 0;
   display: grid;
   place-items: center;
-  width: 18px;
-  height: 18px;
-  padding: 0;
+  width: 24px;    /* 24px to press; the disc is the 18px inside it */
+  height: 24px;
+  padding: 3px;
   border: 0;
   border-radius: 50%;
-  background: rgb(0 0 0 / .55);
+  background: rgb(0 0 0 / .55) content-box;
   color: #ffffff;
   cursor: pointer;
   outline: none;
   transition: background-color .15s ease;
 }
-.gk-composer-remove:hover { background: rgb(0 0 0 / .75); }
+.gk-composer-remove:hover { background-color: rgb(0 0 0 / .75); }
 /* keyboard focus: the disc takes the accent */
-.gk-composer-remove:focus-visible { background: var(--gk-color-accent); color: var(--gk-color-accent-contrast); }
+.gk-composer-remove:focus-visible { background-color: var(--gk-color-accent); color: var(--gk-color-accent-contrast); }
 
 /* the tray, over the field; the engine fades its content in as the goo arrives */
 .gk-composer-tray { position: absolute; left: 0; right: 0; bottom: calc(100% + 12px); z-index: 2; padding: 10px; }
@@ -203,7 +203,8 @@
 .gk-composer-map { position: relative; height: 176px; overflow: hidden; border-radius: 12px; }
 .gk-composer-map > svg:first-child { position: absolute; inset: 0; width: 100%; height: 100%; }
 .gk-composer-map .gk-composer-tray-close { position: absolute; top: 8px; right: 8px; background: var(--gk-composer-surface); }
-.gk-composer-map-status { position: absolute; top: 8px; left: 10px; display: flex; flex-direction: column; font-size: 12px; line-height: 1.35; color: var(--gk-color-muted); }
+/* where you are, on its own patch, so no road runs behind the words */
+.gk-composer-map-status { position: absolute; top: 8px; left: 8px; display: flex; flex-direction: column; padding: 5px 9px; border-radius: 8px; background: var(--gk-composer-surface); font-size: 12px; line-height: 1.35; color: var(--gk-color-muted); }
 .gk-composer-map-status strong { font-size: 13px; font-weight: 600; color: var(--gk-color-fg); }
 .gk-composer-locate-goo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .gk-composer-locate-goo g { fill: var(--gk-color-accent); opacity: .24; }

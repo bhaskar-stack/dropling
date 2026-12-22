@@ -4,18 +4,16 @@
    and a disabled one. */
 
 import { useState } from "react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { ArchiveIcon, Clock01Icon, Delete02Icon } from "@hugeicons/core-free-icons";
 import { DropTarget, type DropItem, type DropZone } from "../../../components/drop-target/drop-target";
 import { DemoStage } from "../_shell/demo-stage";
 
-const Icon = ({ d }: { d: string }) => (
-  <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>
-);
-const ARCHIVE = "M3 4.5h12v3H3zM4 7.5v6.5h10V7.5M7.5 10.5h3";
-const LATER = "M9 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11zM9 6v3l2 1.5";
-const TRASH = "M3.5 5h11M7 5V3.5h4V5M5 5l.7 9.5h6.6L13 5";
+const icon = (i: typeof ArchiveIcon) => <HugeiconsIcon icon={i} size={18} strokeWidth={1.7} />;
+const ARCHIVE = icon(ArchiveIcon), LATER = icon(Clock01Icon), TRASH = icon(Delete02Icon);
 
-/* unread mail carries a dot of the accent; read mail, none */
-const Unread = ({ on }: { on: boolean }) => <span className="block size-1.5 rounded-full" style={{ background: on ? "var(--gk-color-accent)" : "transparent" }} />;
+/* unread mail carries a dot of the accent, in line with the heading above it; read mail, none */
+const Unread = ({ on }: { on: boolean }) => <span className="block w-4"><span className="block size-1.5 rounded-full" style={{ background: on ? "var(--gk-color-accent)" : "transparent" }} /></span>;
 const MAIL: DropItem[] = ([
   ["Your order has shipped", "Arrives Thursday", true],
   ["Team lunch on Friday?", "Mira: thinking of the noodle place", true],
@@ -28,9 +26,9 @@ function Inbox() {
   const [items, setItems] = useState(MAIL);
   const [counts, setCounts] = useState<Record<string, number>>({ archive: 12, later: 3, trash: 0 });
   const targets: DropZone[] = [
-    { id: "archive", label: "Archive", icon: <Icon d={ARCHIVE} />, count: counts.archive },
-    { id: "later", label: "Later", icon: <Icon d={LATER} />, count: counts.later },
-    { id: "trash", label: "Trash", icon: <Icon d={TRASH} />, count: counts.trash },
+    { id: "archive", label: "Archive", icon: ARCHIVE, count: counts.archive },
+    { id: "later", label: "Later", icon: LATER, count: counts.later },
+    { id: "trash", label: "Trash", icon: TRASH, count: counts.trash },
   ];
   return (
     <DropTarget aria-label="Inbox" className="w-80" items={items} targets={targets} heading="Inbox" status={items.length ? `${items.length} to sort` : "All sorted"}
@@ -69,7 +67,7 @@ export function Demos() {
     <DemoStage tall scenes={[
       { name: "Inbox", demo: <Inbox /> },
       { name: "Photos", demo: <Photos /> },
-      { name: "Disabled", demo: <DropTarget aria-label="Inbox" className="w-80" items={MAIL.slice(0, 2)} targets={[{ id: "a", label: "Archive", icon: <Icon d={ARCHIVE} /> }, { id: "t", label: "Trash", icon: <Icon d={TRASH} /> }]} onDrop={() => {}} disabled /> },
+      { name: "Disabled", demo: <DropTarget aria-label="Inbox" className="w-80" items={MAIL.slice(0, 2)} targets={[{ id: "a", label: "Archive", icon: ARCHIVE }, { id: "t", label: "Trash", icon: TRASH }]} onDrop={() => {}} disabled /> },
     ]} />
   );
 }

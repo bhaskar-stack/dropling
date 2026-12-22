@@ -135,7 +135,6 @@ const MEMOS = [
   { id: "v3", title: "Bridge, take 3", meta: "2:31 · Nov 24" },
   { id: "v4", title: "Grocery list", meta: "0:18 · Nov 22" },
   { id: "v5", title: "Lecture: colour theory", meta: "52:40 · Nov 19" },
-  { id: "v6", title: "Voicemail from Mum", meta: "1:05 · Nov 17" },
 ];
 
 function Memos() {
@@ -161,7 +160,7 @@ function Memos() {
     <DemoFrame heading="Voice memos" className="w-96" status={<Status ref={bin}>{plural(memos.length, "memo")}</Status>}>
       {/* the toasts come up over the panel's bottom edge, as they would over the app */}
       <div className="relative -m-4 h-[336px] overflow-hidden rounded-[15px] p-4">
-        <ul ref={list} className="flex h-full flex-col overflow-y-auto [scrollbar-width:none]">
+        <ul ref={list} className="-mx-4 flex h-full flex-col overflow-y-auto px-4 [scrollbar-width:none]">
           {memos.map((m) => (
             <li key={m.id} data-memo={m.id} className={`flex shrink-0 items-center gap-3 py-3 first:pt-0 ${divided}`}>
               <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-fg/[0.07]">
@@ -172,7 +171,7 @@ function Memos() {
                 <span className="text-[12px] text-muted">{m.meta}</span>
               </span>
               <button type="button" aria-label={`Delete ${m.title}`} onClick={() => del(m.id)}
-                className="grid size-8 shrink-0 place-items-center rounded-lg text-muted outline-none transition-colors hover:bg-fg/[0.08] hover:text-fg focus-visible:bg-fg/[0.12] focus-visible:text-fg">
+                className="-mr-2 grid size-8 shrink-0 place-items-center rounded-lg text-muted outline-none transition-colors hover:bg-fg/[0.08] hover:text-fg focus-visible:bg-fg/[0.12] focus-visible:text-fg">
                 <HugeiconsIcon icon={Delete02Icon} size={17} strokeWidth={1.7} />
               </button>
             </li>
@@ -285,11 +284,11 @@ function Notifications() {
                 <HugeiconsIcon icon={n.icon} size={15} strokeWidth={1.7} aria-hidden />
               </span>
               <span className="min-w-0 flex-1 truncate">{n.text}</span>
-              <span className="grid w-7 shrink-0 place-items-center">
+              <span className="grid shrink-0 items-center justify-items-end">
                 <span className="col-start-1 row-start-1 text-xs text-muted transition-opacity group-focus-within:opacity-0 group-hover:opacity-0">{n.time}</span>
                 <button type="button" aria-label={`Dismiss: ${n.text}`} aria-keyshortcuts="Delete"
                   onClick={() => { if (!dragged.current) dismiss(n.id); }}
-                  className="col-start-1 row-start-1 grid size-7 place-items-center rounded-lg text-muted opacity-0 outline-none transition hover:bg-fg/[0.08] hover:text-fg focus-visible:bg-fg/[0.12] focus-visible:text-fg focus-visible:opacity-100 group-hover:opacity-100">
+                  className="col-start-1 row-start-1 -mr-1.5 grid size-7 place-items-center rounded-lg text-muted opacity-0 outline-none transition hover:bg-fg/[0.08] hover:text-fg focus-visible:bg-fg/[0.12] focus-visible:text-fg focus-visible:opacity-100 group-hover:opacity-100">
                   <HugeiconsIcon icon={Cancel01Icon} size={15} strokeWidth={1.8} />
                 </button>
               </span>

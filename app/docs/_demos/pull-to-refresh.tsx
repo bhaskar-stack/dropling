@@ -14,7 +14,8 @@ import { DemoFrame } from "../_shell/demo-frame";
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /* the list runs right up to the panel's top edge, so new things come out of the line where the card's header meets it */
-const EDGE = "-mx-4 -mt-4 rounded-t-[15px]";
+/* and down to its bottom edge, where the last row fades out rather than being cut across */
+const EDGE = "-mx-4 -my-4 rounded-[15px] [mask-image:linear-gradient(to_top,transparent_4px,#000_60px)]";
 
 type Row = { id: number; who: string; text: string };
 
@@ -66,7 +67,7 @@ function Feed() {
   };
   return (
     <DemoFrame heading="Following" status={queue.length ? `${queue.length} waiting` : "Up to date"} className="w-80">
-      <PullToRefresh label="Posts" waiting={queue.length} pillLabel={(n) => `${n} new post${n === 1 ? "" : "s"}`} onRefresh={refresh} className={`${EDGE} h-80`}>
+      <PullToRefresh label="Posts" waiting={queue.length} pillLabel={(n) => `${n} new post${n === 1 ? "" : "s"}`} onRefresh={refresh} className={`${EDGE} h-[336px]`}>
         <Rows rows={rows} />
       </PullToRefresh>
     </DemoFrame>
@@ -89,7 +90,7 @@ function Inbox() {
   };
   return (
     <DemoFrame heading="Inbox" status={checks ? `Checked ${checks}×` : "Pull to check"} className="w-80">
-      <PullToRefresh label="Messages" onRefresh={refresh} className={`${EDGE} h-80`}
+      <PullToRefresh label="Messages" onRefresh={refresh} className={`${EDGE} h-[336px]`}
         labels={{ done: (k) => (k ? `${k} new message${k === 1 ? "" : "s"}` : "No new mail") }}>
         <Rows rows={rows} />
       </PullToRefresh>
@@ -111,7 +112,7 @@ function Offline() {
   };
   return (
     <DemoFrame heading="Trip" status={tries % 3 === 0 && tries ? "Back online" : tries ? `Offline · tried ${tries % 3}×` : "Offline"} className="w-80">
-      <PullToRefresh label="Trip notes" onRefresh={refresh} className={`${EDGE} h-80`}
+      <PullToRefresh label="Trip notes" onRefresh={refresh} className={`${EDGE} h-[336px]`}
         labels={{ failed: "Couldn't refresh: you're offline" }}>
         <Rows rows={rows} />
       </PullToRefresh>

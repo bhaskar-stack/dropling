@@ -40,7 +40,7 @@ export function DemoStage({ scenes, tall = false, roomy = false }: { scenes: Sce
       <div className="flex justify-end p-3 sm:absolute sm:top-0 sm:right-0 sm:z-10">
         <AccentPicker />
       </div>
-      <div key={scene.name} className={`flex ${tall ? (roomy ? "h-136 pb-6" : "h-116 pb-6") : roomy ? "h-113 pb-8" : "h-93 pb-8"} w-full items-start justify-center px-6 pt-8 sm:px-10`}>
+      <div key={scene.name} className={`flex ${tall ? (roomy ? "h-136 pb-6" : "h-116 pb-6") : roomy ? "h-113 pb-8" : "h-93 pb-8"} w-full items-start justify-center px-6 pt-8 sm:px-15`}>
         {scene.demo}
       </div>
       <div className="flex flex-col items-center gap-2.5 px-6 pb-5">
