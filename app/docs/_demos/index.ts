@@ -16,6 +16,7 @@ import * as badge from "./badge";
 import * as deleteItems from "./delete-items";
 import * as photoViewer from "./photo-viewer";
 import * as expandableCard from "./expandable-card";
+import * as orb from "./orb";
 import * as popover from "./popover";
 import * as actionButton from "./action-button";
 import * as composer from "./composer";
@@ -82,6 +83,12 @@ export const DEMOS: Record<string, { Hero: ComponentType; Demos: ComponentType }
   "delete-items": deleteItems,
   "photo-viewer": photoViewer,
   "expandable-card": expandableCard,
+  swarm: { Hero: orb.SwarmHero, Demos: orb.SwarmDemos },
+  taffy: { Hero: orb.TaffyHero, Demos: orb.TaffyDemos },
+  spike: { Hero: orb.SpikeHero, Demos: orb.SpikeDemos },
+  shell: { Hero: orb.ShellHero, Demos: orb.ShellDemos },
+  bead: { Hero: orb.BeadHero, Demos: orb.BeadDemos },
+  lava: { Hero: orb.LavaHero, Demos: orb.LavaDemos },
   popover,
   "action-button": actionButton,
   composer,
