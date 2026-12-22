@@ -3,12 +3,12 @@
   shape it takes. There are six, and they differ in what they're made of, so
   they can be told apart by outline alone:
 
-    swarm   a ball of many loose drops           orb-swarm.js
+    swarm   a flock of fine grains on a ball     orb-swarm.js
     taffy   a ball of pulled goo, finely pleated orb-taffy.js
     spike   one solid mass that grows points     orb-spike.js
     shell   a ball in pieces, held on by goo     orb-shell.js
-    bead    a ball covered in drops              orb-surface.js
-    lava    a ball with globs rising round it    orb-surface.js
+    bead    a ball of threads strung with beads  orb-bead.js
+    lava    globs of grains in a glass ball      orb-lava.js
 
   All take the same states (listening, thinking, searching, speaking,
   done, error), so one can stand in for another. This file is what they share:
@@ -27,10 +27,11 @@ import * as swarm from "./orb-swarm.js";
 import * as taffy from "./orb-taffy.js";
 import * as spike from "./orb-spike.js";
 import * as shell from "./orb-shell.js";
-import { surface } from "./orb-surface.js";
+import * as bead from "./orb-bead.js";
+import * as lava from "./orb-lava.js";
 
 /** @typedef {"swarm" | "taffy" | "spike" | "shell" | "bead" | "lava"} Material */
-export const BODIES = { swarm, taffy, spike, shell, bead: surface("bead"), lava: surface("lava") };
+export const BODIES = { swarm, taffy, spike, shell, bead, lava };
 
 export const ORB_STATES = ["listening", "thinking", "searching", "speaking", "done", "error"];
 /* how fast it turns in each, in radians a second */
@@ -110,7 +111,7 @@ export function orb(canvas, scope, { material, state: first, level, toward = () 
     for (const c of [front, back, ball]) {
       if (!c) continue;
       c.setTransform(1, 0, 0, 1, 0, 0);
-      if (material !== "bead" && material !== "lava") c.clearRect(0, 0, px, px);
+      if (layers.back || layers.goo.length) c.clearRect(0, 0, px, px);
       c.translate(px / 2, px / 2);
       c.fillStyle = c.strokeStyle = ink;
     }
@@ -185,7 +186,7 @@ export function orb(canvas, scope, { material, state: first, level, toward = () 
 
   /* the goo answers a pointer passing over it */
   scope.on(canvas, "pointermove", (e) => {
-    const b = canvas.getBoundingClientRect(), room = layers === BODIES.bead.layers ? 1.24 : 1.35;
+    const b = canvas.getBoundingClientRect(), room = 1.35;
     at.x = (((e.clientX - b.left) / b.width) * 2 - 1) * room;
     at.y = -(((e.clientY - b.top) / b.height) * 2 - 1) * room;
     at.on = Math.hypot(at.x, at.y) < 1.15;
