@@ -57,13 +57,15 @@ void main() {
   if (inside < 0.) { o = vec4(0); return; }
   inside = sqrt(inside);
   float s = -b - inside, end = -b + inside, px = 2.7 / res.x, closest = 9., at = s, cover = 0.;
-  /* short steps: the sides of a point are steep, and a long one would go straight through */
-  for (int i = 0; i < 90; i++) {
+  /* short steps: the sides of a point are steep, and a long one would go straight through; and plenty, so a line skimming along the goo still gets past it */
+  float was = s, near = 9.;
+  for (int i = 0; i < 190; i++) {
     float d = goo(from + way * s);
     if (d < closest) { closest = d; at = s; }
-    if (d < .002) { cover = 1.; break; }
+    /* it stepped past the skin: go back to where it crossed, or the tones get a ragged edge */
+    if (d < .002) { cover = 1.; at = mix(was, s, clamp((near - .001) / max(near - d, 1e-5), 0., 1.)); break; }
     if (s > end) break;
-    s += max(d * .32, .003);
+    was = s; near = d; s += max(d * .32, .003);
   }
   /* a line that only just missed is the edge: how near it came is how much of the pixel is goo */
   cover = max(cover, clamp(1.2 - closest / px, 0., 1.));

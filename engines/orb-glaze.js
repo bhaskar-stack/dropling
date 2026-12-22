@@ -27,9 +27,9 @@ float edge(vec3 d) {
   /* thinking: two stripes winding round it, closed over at the ends */
   if (St.y > .003) e += St.y * mix(.4, .62 * cos(2. * a + 5.2 * q.y - swirl) + .02, smoothstep(.12, .5, length(q.xz)));
   /* searching: a streak, thick at its head and drawn out to nothing behind */
-  if (St.z > .003) { vec3 r = vec3(q.x, q.y * .92 - q.z * .38, q.z * .92 + q.y * .38); float g = mod(run - atan(r.z, r.x), 6.28318), head = smoothstep(6.28318, 5.9, g); e += St.z * ((g > 5.6 ? .52 - length(vec2((6.28318 - g) , r.y)) * 1. : .5 * pow(max(1. - g / 5.4, 0.), .8) - .03 - abs(r.y)) ); }
+  if (St.z > .003) { vec3 r = vec3(q.x, q.y * .92 - q.z * .38, q.z * .92 + q.y * .38); float g = mod(run - atan(r.z, r.x), 6.28318); e += St.z * ((g > 5.6 ? .52 - length(vec2((6.28318 - g) , r.y)) * 1. : .55 * pow(max(1. - g / 5.4, 0.), .8) - .03 - abs(r.y)) ); }
   /* a belt whose edges jump, like a sound drawn round it */
-  if (St.w > .003) { float up = .5 + .5 * sin(a * 6. + sin(a * 2. + t * 1.7) * 1.4 + t * 2.), down = .5 + .5 * sin(a * 5. - sin(a * 3. - t * 1.3) * 1.2 - t * 2.4 + 2.); e += St.w * (.17 + lv * .78 * (q.y > 0. ? up * up : down * down) - abs(q.y) + .06 * lv); }
+  if (St.w > .003) { float up = .5 + .5 * sin(a * 6. + sin(a * 2. + t * 1.7) * 1.4 + t * 2.), down = .5 + .5 * sin(a * 5. - sin(a * 3. - t * 1.3) * 1.2 - t * 2.4 + 2.); e += St.w * (.17 + lv * .78 * mix(down * down, up * up, smoothstep(-.2, .2, q.y)) - abs(q.y) + .06 * lv); }
   /* done: a cap over the top, with drips round its rim */
   if (Fi.x > .003) e += Fi.x * (dot(d, C) - .12 + .42 * cut(a + .3 * sin(a * 3.), 3.5, 2.) * (.6 + .4 * sin(a * 2. + 1.)) + .12 * cut(a, 7.5, 3.));
   /* failed: what's left of it, low down, with thin runs up to where it slid from */
@@ -39,7 +39,7 @@ float edge(vec3 d) {
 }
 float coat(vec3 d) { float e = clamp(edge(d) / .24, 0., 1.); return (.17 + .1 * St.x * lv * max(dot(d, V), 0.) + .16 * St.w * lv) * pow(e * (2. - e), .75); }
 float goo(vec3 p) { float l = length(p), g = l - .72; if (l < 1.12) g = l - .72 - coat(p / max(l, 1e-4)); else g = l - 1.05; if (Dr.w > .003) { float h, d = rod(p, vec3(Dr.x * .8, -.7, Dr.z * .8), Dr.xyz, h); g = smin(g, d - Dr.w * mix(.75, 1., h * h), .2); } return g; }`, {
-  size: SIZE, pace: 0.4,
+  size: SIZE, pace: 0.3,
   look: "bool bare = length(p) / (born * " + SIZE.toFixed(3) + ") < .738 && edge(normalize(p)) < .004; c = bare ? mix(side, page, .5 + .18 * smoothstep(.2 + w, .2 - w, l)) : tones(l, w, shut);",
 });
 
@@ -55,11 +55,11 @@ export function edge(d, { X, Y, Z, V, C, swirl, run, St, Fi, F, lv, t }) {
   if (thinks > 0.003) e += thinks * mix(0.4, 0.62 * Math.cos(2 * a + 5.2 * q[1] - swirl) + 0.02, smooth(0.12, 0.5, Math.hypot(q[0], q[2])));
   if (seeks > 0.003) {
     const r = [q[0], q[1] * 0.92 - q[2] * 0.38, q[2] * 0.92 + q[1] * 0.38], g = (((run - Math.atan2(r[2], r[0])) % TURN) + TURN) % TURN;
-    e += seeks * (g > 5.6 ? 0.52 - Math.hypot(TURN - g, r[1]) : 0.5 * Math.max(1 - g / 5.4, 0) ** 0.8 - 0.03 - Math.abs(r[1]));
+    e += seeks * (g > 5.6 ? 0.52 - Math.hypot(TURN - g, r[1]) : 0.55 * Math.max(1 - g / 5.4, 0) ** 0.8 - 0.03 - Math.abs(r[1]));
   }
   if (speaks > 0.003) {
     const up = 0.5 + 0.5 * Math.sin(a * 6 + Math.sin(a * 2 + t * 1.7) * 1.4 + t * 2), down = 0.5 + 0.5 * Math.sin(a * 5 - Math.sin(a * 3 - t * 1.3) * 1.2 - t * 2.4 + 2);
-    e += speaks * (0.17 + lv * 0.78 * (q[1] > 0 ? up * up : down * down) - Math.abs(q[1]) + 0.06 * lv);
+    e += speaks * (0.17 + lv * 0.78 * mix(down * down, up * up, smooth(-0.2, 0.2, q[1])) - Math.abs(q[1]) + 0.06 * lv);
   }
   if (Fi[0] > 0.003) e += Fi[0] * (dot(d, C) - 0.12 + 0.42 * cut(a + 0.3 * Math.sin(a * 3), 3.5, 2) * (0.6 + 0.4 * Math.sin(a * 2 + 1)) + 0.12 * cut(a, 7.5, 3));
   if (Fi[1] > 0.003) { const u = unit(cross(C, [0, 0.1, 1])), f = Math.atan2(dot(d, u), dot(d, cross(C, u))); e += Fi[1] * (dot(d, C) - 0.5 + cut(f + 0.25 * Math.sin(f * 2), 3, 7) * (0.75 + 0.35 * Math.sin(f * 2 + 1))); }
