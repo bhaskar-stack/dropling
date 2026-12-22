@@ -40,7 +40,7 @@ float edge(vec3 d) {
 float coat(vec3 d) { float e = clamp(edge(d) / .24, 0., 1.); return (.17 + .1 * St.x * lv * max(dot(d, V), 0.) + .16 * St.w * lv) * pow(e * (2. - e), .75); }
 float goo(vec3 p) { float l = length(p), g = l - .72; if (l < 1.12) g = l - .72 - coat(p / max(l, 1e-4)); else g = l - 1.05; if (Dr.w > .003) { float h, d = rod(p, vec3(Dr.x * .8, -.7, Dr.z * .8), Dr.xyz, h); g = smin(g, d - Dr.w * mix(.75, 1., h * h), .2); } return g; }`, {
   size: SIZE, pace: 0.4,
-  look: "bool bare = length(p) / (born * " + SIZE.toFixed(3) + ") < .738 && edge(normalize(p)) < .004; c = bare ? mix(side, page, .5 + .18 * smoothstep(.2 + w, .2 - w, l)) : tones(l, w);",
+  look: "bool bare = length(p) / (born * " + SIZE.toFixed(3) + ") < .738 && edge(normalize(p)) < .004; c = bare ? mix(side, page, .5 + .18 * smoothstep(.2 + w, .2 - w, l)) : tones(l, w, shut);",
 });
 
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
@@ -82,7 +82,7 @@ export function make(size) {
       Object.assign(goo, facing(k.turn, 0.42), { V: unit([k.voice[0], k.voice[1], 0.35]) });
     },
     draw(front, _back, s, k, px) {
-      const how = drawShader(front, "glaze", GLAZE, px, { ...common(k), ...goo });
+      const how = drawShader(front, "glaze", GLAZE, px, { ...common(k), glint: k.rgb.glint.map((v) => mix(v, 1, 0.8)), ...goo });   // nearly white: any greyer, on a light page, and a glint looks like a hole down to the ball
       if (how !== "none") return how;
 
       /* flat, without a card: the ball, then the goo on the half you can see */
