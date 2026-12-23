@@ -53,13 +53,14 @@ let tailX = 0, tailY = 0, followUntil = 0, following = false;
 /** The point the drop hangs from: the middle of the element's bottom edge, in page coordinates. */
 /* rows in a column (--gk-focus-bead-place: side) have the drop at one end instead, beside the row's middle:
    under a full-width row it would sit in the gap between two rows and belong to neither. Which end follows the
-   pointer, -1 left or 1 right; the keys keep whichever was used last */
+   pointer, -1 left or 1 right; the keys keep whichever was used last. A row set in from the edge of its panel can
+   say how far out the drop hangs (--gk-focus-bead-gap, in px), so it clears the panel rather than sitting on its edge */
 let side = -1;
 const sided = (el) => getComputedStyle(el).getPropertyValue("--gk-focus-bead-place").trim() === "side";
 function anchor(el) {
   const r = el.getBoundingClientRect(), seen = r.width > 0 && r.height > 0;
   if (sided(el)) {
-    const off = HANG_PX + BEAD_R;
+    const off = (parseFloat(getComputedStyle(el).getPropertyValue("--gk-focus-bead-gap")) || HANG_PX) + BEAD_R;
     return { x: (side < 0 ? r.left - off : r.right + off) + scrollX, y: r.top + r.height / 2 + scrollY, seen };
   }
   return { x: r.left + r.width / 2 + scrollX, y: r.bottom + HANG_PX + BEAD_R + scrollY, seen };
