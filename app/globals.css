@@ -152,11 +152,12 @@ html[data-site-accent="green"] .accent-picker[data-static] [data-accent-option="
   --gk-color-accent: var(--site-color-fg);
 }
 /* and small: it picks the scene, it isn't the thing to look at */
+@media (max-width: 639px) { .demo-stage .demo-stage-scenes { max-width: none; } }
 .demo-stage .demo-stage-scenes .gk-segmented-control-item { padding: 4px 11px; font-size: 13px; }
 /* closer together on a phone, so five scenes fit across the stage */
 @media (max-width: 480px) { .demo-stage .demo-stage-scenes .gk-segmented-control-item { padding-inline: 8px; } }
 
-/* the Mascot and Persona state picker, stacked in the stage's corner: compact rows, dots and names on one left edge.
+/* the characters' picker (a state, a shape), stacked in the stage's corner: compact rows, dots and names on one left edge.
    Lying in a row on a phone, its track runs the whole way under the states, past the edge it scrolls at */
 .demo-states .gk-segmented-control { max-width: none; }
 .demo-states .gk-segmented-control-item { padding: 6px 14px 6px 10px; font-size: 13px; line-height: 16px; text-align: left; }

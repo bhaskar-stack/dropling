@@ -2,8 +2,12 @@
   What makes the creature (creature.js) a living thing, whoever it is: it
   breathes, blinks, looks about and turns toward the pointer; it goes from one
   pose to the next on springs; it twists round to face another way; poked, it
-  squashes and two drops jump off its head and fall back in. Mascot and Blob
-  each say what pose they want, and this gets them there.
+  squashes and two drops jump off its head and fall back in. Mascot, Blob and
+  Persona each say what pose they want, and this gets them there.
+
+  They're all the same goo, so one that takes another's place on the page
+  doesn't swap with it: it starts as the old one, just as that was, and melts
+  into itself (character-melt.js), as one goo orb does into the next.
 
   The root holds a canvas and the still drawing the server made. The still
   stays up until the first frame is drawn, and for good where there's no
@@ -14,7 +18,8 @@
 */
 
 import { reduced, spring } from "../core/spring.js";
-import { FEEL, REST, tones } from "./creature.js";
+import { MELTS, leave, take, turning } from "./character-melt.js";
+import { FEEL, REST, draw, tones } from "./creature.js";
 import { clamp, ease } from "./orb-math.js";
 import { watchPointer } from "./pointer.js";
 
@@ -47,19 +52,23 @@ export function drops(since) {
  * @param {import("../core/mount.js").Scope} scope
  * @param {object} is
  * @param {Kin} is.kin
- * @param {(to: CanvasRenderingContext2D, px: number, pose: Pose, look: import("./creature.js").Look) => "goo" | "waiting" | "none"} is.draw
- * @param {Facing} is.facing
+ * @param {(px: number, pose: Pose, look: import("./creature.js").Look) => import("./creature.js").Seen} is.see  what it looks like in a pose
+ * @param {Facing} [is.facing]
  * @param {boolean} is.watch
  * @param {() => Pose} is.held  the pose for now, when nothing may move
  * @param {(now: { t: number, dt: number, gaze: [number, number], glance: number, hover: boolean, rush: number, poked: number }) => Partial<Pose>} is.want
  *   the pose it's after this frame. gaze: the pointer; glance: where it has idly looked; rush: how suddenly the pointer has come; poked: seconds since a poke
  * @param {() => { lv?: number, spin?: number, pace?: number, side?: number }} [is.more]  its voice, how far round its curl has wound, how fast it breathes, which side the ear is
+ * @param {Record<string, number>} [is.rest]  every number its pose has, standing still
+ * @param {Record<string, readonly number[]>} [is.feel]  how stiff and how damped each of them is
  */
-export function alive(root, scope, { kin, draw, facing, watch, held, want, more = () => ({}) }) {
+export function alive(root, scope, { kin, see, facing = "front", watch, held, want, more = () => ({}), rest = REST, feel = FEEL }) {
   const canvas = /** @type {HTMLCanvasElement} */ (root.querySelector("canvas")), to = canvas.getContext("2d");
   let faces = facing, way = 1, t = Math.random() * 20, lid = 1, blink = 0.6 + Math.random() * 3, glance = 0, look = 2 + Math.random() * 2, px = 0, drawn = false;
+  let now_ = /** @type {import("./creature.js").Seen | null} */ (null), box = canvas.getBoundingClientRect();
+  let melt = reduced() ? null : take(box);          // whoever was here a moment ago, to start from
   let next = kin, hover = false, rush = 0, poked = 9, seen = 0, frame = 0;
-  const is = { ...kin }, at = { ...held() }, speed = Object.fromEntries(Object.keys(REST).map((k) => [k, 0]));
+  const is = { ...kin }, at = { ...held() }, speed = Object.fromEntries(Object.keys(rest).map((k) => [k, 0]));
   const turn = TWIST.map((feel) => spring(FACING[facing], feel));
   const gaze = [0, 0], eye = [0, 0];                    // where the pointer is, and how far round to it its face has come
 
@@ -89,16 +98,19 @@ export function alive(root, scope, { kin, draw, facing, watch, held, want, more 
 
   const paint = () => {
     const { lv = 0, spin = 0, pace = 2, side = 1 } = more();
-    const got = draw(to, px, at, {
+    now_ = see(px, at, {
       t, lv, lid, spin, breath: Math.sin(t * pace), side, turn: turn.map((s) => s.x), small: clamp((72 - root.clientWidth) / 36),
       kin: is, pops: at.melt < 0.3 ? drops(poked) : undefined, tones: tone, floor,
     });
+    if (melt && (melt.go >= 1 || melt.from.is.kind === now_.kind)) melt = null;       // there; or it was one of its own all along
+    const got = melt ? turning(to, melt, now_, box) : draw(to, now_);
     if (got !== "goo" || drawn) return;
     drawn = true;
     root.setAttribute("data-live", "");
   };
 
   const step = (dt) => {
+    if (melt?.ready) melt.go = Math.min(1, melt.go + dt / MELTS);
     t += dt; poked += dt; rush = Math.max(0, rush - dt * 1.6);
     /* left alone, it glances about, and settles on one side a while */
     if ((look -= dt) < 0) { look = 2.4 + Math.random() * 3; glance = watch ? [-0.6, 0, 0, 0.5, 0.9][Math.floor(Math.random() * 5)] : 0; }
@@ -107,11 +119,11 @@ export function alive(root, scope, { kin, draw, facing, watch, held, want, more 
     for (const i of [0, 1]) eye[i] += ((watch ? gaze[i] : 0) - eye[i]) * ease(dt, 9);
     for (const k in next) is[k] += (next[k] - is[k]) * ease(dt, 7);          // another seed: it grows into its new self
 
-    const after = { ...REST, ...want({ t, dt, gaze: /** @type {any} */ (eye), glance, hover, rush, poked }) };
-    for (const k of Object.keys(REST)) {
+    const after = { ...rest, ...want({ t, dt, gaze: /** @type {any} */ (eye), glance, hover, rush, poked }) };
+    for (const k of Object.keys(rest)) {
       if (k === "hop" && after.hop > 0) { at.hop = after.hop; speed.hop = 0; continue; }     // in the air it falls the way anything does
       if (k === "hop") { at.hop = Math.max(0, at.hop - dt * 3); continue; }
-      const [pull, drag] = FEEL[k] ?? FEEL.other;
+      const [pull, drag] = feel[k] ?? feel.other;
       for (let n = 0, h = dt / 4; n < 4; n++) { speed[k] += ((after[k] - at[k]) * pull - speed[k] * drag) * h; at[k] += speed[k] * h; }
     }
   };
@@ -122,7 +134,8 @@ export function alive(root, scope, { kin, draw, facing, watch, held, want, more 
     if (reduced()) { hold(); return; }
     const dt = Math.min(0.033, Math.max(0, now - last) / 1000);
     last = now;
-    if (fresh-- > 0 || frame++ % 12 === 0) colours();
+    if (fresh-- > 0 || frame % 12 === 0) colours();
+    if (frame++ % 12 === 0) box = canvas.getBoundingClientRect();
     step(dt); size(); paint();
     raf = requestAnimationFrame(loop);
   };
@@ -137,7 +150,7 @@ export function alive(root, scope, { kin, draw, facing, watch, held, want, more 
   /* reduced motion: one still pose. It looks in now and then for motion coming back (a playground's switch, say),
      the theme, or a shader still compiling */
   function hold() {
-    t = 0; lid = 1; poked = 9;
+    t = 0; lid = 1; poked = 9; melt = null;
     Object.assign(at, held()); Object.assign(is, next);
     for (const k in speed) speed[k] = 0;
     for (const s of turn) s.jump(FACING[faces]);
@@ -182,7 +195,11 @@ export function alive(root, scope, { kin, draw, facing, watch, held, want, more 
   colours(); size();
   scope.resize(canvas, () => { size(); if (!reduced()) paint(); });
   scope.observe(new IntersectionObserver(([entry]) => { shown = entry.isIntersecting; run(); })).observe(canvas);
-  scope.defer(() => { cancelAnimationFrame(raf); root.removeAttribute("data-live"); });
+  scope.defer(() => {
+    if (drawn && now_ && !reduced()) leave(melt && melt.go < 0.4 ? melt.from : { is: now_, box });
+    cancelAnimationFrame(raf); root.removeAttribute("data-live");
+  });
+  if (melt) paint();                                                // and on the page at once, so there's never a gap
   run();
 
   /** Something about it changed: the css eases a new colour in, so it's read every frame until it's there. */
