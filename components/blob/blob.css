@@ -29,9 +29,14 @@
 }
 /* the eyes are thick round strokes, so a mood is the same stroke bending */
 .gk-blob-eyes { fill: none; stroke: var(--gk-blob-eye); stroke-linecap: round; stroke-linejoin: round; }
+/* the tail, seen from behind: the body's own colour a good step darker, or lighter on a body that's near black, so it shows on any accent */
+.gk-blob-tail { fill: none; stroke: color-mix(in oklab, var(--gk-blob-ink), black 24%); stroke-linecap: round; transition: stroke .3s; }
+@supports (color: oklch(from red l c h)) {
+  .gk-blob-tail { stroke: oklch(from var(--gk-blob-ink) calc(l + clamp(-0.17, (0.3 - l) * 100, 0.55 - min(l, 0.55))) c h); }
+}
 /* the sheen: a lighter drop of the body's own colour, light on jelly without a gradient */
 .gk-blob-sheen { fill: color-mix(in oklab, var(--gk-blob-ink), white 38%); transition: fill .3s; }
 /* the floor glow: the body's colour, soft and faint, so it reads as a glow in the dark and a shadow in the light */
 .gk-blob-glow { fill: var(--gk-blob-ink); }
 
-@media (prefers-reduced-motion: reduce) { .gk-blob-body, .gk-blob-sheen { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .gk-blob-body, .gk-blob-sheen, .gk-blob-tail { transition: none; } }

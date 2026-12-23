@@ -46,6 +46,7 @@ export function ChatHeader({ status }: { status: "ready" | "streaming" | "failed
 | `name` | `string` | `"Assistant"` | Who it is, for its label: "Assistant, thinking". |
 | `labels` | `Partial<Record<state, string>>` | – | The words for each state in its label and announcements, to change them or translate them. |
 | `colors` | `boolean \| Partial<Record<state, string>>` | `false` | Give each state a colour of its own instead of the accent: true for the kit's, or your own for any of them. Also set as --gk-mascot-idle, --gk-mascot-thinking… for the rest of the page. |
+| `facing` | `"front" \| "left" \| "right" \| "away"` | `"front"` | Which way it faces, in any state. Turn it away while someone types a password, or when it's busy with something else. |
 | `announce` | `boolean` | `false` | Read state changes aloud through a polite live region. |
 | `watch` | `boolean` | `true` | Follow the pointer when idle, and fidget when left alone. |
 
@@ -58,10 +59,11 @@ export function ChatHeader({ status }: { status: "ready" | "streaming" | "failed
 - It's an image (role="img") named by its name and state, like "Assistant, thinking", so the state is there whenever it's read.
 - With announce, each change of state is also said through a polite live region (role="status"). Turn it on only when nothing else on the page says what the agent is doing, so it isn't said twice.
 - The words for each state can be changed or translated with labels; an error reads "ran into a problem" by default.
+- Facing away isn't announced. When it means something, say so on the page or through labels.
 - A poke (click or tap) is only for delight and does nothing else, so there's nothing a keyboard user misses.
 - The state never rests on colour alone, with or without colors: the error's red comes with worried eyes and a shudder, done's green or brighter shade with a smile and a tick.
 - With colors, the eyes turn white on the light theme and near black on the dark one, where the colours are lighter, so they keep their contrast on every state.
 
 ## Reduced motion
 
-Each state is a still pose and changes cut from one to the next: the arm reached out, one drop above its head, the mouth half open, the tick drawn, the red drop hanging, one bubble afloat, the sag and shut eyes. No breathing, blinking, fidgeting or reacting. The sheen, the floor glow and the shade shift stay.
+Each state is a still pose and changes cut from one to the next: the arm reached out, one drop above its head, the mouth half open, the tick drawn, the red drop hanging, one bubble afloat, the sag and shut eyes. No breathing, blinking, fidgeting or reacting, and it faces another way at once. The sheen, the floor glow and the shade shift stay.

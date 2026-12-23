@@ -16,6 +16,7 @@
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
 import { mount } from "../../core/mount.js";
 import { blobShape, blobCircles, blobSheen, blobGlow, eyeShape, eyePoints, BLOB } from "../../engines/character.js";
+import { turnShape, narrow, GONE } from "../../engines/turn.js";
 import { gooMascot, mascotStill, mouthShape, mouthPath, MASCOT_WORDS, type MascotState, type Toward } from "../../engines/mascot.js";
 import "./mascot.css";
 
@@ -48,6 +49,8 @@ export interface MascotProps {
   colors?: boolean | Partial<Record<MascotState, string>>;
   /** Follow the pointer when idle, and fidget when left alone. */
   watch?: boolean;
+  /** Which way it faces: ahead, to one side, or with its back to you, when it's busy with something else or shouldn't look. It twists round to get there. */
+  facing?: "front" | "left" | "right" | "away";
   className?: string;
   style?: CSSProperties;
 }
@@ -58,16 +61,17 @@ const f = (n: number) => n.toFixed(2);
 
 export function Mascot({
   state = "idle", intensity = 0.5, level, toward = "down", seed = "mascot", size = 96,
-  name = "Assistant", labels, announce = false, colors = false, watch = true, className = "", style,
+  name = "Assistant", labels, announce = false, colors = false, watch = true, facing = "front", className = "", style,
 }: MascotProps) {
   const shape = useMemo(() => blobShape(seed), [seed]);
-  const still = useMemo(() => mascotStill(shape, state, toward), [shape, state, toward]);
+  const turned = useMemo(() => turnShape(shape, facing), [shape, facing]);
+  const still = useMemo(() => mascotStill(turned, state, toward), [turned, state, toward]);
   const glow = blobGlow(shape);
   const glowId = `${useId().replace(/:/g, "")}-glow`;
   const word = labels?.[state] ?? MASCOT_WORDS[state];
 
   // the engine is made once, from the first props; later ones flow in through its api
-  const [first] = useState(() => ({ seed, state, intensity, level: level ?? null, toward, watch }));
+  const [first] = useState(() => ({ seed, state, intensity, level: level ?? null, toward, watch, facing }));
   const svg = useRef<SVGSVGElement>(null);
   const api = useRef<ReturnType<typeof gooMascot> | null>(null);
   useEffect(() => {
@@ -85,6 +89,7 @@ export function Mascot({
   useEffect(() => { api.current?.setLevel(level ?? null); }, [level]);
   useEffect(() => { api.current?.setToward(toward); }, [toward]);
   useEffect(() => { api.current?.setWatch(watch); }, [watch]);
+  useEffect(() => { api.current?.setFacing(facing); }, [facing]);
 
   /* the live region says only changes, never the first state */
   const [said, setSaid] = useState("");
@@ -96,7 +101,7 @@ export function Mascot({
   }, [announce, name, word]);
 
   const mouth = mouthShape(state, shape.eyes[0].r, 0.5);
-  const face = { x: (shape.eyes[0].x + shape.eyes[1].x) / 2, y: (shape.eyes[0].y + shape.eyes[1].y) / 2 };
+  const face = { ...turned.mouth, y: (shape.eyes[0].y + shape.eyes[1].y) / 2 };
 
   return (
     <>
@@ -113,7 +118,7 @@ export function Mascot({
           <g className="gk-mascot-still">
             <ellipse className="gk-mascot-glow" filter={`url(#${glowId})`} cx={f(glow.cx)} cy={f(glow.cy)} rx={f(glow.rx)} ry={f(glow.ry)} opacity={0.55} />
             <g className="gk-mascot-body">
-              {[...blobCircles(shape), ...still.body].map((c, i) => <circle key={i} cx={f(c.x)} cy={f(c.y)} r={f(c.r)} />)}
+              {[...blobCircles(turned), ...still.body].map((c, i) => <circle key={i} cx={f(c.x)} cy={f(c.y)} r={f(c.r)} />)}
             </g>
             <g className="gk-mascot-sheen">
               {blobSheen(shape).map((c, i) => <circle key={i} cx={f(c.x)} cy={f(c.y)} r={f(c.r)} />)}
@@ -124,12 +129,14 @@ export function Mascot({
             <g className="gk-mascot-drip">
               {still.drip.map((c, i) => <circle key={i} cx={f(c.x)} cy={f(c.y)} r={f(c.r)} />)}
             </g>
+            {turned.tail && <path className="gk-mascot-tail" d={turned.tail.d} strokeWidth={f(turned.tail.w)} />}
             <g className="gk-mascot-eyes">
-              {shape.eyes.map((e, i) => {
+              {turned.eyes.map((e, i) => {
+                if (e.k < GONE) return null;
                 const { pts, w } = eyeShape(still.mood, e.r, i ? 1 : -1);
-                return <polyline key={i} points={eyePoints(e.x, e.y, pts)} strokeWidth={f(w)} />;
+                return <polyline key={i} transform={narrow(e.x, e.k)} points={eyePoints(e.x, e.y, pts)} strokeWidth={f(w)} />;
               })}
-              {mouth.w > 0 && <path d={mouthPath(face.x, face.y + shape.eyes[0].r * 2.3, mouth.pts)} strokeWidth={f(mouth.w)} />}
+              {mouth.w > 0 && face.k >= GONE && <path transform={narrow(face.x, face.k)} d={mouthPath(face.x, face.y + shape.eyes[0].r * 2.3, mouth.pts)} strokeWidth={f(mouth.w)} />}
             </g>
           </g>
         </svg>

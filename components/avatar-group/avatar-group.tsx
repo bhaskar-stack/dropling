@@ -11,7 +11,8 @@
   who they are; press it and they pour out of it one after another, and press
   again to drain them back. Someone joining buds out of the end of the stack;
   someone leaving stays drawn, out of reach, while they melt into the face
-  before them.
+  before them. Someone away turns their back until they return (a photo fades
+  instead), and their name says so.
 
   Two ways to use it. Without onSelect it's a picture of who's there: a named
   group of images, nothing to focus. With onSelect each face is a button, one
@@ -32,6 +33,8 @@ export interface AvatarPerson {
   name: string;
   /** A photo. Without one the face is the Blob for their name. */
   src?: string;
+  /** They've stepped away: their Blob turns its back, or their photo fades, and their name reads "Ada, away". */
+  away?: boolean;
 }
 
 export interface AvatarGroupProps {
@@ -64,6 +67,8 @@ const some = (names: string[]) => (names.length <= 4 ? list(names) : `${names.sl
 
 const list = (names: string[]) => names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
 
+const called = (p: AvatarPerson) => (p.away ? `${p.name}, away` : p.name);
+
 export function AvatarGroup({ people, size = 36, max, label, rowSize, expandable = true, anchor = "auto", onSelect, className = "", style }: AvatarGroupProps) {
   const [expanded, setExpanded] = useState(false);
   const folds = max !== undefined && people.length > max;
@@ -78,13 +83,16 @@ export function AvatarGroup({ people, size = 36, max, label, rowSize, expandable
 
   /* someone who's gone stays drawn, melting, until the engine is done with them: kept here with where they were */
   const shownKey = shown.map((p) => p.name).join("\n");
-  const [last, setLast] = useState({ key: shownKey, list: shown });
+  const lastKey = shown.map((p) => `${p.name}\t${!!p.away}`).join("\n");     // and which way they were facing, so they leave as they were
+  const [last, setLast] = useState({ key: lastKey, list: shown });
   const [leaving, setLeaving] = useState<{ person: AvatarPerson; at: number; since: number }[]>([]);
-  if (last.key !== shownKey) {
+  if (last.key !== lastKey) {
     const now = new Set(shown.map((p) => p.name));
     const gone = last.list.flatMap((p, at) => (now.has(p.name) ? [] : [{ person: p, at, since: Date.now() }]));
-    setLeaving((l) => [...l.filter((g) => !now.has(g.person.name) && !gone.some((n) => n.person.name === g.person.name)), ...gone]);
-    setLast({ key: shownKey, list: shown });
+    if (gone.length || leaving.some((g) => now.has(g.person.name))) {
+      setLeaving((l) => [...l.filter((g) => !now.has(g.person.name) && !gone.some((n) => n.person.name === g.person.name)), ...gone]);
+    }
+    setLast({ key: lastKey, list: shown });
   }
   useEffect(() => {
     if (!leaving.length) return;
@@ -198,14 +206,14 @@ export function AvatarGroup({ people, size = 36, max, label, rowSize, expandable
   const face = (i: number, person: AvatarPerson | null) => {
     const isMore = !person;
     // "+N" opens the group: the faces it holds pour out of it, and it turns into the way to fold them back
-    const who = person ? person.name : expanded ? "Show fewer" : `${rest.length} more: ${some(rest.map((p) => p.name))}`;
-    const pill = person ? person.name : expanded ? "Show fewer" : some(rest.map((p) => p.name));
+    const who = person ? called(person) : expanded ? "Show fewer" : `${rest.length} more: ${some(rest.map((p) => p.name))}`;
+    const pill = person ? called(person) : expanded ? "Show fewer" : some(rest.map((p) => p.name));
     const button = isMore ? expandable : interactive;
     const body = person
       ? person.src
         // eslint-disable-next-line @next/next/no-img-element -- the kit is plain React; a photo is the app's own URL
-        ? <img src={person.src} alt="" draggable={false} />
-        : <Blob seed={person.name} size={Math.round(size * 0.78)} watch={over || inside} />
+        ? <img src={person.src} alt="" data-away={person.away ? "" : undefined} draggable={false} />
+        : <Blob seed={person.name} size={Math.round(size * 0.78)} watch={over || inside} facing={person.away ? "away" : "front"} />
       : <span className="gk-avatar-group-count" aria-hidden="true">{expanded ? "−" : `+${compact(rest.length)}`}</span>;
     const common = {
       "data-face": "",
@@ -242,8 +250,8 @@ export function AvatarGroup({ people, size = 36, max, label, rowSize, expandable
     [...leaving].sort((a, b) => a.at - b.at).forEach((g) => {
       const disc = <span className="gk-avatar-group-disc">{g.person.src
         // eslint-disable-next-line @next/next/no-img-element -- as above
-        ? <img src={g.person.src} alt="" draggable={false} />
-        : <Blob seed={g.person.name} size={Math.round(size * 0.78)} watch={false} />}</span>;
+        ? <img src={g.person.src} alt="" data-away={g.person.away ? "" : undefined} draggable={false} />
+        : <Blob seed={g.person.name} size={Math.round(size * 0.78)} watch={false} facing={g.person.away ? "away" : "front"} />}</span>;
       // the same kind of element it was, so it's the same element, still where the engine had it
       const props = { "data-face": "", "data-leaving": "", className: "gk-avatar-group-face", "aria-hidden": true };
       out.splice(Math.min(folds && g.at >= morePlace ? g.at + 1 : g.at, out.length), 0, interactive
