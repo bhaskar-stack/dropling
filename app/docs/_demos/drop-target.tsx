@@ -22,9 +22,8 @@ const MAIL: DropItem[] = ([
 ] as const).map(([label, description, unread], i) => ({ id: `m${i}`, name: label, label, description, icon: <Unread on={unread} /> }));
 
 /* the inbox: each email filed into one of three, its count popping */
-export function Inbox({ mail = MAIL.length }: { mail?: number }) {
-  const all = MAIL.slice(0, mail);
-  const [items, setItems] = useState(all);
+function Inbox() {
+  const [items, setItems] = useState(MAIL);
   const [counts, setCounts] = useState<Record<string, number>>({ archive: 12, later: 3, trash: 0 });
   const targets: DropZone[] = [
     { id: "archive", label: "Archive", icon: ARCHIVE, count: counts.archive },
@@ -33,7 +32,7 @@ export function Inbox({ mail = MAIL.length }: { mail?: number }) {
   ];
   return (
     <DropTarget aria-label="Inbox" className="w-80" items={items} targets={targets} heading="Inbox" status={items.length ? `${items.length} to sort` : "All sorted"}
-      empty={<>Inbox zero. <button type="button" className="underline underline-offset-2" onClick={() => setItems(all)}>Refill</button></>}
+      empty={<>Inbox zero. <button type="button" className="underline underline-offset-2" onClick={() => setItems(MAIL)}>Refill</button></>}
       onDrop={(item, target) => { setItems((is) => is.filter((i) => i.id !== item)); setCounts((c) => ({ ...c, [target]: c[target] + 1 })); }} />
   );
 }
