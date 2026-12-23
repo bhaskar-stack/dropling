@@ -40,10 +40,6 @@ function Playground() {
   );
 }
 
-export function Hero() {
-  return <Playground />;
-}
-
 export function Demos() {
   return (
     <DemoStage tall scenes={[

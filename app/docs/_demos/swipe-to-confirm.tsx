@@ -27,11 +27,6 @@ function Pay() {
   );
 }
 
-/* the hero: the checkout */
-export function Hero() {
-  return <Pay />;
-}
-
 /* a door that locks itself again: the thumb buds back out of the end */
 function Door() {
   const [open, setOpen] = useState(false);

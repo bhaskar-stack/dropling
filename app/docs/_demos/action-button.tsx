@@ -179,10 +179,6 @@ function MapScene() {
   );
 }
 
-export function Hero() {
-  return <Journal />;
-}
-
 export function Demos() {
   return (
     <DemoStage roomy scenes={[

@@ -32,7 +32,6 @@ function Rows({ rows }: { rows: Row[] }) {
   );
 }
 
-
 let nextId = 100;
 const row = (who: string, text: string): Row => ({ id: nextId++, who, text });
 
@@ -118,10 +117,6 @@ function Offline() {
       </PullToRefresh>
     </DemoFrame>
   );
-}
-
-export function Hero() {
-  return <Feed />;
 }
 
 export function Demos() {

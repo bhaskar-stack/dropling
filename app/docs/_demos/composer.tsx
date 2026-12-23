@@ -136,10 +136,6 @@ function Assistant() {
   );
 }
 
-export function Hero() {
-  return <Chat />;
-}
-
 export function Demos() {
   return (
     <DemoStage roomy scenes={[

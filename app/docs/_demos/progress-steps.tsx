@@ -108,10 +108,6 @@ function Recipe() {
   );
 }
 
-export function Hero() {
-  return <Checkout framed={false} />;
-}
-
 export function Demos() {
   return (
     <DemoStage

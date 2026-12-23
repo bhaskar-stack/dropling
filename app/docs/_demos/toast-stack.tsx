@@ -205,10 +205,6 @@ function SharedDoc() {
   );
 }
 
-export function Hero() {
-  return <Settings />;
-}
-
 export function Demos() {
   return (
     <DemoStage

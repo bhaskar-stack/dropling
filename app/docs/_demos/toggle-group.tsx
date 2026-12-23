@@ -68,10 +68,6 @@ function Delivery() {
 /* included: words of any width, fixed by the room you booked */
 const INCLUDED = ["Wi-Fi", "Breakfast", "Parking", "Late checkout"].map((m) => ({ value: m, label: m }));
 
-export function Hero() {
-  return <Alarm />;
-}
-
 export function Demos() {
   return (
     <DemoStage scenes={[

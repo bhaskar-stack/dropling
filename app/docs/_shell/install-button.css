@@ -1,0 +1,45 @@
+/* Install on a card, and the three drops it pulls apart into (install-button.tsx). */
+
+.install {
+  --install-fill: color-mix(in srgb, var(--site-color-fg) 13%, var(--site-color-bg));
+  --install-hover: color-mix(in srgb, var(--site-color-fg) 21%, var(--site-color-bg));
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  height: 28px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 28px;
+  white-space: nowrap;
+}
+.install button { cursor: pointer; outline: none; color: color-mix(in srgb, var(--site-color-fg) 78%, transparent); }
+
+.install-toggle { height: 28px; padding: 0 10px; border-radius: 8px; background: var(--install-fill); transition: background .15s, color .15s; }
+.install-toggle:hover { background: var(--install-hover); color: var(--site-color-fg); }
+.install .install-toggle:focus-visible { background: var(--site-color-fg); color: var(--site-color-bg); }
+/* once it's opened the drops are the button: its shape is theirs, and its word leaves as theirs arrive */
+.install[data-goo] .install-toggle { background: none; transition: opacity .16s .1s; }
+.install:not([data-phase="closed"]) .install-toggle { opacity: 0; pointer-events: none; transition: opacity .08s; }
+
+.install-goo { position: absolute; top: 0; left: 100%; width: 1px; height: 28px; overflow: visible; pointer-events: none; visibility: hidden; }
+.install[data-goo] .install-goo { visibility: visible; }
+.install-goo rect { fill: var(--install-fill); transition: fill .15s; }
+.install-goo line { stroke: var(--install-fill); stroke-linecap: round; fill: none; }
+
+/* the words ride on the shapes, outside the filter, so they stay sharp */
+.install-drops { position: absolute; top: 0; left: 100%; visibility: hidden; }
+.install:not([data-phase="closed"]) .install-drops { visibility: visible; }
+.install-drop { position: absolute; top: 0; left: 0; height: 28px; border-radius: 8px; overflow: hidden; transition: background .15s .08s; }
+.install-drop > span {
+  position: absolute; top: 0; left: 50%; display: flex; align-items: center; gap: 6px; padding: 0 10px;
+  transform: translateX(-50%); opacity: 0; transition: opacity .1s;
+}
+.install[data-phase="open"] .install-drop > span { opacity: var(--clear, 0); transition: none; }
+.install[data-phase="done"] .install-drop[data-pick] { z-index: 1; color: var(--site-color-fg); }
+.install[data-phase="done"] .install-drop[data-pick] > span { opacity: 1; }
+.install[data-phase="done"] .install-drop:not([data-pick]) { pointer-events: none; }
+.install[data-phase="open"] .install-drop:hover { background: var(--install-hover); color: var(--site-color-fg); }
+.install .install-drop:focus-visible { background: var(--site-color-fg); color: var(--site-color-bg); }
+
+@media (prefers-reduced-motion: reduce) { .install *, .install[data-phase] .install-drop > span { transition: none; } }

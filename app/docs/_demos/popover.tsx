@@ -74,8 +74,9 @@ function Files() {
       </span>
     }>
       {/* five whole rows fit, never part of one; it scrolls once there are more than that; a menu opens up or down to stay inside it (and the list scrolls
-          a little first, if it must). It reaches into the panel's padding at the sides, so a submenu fits beside a menu */}
-      <ul ref={rows} className="-mx-3 -my-3 flex h-[340px] flex-col overflow-y-auto px-3 [scrollbar-width:thin]">
+          a little first, if it must). It reaches into the panel's padding at the sides, so a submenu fits beside a menu,
+          and both slim down in a narrow frame so it still does */}
+      <ul ref={rows} className="@container -mx-3 -my-3 flex h-[340px] flex-col overflow-y-auto px-3 [scrollbar-width:thin]">
         {files.map((f) => (
           <li key={f.name} data-file={f.name} className="flex h-[68px] shrink-0 items-center gap-3 border-t-[0.5px] border-fg/[0.16] first:border-t-0">
             <HugeiconsIcon icon={File01Icon} size={18} strokeWidth={1.6} className="shrink-0 text-muted" />
@@ -85,6 +86,7 @@ function Files() {
             </span>
             {f.star && <FilledStar />}
             <Popover label={`Actions for ${f.name}`} align="end" width={172}
+              className="@max-[340px]:[&_.gk-popover-list]:w-[148px]! @max-[340px]:[&_.gk-popover-sub]:w-[124px]! @max-[280px]:[&_.gk-popover-sub]:w-[110px]!"
               trigger={<HugeiconsIcon icon={MoreHorizontalIcon} size={18} strokeWidth={1.8} />}
               items={[
                 { label: f.star ? "Unstar" : "Star", icon: StarIcon, onSelect: () => act(f.name, "star") },
@@ -167,10 +169,6 @@ function Toolbar() {
       </div>
     </DemoFrame>
   );
-}
-
-export function Hero() {
-  return <Files />;
 }
 
 export function Demos() {

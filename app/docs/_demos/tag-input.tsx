@@ -38,11 +38,6 @@ function Recipients() {
   );
 }
 
-/* the hero: recipients */
-export function Hero() {
-  return <Recipients />;
-}
-
 /* skills on a profile, up to eight */
 function Skills() {
   const [skills, setSkills] = useState(["Figma", "Prototyping", "Motion"]);

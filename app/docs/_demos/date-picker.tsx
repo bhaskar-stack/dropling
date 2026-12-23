@@ -76,11 +76,6 @@ function Profile() {
   );
 }
 
-/* the hero: the stay */
-export function Hero() {
-  return <Stay />;
-}
-
 export function Demos() {
   return (
     <DemoStage tall scenes={[

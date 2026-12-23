@@ -334,10 +334,6 @@ function Board() {
   );
 }
 
-export function Hero() {
-  return <Settings />;
-}
-
 export function Demos() {
   return (
     <DemoStage tall roomy scenes={[

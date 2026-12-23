@@ -307,10 +307,6 @@ function Notifications() {
   );
 }
 
-export function Hero() {
-  return <Memos />;
-}
-
 export function Demos() {
   return (
     <DemoStage
