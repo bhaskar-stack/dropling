@@ -100,11 +100,6 @@ function Workout() {
     art={<WorkoutFigure move={WORKOUT[page].move} className="h-[121px] w-full" />} />;
 }
 
-/* the hero: a workout, an exercise a page */
-export function Hero() {
-  return <Workout />;
-}
-
 /* a photo gallery: the next photo pours in from the side the dot is heading,
    its front edge a row of goo drops (see goo-wipe.tsx). The photo frame is
    aria-hidden; each caption is the tab panel its dot points at, and carries

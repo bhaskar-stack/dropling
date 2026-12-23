@@ -22,11 +22,6 @@ function Recipe() {
   );
 }
 
-/* the hero: a recipe review */
-export function Hero() {
-  return <Recipe />;
-}
-
 /* ten points: a long jump is a long run, filling star after star on the way */
 function Ten() {
   const heading = useId();

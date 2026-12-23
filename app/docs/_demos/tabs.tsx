@@ -39,11 +39,6 @@ function Project({ disabled = false }: { disabled?: boolean }) {
   );
 }
 
-/* the hero: a project's tabs */
-export function Hero() {
-  return <div className="flex w-80 justify-center"><Project /></div>;
-}
-
 export function Demos() {
   return (
     <DemoStage scenes={[

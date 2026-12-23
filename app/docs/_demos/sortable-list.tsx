@@ -23,10 +23,6 @@ const PICKS: SortableItem[] = [
   ["Linen shirt", "€48"], ["Canvas tote", "€22"], ["Field watch", "€160"], ["Wool socks", "€14"],
 ].map(([n, p]) => ({ id: n, name: `${n}, ${p}`, content: <span className="flex justify-between"><span>{n}</span><span className="text-muted tabular-nums">{p}</span></span> }));
 
-export function Hero() {
-  return <Trip />;
-}
-
 export function Demos() {
   return (
     <DemoStage scenes={[

@@ -25,7 +25,7 @@ const photo = (file: string, brief = false): Photo => {
 
 /* ---- a trip's album ---- */
 
-const TRIP = ["tram", "harbour", "bookstall", "bridge", "castle", "viewpoint", "belem", "alfama"].map((f) => photo(f));
+export const TRIP = ["tram", "harbour", "bookstall", "bridge", "castle", "viewpoint", "belem", "alfama"].map((f) => photo(f));
 function Album({ columns = 3 }: { columns?: number }) {
   return (
     <PhotoViewer photos={TRIP} columns={columns} aria-label="Lisbon, May" className={`${columns === 3 ? "album " : ""}w-full max-w-[560px] rounded-2xl`}
@@ -120,11 +120,6 @@ function Receipts() {
       )}
     </PhotoViewer>
   );
-}
-
-/* on the overview, two rows of four, so the card sits with the rest */
-export function Hero() {
-  return <Album columns={4} />;
 }
 
 export function Demos() {

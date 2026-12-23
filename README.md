@@ -29,13 +29,13 @@ The site is at `http://localhost:3000`, the docs at `/docs`, and the tuning play
 ## Adding a component to the docs
 
 1. Write its entry in `registry/entries/<slug>.ts` (props, keyboard, accessibility, reduced motion).
-2. Write its demos in `app/docs/_demos/<slug>.tsx`, exporting `Hero` (the overview card) and `Demos` (its page: a `DemoStage` with one scene per way it gets used).
+2. Write its demos in `app/docs/_demos/<slug>.tsx`, exporting `Demos` (its page: a `DemoStage` with one scene per way it gets used).
 3. In `registry/entries/index.ts`, move it from `PLANNED` to `READY`; in `app/docs/_demos/index.ts`, add its demos.
 
 4. Write a short example in `registry/examples/<slug>.tsx`, the way someone using it would, importing from `@/goo/…`. It's type-checked with everything else.
 5. Run `npm run registry`. It finds the component's files by its imports and writes `registry.json` and its page in the agent guide. `npm test` fails if this is forgotten.
 
-The sidebar, the overview and the page at `/docs/<slug>` follow from that.
+The sidebar and the page at `/docs/<slug>` follow from that. The overview shows only a chosen few: to add one, give it a place and a few words in `app/docs/_shell/bento.js`, and its bare demo in `app/docs/_shell/highlights.tsx`.
 
 ## Using it from another project
 

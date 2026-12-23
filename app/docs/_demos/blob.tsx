@@ -19,11 +19,6 @@ function Family() {
   );
 }
 
-/* the hero: the family, watching the pointer */
-export function Hero() {
-  return <Family />;
-}
-
 /* avatars in a comment thread: the name is written out, so the Blob beside it is decoration */
 const THREAD = [
   { who: "Fen", when: "9:41", text: "Pushed the new onboarding copy. Shorter by a third." },

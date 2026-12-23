@@ -29,11 +29,6 @@ function Shipping() {
   );
 }
 
-/* the hero: shipping options at checkout */
-export function Hero() {
-  return <Shipping />;
-}
-
 /* a row: the dot travels sideways too */
 function Row() {
   const heading = useId();

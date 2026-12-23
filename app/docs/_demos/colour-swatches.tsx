@@ -12,7 +12,7 @@ import { useTee3D } from "./tee-3d";
 const swatches = (list: [string, string][]): ColourSwatch[] => list.map(([label, color]) => ({ value: label.toLowerCase(), label, color }));
 
 /* a T-shirt, in 3D: the colour pours up into it and splashes over the fabric, which ripples where it's hit (see tee-3d.tsx) */
-const TEE = swatches([["Sand", "#d9c3a0"], ["Sage", "#8fa784"], ["Clay", "#c0694c"], ["Cobalt", "#3557c8"], ["Plum", "#7a3e6c"], ["Black", "#26262a"]]);
+export const TEE = swatches([["Sand", "#d9c3a0"], ["Sage", "#8fa784"], ["Clay", "#c0694c"], ["Cobalt", "#3557c8"], ["Plum", "#7a3e6c"], ["Black", "#26262a"]]);
 function Tee() {
   const id = useId();
   const [pick, setPick] = useState("sage");
@@ -30,11 +30,6 @@ function Tee() {
       </div>
     </div>
   );
-}
-
-/* the hero: the T-shirt */
-export function Hero() {
-  return <Tee />;
 }
 
 /* a profile's cover: the banner floods, the avatar and name stay on top */

@@ -126,3 +126,11 @@
 .flaps[data-done] { animation: flaps-shake .5s cubic-bezier(.22, .61, .36, 1); }
 @keyframes flaps-shake { 0%, 100% { transform: none; } 18% { transform: translateX(-6px); } 36% { transform: translateX(5px); } 54% { transform: translateX(-3px); } 72% { transform: translateX(2px); } }
 @media (prefers-reduced-motion: reduce) { .flap-fall, .flap-land, .flaps[data-done] { animation: none !important; display: none; } .flaps[data-done] { display: flex; } }
+
+/* on a phone the oven keeps both knobs side by side, a size down, and the mixer all three */
+@media (max-width: 479px) {
+  .oven .gk-dial { --gk-dial-size: 118px; }
+  .mixer { gap: 6px; }
+  .mixer .gk-dial { --gk-dial-size: 96px; }
+  .mixer .gk-dial-centre { font-size: 14px; }
+}

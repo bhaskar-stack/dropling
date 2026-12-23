@@ -40,11 +40,6 @@ function Verify() {
   );
 }
 
-/* the hero: a sign-in code */
-export function Hero() {
-  return <Verify />;
-}
-
 /* only one code works: it's checked, then the right one zips and a wrong one drips away, clearing the field;
    typing again takes the red away */
 function Wrong() {

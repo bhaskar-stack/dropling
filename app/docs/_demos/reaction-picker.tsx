@@ -66,11 +66,6 @@ function Release() {
   );
 }
 
-/* the hero: a chat message */
-export function Hero() {
-  return <Message />;
-}
-
 export function Demos() {
   return (
     <DemoStage scenes={[

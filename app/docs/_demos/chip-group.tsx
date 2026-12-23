@@ -19,10 +19,6 @@ const SPRINT: ChipSet[] = [
   { id: "done", label: "Done", chips: [] },
 ];
 
-export function Hero() {
-  return <ChipGroup aria-label="Guests" defaultValue={GUESTS} className="w-80" />;
-}
-
 export function Demos() {
   return (
     <DemoStage tall scenes={[

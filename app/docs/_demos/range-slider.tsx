@@ -1,7 +1,6 @@
 "use client";
 
-/* Live demos for Range Slider: the hero on the overview, and the scenes on its
-   own page, each one a range that means something as the thumbs come together. */
+/* Live demos for Range Slider: the scenes on its own page, each one a range that means something as the thumbs come together. */
 
 import { useState, type CSSProperties, type ReactNode } from "react";
 import { RangeSlider, type RangeSliderValue } from "../../../components/range-slider/range-slider";
@@ -35,11 +34,6 @@ function Price() {
         formatValue={(v) => `$${v}`} getAriaValueText={(v) => `$${v}`} />
     </div>
   );
-}
-
-/* the hero: a price filter where bringing the ends together makes one band */
-export function Hero() {
-  return <Price />;
 }
 
 /* opening hours, never less than an hour apart */
