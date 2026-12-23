@@ -12,13 +12,14 @@
 
 import { TURN, clamp, ease, mix } from "./orb-math.js";
 import { drawShader } from "./orb-gpu.js";
-import { common, layers, seenAt, solid, unit } from "./orb-solid.js";
+import { CREASE, common, layers, seenAt, solid, unit } from "./orb-solid.js";
 
 export { layers };
 export const SIZE = 0.98;
 const MANY = 7, FOOT = -0.6;      // how many, and how far down the middle line they're hinged
 
-const HUDDLE = solid("uniform vec3 X, Y, Z; uniform vec4 D[7], L[7], C; uniform float twist; uniform vec2 fit;", `
+/** @type {import("./orb-solid.js").Part} */
+export const PART = { size: SIZE, pace: 0.9, loosens: true, uniforms: "uniform vec3 X, Y, Z; uniform vec4 D[7], L[7], C; uniform float twist; uniform vec2 fit;", goo: `
 /* one segment: a bow from the bottom to the top, fat in the middle and drawn to a point at its ends. x is away from the middle line, y along it, z across */
 float segment(vec3 p, vec4 lean, float swell) {
   p.y -= ${FOOT.toFixed(2)}; p.xy = vec2(p.x * lean.x - p.y * lean.y, p.y * lean.x + p.x * lean.y); p.y += ${FOOT.toFixed(2)};
@@ -27,6 +28,7 @@ float segment(vec3 p, vec4 lean, float swell) {
   if (c.x < .334) c = vec2(.334, c.y < 0. ? -.9426 : .9426);
   return length(vec3(p.xy - c * C.x * 1.5, p.z)) - .003 - (C.y + swell) * pow(c.x * 1.5 - .5, .8);
 }
+float loose = 0.;
 float goo(vec3 p) {
   p = (p - vec3(0, fit.y, 0)) / fit.x;
   vec3 q = vec3(dot(p, X), dot(p, Y), dot(p, Z));
@@ -34,13 +36,14 @@ float goo(vec3 p) {
   q.xz = vec2(q.x * c - q.z * s, q.z * c + q.x * s);
   for (int i = 0; i < ${MANY}; i++) {
     vec4 w = D[i];
-    d = smin(d, segment(vec3(q.x * w.x + q.z * w.y - w.z, q.y, q.z * w.x - q.x * w.y), L[i], w.w), C.w);
+    d = smin(d, segment(vec3(q.x * w.x + q.z * w.y - w.z, q.y, q.z * w.x - q.x * w.y), L[i], w.w), C.w + .2 * loose);
   }
   return d * fit.x / sqrt(1. + twist * twist * dot(q.xz, q.xz) * .7);      // wound up it's steeper, so walk shorter
-}`, { size: SIZE, pace: 0.9,
+}`,
   /* wound up, it isn't evenly steep, so a crease is judged by how steep it is just here */
-  look: "up = .085 * born; shut = max(0., .94 - at_(p + n * up) / up * mix(1., .02 / max(at_(p + n * .01) - at_(p - n * .01), .002), min(twist, 1.))); c = tones(l, w, shut);",
-});
+  shut: CREASE.replaceAll("up", "(.085 * born)").replace("/ (", "* mix(1., .02 / max(at_(p + n * .01) - at_(p - n * .01), .002), min(twist, 1.)) / ("),
+};
+const HUDDLE = solid(PART);
 
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
@@ -63,6 +66,8 @@ export function make() {
 
   return {
     goo,
+    code: HUDDLE,
+    gives: () => goo,
     step(dt, k) {
       const { w } = k, by = (o) => Object.keys(o).reduce((n, s) => n + w[s] * o[s], 0);
       const to = unit(k.state === "listening" ? [k.voice[0] * 0.8, k.voice[1] * 0.8, 1] : { thinking: [0.2, 0.62, 0.8], searching: [0.12, 0.8, 0.6], speaking: [0.14, 0.8, 0.6], done: [0.1, 0.16, 1], error: [-0.3, 0.8, 0.55] }[k.state]);

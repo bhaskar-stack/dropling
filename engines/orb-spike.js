@@ -14,23 +14,20 @@
 
 import { TURN, chance, clamp, ease, mix, seen, spread } from "./orb-math.js";
 import { drawShader } from "./orb-gpu.js";
+import { SHARED } from "./orb-solid.js";
 
 export const layers = { back: 0, goo: [] };
 
 const DENT = [0.6, 0.47, 0.647];   // up to the right and facing you, so you see into it
 const FOLDS = 4;
 const MOST = 80;                  // the points all over it and the folds', for when one state is turning into another
-const FRAGMENT = `#version 300 es
-precision highp float;
-out vec4 o;
-uniform vec2 res;
+/** @type {import("./orb-solid.js").Part} */
+export const PART = { size: 0, pace: 0.32, uniforms: `
 uniform vec4 P[${MOST}];             /* each point: which way, and how long */
 uniform vec3 across;
 uniform vec4 A, H;           /* the folds: the way they travel, how far each has got, and how high it stands */
 uniform vec4 dent;           /* where it's caved in, and how deep */
-uniform float count, R, reach, sharp;
-uniform vec3 ink, mid, side, glint;
-
+uniform float count, R, sharp;`, goo: `
 /* how far a place is from the goo: a ball, plus every point near that direction, each a cusp with a wide foot */
 float goo(vec3 p) {
   float l = length(p), h = 0.;
@@ -47,8 +44,8 @@ float goo(vec3 p) {
   /* a bowl with steep sides, and a lip where the skin has buckled up round it */
   if (dent.w > .001) { float a = acos(clamp(dot(d, dent.xyz), -.9999, .9999)); h -= dent.w * (1. - smoothstep(.22, .74, a) - .22 * exp(-(a - .82) * (a - .82) * 60.)); }
   return l - R - h;
-}
-
+}` };
+const FRAGMENT = `${SHARED}${PART.uniforms}${PART.goo}
 void main() {
   vec2 uv = (gl_FragCoord.xy / res * 2. - 1.) * 1.35;
   vec3 from = vec3(uv, 2.6), way = normalize(vec3(-uv * .089, -1.));
@@ -74,10 +71,7 @@ void main() {
   vec2 e = vec2(.012, 0);
   vec3 n = normalize(vec3(goo(p + e.xyy) - goo(p - e.xyy), goo(p + e.yxy) - goo(p - e.yxy), goo(p + e.yyx) - goo(p - e.yyx)));
   float l = dot(n, normalize(vec3(-.5, .75, .55))), w = clamp(fwidth(l), .002, .08);
-  vec3 c = mix(side, mid, smoothstep(.12 - w, .12 + w, l));
-  c = mix(c, ink, smoothstep(.46 - w, .46 + w, l));
-  c = mix(c, glint, smoothstep(.93 - w, .93 + w, l));
-  o = vec4(c * cover, cover);
+  o = vec4(tones(l, w, 0.) * cover, cover);
 }`;
 
 const smooth = (a, b, v) => { const k = clamp((v - a) / (b - a)); return k * k * (3 - 2 * k); };
@@ -125,17 +119,25 @@ export function make(size) {
       /* but for one at the bottom of it, which stands up as it's pushed out, and goes under when it buckles */
       if (k.w.error > 0.02) points.push([...DENT, k.w.error * (0.1 + 0.42 * clamp(1.25 - k.open))]);
     },
-    draw(front, _back, s, k, px) {
-      const shut = k.w.done + k.w.error, R = 0.52 * (1 - shut) + k.w.thinking * 0.05 + shut * (size > 50 ? 0.7 : 0.62), deep = 0.42 * k.open * k.w.error;
+    code: FRAGMENT,
+    /** Everything the card needs to know of its goo. */
+    gives(k) {
+      const shut = k.w.done + k.w.error, R = 0.52 * (1 - shut) + k.w.thinking * 0.05 + shut * (size > 50 ? 0.7 : 0.62);
       const most = points.reduce((m, p) => Math.max(m, p[3]), 0), list = points.slice(0, MOST);
-      const how = drawShader(front, "spike", FRAGMENT, px, {
+      return {
         P: Float32Array.from({ length: MOST * 4 }, (_, i) => list[i >> 2]?.[i % 4] ?? 0), count: list.length, across, A: folds, H: high,
-        R: R * k.born, reach: Math.min(1.9, R + most * 0.95 + 0.12 + 0.25 * k.w.thinking), dent: [...DENT, deep], sharp: size > 100 ? 7.5 : 6,
+        R: R * k.born, reach: Math.min(1.9, R + most * 0.95 + 0.12 + 0.25 * k.w.thinking), dent: [...DENT, 0.42 * k.open * k.w.error], sharp: size > 100 ? 7.5 : 6,
+      };
+    },
+    draw(front, _back, s, k, px) {
+      const has = this.gives(k), how = drawShader(front, "spike", FRAGMENT, px, {
+        ...has,
         ink: k.rgb.ink, mid: k.rgb.ink.map((v, i) => mix(v, k.rgb.side[i], 0.42)), side: k.rgb.side, glint: k.rgb.glint,
       });
       if (how !== "none") return how;
 
       /* flat, without a card */
+      const R = has.R / (k.born || 1), deep = has.dent[3];
       const caved = (a) => deep * Math.exp(-(Math.acos(clamp(Math.cos(a - Math.atan2(DENT[1], DENT[0])), -1, 1)) ** 2) * 1.7);
       front.beginPath();
       for (let i = 0; i < 90; i++) { const a = (i / 90) * TURN, r = (R - caved(a)) * s; front.lineTo(Math.cos(a) * r, -Math.sin(a) * r); }

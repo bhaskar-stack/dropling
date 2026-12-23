@@ -9,7 +9,7 @@
   follow Mascot's, so the two can stand in for each other.
 
   Given another material it turns into that orb, with the same grains when both
-  are made of them. So does an orb that takes another's place on the page.
+  are made of them, or by melting into it when both are solid. So does an orb that takes another's place on the page.
 
     <Orb material="taffy" state="listening" level={() => mic.level} toward="down" />
 */

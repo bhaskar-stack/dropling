@@ -54,17 +54,18 @@ function program(kind, fragment, vertex = CORNERS, keep = null) {
  * @param {string} fragment
  * @param {number} px  the canvas's width in real pixels
  * @param {Record<string, number | number[] | Float32Array>} uniforms  by name; more than three numbers is a list of vec4
+ * @param {number} [fine]  how many of those to work out, the rest filled in between: for goo that's costly, and moving too fast to tell
  * @returns {"goo" | "waiting" | "none"}  waiting while the shader compiles; none when there's no card to draw with
  */
-export function drawShader(to, kind, fragment, px, uniforms) {
+export function drawShader(to, kind, fragment, px, uniforms, fine = px) {
   if (!context() || gl.isContextLost()) return "none";
   const p = program(kind, fragment);
   if (p.ready === undefined) return "waiting";
   if (!p.ready) return "none";
-  if (sheet.width < px) sheet.width = sheet.height = px;
+  if (sheet.width < fine) sheet.width = sheet.height = fine;
   gl.useProgram(p.id);
-  gl.viewport(0, 0, px, px);
-  for (const [name, v] of Object.entries({ ...uniforms, res: [px, px] })) {
+  gl.viewport(0, 0, fine, fine);
+  for (const [name, v] of Object.entries({ ...uniforms, res: [fine, fine] })) {
     const at = (p.at[name] ??= gl.getUniformLocation(p.id, name));
     if (typeof v === "number") gl.uniform1f(at, v);
     else if (v.length === 2) gl.uniform2f(at, v[0], v[1]);
@@ -72,16 +73,26 @@ export function drawShader(to, kind, fragment, px, uniforms) {
     else gl.uniform4fv(at, v);
   }
   gl.drawArrays(gl.TRIANGLES, 0, 3);
-  copy(to, px);
+  copy(to, px, fine);
   return "goo";
 }
 
+/**
+ * Is a shader ready to draw with? Asking starts it compiling.
+ * @returns {"goo" | "waiting" | "none"}
+ */
+export function readied(kind, fragment) {
+  if (!context() || gl.isContextLost()) return "none";
+  const { ready } = program(kind, fragment);
+  return ready === undefined ? "waiting" : ready ? "goo" : "none";
+}
+
 /* copied over in the same breath: the sheet is wiped once the browser gets to it */
-function copy(to, px) {
+function copy(to, px, from = px) {
   to.save();
   to.setTransform(1, 0, 0, 1, 0, 0);
   to.clearRect(0, 0, px, px);
-  to.drawImage(sheet, 0, sheet.height - px, px, px, 0, 0, px, px);
+  to.drawImage(sheet, 0, sheet.height - from, from, from, 0, 0, px, px);
   to.restore();
 }
 

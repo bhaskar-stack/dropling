@@ -1210,6 +1210,11 @@
           "target": "goo/engines/orb-math.js"
         },
         {
+          "path": "engines/orb-melt.js",
+          "type": "registry:file",
+          "target": "goo/engines/orb-melt.js"
+        },
+        {
           "path": "engines/orb-morph.js",
           "type": "registry:file",
           "target": "goo/engines/orb-morph.js"

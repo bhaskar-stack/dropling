@@ -18,11 +18,27 @@ export { layers };
 const LONG = 46;
 export const SIZE = 0.79;
 
-const KNOT = solid(`uniform vec4 P[${LONG}]; uniform float cut;   /* each place on it, and how thick it is there; and whether it's snapped */`, `
-int close_[${LONG}]; int many = 0;      /* the bits this pixel's line goes near: only these need looking at */
+/** @type {import("./orb-solid.js").Part} */
+export const PART = { size: SIZE, pace: 0.9, gathers: true, loosens: true, uniforms: `uniform vec4 P[${LONG}]; uniform float cut;`, goo: `      /* each place on it, and how thick it is there; and whether it's snapped */
+/* the bits this pixel's line goes near: only these need looking at */
+int close_[${LONG}];
+int many = 0;
+/* find them, and where the line first comes near the rope and last leaves it. wide: how near counts */
+void gather(vec3 from, vec3 way, float wide, inout float first, inout float last) {
+  float z = born * ${SIZE.toFixed(3)};
+  for (int i = 0; i < ${LONG}; i++) {
+    if (i == ${LONG - 1} && cut > .5) break;
+    vec4 A = P[i], B = i == ${LONG - 1} ? P[0] : P[i + 1];
+    vec3 q = (A.xyz + B.xyz) * .5 * z - from; float a = dot(q, way), room = (max(A.w, B.w) + distance(A.xyz, B.xyz) * .5 + wide) * z, off = dot(q, q) - a * a;
+    if (off < room * room) { float h = sqrt(room * room - off); first = min(first, a - h); last = max(last, a + h); close_[many++] = i; }
+  }
+}
 vec4 bit(int i) { return cut > .5 ? P[clamp(i, 0, ${LONG - 1})] : P[(i + ${LONG}) % ${LONG}]; }
 /* how far apart two places are along the rope */
 float apart_(float a, float b) { float g = abs(a - b); return cut > .5 ? g : min(g, ${LONG}. - g); }
+float loose = 0.;
+/* how much further from the rope its distance has to be exact: firm, nobody looks past its skin */
+float further() { return .5 * min(loose * 8., 1.); }
 /* go to the nearest bit, then slide along the curve, from bit to bit if need be, to the very nearest place. where: how far along the rope that is. skip: a place to stay away from, to find the next strand */
 float near_(vec3 p, float skip, out float where) {
   float best = 1e3, h = 0.; int which = 0; where = 0.;
@@ -32,7 +48,7 @@ float near_(vec3 p, float skip, out float where) {
     vec4 a = P[i], b = i == ${LONG - 1} ? P[0] : P[i + 1]; float k, d = rod(p, a.xyz, b.xyz, k) - mix(a.w, b.w, k); if (d < best) { best = d; which = i; h = k; }
   }
   where = float(which) + h;
-  if (best > .07) return best - .03;
+  if (best > .07 + further()) return best - .03;
   vec4 C;
   for (int j = 0; j < 6; j++) {
     vec4 a = bit(which - 1), b = bit(which), c = bit(which + 1), e = bit(which + 2);
@@ -48,25 +64,14 @@ float near_(vec3 p, float skip, out float where) {
   where = float(which) + h;
   return length(p - C.xyz) - C.w;
 }
-/* where two strands press together, they melt a little; not where one strand only bends back beside itself */
+/* where two strands press together, they melt a little; not where one strand only bends back beside itself. Gone soft, they run into each other from further off */
 float goo(vec3 p) {
-  float one, two, a = near_(p, -1., one); if (a > .08) return a;
-  float b = near_(p, one, two); return smin(a, b + .08 * smoothstep(12., 7.5, apart_(one, two)), .07);
-}`, {
-  size: SIZE, pace: 0.9, creases: false,
-  begin: `{
-    /* start where the line first comes near the rope, and not at all if it never does */
-    float z = born * ${SIZE.toFixed(3)}, first = 9., last = -9.;
-    for (int i = 0; i < ${LONG}; i++) {
-      if (i == ${LONG - 1} && cut > .5) break;
-      vec4 A = P[i], B = i == ${LONG - 1} ? P[0] : P[i + 1];
-      vec3 q = (A.xyz + B.xyz) * .5 * z - from; float a = dot(q, way), room = (max(A.w, B.w) + distance(A.xyz, B.xyz) * .5 + .1) * z, off = dot(q, q) - a * a;
-      if (off < room * room) { float h = sqrt(room * room - off); first = min(first, a - h); last = max(last, a + h); close_[many++] = i; }
-    }
-    if (many == 0) { o = vec4(0); return; }
-    s = max(s, first); end = min(end, last); at = s;
-  }`,
-});
+  float one, two, a = near_(p, -1., one), k = .07 + .23 * loose; if (a > .08 + further()) return a;
+  float b = near_(p, one, two); return smin(a, b + 1.15 * k * smoothstep(12., 7.5, apart_(one, two)), k);
+}`,
+  begin: "{ float first = 9., last = -9.; gather(from, way, .1, first, last); if (many == 0) { o = vec4(0); return; } s = max(s, first); end = min(end, last); at = s; }",
+};
+const KNOT = solid(PART);
 
 export function make() {
   const P = new Float32Array(LONG * 4), goo = { P, cut: 0 }, lean = { big: 0.62, small: 0.3, fat: 0.18 };
@@ -74,6 +79,8 @@ export function make() {
 
   return {
     goo,
+    code: KNOT,
+    gives: () => goo,
     step(dt, k) {
       const { w } = k;
       if (k.still) { roll = 0.2; runs = 0.64; over = 0.95 * w.thinking; }
