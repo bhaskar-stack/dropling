@@ -40,11 +40,6 @@ function Notifications() {
   );
 }
 
-/* the hero: notifications */
-export function Hero() {
-  return <Notifications />;
-}
-
 /* a checklist: done steps are struck through, and the count follows */
 const STEPS = [
   { value: "domain", label: "Connect your domain" },

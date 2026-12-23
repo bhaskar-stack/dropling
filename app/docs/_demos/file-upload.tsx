@@ -146,19 +146,14 @@ function Attachments() {
   const { files, add, retry, remove, clear } = useUploads(20 * MB);
   const up = useRef<FileUploadHandle>(null);
   return (
-    <div className="flex h-full flex-col items-center justify-between gap-4">
-      <div className="w-96">
+    <div className="flex h-full w-full flex-col items-center justify-between gap-4">
+      <div className="w-full max-w-96">
         <FileUpload ref={up} files={files} onRemove={remove} onRetry={retry} onClear={clear} hint="Images, PDFs and ZIPs, up to 20 MB each"
           onFilesAdded={(list) => add(list.map((f) => ({ name: f.name, size: sizeOf(f), type: f.type })))} />
       </div>
       <Samples samples={[PHOTO, ASSETS, DEMO_CUT]} target={up} onPick={(s) => add([s])} />
     </div>
   );
-}
-
-/* the hero: attachments */
-export function Hero() {
-  return <Attachments />;
 }
 
 /* a form that only takes PDFs, under 10 MB: other kinds are turned away, and a PDF over the limit is listed with why */
@@ -168,8 +163,8 @@ function Limits() {
   const turnAway = (names: string[]) => setNote(`${names.join(", ")}: PDFs only`);
   const up = useRef<FileUploadHandle>(null);
   return (
-    <div className="flex h-full flex-col items-center justify-between gap-4">
-      <div className="w-96">
+    <div className="flex h-full w-full flex-col items-center justify-between gap-4">
+      <div className="w-full max-w-96">
         <FileUpload ref={up} files={files} onRemove={remove} onRetry={retry} onClear={clear} accept=".pdf,application/pdf"
           label="Drop your invoice" hint="PDF, up to 10 MB"
           onFilesAdded={(list) => { setNote(""); add(list.map((f) => ({ name: f.name, size: sizeOf(f), type: f.type }))); }}

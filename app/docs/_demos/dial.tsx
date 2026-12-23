@@ -50,11 +50,6 @@ function Oven() {
 /* the knob on the face: its grip turns with the marker, the light on the steel stays put */
 const knob = () => <span className="oven-grip gk-dial-knob" aria-hidden="true"><span /></span>;
 
-/* the hero: the oven */
-export function Hero() {
-  return <Oven />;
-}
-
 /* the reading under a dial, as on a kitchen timer: a pill */
 function Readout({ children }: { children: ReactNode }) {
   return <span className="inline-flex h-7 items-center gap-1.5 rounded-full bg-fg/[0.06] px-3 font-mono text-[13px] tabular-nums" aria-hidden="true">{children}</span>;
@@ -190,7 +185,7 @@ function Thermostat() {
 
 /* 0 is firm: it holds on a little harder, so flat is easy to find by feel */
 const DB: DialStop[] = [-6, -4, -2, 0, 2, 4, 6].map((d) => ({ value: String(d), label: d > 0 ? `+${d}` : d < 0 ? `−${-d}` : "0", firm: d === 0 }));
-function Mixer() {
+export function Mixer() {
   const [db, setDb] = useState(["2", "0", "-2"]);
   return (
     <div className="mixer">

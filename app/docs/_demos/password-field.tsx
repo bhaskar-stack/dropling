@@ -33,11 +33,6 @@ function SignUp() {
   );
 }
 
-/* the hero: a sign-up form */
-export function Hero() {
-  return <SignUp />;
-}
-
 /* a new password with the rules listed: each rule ticks as it's met */
 const RULES = [
   { says: "10 characters or more", met: (p: string) => p.length >= 10 },

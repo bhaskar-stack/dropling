@@ -13,11 +13,6 @@ import { DemoFrame } from "../_shell/demo-frame";
 
 const TEAM = ["Ada", "Pip", "Max", "Quin", "Jo"].map((name) => ({ name }));
 
-/* the hero: a stack of five, one body until you point at it */
-export function Hero() {
-  return <AvatarGroup people={TEAM} size={44} />;
-}
-
 /* something that changes on its own every few seconds, with a way to pause it (WCAG 2.2.2) */
 function useTicker(tick: () => void, ms: number) {
   const [paused, setPaused] = useState(false);

@@ -364,9 +364,10 @@ export function select(root, scope, { prefix = "gk-select", item = '[role="optio
       subList.hidden = false;
       sW = subList.offsetWidth; sH = subList.offsetHeight;
       if (!subOn) {
-        // which side: the one with room for it, inside the nearest section of the page (or the window)
+        // which side: the right if there's room for it there, inside the nearest section of the page (or the window);
+        // else whichever side has more
         const bound = (root.closest("section") ?? document.body).getBoundingClientRect(), r = list.getBoundingClientRect();
-        subLeftSide = r.right + SUB_GAP + sW > bound.right && r.left - SUB_GAP - sW >= bound.left;
+        subLeftSide = r.right + SUB_GAP + sW > bound.right && r.left - bound.left > bound.right - r.right;
         subY.jump(subTopFor(i));
         subOut.jump(Math.max(0, subOut.x));
       } else subY.set(subTopFor(i));

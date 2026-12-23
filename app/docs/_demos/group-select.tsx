@@ -8,10 +8,10 @@ import { GroupSelect, type Seat } from "../../../components/group-select/group-s
 import { Stepper } from "../../../components/stepper/stepper";
 import { DemoStage } from "../_shell/demo-stage";
 
-const ROWS = ["D", "E", "F"];
+export const SEAT_ROWS = ["D", "E", "F"];
 const TAKEN = new Set(["D3", "D4", "E8", "E9", "F1", "F2", "F7"]);
 /* three rows of ten with an aisle after the fifth seat */
-const seats = ROWS.map((r) => Array.from({ length: 11 }, (_, i): Seat | null => {
+export const SEATS = SEAT_ROWS.map((r) => Array.from({ length: 11 }, (_, i): Seat | null => {
   if (i === 5) return null;
   const n = i < 5 ? i + 1 : i;
   const id = `${r}${n}`;
@@ -24,7 +24,8 @@ function Cinema() {
   return (
     <div className="flex flex-col items-center gap-4">
       <div className="h-1 w-56 rounded-full bg-current opacity-15" aria-hidden="true" />
-      <GroupSelect aria-label="Seats" rows={seats} rowLabels={ROWS} size={size} defaultValue="E4" onValueChange={(_, s) => setPicked(s)} />
+      <GroupSelect aria-label="Seats" rows={SEATS} rowLabels={SEAT_ROWS} size={size} defaultValue="E4" onValueChange={(_, s) => setPicked(s)}
+        className="max-sm:[--gk-group-select-seat:24px]! max-sm:[&_.gk-group-select-row]:gap-[3px]!" />
       <div className="flex items-center gap-3">
         <Stepper aria-label="Party size" value={size} onValueChange={setSize} min={1} max={6} />
         <span className="text-xs text-muted">{picked.length ? `${picked[0]}–${picked[picked.length - 1].replace(/^\D+/, "")} · €${picked.length * 11}` : "Doesn't fit there"}</span>
@@ -49,16 +50,12 @@ function Meeting() {
   );
 }
 
-export function Hero() {
-  return <Cinema />;
-}
-
 export function Demos() {
   return (
     <DemoStage tall scenes={[
       { name: "Cinema", demo: <Cinema /> },
       { name: "Meeting", demo: <Meeting /> },
-      { name: "Disabled", demo: <GroupSelect aria-label="Seats" rows={seats.slice(0, 2)} rowLabels={ROWS} size={2} defaultValue="D6" disabled /> },
+      { name: "Disabled", demo: <GroupSelect aria-label="Seats" rows={SEATS.slice(0, 2)} rowLabels={SEAT_ROWS} size={2} defaultValue="D6" disabled /> },
     ]} />
   );
 }

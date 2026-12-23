@@ -1,7 +1,6 @@
 "use client";
 
-/* Live demos for Slider: the hero on the overview, and the scenes on its
-   own page, each one a place the value has somewhere to go. */
+/* Live demos for Slider: the scenes on its own page, each one a place the value has somewhere to go. */
 
 import { useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Slider } from "../../../components/slider/slider";
@@ -39,11 +38,6 @@ function TipSlider() {
 /* on the stage, each slider fills the scene's width, so it lines up with the heading and total above it */
 function Fill({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <div className={`w-full max-w-md ${className}`} style={{ "--gk-slider-width": "100%" } as CSSProperties}>{children}</div>;
-}
-
-/* the hero: a tip whose amount floats up into the total when you let go */
-export function Hero() {
-  return <TipSlider />;
 }
 
 function Volume() {

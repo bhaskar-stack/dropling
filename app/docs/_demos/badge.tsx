@@ -101,10 +101,6 @@ function Presence() {
   );
 }
 
-export function Hero() {
-  return <TabBar />;
-}
-
 export function Demos() {
   return (
     <DemoStage

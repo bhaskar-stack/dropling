@@ -58,10 +58,6 @@ function Photos() {
   );
 }
 
-export function Hero() {
-  return <Inbox />;
-}
-
 export function Demos() {
   return (
     <DemoStage tall scenes={[

@@ -25,7 +25,7 @@ const Dot = ({ state }: { state: MascotState }) => (
   </span>
 );
 
-/* the hero: the Mascot in the middle, its states along the bottom, and how hard it's working stacked in the
+/* the playground: the Mascot in the middle, its states along the bottom, and how hard it's working stacked in the
    corner, laid out as Persona's is */
 function Playground() {
   const [state, setState] = useState<MascotState>("thinking");
@@ -41,10 +41,6 @@ function Playground() {
       </div>
     </div>
   );
-}
-
-export function Hero() {
-  return <Playground />;
 }
 
 /* an agent chat: it listens as you type, thinks once you send, talks while the reply streams in, then it's done */
