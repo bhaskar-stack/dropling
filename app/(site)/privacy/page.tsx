@@ -2,21 +2,22 @@
    counts visits, sends a form or loads from someone else's server has to be said here first. */
 
 import type { Metadata } from "next";
-import { Page, Section } from "../../docs/_shell/page-parts";
+import { Section } from "../../docs/_shell/page-parts";
+import { Reading } from "../../landing/shell";
 import { REPO } from "../../../registry/address.js";
 
 export const metadata: Metadata = { title: "Privacy", description: "What this site keeps, and what it doesn't." };
 
-const text = "max-w-[62ch] text-sm leading-relaxed text-pretty";
+const text = "text-base leading-relaxed text-pretty";
 const link = "font-medium underline decoration-line underline-offset-2 hover:decoration-fg";
 
 export default function Privacy() {
   return (
-    <Page>
-      <header className="flex flex-col gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight">Privacy</h1>
-        <p className="text-base text-muted text-pretty">No accounts, no cookies, no analytics and no ads.</p>
-        <p className="text-sm text-muted">Last changed 23 December 2026</p>
+    <Reading>
+      <header>
+        <h1>Privacy</h1>
+        <p className="land-lead">No accounts, no cookies, no analytics and no ads.</p>
+        <p className="land-when">Last changed 23 December 2026</p>
       </header>
 
       <Section id="browser" title="What stays in your browser">
@@ -35,6 +36,6 @@ export default function Privacy() {
       <Section id="changes" title="Changes and questions">
         <p className={text}>If the site ever starts to collect something, this page will say so and the date above will change. For questions, <a className={link} href={`https://github.com/${REPO}/issues`} target="_blank" rel="noopener noreferrer">open an issue on GitHub</a>. Issues are public, so leave out anything personal.</p>
       </Section>
-    </Page>
+    </Reading>
   );
 }

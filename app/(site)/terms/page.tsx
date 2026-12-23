@@ -5,23 +5,24 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Page, Section } from "../../docs/_shell/page-parts";
+import { Section } from "../../docs/_shell/page-parts";
+import { Reading } from "../../landing/shell";
 import { REPO } from "../../../registry/address.js";
 
 export const metadata: Metadata = { title: "Terms of Use", description: "What you can do with the components and this site." };
 
 const LICENCE = readFileSync(path.join(process.cwd(), "LICENSE"), "utf8");
-const text = "max-w-[62ch] text-sm leading-relaxed text-pretty";
+const text = "text-base leading-relaxed text-pretty";
 const list = `list-disc space-y-1.5 pl-5 marker:text-muted ${text}`;
 const link = "font-medium underline decoration-line underline-offset-2 hover:decoration-fg";
 
 export default function Terms() {
   return (
-    <Page>
-      <header className="flex flex-col gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight">Terms of Use</h1>
-        <p className="text-base text-muted text-pretty">Free to use, in personal and commercial work. Not to be resold.</p>
-        <p className="text-sm text-muted">Last changed 23 December 2026</p>
+    <Reading>
+      <header>
+        <h1>Terms of Use</h1>
+        <p className="land-lead">Free to use, in personal and commercial work. Not to be resold.</p>
+        <p className="land-when">Last changed 23 December 2026</p>
       </header>
 
       <Section id="components" title="The components">
@@ -56,6 +57,6 @@ export default function Terms() {
       <Section id="changes" title="Changes and questions">
         <p className={text}>These terms may change, and the date above will change with them. What you&apos;ve already installed keeps the licence it came with. For questions, <a className={link} href={`https://github.com/${REPO}/issues`} target="_blank" rel="noopener noreferrer">open an issue on GitHub</a>. What the site knows about you is under <Link className={link} href="/privacy">Privacy</Link>.</p>
       </Section>
-    </Page>
+    </Reading>
   );
 }

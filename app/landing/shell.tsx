@@ -1,22 +1,14 @@
 "use client";
 
-/* What the public pages share: the bar, the footer, and a stop, which is some words beside a card the drop can land in. */
+/* What the public pages share: the bar, the footer, and a question with its answer beside it, in a card. */
 
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ThemeSwitch } from "../docs/_shell/preferences";
+import { Mark } from "../docs/_shell/docs-bar";
+import { MotionSwitch, ThemeSwitch } from "../docs/_shell/preferences";
+import { Field } from "./field";
+import { SiteNav } from "./site-nav";
 import "./landing.css";
-
-/* two drops joined by a neck: the whole idea, small */
-function Mark() {
-  return (
-    <svg width="26" height="16" viewBox="0 0 26 16" aria-hidden className="text-fg">
-      <circle cx="7" cy="8" r="6" fill="currentColor" />
-      <circle cx="20" cy="8" r="4.25" fill="currentColor" />
-      <path d="M11 6.2C14 7.4 15 7.4 17 6.6v2.8c-2-.8-3-.8-6 .4Z" fill="currentColor" />
-    </svg>
-  );
-}
 
 function GitHubMark() {
   return (
@@ -26,34 +18,48 @@ function GitHubMark() {
   );
 }
 
-export function Stop({ title, rest, line, flipped, children }: { title: string; rest: string; line: string; flipped?: boolean; children: ReactNode }) {
+export function Ask({ question, answer, children }: { question: string; answer: string; children: ReactNode }) {
   return (
-    <section data-land="" className={`land-stop ${flipped ? "land-flipped" : ""}`}>
-      <div className="land-text"><h2>{title} <i>{rest}</i></h2><p>{line}</p></div>
+    <section className="land-ask">
+      <div className="land-text"><h2>{question}</h2><p>{answer}</p></div>
       <div className="land-card">{children}</div>
     </section>
   );
 }
 
+const GITHUB = "https://github.com/bhaskar-stack/goo-kit";
+
 export function Shell({ children }: { children: ReactNode }) {
   return (
     <div className="land">
-      {/* the docs' own height, colours and theme switch, so going between the two never feels like changing sites */}
+      {/* the docs' own bar, to the pixel, so the logo and the theme switch stay where they are from one to the other */}
       <header className="sticky top-0 z-50 border-b border-line bg-bg/85 backdrop-blur">
         <div className="land-bar h-14 px-4 sm:px-6">
-          <Link href="/" className="flex items-center justify-self-start whitespace-nowrap gap-2 rounded-md font-semibold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fg"><Mark /> <span>Goo Kit</span></Link>
-          <nav aria-label="Site" className="land-nav">
-            <Link href="/overview">Components</Link>
-            <Link href="/docs/installation">Installation</Link>
-          </nav>
-          <div className="flex items-center justify-end gap-2"><a href="https://github.com/bhaskar-stack/goo-kit" target="_blank" rel="noopener noreferrer" aria-label="GitHub, opens in a new tab" className="land-github"><GitHubMark /><span>GitHub</span></a><ThemeSwitch /></div>
+          <div className="flex items-center gap-3 justify-self-start"><Link href="/" className="flex items-center whitespace-nowrap gap-2 rounded-md font-semibold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fg"><Mark /> <span>Goo Kit</span></Link><span aria-hidden className="land-docs rounded-full border border-line px-2 text-xs leading-5 text-muted">Docs</span></div>
+          <SiteNav />
+          <div className="land-right flex items-center justify-end gap-2">
+            {/* GitHub, and what it turns into on the way to the docs (pour.ts) */}
+            <div className="land-swap">
+              <span aria-hidden className="land-swap-pane" />
+              <div inert className="land-swap-next"><MotionSwitch /></div>
+              <svg aria-hidden className="land-swap-ink"><g><rect /><rect /><rect /></g></svg>
+              <a href={GITHUB} target="_blank" rel="noopener noreferrer" aria-label="GitHub, opens in a new tab" className="land-github"><GitHubMark /><span>GitHub</span></a>
+            </div>
+            <ThemeSwitch />
+          </div>
         </div>
       </header>
       {children}
       <footer className="land-foot">
+        <Field />
         <p>© 2026 Bhaskar Tiwari. Free to use, not to resell.</p>
-        <nav aria-label="More"><Link href="/overview">Components</Link><Link href="/docs/installation">Installation</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms of Use</Link></nav>
+        <nav aria-label="More"><Link href="/overview">Components</Link><Link href="/docs/installation">How to use</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms of Use</Link><a className="land-foot-github" href={GITHUB} target="_blank" rel="noopener noreferrer" aria-label="GitHub, opens in a new tab">GitHub</a></nav>
       </footer>
     </div>
   );
+}
+
+/* a page that's only read: one quiet column */
+export function Reading({ children }: { children: ReactNode }) {
+  return <main><article className="land-reading">{children}</article></main>;
 }

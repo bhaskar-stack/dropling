@@ -268,6 +268,9 @@ html[data-site-accent="green"] .accent-picker[data-static] [data-accent-option="
 /* The theme's reveal (app/docs/_shell/preferences.tsx): the new page grows out of the switch as goo over the old
    one, so the browser's own cross-fade is off, and nothing else fades at its own pace while it does (the switch's
    own goo carries on). */
+/* the landing's window has just become the page, or is about to be a window again (landing/rise.tsx) */
+html[data-land-change]::view-transition-old(root),
+html[data-land-change]::view-transition-new(root) { animation-duration: .16s; }
 html[data-gk-theme-switching]::view-transition-old(root),
 html[data-gk-theme-switching]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 html[data-gk-theme-switching] :not(.theme-toggle, .theme-toggle *),
