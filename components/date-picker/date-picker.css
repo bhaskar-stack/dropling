@@ -12,7 +12,7 @@
 
 .gk-date-picker {
   --gk-date-picker-surface: light-dark(#ffffff, #1c1c1c);
-  --gk-date-picker-edge: var(--gk-color-edge);
+  --gk-date-picker-edge: var(--gk-color-edge-soft);
   --gk-date-picker-tint: color-mix(in srgb, var(--gk-color-accent) 13%, var(--gk-date-picker-surface));
   --gk-date-picker-ink: var(--gk-color-accent);
   --gk-date-picker-band: color-mix(in srgb, var(--gk-color-accent) 24%, var(--gk-date-picker-surface));
@@ -38,7 +38,8 @@
   height: 44px;
   padding: 0 13px 0 16px;
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--gk-radius-field);
+  corner-shape: var(--gk-corner);
   background: transparent;
   color: var(--gk-color-fg);
   font: inherit;
@@ -51,7 +52,7 @@
 .gk-date-picker-trigger:disabled { cursor: not-allowed; }
 .gk-date-picker[data-disabled] { opacity: .45; }
 /* before the engine runs, the field paints its own surface */
-.gk-date-picker:not([data-mounted]) .gk-date-picker-trigger { background: var(--gk-date-picker-surface); box-shadow: 0 0 0 1px var(--gk-date-picker-edge); }
+.gk-date-picker:not([data-mounted]) .gk-date-picker-trigger { background: var(--gk-date-picker-surface); box-shadow: inset 0 0 0 1px var(--gk-date-picker-edge); }
 
 /* the date, and the old one over it while it melts into the new one (engines/date-picker.js) */
 .gk-date-picker-text { display: grid; flex: 1; min-width: 0; }
@@ -174,7 +175,7 @@
 .gk-date-picker-panel {
   z-index: 0;
   /* two shadows: an edge and a lift (the filter runs every frame the calendar moves) */
-  filter: drop-shadow(0 0 .7px light-dark(rgb(0 0 0 / .26), rgb(255 255 255 / .24)));
+  filter: drop-shadow(0 0 var(--gk-edge-blur) var(--gk-date-picker-edge)) drop-shadow(0 0 var(--gk-edge-blur) var(--gk-date-picker-edge));
 }
 .gk-date-picker-panel g { fill: var(--gk-date-picker-surface); stroke: var(--gk-date-picker-surface); }
 .gk-date-picker-ink,

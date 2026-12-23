@@ -4,29 +4,18 @@
    something that follows them, so a tag budding out of the text and melting
    back into it reads as the words changing form, not as a box appearing. */
 
-import { useId, useState, type ReactNode } from "react";
+import { useState } from "react";
 import { TagInput } from "../../../components/tag-input/tag-input";
 import { DemoStage } from "../_shell/demo-stage";
+import { Field } from "../_shell/form";
 
-function Field({ label, aside, children }: { label: string; aside?: ReactNode; children: (id: string) => ReactNode }) {
-  const id = useId();
-  return (
-    <div className="flex w-80 flex-col gap-1.5">
-      <div className="flex items-baseline justify-between">
-        <label htmlFor={id} className="text-sm font-medium">{label}</label>
-        {aside && <span className="text-xs text-muted tabular-nums">{aside}</span>}
-      </div>
-      {children(id)}
-    </div>
-  );
-}
 
 /* recipients: only addresses get in, tidied to lower case */
 function Recipients() {
   const [to, setTo] = useState(["maya@studio.co", "jon@studio.co"]);
   const [refused, setRefused] = useState("");
   return (
-    <Field label="To">
+    <Field className="w-80" label="To">
       {(id) => (
         <>
           <TagInput id={id} value={to} onValueChange={(v) => { setTo(v); setRefused(""); }} placeholder="Add people by email"
@@ -42,7 +31,7 @@ function Recipients() {
 function Skills() {
   const [skills, setSkills] = useState(["Figma", "Prototyping", "Motion"]);
   return (
-    <Field label="Skills" aside={`${skills.length} of 8`}>
+    <Field className="w-80" label="Skills" aside={`${skills.length} of 8`}>
       {(id) => <TagInput id={id} value={skills} onValueChange={setSkills} max={8} placeholder="Add a skill" />}
     </Field>
   );
@@ -54,7 +43,7 @@ function Labels() {
   const [labels, setLabels] = useState(["Design"]);
   const left = SUGGESTED.filter((s) => !labels.includes(s));
   return (
-    <Field label="Labels">
+    <Field className="w-80" label="Labels">
       {(id) => (
         <>
           <TagInput id={id} value={labels} onValueChange={setLabels} placeholder="Add a label" />
@@ -75,7 +64,7 @@ const PANTRY = ["Flour", "Butter", "Eggs", "Sugar", "Vanilla", "Salt"];
 function Pantry() {
   const [items, setItems] = useState<string[]>([]);
   return (
-    <Field label="Ingredients" aside={<button type="button" className="font-medium text-fg underline underline-offset-2"
+    <Field className="w-80" label="Ingredients" aside={<button type="button" className="font-medium text-fg underline underline-offset-2"
       onClick={() => setItems(items.length ? [] : PANTRY)}>{items.length ? "Clear" : "Paste a list"}</button>}>
       {(id) => <TagInput id={id} value={items} onValueChange={setItems} placeholder="Type or paste, with commas" />}
     </Field>
@@ -85,7 +74,7 @@ function Pantry() {
 /* hashtags: tidied as they're added, so "Goo Kit" becomes #gookit */
 function Hashtags() {
   return (
-    <Field label="Tags for your post">
+    <Field className="w-80" label="Tags for your post">
       {(id) => (
         <TagInput id={id} defaultValue={["#design", "#motion"]} placeholder="Add a tag"
           normalize={(t) => { const h = t.toLowerCase().replace(/[^a-z0-9]/g, ""); return h ? `#${h}` : null; }} />

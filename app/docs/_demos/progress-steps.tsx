@@ -10,8 +10,6 @@ import { ProgressSteps } from "../../../components/progress-steps/progress-steps
 import { DemoStage } from "../_shell/demo-stage";
 import { DemoFrame } from "../_shell/demo-frame";
 
-const PRIMARY = "h-8 rounded-lg bg-fg px-3 text-sm font-medium text-bg hover:opacity-90 disabled:opacity-40";
-const QUIET = "h-8 rounded-lg border border-[color:var(--gk-color-edge)] px-3 text-sm hover:bg-tint disabled:opacity-40 disabled:hover:bg-transparent";
 
 /* by hand: Continue pours the bar on, Back draws it in, and a finished step takes you back to it */
 const CHECKOUT = [{ label: "Cart" }, { label: "Shipping" }, { label: "Payment" }, { label: "Review" }];
@@ -25,8 +23,8 @@ function Checkout({ framed = true }: { framed?: boolean }) {
       <ProgressSteps aria-label="Checkout" steps={CHECKOUT} value={step} onStepSelect={setStep} />
       <p className="min-h-5 text-center text-sm text-muted" aria-live="polite">{done ? "Order placed. A receipt is on its way." : ASKS[step]}</p>
       <div className="flex justify-between gap-2">
-        <button type="button" className={QUIET} disabled={step === 0} onClick={() => setStep((s) => Math.max(0, s - 1))}>Back</button>
-        <button type="button" className={PRIMARY} onClick={() => setStep((s) => (s >= CHECKOUT.length ? 0 : s + 1))}>
+        <button type="button" className="cta" data-small data-quiet disabled={step === 0} onClick={() => setStep((s) => Math.max(0, s - 1))}>Back</button>
+        <button type="button" className="cta" data-small onClick={() => setStep((s) => (s >= CHECKOUT.length ? 0 : s + 1))}>
           {done ? "New order" : step === CHECKOUT.length - 1 ? "Place order" : "Continue"}
         </button>
       </div>
@@ -57,8 +55,8 @@ function Deploy() {
       <ProgressSteps aria-label="Deploy" steps={DEPLOY} value={step} progress={part} />
       <p className="sr-only" aria-live="polite">{live ? "Deployed" : `${DEPLOY[step].label} running`}</p>
       <div className="flex justify-between gap-2">
-        <button type="button" className={QUIET} disabled={live} onClick={() => setPaused((p) => !p)}>{paused ? "Resume" : "Pause"}</button>
-        <button type="button" className={PRIMARY} disabled={!live} onClick={() => { setT(1); setPaused(false); }}>Run again</button>
+        <button type="button" className="cta" data-small data-quiet disabled={live} onClick={() => setPaused((p) => !p)}>{paused ? "Resume" : "Pause"}</button>
+        <button type="button" className="cta" data-small disabled={!live} onClick={() => { setT(1); setPaused(false); }}>Run again</button>
       </div>
     </DemoFrame>
   );

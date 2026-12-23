@@ -8,6 +8,7 @@
 import { useEffect, useId, useState } from "react";
 import { DatePicker, type DateRange } from "../../../components/date-picker/date-picker";
 import { DemoStage } from "../_shell/demo-stage";
+import { Field } from "../_shell/form";
 
 const NIGHT_EUR = 140;
 const DAY_MS = 864e5;
@@ -60,16 +61,13 @@ function Table() {
 
 /* a profile form: years back, so Shift + Page Up earns its keep; US style, weeks from Sunday */
 function Profile() {
-  const nameId = useId(), dobId = useId();
+  const dobId = useId();
   const today = useToday();
   return (
-    <form className="flex w-72 flex-col gap-3" onSubmit={(e) => e.preventDefault()}>
-      <label className="flex flex-col gap-1.5">
-        <span id={nameId} className="text-xs font-medium text-muted">Full name</span>
-        <input defaultValue="Ana Ruiz" className="h-10 rounded-xl border border-line bg-surface px-3 text-sm text-fg outline-none" />
-      </label>
+    <form className="flex w-72 flex-col gap-4" onSubmit={(e) => e.preventDefault()}>
+      <Field label="Full name">{(id) => <input id={id} defaultValue="Ana Ruiz" autoComplete="off" className="text-field" />}</Field>
       <div className="flex flex-col gap-1.5">
-        <span id={dobId} className="text-xs font-medium text-muted">Date of birth</span>
+        <span id={dobId} className="text-sm font-medium">Date of birth</span>
         <DatePicker aria-labelledby={dobId} defaultValue={new Date(1994, 2, 12)} max={today ?? undefined} weekStartsOn={0} locale="en-US" name="birthday" />
       </div>
     </form>

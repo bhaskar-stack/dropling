@@ -31,6 +31,17 @@
      --gk-color-line is for rules that only divide. */
   --gk-color-edge: color-mix(in srgb, var(--gk-color-fg) 46%, transparent);
   --gk-color-edge-hover: color-mix(in srgb, var(--gk-color-fg) 62%, transparent);
+  /* the same edge for a field, where it's a soft line that fades outwards as the goo's does. A line that fades has to
+     start darker to be as easy to see */
+  --gk-color-edge-soft: light-dark(color-mix(in srgb, var(--gk-color-fg) 90%, transparent), color-mix(in srgb, var(--gk-color-fg) 70%, transparent));
+  /* how far it fades. Drawn twice, so the line itself stays clear */
+  --gk-edge-blur: .45px;
+
+  /* the corners of a field (44px) and of a small button (36px). Goo has no hard start to its corners, they ease in from
+     the straight, so whatever sits beside it is given the same corner; without corner-shape, a round one close to it */
+  --gk-radius-field: 13px;
+  --gk-radius-small: 10.5px;
+  --gk-corner: round;
 
   /* the one accent: Best Seat's rose */
   --gk-color-accent: #cc385a;
@@ -84,3 +95,9 @@
   :where([class^="gk-"], [class*=" gk-"]) > :where(svg, img) { display: block; }
   :where([class^="gk-"], [class*=" gk-"])[hidden] { display: none !important; }
 }
+
+@supports (corner-shape: superellipse(1.4)) {
+  :root { --gk-radius-field: 16px; --gk-radius-small: 13px; --gk-corner: superellipse(1.4); }
+}
+/* with fewer pixels to draw it in, a fade that small breaks up at the corners, so it's given a little more room */
+@media (max-resolution: 1.9dppx) { :root { --gk-edge-blur: .8px; } }

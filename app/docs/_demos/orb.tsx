@@ -299,8 +299,7 @@ function Dictate({ auto = false }: { auto?: boolean }) {
         </p>
         {!auto && (
           <button type="button" onClick={on ? stop : start} disabled={phase === "thinking"}
-            className="flex min-h-[40px] items-center gap-2 rounded-xl px-4 text-sm font-medium transition-opacity disabled:opacity-50"
-            style={{ background: "var(--gk-color-accent)", color: "var(--gk-color-accent-contrast)" }}>
+            className="cta">
             <HugeiconsIcon icon={on ? StopIcon : Mic01Icon} size={18} aria-hidden="true" />
             {on ? "Stop" : phase === "done" ? "New note" : "Start"}
           </button>
