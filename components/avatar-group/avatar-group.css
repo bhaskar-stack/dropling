@@ -54,7 +54,9 @@ button.gk-avatar-group-face:focus-visible { outline: none; }   /* focus shows as
   border-radius: 50%;
   background: var(--gk-avatar-group-disc);
 }
-.gk-avatar-group-disc img { width: 100%; height: 100%; object-fit: cover; user-select: none; }
+.gk-avatar-group-disc img { width: 100%; height: 100%; object-fit: cover; user-select: none; transition: opacity .3s, filter .3s; }
+/* away: a photo can't turn its back, so it fades */
+.gk-avatar-group-disc img[data-away] { opacity: .45; filter: grayscale(1); }
 .gk-avatar-group-count {
   color: var(--gk-color-fg);
   font-size: calc(var(--gk-avatar-group-size) * .33);

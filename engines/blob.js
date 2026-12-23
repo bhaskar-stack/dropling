@@ -24,6 +24,10 @@
   that slides against the lean, and a soft glow on the floor under it that
   squashes when it lands and shrinks when it hops. No gradient across the body.
 
+  It can look to one side or turn its back, for someone who's away or busy: it
+  twists round like goo, head first, and from behind it has a little tail
+  (engines/turn.js).
+
   Change the seed and it morphs: lobes it no longer has melt back into the
   body, new ones bud out, and the eyes slide to their new places.
 
@@ -43,14 +47,15 @@
 */
 import { character } from "./character.js";
 
+export { turnShape, narrow, GONE } from "./turn.js";
 export { blobShape, blobCircles, blobSheen, blobGlow, eyeShape, eyePoints, BLOB } from "./character.js";
 
 /**
  * @param {SVGSVGElement} svg  the Blob's svg; a server-drawn still copy inside it (.gk-blob-still) is hidden once this takes over
  * @param {import("../core/mount.js").Scope} scope
- * @param {{ seed: string | number, watch?: boolean }} options
+ * @param {{ seed: string | number, watch?: boolean, facing?: import("./turn.js").Facing }} options
  */
-export function gooBlob(svg, scope, { seed, watch = true }) {
-  const { setSeed, setWatch } = character(svg, scope, { seed, watch, cls: "gk-blob" });
-  return { setSeed, setWatch };
+export function gooBlob(svg, scope, { seed, watch = true, facing = "front" }) {
+  const { setSeed, setWatch, setFacing } = character(svg, scope, { seed, watch, facing, cls: "gk-blob" });
+  return { setSeed, setWatch, setFacing };
 }

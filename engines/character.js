@@ -13,13 +13,19 @@
   goo of its own, drawn every frame. Blob has none; Mascot's states are acts,
   and setAct flows from one to the next instead of swapping.
 
+  It can look to one side or turn its back (engines/turn.js): it twists round
+  head first, and from behind there's a little tail. With its back to you it
+  doesn't watch the pointer; its tail wags now and then, and more when you
+  hover over it.
+
   Under reduced motion it holds still: no breathing, blinking, fidgeting or
-  reacting, eyes ahead, an act shown as its still pose, and a new seed cuts to
+  reacting, eyes ahead, facing another way at once, an act shown as its still pose, and a new seed cuts to
   the new shape. The sheen and the glow stay.
 */
 
 import { spring, reduced, animate, requestPaint, SPRINGS } from "../core/spring.js";
 import { ensureGooFilter } from "../core/filter.js";
+import { twist, turnTo, turnShape, within, narrow, FACING, TURN, GONE } from "./turn.js";
 import { body, rhythm, morph, BODY } from "../core/body.js";
 
 const NS = "http://www.w3.org/2000/svg";
@@ -75,6 +81,7 @@ function random(seed) {
  * @typedef {object} BlobShape
  * @property {Record<string, Circle>} parts  every part, unused ones at r 0 inside the main lobe
  * @property {[Circle, Circle]} eyes
+ * @property {Record<string, number>} depth  how far each part stands in front of the middle (behind it, below 0); only a turn shows it
  * @property {number} shade  how much of the muted grey is mixed into the accent, %
  * @property {"none" | "antenna" | "sprout"} topper
  * @property {number} lobes
@@ -138,8 +145,16 @@ export function blobShape(seed) {
   for (const n in parts) parts[n] = place(parts[n]);
   eyes = [place(eyes[0]), place(eyes[1])];
 
+  /* the other lobes stand a little in front or behind, so turning swings them round; the topper goes with the lobe
+     it's on. Drawn from its own clock, so adding it changed nobody's Blob */
+  const side = random(`${seed} depth`);
+  /** @type {Record<string, number>} */
+  const depth = Object.fromEntries(LOBES.map((n, i) => [n, i && i < lobes ? (side() < 0.5 ? -1 : 1) * (6 + side() * 8) * k : 0]));
+  const under = LOBES[used.indexOf(top)];
+  for (const n of TOPPER) depth[n] = depth[under];
+
   return {
-    parts, eyes, topper, lobes,
+    parts, eyes, depth, topper, lobes,
     shade: BLOB.SHADES[Math.floor(rnd() * BLOB.SHADES.length)],
     breathMs: 2600 + rnd() * 1200,
     blinkSeed: Math.floor(rnd() * 1e9),
@@ -150,7 +165,7 @@ export function blobShape(seed) {
  * The Blob at rest as plain circles (its lobes, topper and the beads between),
  * for the server to draw before the engine takes over, so the first paint is
  * already this Blob.
- * @param {BlobShape} shape
+ * @param {Pick<BlobShape, "parts">} shape
  * @returns {Circle[]}
  */
 export function blobCircles(shape) {
@@ -267,7 +282,7 @@ export function watchPointer(fn) {
  * @property {Circle} top  the highest lobe
  * @property {number} left
  * @property {number} right
- * @property {{ x: number, y: number, r: number }} face  between the eyes as drawn, and their size
+ * @property {{ x: number, y: number, r: number, k: number }} face  between the eyes as drawn, their size, and how wide the face still looks (0 once it's turned away)
  *
  * @typedef {Record<string, number[]>} Pose
  */
@@ -278,9 +293,9 @@ export function watchPointer(fn) {
  * its states through setAct.
  * @param {SVGSVGElement} svg  a server-drawn still copy inside it (.{cls}-still) is hidden once this takes over
  * @param {import("../core/mount.js").Scope} scope
- * @param {{ seed: string | number, watch?: boolean, cls?: string, act?: Act }} options  cls names its layers (gk-blob-body…)
+ * @param {{ seed: string | number, watch?: boolean, facing?: import("./turn.js").Facing, cls?: string, act?: Act }} options  cls names its layers (gk-blob-body…)
  */
-export function character(svg, scope, { seed, watch = true, cls = "gk-blob", act: firstAct = {} }) {
+export function character(svg, scope, { seed, watch = true, facing = "front", cls = "gk-blob", act: firstAct = {} }) {
   let shape = blobShape(seed);
   let act = firstAct;
   const still = svg.querySelector(`.${cls}-still`);
@@ -303,6 +318,7 @@ export function character(svg, scope, { seed, watch = true, cls = "gk-blob", act
   const sheenLayer = add(hopper, "g", "sheen");
   sheenLayer.setAttribute("filter", goo);
   const sheenEls = [add(sheenLayer, "circle"), add(sheenLayer, "circle")];
+  const tailEl = add(hopper, "path", "tail");
   const eyeLayer = add(hopper, "g", "eyes");
   const eyeEls = [add(eyeLayer, "polyline"), add(eyeLayer, "polyline")];
 
@@ -323,6 +339,11 @@ export function character(svg, scope, { seed, watch = true, cls = "gk-blob", act
   const eyes = shape.eyes.map(trio);
   const sheen = blobSheen(shape).map(trio);
   let glowAt = blobGlow(shape);
+  /* the turn: three angles, the head's quickest, and each part's depth, which flows when the seed changes */
+  const turn = { top: spring(FACING[facing], TURN.top), mid: spring(FACING[facing], TURN.mid), low: spring(FACING[facing], TURN.low) };
+  const depth = Object.fromEntries(Object.entries(shape.depth).map(([n, z]) => [n, spring(z, BODY.move)]));
+  let way = 1, stance = turnShape(shape, facing);
+  const wagging = spring(0, LEAN);
   /* each eye's stroke: three points and a width, all on springs, so moods and blinks flow */
   const lids = [0, 1].map(() => ({ pts: Array.from({ length: 6 }, () => spring(0, EYE_SHAPE)), w: spring(0, EYE_SHAPE) }));
   /** @param {Mood} m @param {boolean} [jump] */
@@ -372,7 +393,7 @@ export function character(svg, scope, { seed, watch = true, cls = "gk-blob", act
   /* an act that moves on its own (a drop circling, a mouth talking) keeps the frames coming while it's on screen */
   let ticking = false, stopTick = () => {};
   const wake = () => {
-    const on = !!act.live && seen && !calm();
+    const on = (!!act.live || facing === "away") && seen && !calm();     // from behind, the tail wags
     if (on === ticking) return;
     ticking = on;
     stopTick();
@@ -423,9 +444,10 @@ export function character(svg, scope, { seed, watch = true, cls = "gk-blob", act
     if (calm()) return;
     hovered = true;
     if (mood() === "happy") squash.kick(-4);   // a little stretch up, glad to see you
+    wagging.set(1);                            // and from behind, the tail says it
     setEyes(mood());
   });
-  scope.on(svg, "pointerleave", () => { hovered = false; setEyes(mood()); });
+  scope.on(svg, "pointerleave", () => { hovered = false; wagging.set(0); setEyes(mood()); });
 
   /* watching: the direction to the pointer from the middle, full at LOOK_REACH_PX; an act's own gaze wins */
   let lastMove = 0, last = /** @type {{ t: number, d: number } | null} */ (null);
@@ -436,7 +458,7 @@ export function character(svg, scope, { seed, watch = true, cls = "gk-blob", act
   };
   const look = (p) => {
     if (act.gaze?.()) return;
-    if (!p || calm() || !seen) { last = null; lookAt(0, 0); return; }
+    if (!p || calm() || !seen || facing === "away") { last = null; lookAt(0, 0); return; }
     const box = svg.getBoundingClientRect();
     const dx = p.x - (box.left + box.width / 2), dy = p.y - (box.top + box.height / 2);
     const d = Math.hypot(dx, dy) || 1, reach = Math.min(1, d / LOOK_REACH_PX);
@@ -493,8 +515,17 @@ export function character(svg, scope, { seed, watch = true, cls = "gk-blob", act
   scope.observe(new IntersectionObserver(([e]) => { seen = e.isIntersecting; rest(); wake(); })).observe(svg);
 
   scope.frame((now) => {
+    /* the body where its springs have it, then turned: head first, the rest winding after */
+    const flat = fig.now();
+    const t = twist(flat.lobe0, { top: turn.top.x, mid: turn.mid.x, low: turn.low.x });
+    const turned = Object.values(turn).some((a) => Math.abs(a.x % 360) > 0.01);
+    /** @param {Circle} c @param {string} n */
+    const place = (c, n) => (turned ? t.part(c, depth[n].x) : c);
+    const at = Object.fromEntries(Object.entries(flat).map(([n, c]) => [n, place(c, n)]));
+    const lobes = LOBES.map((n) => at[n]).filter((c) => c.r > 0.5);
+
     const sx = 1 + squash.x * SQUASH_X, sy = 1 - squash.x * SQUASH_Y;
-    hopper.setAttribute("transform", `translate(${shake.x.toFixed(2)} ${hop.x.toFixed(2)}) translate(50 92) scale(${sx.toFixed(3)} ${sy.toFixed(3)}) translate(-50 -92)`);
+    hopper.setAttribute("transform", `translate(${shake.x.toFixed(2)} ${hop.x.toFixed(2)}) translate(50 92) scale(${sx.toFixed(3)} ${(sy * t.stretch).toFixed(3)}) translate(-50 -92)`);
 
     const ox = leanX.x * LEAN_BODY, oy = leanY.x * LEAN_BODY * 0.6;
     sheen.forEach((c, i) => {
@@ -502,29 +533,44 @@ export function character(svg, scope, { seed, watch = true, cls = "gk-blob", act
       sheenEls[i].setAttribute("cy", (c.y.x - oy * 0.8).toFixed(2));
       sheenEls[i].setAttribute("r", Math.max(0, c.r.x).toFixed(2));
     });
-    let fx = 0, fy = 0;
-    eyes.forEach((e, i) => {
-      const x = e.x.x + lookX.x * EYE_TRAVEL + ox * 1.4, y = e.y.x + lookY.x * EYE_TRAVEL * 0.8 + oy * 1.4;
-      fx += x / 2; fy += y / 2;
+    const seenAt = eyes.map((e) => [e.x.x + lookX.x * EYE_TRAVEL + ox * 1.4, e.y.x + lookY.x * EYE_TRAVEL * 0.8 + oy * 1.4]);
+    const fx = (seenAt[0][0] + seenAt[1][0]) / 2, fy = (seenAt[0][1] + seenAt[1][1]) / 2;
+    const nose = turned ? t.onFace(fx, fy, fx) : { x: fx, k: 1 };
+    seenAt.forEach(([x0, y], i) => {
+      let x = x0;
+      if (turned) {
+        const o = t.onFace(x0, y, fx);
+        x = within(o.x, y, eyes[i].r.x * o.k, lobes);
+        eyeEls[i].setAttribute("transform", narrow(x, o.k) ?? "");
+        eyeEls[i].setAttribute("visibility", o.k < GONE ? "hidden" : "inherit");
+      } else { eyeEls[i].removeAttribute("transform"); eyeEls[i].removeAttribute("visibility"); }
       eyeEls[i].setAttribute("points", eyePoints(x, y, lids[i].pts.map((s) => s.x)));
       eyeEls[i].setAttribute("stroke-width", Math.max(0, lids[i].w.x).toFixed(2));
     });
 
-    const at = fig.now();
-    const lobes = LOBES.map((n) => at[n]).filter((c) => c.r > 0.5);
+    /* the tail: wags in little bursts, and keeps on while you hover */
+    const wag = calm() ? 0 : Math.sin(now / 190) * Math.max(Math.max(0, Math.sin(now / 1700)) * 0.35, wagging.x * 0.65);
+    const tail = turned ? t.tail(wag) : null;
+    tailEl.setAttribute("visibility", tail && tail.show > 0.01 ? "inherit" : "hidden");
+    if (tail) {
+      tailEl.setAttribute("d", tail.d);
+      tailEl.setAttribute("stroke-width", (tail.w * (0.75 + 0.25 * tail.show)).toFixed(2));
+      tailEl.setAttribute("opacity", tail.show.toFixed(3));
+    }
+
     /** @type {Ctx} */
     const ctx = {
       now, calm: calm(), main: at.lobe0, top: topOf(at),
       left: Math.min(...lobes.map((c) => c.x - c.r)), right: Math.max(...lobes.map((c) => c.x + c.r)),
-      face: { x: fx, y: fy, r: shape.eyes[0].r },
+      face: { x: nose.x, y: fy, r: shape.eyes[0].r, k: nose.k },
     };
     const more = act.extras?.(ctx) ?? [];
-    fig.draw(layer, { extra: { circles: [...drops.map((d) => ({ x: d.x.x, y: d.y.x, r: d.r })), ...more] } });
+    fig.draw(layer, { place, extra: { circles: [...(tail?.circles ?? []), ...drops.map((d) => ({ x: d.x.x, y: d.y.x, r: d.r })), ...more] } });
     act.paint?.(ctx);
 
     /* the glow: wider as it squashes, smaller and fainter the higher it hops */
     const lift = Math.max(0, Math.min(1, -hop.x / 40));
-    glow.setAttribute("cx", (glowAt.cx + ox * 0.5).toFixed(2));
+    glow.setAttribute("cx", (t.floor(glowAt.cx) + ox * 0.5).toFixed(2));
     glow.setAttribute("cy", glowAt.cy.toFixed(2));
     glow.setAttribute("rx", (glowAt.rx * (1 + squash.x * SQUASH_X) * (1 - lift * 0.35)).toFixed(2));
     glow.setAttribute("ry", glowAt.ry.toFixed(2));
@@ -536,6 +582,8 @@ export function character(svg, scope, { seed, watch = true, cls = "gk-blob", act
     setSeed(next) {
       const s = blobShape(next);
       shape = s;
+      stance = turnShape(s, facing);
+      for (const n in depth) depth[n].set(s.depth[n]);
       clock = random(s.blinkSeed);
       glowAt = blobGlow(s);
       breathing.pause();
@@ -552,6 +600,22 @@ export function character(svg, scope, { seed, watch = true, cls = "gk-blob", act
     },
     /** Follow the pointer and fidget when left alone, or look ahead and keep still. */
     setWatch,
+    /**
+     * Look ahead, to one side, or turn its back: head first, the rest winding after.
+     * @param {import("./turn.js").Facing} next
+     */
+    setFacing(next) {
+      if (next === facing) return;
+      facing = next;
+      stance = turnShape(shape, next);
+      const from = turn.top.target, to = turnTo(from, next, way);
+      way = to < from ? -1 : 1;
+      for (const a of Object.values(turn)) if (calm()) a.jump(to); else a.set(to);
+      squash.kick(next === "away" || next === "front" ? 3 : 1.5);     // it pushes off
+      if (next === "away" && !act.gaze?.()) lookAt(0, 0, calm());
+      wake();
+      requestPaint();
+    },
     /** Do something else: a new face, gaze, pose, breath and goo, flowing in from the last. */
     setAct(next) {
       act = next;
@@ -577,5 +641,7 @@ export function character(svg, scope, { seed, watch = true, cls = "gk-blob", act
     eyeLayer,
     squash, hop, shake, calm,
     shape: () => shape,
+    /** The shape as it stands once it has turned. */
+    stance: () => stance,
   };
 }

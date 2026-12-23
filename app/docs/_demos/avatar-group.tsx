@@ -3,7 +3,7 @@
 /* Live demos for Avatar Group: a team that fans out when you point at it, a
    waitlist whose newest face slides in as the oldest is swallowed into the
    count, who's editing a doc (faces you can pick to follow), who's viewing as
-   people come and go, and a big group folded into "+N" that pours out. The
+   people come, step away and go, and a big group folded into "+N" that pours out. The
    faces are Blobs, made from the names. */
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
@@ -87,24 +87,36 @@ function Editing() {
   );
 }
 
-/* who's viewing, live: people drop in and out every couple of seconds, budding in at the end (wrapping onto a second
-   row past four) and melting out where they were */
+/* who's viewing, live: people drop in every couple of seconds, budding in at the end (wrapping onto a second row past
+   four). One steps away and turns their back; next they come back round, or leave, melting out where they were */
 const POOL = ["Ada", "Pip", "Max", "Quin", "Jo", "Uma", "Kai", "Sol"];
 function Live() {
   const [here, setHere] = useState(["Ada", "Pip", "Max", "Quin", "Jo"]);
   const [news, setNews] = useState("Watching for changes");
-  const now = useRef(here);
+  const [gone, setGone] = useState<string | null>(null);     // who has stepped away
+  const now = useRef({ here, gone });
   const pause = useTicker(() => {
-    const h = now.current, away = POOL.filter((n) => !h.includes(n));
-    const join = (h.length < 4 || (h.length < 7 && Math.random() < 0.55)) && away.length > 0;
-    const who = join ? away[Math.floor(Math.random() * away.length)] : h[Math.floor(Math.random() * h.length)];
-    now.current = join ? [...h, who] : h.filter((n) => n !== who);
-    setHere(now.current);
-    setNews(`${who} ${join ? "joined" : "left"}`);
+    const { here: h, gone: g } = now.current, any = (l: string[]) => l[Math.floor(Math.random() * l.length)];
+    const next = (here: string[], gone: string | null, said: string) => {
+      now.current = { here, gone };
+      setHere(here);
+      setGone(gone);
+      setNews(said);
+    };
+    if (g) {
+      if (h.length > 4 && Math.random() < 0.5) next(h.filter((n) => n !== g), null, `${g} left`);
+      else next(h, null, `${g} is back`);
+    } else if (h.length < 5 || (h.length < 7 && Math.random() < 0.4)) {
+      const who = any(POOL.filter((n) => !h.includes(n)));
+      next([...h, who], null, `${who} joined`);
+    } else {
+      const who = any(h);
+      next(h, who, `${who} stepped away`);
+    }
   }, 2200);
   return (
-    <DemoFrame heading="Design review" status={`${here.length} viewing`} className="w-80">
-      <AvatarGroup people={here.map((name) => ({ name }))} rowSize={4} label={`Viewing now: ${here.join(", ")}`} />
+    <DemoFrame heading="Design review" status={`${here.length - (gone ? 1 : 0)} viewing`} className="w-80">
+      <AvatarGroup people={here.map((name) => ({ name, away: name === gone }))} rowSize={4} label={`Viewing now: ${here.join(", ")}`} />
       <div className="flex items-center justify-between gap-3">
         <span className="text-sm text-muted">{news}</span>
         {pause}

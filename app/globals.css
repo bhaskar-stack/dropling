@@ -151,6 +151,8 @@ html[data-site-accent="green"] .accent-picker[data-static] [data-accent-option="
 }
 /* and small: it picks the scene, it isn't the thing to look at */
 .demo-stage .demo-stage-scenes .gk-segmented-control-item { padding: 4px 11px; font-size: 13px; }
+/* closer together on a phone, so five scenes fit across the stage */
+@media (max-width: 480px) { .demo-stage .demo-stage-scenes .gk-segmented-control-item { padding-inline: 8px; } }
 
 /* the Mascot and Persona effort picker, stacked in the stage's corner: compact rows, labels on one left edge, and the
    track's corners its pill's radius plus its padding, so the two curves run parallel */

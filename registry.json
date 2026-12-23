@@ -177,6 +177,11 @@
           "target": "goo/engines/character.js"
         },
         {
+          "path": "engines/turn.js",
+          "type": "registry:file",
+          "target": "goo/engines/turn.js"
+        },
+        {
           "path": "core/body.js",
           "type": "registry:file",
           "target": "goo/core/body.js"
@@ -282,7 +287,7 @@
       "name": "blob",
       "type": "registry:item",
       "title": "Blob",
-      "description": "A goo character to give an empty state or an assistant some life: it breathes, blinks and watches the pointer. Use for: Avatars for agents, bots or people without a photo: a name always gives the same Blob. Empty states and placeholders that should feel alive. Not for: Showing what an agent is doing: use Mascot.",
+      "description": "A goo character to give an empty state or an assistant some life: it breathes, blinks and watches the pointer. Use for: Avatars for agents, bots or people without a photo: a name always gives the same Blob. Showing who's away: it turns its back. Empty states and placeholders that should feel alive. Not for: Showing what an agent is doing: use Mascot.",
       "files": [
         {
           "path": "components/blob/blob.tsx",
@@ -303,6 +308,11 @@
           "path": "engines/character.js",
           "type": "registry:file",
           "target": "goo/engines/character.js"
+        },
+        {
+          "path": "engines/turn.js",
+          "type": "registry:file",
+          "target": "goo/engines/turn.js"
         },
         {
           "path": "core/body.js",
@@ -1101,6 +1111,11 @@
           "target": "goo/engines/mascot.js"
         },
         {
+          "path": "engines/turn.js",
+          "type": "registry:file",
+          "target": "goo/engines/turn.js"
+        },
+        {
           "path": "core/body.js",
           "type": "registry:file",
           "target": "goo/core/body.js"
@@ -1484,6 +1499,11 @@
           "path": "engines/persona.js",
           "type": "registry:file",
           "target": "goo/engines/persona.js"
+        },
+        {
+          "path": "engines/turn.js",
+          "type": "registry:file",
+          "target": "goo/engines/turn.js"
         },
         {
           "path": "core/body.js",
