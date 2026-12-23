@@ -26,7 +26,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/docs/[slug]">): Promise<Metadata> {
   const entry = entryBySlug((await params).slug);
-  return entry ? { title: entry.title, description: entry.summary } : {};
+  return entry ? { title: entry.title, description: entry.summary } : { title: "Page not found" };
 }
 
 /* the page's sections, in order; States only where there are states to list */
