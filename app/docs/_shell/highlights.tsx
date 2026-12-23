@@ -46,7 +46,7 @@ function useTurns<S extends string>(states: readonly S[], ms: number, start = 0)
 const MOODS: MascotState[] = ["idle", "listening", "thinking", "speaking", "done", "sleeping"];
 function Character() {
   const { box, state } = useTurns(MOODS, 4200);
-  return <div ref={box} className="max-sm:[zoom:.78]"><Mascot state={state} size={360} /></div>;
+  return <div ref={box} className="max-sm:[zoom:.78]"><Mascot state={state} size={320} /></div>;
 }
 
 const FACES: PersonaState[] = ["idle", "listening", "thinking", "speaking", "done"];

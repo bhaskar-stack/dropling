@@ -48,7 +48,7 @@ function TabBar() {
           {TABS.map((t) => (
             <button key={t.key} type="button" onClick={() => open(t.key)} aria-current={tab === t.key ? "page" : undefined}
               aria-label={unread[t.key] ? `${t.label}, ${unread[t.key]} unread` : t.label}
-              className={`flex cursor-pointer flex-col items-center gap-1 rounded-xl px-3 py-1.5 text-[11px] outline-none hover:bg-fg/5 focus-visible:bg-fg/10 ${tab === t.key ? "text-fg" : "text-muted"}`}>
+              className={`flex cursor-pointer flex-col items-center gap-1 rounded-xl px-3 py-1.5 text-[11px] outline-none hover:bg-tint focus-visible:bg-tint-strong ${tab === t.key ? "text-fg" : "text-muted"}`}>
               <Badge count={unread[t.key]}><HugeiconsIcon icon={t.icon} size={22} strokeWidth={1.6} /></Badge>
               {t.label}
             </button>

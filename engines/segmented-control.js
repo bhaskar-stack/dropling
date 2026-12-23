@@ -91,10 +91,11 @@ export function segmentedControl(root, scope, { variant = "pill", item, prefix, 
   }
 
   /* the axis it travels along: down a column, or along a row (tabs always go along) */
-  let vertical = false;
+  let vertical = false, round = THUMB_R_MAX;
   function readAxis() {
     const [a, b] = items();
     vertical = variant === "pill" && !!a && !!b && Math.abs(b.offsetLeft - a.offsetLeft) < 1 && b.offsetTop > a.offsetTop;
+    round = (vertical && parseFloat(getComputedStyle(a).borderTopLeftRadius)) || THUMB_R_MAX;   // stacked, it has the corners the css gives an item
   }
   /* an item's box, as a place and length along the axis and across it */
   const along = (b) => (vertical ? { m: b.cy, ms: b.h, c: b.cx, cs: b.w } : { m: b.cx, ms: b.w, c: b.cy, cs: b.h });
@@ -111,7 +112,7 @@ export function segmentedControl(root, scope, { variant = "pill", item, prefix, 
     el.setAttribute("width", Math.max(0, width).toFixed(2));
     el.setAttribute("height", Math.max(0, height).toFixed(2));
     // a capsule, but never rounder than the track allows: its 16px corners less the 3px it sits in from them
-    el.setAttribute("rx", Math.min(THUMB_R_MAX, Math.max(0, Math.min(width, height)) / 2).toFixed(2));
+    el.setAttribute("rx", Math.min(round, Math.max(0, Math.min(width, height)) / 2).toFixed(2));
   }
 
   /* a shape centred at m along the axis and c across it, ms long and cs thick */

@@ -5,7 +5,7 @@
 */
 
 .gk-segmented-control {
-  --gk-segmented-control-track: color-mix(in srgb, var(--gk-color-fg) 7%, transparent);
+  --gk-segmented-control-track: color-mix(in srgb, var(--gk-color-fg) 7%, var(--gk-color-ground, transparent));
   --gk-segmented-control-ink: var(--gk-color-ink);
   --gk-segmented-control-on-ink: var(--gk-color-ink-contrast);
   --gk-segmented-control-text: color-mix(in srgb, var(--gk-color-fg) 60%, transparent);
@@ -19,8 +19,10 @@
   background: var(--gk-segmented-control-track);
   vertical-align: middle;
 }
-/* stacked: the capsule travels up and down instead (the engine reads the layout) */
-.gk-segmented-control[data-orientation="vertical"] { flex-direction: column; }
+/* stacked: the ink travels up and down instead (the engine reads the layout). The track is a tall panel here, not a pill,
+   so the ink takes the panel's corners, less the padding, and the two curves run parallel */
+.gk-segmented-control[data-orientation="vertical"] { flex-direction: column; padding: 4px; border-radius: 12px; }
+.gk-segmented-control[data-orientation="vertical"] .gk-segmented-control-item { border-radius: 8px; }
 /* stacked, the focus bead sits at the end of an option nearer the pointer, not under it */
 .gk-segmented-control[data-orientation="vertical"] .gk-segmented-control-item { --gk-focus-bead-place: side; }
 
@@ -51,6 +53,8 @@
   line-height: 20px;
   white-space: nowrap;
   cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
   outline: none;
   -webkit-tap-highlight-color: transparent;
   /* the label turns a beat after the capsule leaves, so it changes as the ink arrives */

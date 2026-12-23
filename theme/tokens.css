@@ -20,6 +20,8 @@
      rather than brown */
   --gk-color-bg: light-dark(#ffffff, #0a0a0a);
   --gk-color-surface: light-dark(#fafafa, #121212);
+  /* --gk-color-ground isn't set here. A track is a tint of the ink, so it suits whatever it's put on; over a pattern or a
+     picture, set the ground to the colour the control should sit on and the tint is mixed into that instead: solid */
   --gk-color-fg: light-dark(#0a0a0a, #f5f5f5);
   --gk-color-muted: light-dark(#6b6b6b, #a1a1a1);
   --gk-color-line: light-dark(#e8e8e8, #262626);

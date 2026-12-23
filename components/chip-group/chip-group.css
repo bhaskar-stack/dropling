@@ -7,8 +7,8 @@
 
 .gk-chip-group {
   --gk-chip-group-ink: color-mix(in srgb, var(--gk-color-accent) 18%, var(--gk-color-surface, transparent));
-  --gk-chip-group-well: light-dark(rgb(0 0 0 / .035), rgb(255 255 255 / .04));
-  --gk-chip-group-over: light-dark(rgb(0 0 0 / .07), rgb(255 255 255 / .08));
+  --gk-chip-group-well: light-dark(color-mix(in srgb, #000 3.5%, var(--gk-color-ground, transparent)), color-mix(in srgb, #fff 4%, var(--gk-color-ground, transparent)));
+  --gk-chip-group-over: light-dark(color-mix(in srgb, #000 7%, var(--gk-color-ground, transparent)), color-mix(in srgb, #fff 8%, var(--gk-color-ground, transparent)));
 
   position: relative;
   display: flex;

@@ -7,8 +7,8 @@
 */
 
 .gk-swipe {
-  --gk-swipe-track: color-mix(in srgb, var(--gk-color-fg) 7%, transparent);
-  --gk-swipe-track-done: color-mix(in srgb, var(--gk-swipe-ink) 12%, transparent);
+  --gk-swipe-track: color-mix(in srgb, var(--gk-color-fg) 7%, var(--gk-color-ground, transparent));
+  --gk-swipe-track-done: color-mix(in srgb, var(--gk-swipe-ink) 12%, var(--gk-color-ground, transparent));
   --gk-swipe-ink: var(--gk-color-accent);
   --gk-swipe-icon: var(--gk-color-accent-contrast);
 

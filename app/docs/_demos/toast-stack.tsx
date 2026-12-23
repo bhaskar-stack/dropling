@@ -34,7 +34,7 @@ function CHECKMARK_PATHS() {
 function Check({ checked, onChange, label }: { checked: boolean; onChange: () => void; label: string }) {
   return (
     <button type="button" role="checkbox" aria-checked={checked} aria-label={label} onClick={onChange}
-      className="grid size-7 cursor-pointer place-items-center rounded-md outline-none hover:bg-fg/5 focus-visible:bg-fg/10">
+      className="grid size-7 cursor-pointer place-items-center rounded-md outline-none hover:bg-tint focus-visible:bg-tint-strong">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
         {checked ? (
           <>
@@ -130,7 +130,7 @@ function Shop() {
                 <span className="text-xs text-muted">£{it.price}</span>
               </span>
               <button type="button" onClick={() => add(it)} aria-label={`Add ${it.name} to your bag`}
-                className="grid size-7 flex-none place-items-center rounded-md text-muted hover:bg-fg/5 hover:text-fg">
+                className="grid size-7 flex-none place-items-center rounded-md text-muted hover:bg-tint hover:text-fg">
                 <HugeiconsIcon icon={Add01Icon} size={16} strokeWidth={1.8} />
               </button>
             </div>
@@ -195,10 +195,10 @@ function SharedDoc() {
     }>
       <Surface toasts={toasts} onPause={setPaused}>
         <div className="flex flex-col gap-2.5">
-          <span className="h-3 w-2/3 rounded bg-fg/10" aria-hidden="true" />
-          <span className="h-2 w-full rounded bg-fg/5" aria-hidden="true" />
-          <span className="h-2 w-11/12 rounded bg-fg/5" aria-hidden="true" />
-          <span className="h-2 w-4/5 rounded bg-fg/5" aria-hidden="true" />
+          <span className="h-3 w-2/3 rounded bg-tint-strong" aria-hidden="true" />
+          <span className="h-2 w-full rounded bg-tint" aria-hidden="true" />
+          <span className="h-2 w-11/12 rounded bg-tint" aria-hidden="true" />
+          <span className="h-2 w-4/5 rounded bg-tint" aria-hidden="true" />
         </div>
       </Surface>
     </DemoFrame>
