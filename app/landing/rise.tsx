@@ -34,7 +34,7 @@ const all = (s: string, root: ParentNode = document) => [...root.querySelectorAl
 function setStage() {
   const win = document.querySelector<HTMLElement>(".land .window");
   if (!win) return null;
-  const land = win.closest<HTMLElement>(".land")!, slot = win.parentElement!, [side, page] = all(".window-body > *", win), bar = land.querySelector<HTMLElement>(".land-bar")!;
+  const land = win.closest<HTMLElement>(".land")!, slot = win.parentElement!, [side, page] = all(".window-body > *", win), bar = land.querySelector<HTMLElement>(".land-bar")!, head = bar.parentElement!;
   const pad = parseFloat(getComputedStyle(slot).paddingTop), narrow = innerWidth < 1024, thin = side.offsetWidth;
   const leaving = all(".land-first > *", land), nav = bar.querySelector<HTMLElement>(".land-nav")!, inner = all(":scope > header > *", win), docs = bar.querySelector<HTMLElement>(".land-docs")!, right = bar.querySelector<HTMLElement>(".land-right")!;
   const swap = pour(bar.querySelector<HTMLElement>(".land-swap")!);
@@ -46,10 +46,10 @@ function setStage() {
     /* scrolled past, it isn't on the screen to rise from, so it comes up from the bottom edge */
     lift() { const r = slot.getBoundingClientRect(); below = r.bottom < 160 || r.top > innerHeight; },
     put(p: number, t: number) {
-      const r = slot.getBoundingClientRect(), W = innerWidth, H = innerHeight, mix = (a: number, b: number) => a + (b - a) * p;
+      const r = slot.getBoundingClientRect(), W = innerWidth, H = innerHeight, mix = (a: number, b: number) => a + (b - a) * p, top = mix(below ? H : r.top + pad, -1);
       /* a pixel past the screen on every side, so its border is gone when it gets there */
       Object.assign(win.style, {
-        position: "fixed", zIndex: "40", left: `${mix(r.left + pad, -1)}px`, top: `${mix(below ? H : r.top + pad, -1)}px`,
+        position: "fixed", zIndex: "40", left: `${mix(r.left + pad, -1)}px`, top: `${top}px`,
         width: `${mix(r.width - pad * 2, W + 2)}px`, height: `${mix(r.height - pad * 2, H + 2)}px`, borderRadius: `${CORNER * (1 - p)}px`,
       });
       if (!narrow && thin < 256) side.style.width = `${mix(224, 256)}px`;
@@ -58,11 +58,12 @@ function setStage() {
       for (const e of inner) e.style.opacity = String(between(1 - p * 1.7));     // its own bar gives way to the one it's coming up under
       docs.style.opacity = String(between(p * 2.4 - 1.4)); docs.style.visibility = "visible";
       if (narrow) right.style.paddingRight = `${40 * p}px`;                        // where the menu button will be
+      head.toggleAttribute("data-met", top < head.offsetHeight);
       swap.put(t);
     },
     clear() {
       for (const e of touched) for (const k of ["position", "z-index", "left", "top", "width", "height", "border-radius", "opacity", "translate", "visibility", "padding-right"]) e.style.removeProperty(k);
-      swap.clear(); land.removeAttribute("data-moving");
+      swap.clear(); head.removeAttribute("data-met"); land.removeAttribute("data-moving");
     },
   };
 }

@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: { default: "Goo Kit", template: "%s · Goo Kit" },
-  description: "React components that show how things are connected.",
+  description: "React components that show people where they are, what they picked and where it went.",
 };
 
 /* Runs before the first paint: the saved theme, or dark on a first visit,
