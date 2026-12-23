@@ -122,10 +122,15 @@ export function body(spec, { joins = [], move = BODY.move, size = BODY.size } = 
     },
     /**
      * Every circle and neck to draw this frame (or the picked ones): beads
-     * first, so the parts sit on top. @param {Pick} [pick] @returns {Shapes}
+     * first, so the parts sit on top. place moves each part from where its
+     * springs have it (a turn, say), and the beads follow.
+     * @param {Pick} [pick]
+     * @param {(c: Circle, name: string) => Circle} [place]
+     * @returns {Shapes}
      */
-    shapes(pick) {
+    shapes(pick, place) {
       const at = b.now(), size = pick?.size ?? 1, grow = pick?.grow ?? 0;
+      if (place) for (const n of names) at[n] = place(at[n], n);
       const r = (x) => Math.max(0, x * size + grow);
       /** @type {Circle[]} */ const circles = [];
       /** @type {Neck[]} */ const necks = [];
@@ -147,10 +152,10 @@ export function body(spec, { joins = [], move = BODY.move, size = BODY.size } = 
      * this frame only, such as buds. Colour comes from the layer: fill and
      * stroke are currentColor.
      * @param {SVGElement} layer
-     * @param {{ pick?: Pick, extra?: Partial<Shapes> }} [options]
+     * @param {{ pick?: Pick, extra?: Partial<Shapes>, place?: (c: Circle, name: string) => Circle }} [options]
      */
-    draw(layer, { pick, extra } = {}) {
-      const { circles, necks } = b.shapes(pick);
+    draw(layer, { pick, extra, place } = {}) {
+      const { circles, necks } = b.shapes(pick, place);
       if (extra?.circles) circles.push(...extra.circles);
       if (extra?.necks) necks.push(...extra.necks);
       let pool = pools.get(layer);

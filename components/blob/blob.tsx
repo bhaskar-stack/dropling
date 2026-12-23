@@ -13,7 +13,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
 import { mount } from "../../core/mount.js";
-import { gooBlob, blobShape, blobCircles, blobSheen, blobGlow, eyeShape, eyePoints, BLOB } from "../../engines/blob.js";
+import { gooBlob, turnShape, narrow, GONE, blobShape, blobCircles, blobSheen, blobGlow, eyeShape, eyePoints, BLOB } from "../../engines/blob.js";
 import "./blob.css";
 
 export interface BlobProps {
@@ -23,6 +23,8 @@ export interface BlobProps {
   size?: number;
   /** Follow the pointer with its eyes, then its body, and fidget when left alone. Turn it off for long lists. */
   watch?: boolean;
+  /** Which way it faces: ahead, to one side, or with its back to you, for someone away or busy. It twists round to get there. */
+  facing?: "front" | "left" | "right" | "away";
   /** Names it as an image ("Ada's avatar"). Without one it's decorative and hidden from screen readers. */
   label?: string;
   className?: string;
@@ -32,12 +34,13 @@ export interface BlobProps {
 /* two decimals: the server's and the browser's trigonometry can differ in the last digit, which would break hydration */
 const f = (n: number) => n.toFixed(2);
 
-export function Blob({ seed, size = 48, watch = true, label, className = "", style }: BlobProps) {
+export function Blob({ seed, size = 48, watch = true, facing = "front", label, className = "", style }: BlobProps) {
   const shape = useMemo(() => blobShape(seed), [seed]);
+  const turned = useMemo(() => turnShape(shape, facing), [shape, facing]);
   const glow = blobGlow(shape);
   const glowId = `${useId().replace(/:/g, "")}-glow`;
   // the engine is made once, from the first seed; later seeds arrive through setSeed
-  const [first] = useState(() => ({ seed, watch }));
+  const [first] = useState(() => ({ seed, watch, facing }));
   const svg = useRef<SVGSVGElement>(null);
   const api = useRef<ReturnType<typeof gooBlob> | null>(null);
 
@@ -53,6 +56,7 @@ export function Blob({ seed, size = 48, watch = true, label, className = "", sty
     api.current?.setSeed(seed);
   }, [seed]);
   useEffect(() => { api.current?.setWatch(watch); }, [watch]);
+  useEffect(() => { api.current?.setFacing(facing); }, [facing]);
 
   return (
     <span role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : true}
@@ -64,15 +68,17 @@ export function Blob({ seed, size = 48, watch = true, label, className = "", sty
         <g className="gk-blob-still">
           <ellipse className="gk-blob-glow" filter={`url(#${glowId})`} cx={f(glow.cx)} cy={f(glow.cy)} rx={f(glow.rx)} ry={f(glow.ry)} opacity={0.55} />
           <g className="gk-blob-body">
-            {blobCircles(shape).map((c, i) => <circle key={i} cx={f(c.x)} cy={f(c.y)} r={f(c.r)} />)}
+            {blobCircles(turned).map((c, i) => <circle key={i} cx={f(c.x)} cy={f(c.y)} r={f(c.r)} />)}
           </g>
           <g className="gk-blob-sheen">
             {blobSheen(shape).map((c, i) => <circle key={i} cx={f(c.x)} cy={f(c.y)} r={f(c.r)} />)}
           </g>
+          {turned.tail && <path className="gk-blob-tail" d={turned.tail.d} strokeWidth={f(turned.tail.w)} />}
           <g className="gk-blob-eyes">
-            {shape.eyes.map((e, i) => {
+            {turned.eyes.map((e, i) => {
+              if (e.k < GONE) return null;
               const { pts, w } = eyeShape("open", e.r, i ? 1 : -1);
-              return <polyline key={i} points={eyePoints(e.x, e.y, pts)} strokeWidth={f(w)} />;
+              return <polyline key={i} transform={narrow(e.x, e.k)} points={eyePoints(e.x, e.y, pts)} strokeWidth={f(w)} />;
             })}
           </g>
         </g>

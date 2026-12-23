@@ -1,17 +1,19 @@
 "use client";
 
-/* Live demos for Blob: a family that watches you, avatars in a thread, an
-   empty state, and a name field that turns whatever you type into its Blob. */
+/* Live demos for Blob: a family that watches you, avatars in a thread, a
+   team where someone away has their back to you, an empty state, and a name field that turns whatever you type into its Blob. */
 
 import { useState } from "react";
 import { Blob } from "../../../components/blob/blob";
+import { SegmentedControl } from "../../../components/segmented-control/segmented-control";
+import { DemoFrame } from "../_shell/demo-frame";
 import { DemoStage } from "../_shell/demo-stage";
 
 /* a family from a list of names: nobody drew any of them */
 const FAMILY = ["Ada", "Pip", "Max", "Quin", "Jo", "Uma"];
 function Family() {
   return (
-    <div className="flex items-end gap-3" role="group" aria-label="A family of Blobs">
+    <div className="flex flex-wrap items-end justify-center gap-3" role="group" aria-label="A family of Blobs">
       {FAMILY.map((n) => <Blob key={n} seed={n} size={60} label={`${n}'s Blob`} />)}
     </div>
   );
@@ -41,6 +43,32 @@ function Thread() {
         </li>
       ))}
     </ul>
+  );
+}
+
+/* who's around: set yourself away and your Blob turns its back, tail and all; Hal already has */
+const MATES = [{ who: "Rae", note: "Design" }, { who: "Hal", note: "Back at 2:30", away: true }];
+function Around() {
+  const [mine, setMine] = useState("here");
+  const team = [{ who: "Wren", note: mine === "here" ? "You" : "You, away", away: mine === "away" }, ...MATES];
+  return (
+    <DemoFrame heading="Team" status={`${team.filter((m) => !m.away).length} of ${team.length} here`} className="w-80">
+      <ul className="flex flex-col gap-3">
+        {team.map((m) => (
+          <li key={m.who} className="flex items-center gap-3">
+            <Blob seed={m.who} size={44} facing={m.away ? "away" : "front"} />
+            <span className="flex min-w-0 flex-1 flex-col">
+              <span className="text-sm font-semibold">{m.who}</span>
+              <span className="text-sm text-muted">{m.note}</span>
+            </span>
+            {m.who === "Wren" && (
+              <SegmentedControl aria-label="Your status" value={mine} onValueChange={setMine}
+                options={[{ value: "here", label: "Here" }, { value: "away", label: "Away" }]} />
+            )}
+          </li>
+        ))}
+      </ul>
+    </DemoFrame>
   );
 }
 
@@ -76,6 +104,7 @@ export function Demos() {
     <DemoStage scenes={[
       { name: "Family", demo: <Family /> },
       { name: "Thread", demo: <Thread /> },
+      { name: "Status", demo: <Around /> },
       { name: "Empty", demo: <Empty /> },
       { name: "Name it", demo: <NameIt /> },
     ]} />
