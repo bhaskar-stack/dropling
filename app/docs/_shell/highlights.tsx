@@ -24,17 +24,19 @@ import { TEE } from "../_demos/colour-swatches";
 import { useTee3D } from "../_demos/tee-3d";
 
 /* one state after another while it's on screen, so what it does is seen without a picker. It holds still while
-   it's pointed at, and for anyone who has asked for less motion */
+   it's pointed at, and for anyone who has asked for less motion. The landing and the overview both have these, so where
+   one has got to is where the other carries on */
+const last = new Map<readonly string[], number>();
 function useTurns<S extends string>(states: readonly S[], ms: number, start = 0) {
   const box = useRef<HTMLDivElement>(null);
-  const [at, setAt] = useState(start);
+  const [at, setAt] = useState(() => last.get(states) ?? start);
   useEffect(() => {
     const el = box.current!;
     let seen = false;
-    const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; });
+    const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) setAt((n) => last.get(states) ?? n); });
     io.observe(el);
     const t = setInterval(() => {
-      if (seen && !reduced() && !el.matches(":hover")) setAt((n) => (n + 1) % states.length);
+      if (seen && !reduced() && !el.matches(":hover")) setAt((n) => { const next = (n + 1) % states.length; last.set(states, next); return next; });
     }, ms);
     return () => { io.disconnect(); clearInterval(t); };
   }, [states, ms]);

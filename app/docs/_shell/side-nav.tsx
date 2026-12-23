@@ -38,8 +38,9 @@ const WASH_R = 8;
 
 const item = "flex min-w-0 flex-1 items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-sm";
 
-export function SideNav({ groups, onNavigate }: { groups: NavGroup[]; onNavigate?: () => void }) {
-  const path = usePathname();
+/* `at` is the page to show as the one you're on, where that isn't the address: in the landing's window */
+export function SideNav({ groups, onNavigate, at }: { groups: NavGroup[]; onNavigate?: () => void; at?: string }) {
+  const here = usePathname(), path = at ?? here;
   const navRef = useRef<HTMLElement>(null);
   const rail = useRef<((href: string) => void) | null>(null);
 
