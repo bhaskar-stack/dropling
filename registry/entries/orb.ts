@@ -25,7 +25,7 @@ const orbPage = ({ slug, title, relationships, summary, whenToUse, does, reduced
   notFor: "An agent with a face and moods beside a chat (use Mascot), or one that's the whole page (Persona).",
   states: STATES.map((name) => ({ name, color: "var(--gk-color-goo)", does: does[name] })),
   props: [
-    { name: "material", type: "\"swarm\" | \"taffy\" | \"spike\" | \"urchin\" | \"shell\" | \"bead\" | \"lava\" | \"huddle\" | \"glaze\" | \"knot\"", default: "\"swarm\"", description: `Which orb it is: "${slug}" for this one. Installing one brings all ten.` },
+    { name: "material", type: "\"swarm\" | \"taffy\" | \"spike\" | \"urchin\" | \"shell\" | \"bead\" | \"lava\" | \"huddle\" | \"glaze\" | \"knot\"", default: "\"swarm\"", description: `Which orb it is: "${slug}" for this one. Installing one brings all ten. Change it and the orb becomes that one${SOLID.includes(slug) ? ", swelling up afresh" : ": between dot orbs, the same grains fly from one to the other"}.` },
     { name: "state", type: "\"thinking\" | \"searching\" | \"listening\" | \"speaking\" | \"done\" | \"error\"", default: "\"listening\"", description: "What the agent is doing. Done is also how it rests between jobs." },
     { name: "level", type: "number | (() => number)", default: "0", description: "The voice, 0 to 1: how far it reacts to what it hears while listening, and to its own voice while speaking. A function is read every frame, for a mic's or a player's level." },
     { name: "toward", type: "\"down\" | \"up\" | \"left\" | \"right\"", default: "\"down\"", description: "Where the voice is, so it turns that way while listening." },
@@ -44,7 +44,7 @@ const orbPage = ({ slug, title, relationships, summary, whenToUse, does, reduced
     "The words for each state can be changed or translated with labels; an error reads \"ran into a problem\" by default.",
     "The state is never told by colour: each state gathers, moves or opens differently, and holds a pose of its own when motion is reduced.",
   ],
-  reducedMotion: `Each state is a still pose, and changes cut from one to the next: ${reducedMotion} It doesn't follow the pointer.`,
+  reducedMotion: `Each state is a still pose, and changes, of state or of orb, cut from one to the next: ${reducedMotion} It doesn't follow the pointer.`,
 });
 
 export const swarmEntry = orbPage({

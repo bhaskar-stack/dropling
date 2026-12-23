@@ -24,7 +24,7 @@ function context() {
   return gl;
 }
 
-function program(kind, fragment, vertex = CORNERS) {
+function program(kind, fragment, vertex = CORNERS, keep = null) {
   const had = programs[kind];
   if (had) {
     if (had.ready === undefined) {
@@ -42,6 +42,7 @@ function program(kind, fragment, vertex = CORNERS) {
     gl.compileShader(shader);
     gl.attachShader(id, shader);
   }
+  if (keep) gl.transformFeedbackVaryings(id, keep, gl.INTERLEAVED_ATTRIBS);
   gl.linkProgram(id);
   return (programs[kind] = { id, at: {}, ready: undefined });
 }
@@ -86,6 +87,7 @@ function copy(to, px) {
 
 /** Colour in what's been drawn in white: this way it can be any colour css can. */
 export function tint(to, px, colour) {
+  if (to.takes) return;
   to.save();
   to.setTransform(1, 0, 0, 1, 0, 0);
   to.globalCompositeOperation = "source-in";
@@ -124,13 +126,14 @@ void main() {
 /**
  * Many small grains, in white. Six numbers each: x and y from the middle, half its length, half its width, the angle it
  * lies at, and how solid it is, 0 to 1; all but the last two in real pixels.
- * @param {CanvasRenderingContext2D} to
+ * @param {CanvasRenderingContext2D | ReturnType<typeof import("./orb-morph.js").taker>} to  a canvas, or someone taking the grains themselves
  * @param {number} px
  * @param {Float32Array} grains
  * @param {number} n
  * @returns {"goo" | "flat"}  flat when they were drawn without the card
  */
 export function drawGrains(to, px, grains, n) {
+  if (to.takes) { to.list = grains; to.n = n; return "goo"; }
   const p = context() && !gl.isContextLost() ? program("grains", GRAIN_INK, GRAIN) : null;
   if (!p?.ready) { flatGrains(to, px, grains, n); return "flat"; }
   if (sheet.width < px) sheet.width = sheet.height = px;
@@ -164,7 +167,7 @@ function flatGrains(to, px, grains, n) {
     to.fillStyle = `rgb(255 255 255 / ${step / STEPS})`;
     to.beginPath();
     for (let o = 0; o < n * 6; o += 6) {
-      if (Math.max(1, Math.round(grains[o + 5] * STEPS)) !== step) continue;
+      if (grains[o + 5] <= 0 || Math.max(1, Math.round(grains[o + 5] * STEPS)) !== step) continue;
       to.moveTo(grains[o] + Math.cos(grains[o + 4]) * grains[o + 2], grains[o + 1] + Math.sin(grains[o + 4]) * grains[o + 2]);
       to.ellipse(grains[o], grains[o + 1], grains[o + 2], grains[o + 3], grains[o + 4], 0, TURN);
     }
@@ -182,11 +185,13 @@ uniform float scale, turn;
 out vec2 at;
 flat out vec2 reach;
 flat out float solid;
+out vec4 got;                                                    // where it's gone, its size and how solid, for anyone taking them
 ${shader}
 void main() {
   float c = cos(turn), s = sin(turn);
   vec3 d = vec3(place.x * c + place.z * s, place.y, place.z * c - place.x * s);
   vec4 g = grain(vec3(d.x, d.y * .913 - d.z * .408, d.y * .408 + d.z * .913));
+  got = g.w <= .004 ? vec4(0) : vec4(vec2(g.x, -g.y) * scale, g.zw);
   if (g.w <= .004) { gl_Position = vec4(2, 2, 2, 1); return; }      // out of sight: put off the canvas
   reach = max(vec2(g.z), .5);
   solid = g.w * min(1., g.z / .5);
@@ -208,10 +213,26 @@ const LISTS = 6;                                                 // how many siz
  */
 export function drawCloth(to, kind, shader, px, places, uniforms) {
   if (!context() || gl.isContextLost()) return "none";
-  const p = program(kind, GRAIN_INK, CLOTH(shader));
+  const p = program(kind, GRAIN_INK, CLOTH(shader), ["got"]);
   if (p.ready === undefined) return "waiting";
   if (!p.ready) return "none";
+  if (to.takes) return take(to, p, px, places, uniforms);
   if (sheet.width < px) sheet.width = sheet.height = px;
+  const list = laid(p, places);
+  gl.useProgram(p.id);
+  gl.viewport(0, 0, px, px);
+  gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+  set(p, px, uniforms);
+  gl.bindVertexArray(list.is);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, places.length / 3);
+  gl.disable(gl.BLEND); gl.bindVertexArray(null);
+  copy(to, px);
+  return "goo";
+}
+
+/* a cloth's places, sent to the card once */
+function laid(p, places) {
   p.lists ??= new Map();
   let list = p.lists.get(places);
   if (!list) {
@@ -223,9 +244,10 @@ export function drawCloth(to, kind, shader, px, places, uniforms) {
   /* the one drawn longest ago makes room for a new one */
   p.lists.delete(places); p.lists.set(places, list);
   if (p.lists.size > LISTS) { const [old, { is, store }] = p.lists.entries().next().value; gl.deleteVertexArray(is); gl.deleteBuffer(store); p.lists.delete(old); }
-  gl.useProgram(p.id);
-  gl.viewport(0, 0, px, px);
-  gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+  return list;
+}
+
+function set(p, px, uniforms) {
   for (const [name, v] of Object.entries({ ...uniforms, res: [px, px] })) {
     const at = (p.at[name] ??= gl.getUniformLocation(p.id, name));
     if (typeof v === "number") gl.uniform1f(at, v);
@@ -233,10 +255,43 @@ export function drawCloth(to, kind, shader, px, places, uniforms) {
     else if (v.length === 2) gl.uniform2f(at, v[0], v[1]);
     else gl.uniform3f(at, v[0], v[1], v[2]);
   }
-  gl.bindVertexArray(list.is);
-  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-  gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, places.length / 3);
-  gl.disable(gl.BLEND); gl.bindVertexArray(null);
-  copy(to, px);
-  return "goo";
+}
+
+/* the same places, but written down and handed back, for when each grain has somewhere else to be (one orb turning into
+   another). Asked for one frame and read the next, once the card says it's done, so nothing waits on it */
+function take(to, p, px, places, uniforms) {
+  const n = places.length / 3, asked = to.busy;
+  if (asked) {
+    if (gl.clientWaitSync(asked.fence, 0, 0) === gl.TIMEOUT_EXPIRED) return to.list ? "goo" : "waiting";
+    const got = new Float32Array(asked.n * 4), list = to.n === asked.n && to.list ? to.list : new Float32Array(asked.n * 6);
+    gl.bindBuffer(gl.TRANSFORM_FEEDBACK_BUFFER, asked.store);
+    gl.getBufferSubData(gl.TRANSFORM_FEEDBACK_BUFFER, 0, got);
+    gl.bindBuffer(gl.TRANSFORM_FEEDBACK_BUFFER, null);
+    for (let f = 0, o = 0; f < got.length; f += 4, o += 6) { list[o] = got[f]; list[o + 1] = got[f + 1]; list[o + 2] = list[o + 3] = got[f + 2]; list[o + 5] = got[f + 3]; }
+    to.list = list; to.n = asked.n;
+    letGo(to);
+  }
+  /* somewhere new to write it each time: using one again while the browser still has its copy is slower */
+  const store = gl.createBuffer(), list = laid(p, places);
+  gl.bindBuffer(gl.TRANSFORM_FEEDBACK_BUFFER, store);
+  gl.bufferData(gl.TRANSFORM_FEEDBACK_BUFFER, n * 16, gl.STREAM_READ);
+  gl.useProgram(p.id);
+  set(p, px, uniforms);
+  gl.bindVertexArray(list.is); gl.bindBuffer(gl.ARRAY_BUFFER, null);
+  gl.bindBufferBase(gl.TRANSFORM_FEEDBACK_BUFFER, 0, store);
+  gl.enable(gl.RASTERIZER_DISCARD);
+  gl.beginTransformFeedback(gl.POINTS); gl.drawArraysInstanced(gl.POINTS, 0, 1, n); gl.endTransformFeedback();
+  gl.disable(gl.RASTERIZER_DISCARD);
+  gl.bindBufferBase(gl.TRANSFORM_FEEDBACK_BUFFER, 0, null); gl.bindBuffer(gl.TRANSFORM_FEEDBACK_BUFFER, null); gl.bindVertexArray(null);
+  to.busy = { n, store, fence: gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0) };
+  gl.flush();
+  return to.list ? "goo" : "waiting";
+}
+
+/** Done taking: what it kept on the card goes. */
+export function letGo(to) {
+  if (!to?.busy || !gl) return;
+  gl.deleteBuffer(to.busy.store);
+  gl.deleteSync(to.busy.fence);
+  to.busy = null;
 }

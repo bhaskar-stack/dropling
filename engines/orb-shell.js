@@ -120,7 +120,8 @@ export function make(size) {
       /* dropped: the top half goes up a little, relieved of it, and the bottom swings from it */
       const drop = k.open * k.w.error, rise = 0.16 * drop, fall = -0.36 * drop, sway = drop * (0.1 + 0.07 * Math.sin(t * 2.1));
       const ct = Math.cos(-sway * 0.3), st = Math.sin(-sway * 0.3), cb = Math.cos(sway), sb = Math.sin(sway);
-      let m = 0;
+      let m = 0, seat = 0;
+      sent.fill(0);                                                  // each grain keeps a place of its own in the list, empty while it's out of sight
       const add = (x, y, z, r, solid) => { const f = near(z) * s; sent[m] = x * f; sent[m + 1] = -y * f; sent[m + 2] = sent[m + 3] = r; sent[m + 4] = 0; sent[m + 5] = solid; m += PER; };
       const lamp = (x, y, z) => { const v = (x * LIGHT[0] + y * LIGHT[1] + z * LIGHT[2]) * 0.5 + 0.5; return k.lit > 0 ? smooth(0.22, 0.98, v) : smooth(0.82, 0.05, v); };
 
@@ -150,6 +151,7 @@ export function make(size) {
       /* the core. Dropped, it's drawn out into a neck between the halves, thin in the middle */
       const swell = CORE * (1 + 0.2 * lv * (k.w.speaking + k.w.listening) + 0.08 * (k.w.searching + k.w.thinking) - 0.05 * drop), spin = -k.turn * 1.4 - t * 0.25;
       for (const g of core) {
+        m = seat++ * PER;
         const v = g[1], pull = smooth(-0.5, 0.5, v), thin = 1 - 0.72 * drop * Math.exp(-((v / 0.34) ** 2)), tilt = 0.42 * (1 - 0.75 * drop);
         let [x, y, z] = seen([g[0] * swell * thin, v * swell, g[2] * swell * thin], spin, tilt);
         const nz = z / swell;
@@ -163,12 +165,15 @@ export function make(size) {
         const { p } = o, n = p.at, far = n[2] < -0.35, own = mix(0.86, 1.1, chance(p.i + 31));
         const apartNow = clamp(p.open * 6 + drop + k.w.thinking + Math.hypot(...p.side) * 5);
         /* its thickness, two fainter lines under the edge, seen once it has come away from the rest */
-        if (apartNow > 0.02) for (const deep of [0.945, 0.89]) for (const g of p.rim) {
+        if (apartNow <= 0.02) seat += p.rim.length * 2;
+        else for (const deep of [0.945, 0.89]) for (const g of p.rim) {
+          m = seat++ * PER;
           const q = seen(g.q, p.turn), [x, y, z] = place([q[0] * deep, q[1] * deep, q[2] * deep], o);
           if (z < -0.2 || covered(x, y, z, null)) continue;
           add(x, y, z, grain * 0.62, up * 0.5 * apartNow * smooth(-0.2, 0.15, z));
         }
         for (const g of p.grains) {
+          m = seat++ * PER;
           const q = seen(g.q, p.turn), face = q[2];
           /* round the back there's only the inside of it, faint, where a gap lets you see in */
           if (face < 0.0 && (far ? g.in > 0 : false)) continue;
@@ -181,7 +186,7 @@ export function make(size) {
           add(x, y, z, grain * mix(k.lit > 0 ? 0.42 : 0.55, 1.34, clamp(tone)) * (g.in === 0 ? 1.12 : 1) * wave, up * smooth(0, 0.16, face));
         }
       }
-      const how = drawGrains(front, px, sent.subarray(0, m), m / PER);
+      const how = drawGrains(front, px, sent, seat);
       tint(front, px, k.ink);
       return how;
     },

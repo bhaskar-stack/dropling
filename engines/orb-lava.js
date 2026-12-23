@@ -110,12 +110,14 @@ export function make(size) {
       const dot = (px / size) * (0.26 + 0.12 * apart(size)), R = s * BALL, c = Math.cos(k.turn), v = Math.sin(k.turn), { t, lv, press, pt } = k, talk = k.w.listening + k.w.speaking;
       const up = Math.min(1, k.born * 2);
       let m = 0;
+      sent.fill(0);                                                  // each grain keeps a place of its own in the list, empty while it's out of sight
       const lost = k.w.error / (k.w.error + k.w.done + 1e-6);
       const add = (x, y, z, r, solid) => { const f = near(z) * R; sent[m] = x * f; sent[m + 1] = -y * f; sent[m + 2] = sent[m + 3] = r; sent[m + 4] = 0; sent[m + 5] = solid; m += PER; };
       /* the glass: a dusting, on the ball itself */
       for (const [x, y, z] of pane) { const a = x * c + z * v, b = z * c - x * v, yy = y * 0.92 - b * 0.39, zz = y * 0.39 + b * 0.92; add(a, yy, zz, dot * 0.55, up * mix(0.16, 0.62, 1 - smooth(0, 0.75, Math.abs(zz)))); }
       for (let i = 0; i < n; i++) {
         const j = i * 3, g = whose[i], o = g * 4, f = mine[g];
+        m = (glass + i) * PER;
         /* from its own glob, or for the whole ball from the middle of the first, out to the skin of them all: three steps get it there */
         const r = is[o + 3], own = r * (1 - f), e = body(g) ? is[3] * f * lost : 0, all = is[3] * f - e, a = seat[j] * own + home[j] * all + rest[j] * e, b = seat[j + 2] * own + home[j + 2] * all + rest[j + 2] * e;
         let x = mix(is[o], is[0], f) + a * c + b * v, y = mix(is[o + 1], is[1], f) + seat[j + 1] * own + home[j + 1] * all + rest[j + 1] * e, z = mix(is[o + 2], is[2], f) + b * c - a * v, deep = 0;
@@ -137,7 +139,7 @@ export function make(size) {
         const lam = (hit[0] * LIGHT[0] + hit[1] * LIGHT[1] + face * LIGHT[2]) * 0.5 + 0.5, tone = k.lit > 0 ? smooth(0.25, 1, lam) : smooth(0.8, 0.05, lam);
         add(x, y, z, dot * mix(k.lit > 0 ? 0.42 : 0.58, 1.42, tone) * mix(0.88, 1.12, luck[i]), up * seen * smooth(-0.12, 0.12, face) * smooth(0.015, 0.07, r) * (1 - smooth(0.05, 0.13, deep)));
       }
-      const how = drawGrains(front, px, m < sent.length ? sent.subarray(0, m) : sent, m / PER);
+      const how = drawGrains(front, px, sent, n + glass);
       tint(front, px, k.ink);
       return how;
     },

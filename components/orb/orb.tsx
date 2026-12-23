@@ -8,10 +8,13 @@
   and with announce it says each new state in a polite live region. Its props
   follow Mascot's, so the two can stand in for each other.
 
+  Given another material it turns into that orb, with the same grains when both
+  are made of them. So does an orb that takes another's place on the page.
+
     <Orb material="taffy" state="listening" level={() => mic.level} toward="down" />
 */
 
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { mount } from "../../core/mount.js";
 import { orb } from "../../engines/orb.js";
 import "./orb.css";
@@ -47,6 +50,8 @@ const SAID: Record<OrbState, string> = {
   thinking: "thinking", searching: "searching", listening: "listening",
   speaking: "speaking", done: "done", error: "ran into a problem",
 };
+/* before the page is painted, so an orb taking another's place has something to show at once; there's no page on the server */
+const useBeforePaint = typeof window === "undefined" ? useEffect : useLayoutEffect;
 const DEGREES = { right: 0, down: 90, left: 180, up: 270 } as const;
 
 export function Orb({
@@ -55,12 +60,13 @@ export function Orb({
   const word = (s: OrbState) => labels?.[s] ?? SAID[s];
   const canvas = useRef<HTMLCanvasElement>(null);
   const api = useRef<ReturnType<typeof orb> | null>(null);
+  const [first] = useState(material);        // the engine is made once; a later material arrives through setMaterial
   const live = useRef({ state, level, toward, touch });
-  useEffect(() => { live.current = { state, level, toward, touch }; });
+  useBeforePaint(() => { live.current = { state, level, toward, touch }; });
 
-  useEffect(() => {
+  useBeforePaint(() => {
     const { api: engine, unmount } = mount(canvas.current!, orb, {
-      material,
+      material: first,
       state: live.current.state,
       level: () => { const l = live.current.level; return typeof l === "function" ? l() : l; },
       toward: () => DEGREES[live.current.toward],
@@ -68,7 +74,8 @@ export function Orb({
     });
     api.current = engine;
     return () => { unmount(); api.current = null; };
-  }, [material]);
+  }, [first]);
+  useEffect(() => { api.current?.setMaterial(material); }, [material]);
   useEffect(() => { api.current?.setState(state); }, [state]);
 
   return (
