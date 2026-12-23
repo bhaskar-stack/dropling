@@ -13,6 +13,7 @@ import { AtIcon, Calendar03Icon, Cancel01Icon, Delete02Icon, Download04Icon, Mic
 import { DeleteItems, flip, type DeleteItemsHandle } from "../../../components/delete-items/delete-items";
 import { ToastStack, type ToastStackHandle } from "../../../components/toast-stack/toast-stack";
 import { DemoStage } from "../_shell/demo-stage";
+import { LISBON } from "./lisbon";
 import { DemoFrame } from "../_shell/demo-frame";
 
 const button = "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium outline-none transition-colors bg-fg/[0.06] hover:bg-fg/[0.1] focus-visible:bg-fg/[0.14] disabled:cursor-default disabled:opacity-40 disabled:hover:bg-fg/[0.06]";
@@ -49,25 +50,15 @@ function Footer({ slot, children }: { slot: (el: HTMLDivElement | null) => void;
   );
 }
 
-/* Photos: pick a few, Delete, and each pours into the bin in its own colour; the grid closes up after */
-const PHOTOS = [
-  { id: "p1", label: "Beach at dusk", from: "#f59e6b", to: "#c2410c" },
-  { id: "p2", label: "Fern", from: "#86c98f", to: "#2f7a43" },
-  { id: "p3", label: "Harbour", from: "#7cb4e8", to: "#2563a8" },
-  { id: "p4", label: "Dunes", from: "#e8c37c", to: "#b07a1f" },
-  { id: "p5", label: "Lavender field", from: "#b9a3ec", to: "#6d4fc2" },
-  { id: "p6", label: "Night market", from: "#f08aa8", to: "#b8325a" },
-  { id: "p7", label: "Glacier", from: "#9fe0e0", to: "#2f8f97" },
-  { id: "p8", label: "Orchard", from: "#d9e07c", to: "#7f8f1f" },
-  { id: "p9", label: "Red rocks", from: "#f2a07b", to: "#a8402a" },
-  { id: "p10", label: "Lagoon", from: "#8fd6c9", to: "#1f7a6e" },
-  { id: "p11", label: "Snowfield", from: "#c9d3e6", to: "#5f6f91" },
-  { id: "p12", label: "Poppies", from: "#f7b267", to: "#d1495b" },
-];
+/* Photos: pick a few, Delete, and each pours into the bin in its own colour; the grid closes up after. The colour is
+   the one you'd name each photo by: the tram's yellow, the sunset, the river */
+const POUR: Record<string, string> = { tram: "#e0ab2f", harbour: "#e58a3a", bookstall: "#c98a94", bridge: "#7f9fcb", castle: "#c2664d", viewpoint: "#1f8fae", belem: "#a994c4", alfama: "#a9552f" };
+const PHOTOS = LISBON.map((p) => ({ id: p.file, label: p.place, src: `/demos/lisbon/${p.file}.webp`, colour: POUR[p.file] }));
 
-function Photos() {
+/* bare, it's the photos and their Delete button alone, in a broad grid, with the bin beside the button */
+export function Photos({ bare = false }: { bare?: boolean }) {
   const [photos, setPhotos] = useState(PHOTOS);
-  const [picked, setPicked] = useState<string[]>(["p2", "p5", "p6"]);
+  const [picked, setPicked] = useState<string[]>(["harbour", "castle", "belem"]);
   const [busy, setBusy] = useState(false);
   const [slot, setSlot] = useState<HTMLDivElement | null>(null);
   const bin = useRef<DeleteItemsHandle>(null);
@@ -95,19 +86,19 @@ function Photos() {
   };
   const toggle = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
 
-  return (
-    <DemoFrame heading="Album" className="w-96" status={<Status ref={bin} onUndo={undo} undoIn={slot}>{picked.length ? `${picked.length} selected` : plural(photos.length, "photo")}</Status>}>
-      <div className="flex h-[304px] flex-col gap-3">
-        <div ref={grid} className="grid grid-cols-4 gap-2" role="group" aria-label="Photos">
+  /* the grid keeps the room for two rows, so nothing jumps when a row's gone */
+  const album = (
+      <div className={`@container flex w-full flex-col gap-3 ${bare ? "max-w-[540px]" : ""}`}>
+        <div ref={grid} className="grid min-h-[calc((100cqw-24px)*2/3+8px)] grid-cols-4 content-start gap-2 @md:min-h-[calc((100cqw-24px)*3/8+8px)]" role="group" aria-label="Photos">
           {photos.map((p) => {
             const on = picked.includes(p.id);
             return (
               <button key={p.id} type="button" data-photo={p.id} aria-pressed={on} aria-label={p.label} onClick={() => toggle(p.id)}
-                className="group relative aspect-square rounded-xl outline-none"
-                style={{ background: `linear-gradient(145deg, ${p.from}, ${p.to})`, ["--gk-delete-items-color" as string]: p.to }}>
+                className="group relative aspect-[3/4] overflow-hidden rounded-xl bg-cover bg-center outline-none @md:aspect-[4/3]"
+                style={{ backgroundImage: `url(${p.src})`, ["--gk-delete-items-color" as string]: p.colour }}>
                 {/* keyboard focus: the photo brightens, no ring */}
                 <span className="absolute inset-0 rounded-xl bg-white/0 transition-colors group-hover:bg-white/10 group-focus-visible:bg-white/25" aria-hidden />
-                <span aria-hidden className={`absolute top-1.5 right-1.5 grid size-5 place-items-center rounded-full transition-colors ${on ? "bg-white text-black" : "bg-black/20 text-transparent"}`}>
+                <span aria-hidden className={`absolute top-1.5 right-1.5 grid size-5 place-items-center rounded-full transition-colors ${on ? "bg-white text-black" : "bg-black/45 text-transparent"}`}>
                   <HugeiconsIcon icon={Tick01Icon} size={13} strokeWidth={2.4} />
                 </span>
               </button>
@@ -115,13 +106,20 @@ function Photos() {
           })}
         </div>
         <Footer slot={setSlot}>
+          {bare && <DeleteItems ref={bin} onUndo={undo} undoIn={slot} className="self-center" />}
           {!photos.length && <button type="button" className={button} onClick={() => { gone.current = []; bin.current?.dismiss(); setPhotos(PHOTOS); }}>Bring back</button>}
-          <button type="button" className={button} disabled={busy || !picked.length} onClick={del}>
+          {/* on a narrow card, Undo needs the room more than a Delete with nothing to delete */}
+          <button type="button" className={`${button} ${picked.length ? "" : "@max-[320px]:hidden"}`} disabled={busy || !picked.length} onClick={del}>
             <HugeiconsIcon icon={Delete02Icon} size={16} strokeWidth={1.8} />
             Delete{picked.length ? ` ${picked.length}` : ""}
           </button>
         </Footer>
       </div>
+  );
+  if (bare) return album;
+  return (
+    <DemoFrame heading="Album" className="w-96" status={<Status ref={bin} onUndo={undo} undoIn={slot}>{picked.length ? `${picked.length} selected` : plural(photos.length, "photo")}</Status>}>
+      {album}
     </DemoFrame>
   );
 }

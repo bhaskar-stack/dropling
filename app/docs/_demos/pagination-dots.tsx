@@ -5,6 +5,7 @@
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { PaginationDots } from "../../../components/pagination-dots/pagination-dots";
+import { DemoFrame } from "../_shell/demo-frame";
 import { DemoStage } from "../_shell/demo-stage";
 import { GooWipe } from "./goo-wipe";
 import { WorkoutFigure, type MoveName } from "./workout-figure";
@@ -18,10 +19,10 @@ const Chevron = ({ back }: { back?: boolean }) => (
     <path d={back ? "M10 3.5 5.5 8l4.5 4.5" : "m6 3.5 4.5 4.5L6 12.5"} stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
-const ARROW = "grid size-8 place-items-center rounded-full text-muted transition-colors hover:bg-tint hover:text-fg disabled:opacity-30 disabled:hover:bg-transparent";
+const ARROW = "grid size-8 place-items-center rounded-full text-muted transition-colors hover:bg-fg/[0.08] hover:text-fg disabled:opacity-30 disabled:hover:bg-transparent";
 
-/* a card of slides with the dots and arrows under it; the dots and slides are linked as tabs and panels. art sits
-   across the top of the card, shared by every slide. With gooText the title and the count morph through goo on a
+/* a card of slides with the dots and arrows along its foot, and the page you're on across from its heading; the dots
+   and slides are linked as tabs and panels. art sits across the top of the panel, shared by every slide. With gooText the title and the count morph through goo on a
    change (goo-text.ts) and only the rest of the text drifts */
 function Carousel({ label, slides, page, setPage, extra, art, gooText }: {
   label: string; slides: { title: string; body: string; sets?: number; each?: string; foot?: string; works?: string }[]; page: number; setPage: (p: number) => void;
@@ -48,12 +49,12 @@ function Carousel({ label, slides, page, setPage, extra, art, gooText }: {
   /* the text sits in a one-cell grid, so a goo swap can lay the old words over the new */
   const swappable = "inline-grid [&>*]:[grid-area:1/1]";
   return (
-    <div className="flex w-80 flex-col gap-4" role="group" aria-roledescription="carousel" aria-label={label}>
-      <div className="overflow-hidden rounded-2xl border border-line bg-surface">
+    <div className="w-96 max-w-full" role="group" aria-roledescription="carousel" aria-label={label}>
+      <DemoFrame heading={label} status={`${page + 1} of ${slides.length}`}>
         {art}
         {slides.map((s, i) => (
           <div key={i} id={`${id}-${i}`} role="tabpanel" aria-label={`${i + 1} of ${slides.length}`} hidden={i !== page}
-            className={`flex flex-col justify-center gap-1.5 px-5 ${art ? "h-32 pb-2" : s.sets ? "h-36" : "h-28"}`}>
+            className={`flex flex-col gap-1.5 ${s.sets ? "h-26" : "h-14"}`}>
             <span className="flex items-center justify-between gap-4">
               <span className={`font-semibold ${swappable}`} data-goo-text="title"><span>{s.title}</span></span>
               {s.sets && (
@@ -72,14 +73,15 @@ function Carousel({ label, slides, page, setPage, extra, art, gooText }: {
             {s.foot && <span className="mt-1.5 text-xs text-muted" data-drift>{s.foot}</span>}
           </div>
         ))}
-      </div>
-      <div className="flex items-center justify-between">
+      {/* the arrows reach out into the panel's padding, so their chevrons line up with the text */}
+      <div className="-mx-2 -mb-1.5 flex items-center justify-between">
         <button type="button" className={ARROW} aria-label="Previous" disabled={page === 0} onClick={() => setPage(page - 1)}><Chevron back /></button>
         <PaginationDots aria-label={`${label} pages`} count={slides.length} value={page} onValueChange={setPage}
           getLabel={(p, n) => `Slide ${p + 1} of ${n}`} getControlsId={(p) => `${id}-${p}`} />
         <button type="button" className={ARROW} aria-label="Next" disabled={page === slides.length - 1} onClick={() => setPage(page + 1)}><Chevron /></button>
       </div>
       {extra}
+      </DemoFrame>
     </div>
   );
 }
@@ -94,7 +96,7 @@ const WORKOUT: { title: string; sets: number; each: string; body: string; foot: 
 ];
 /* the muscles the figure picks out, said in words for screen readers */
 const SLIDES = WORKOUT.map((w) => ({ ...w, works: `Works the ${MOVES[w.move].muscles.label.replace(" · ", " and ").toLowerCase()}.` }));
-function Workout() {
+export function Workout() {
   const [page, setPage] = useState(0);
   return <Carousel label="Leg day" slides={SLIDES} page={page} setPage={setPage} gooText
     art={<WorkoutFigure move={WORKOUT[page].move} className="h-[121px] w-full" />} />;
@@ -154,7 +156,7 @@ function Autoplay() {
     return () => clearInterval(t);
   }, [playing, held]);
   return (
-    <div onPointerEnter={() => setHeld(true)} onPointerLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
+    <div className="max-w-full" onPointerEnter={() => setHeld(true)} onPointerLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
       <Carousel label="Tips" slides={TIPS} page={page} setPage={setPage} extra={
         <button type="button" onClick={() => setPlaying((p) => !p)} aria-pressed={!playing}
           className="self-center text-sm text-muted underline-offset-2 hover:underline">{playing ? "Pause" : "Play"}</button>
@@ -165,7 +167,7 @@ function Autoplay() {
 
 export function Demos() {
   return (
-    <DemoStage scenes={[
+    <DemoStage roomy scenes={[
       { name: "Workout", demo: <Workout /> },
       { name: "Gallery", demo: <Gallery /> },
       { name: "Autoplay", demo: <Autoplay /> },

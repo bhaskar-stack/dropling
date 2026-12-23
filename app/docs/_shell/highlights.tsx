@@ -13,14 +13,16 @@ import { GroupSelect } from "../../../components/group-select/group-select";
 import { Mascot, type MascotState } from "../../../components/mascot/mascot";
 import { Orb, type OrbMaterial, type OrbState } from "../../../components/orb/orb";
 import { Persona, type PersonaState } from "../../../components/persona/persona";
-import { PhotoViewer } from "../../../components/photo-viewer/photo-viewer";
 import { Slider } from "../../../components/slider/slider";
 import { Stepper } from "../../../components/stepper/stepper";
 import { SwipeToConfirm } from "../../../components/swipe-to-confirm/swipe-to-confirm";
 import { reduced } from "../../../core/index.js";
 import { Mixer } from "../_demos/dial";
 import { SEATS, SEAT_ROWS } from "../_demos/group-select";
-import { TRIP } from "../_demos/photo-viewer";
+import { Photos } from "../_demos/delete-items";
+import { Workout } from "../_demos/pagination-dots";
+import { Files } from "../_demos/popover";
+import { SharedDoc } from "../_demos/toast-stack";
 import { PERSON } from "../_demos/stepper";
 import { TEE } from "../_demos/colour-swatches";
 import { useTee3D } from "../_demos/tee-3d";
@@ -68,10 +70,10 @@ function Volume() {
   </div>;
 }
 
-function Album() {
-  return <PhotoViewer photos={TRIP} columns={4} aria-label="Lisbon, May" className="w-full max-w-[600px] rounded-lg"
-    style={{ "--gk-photo-viewer-thumb-ratio": "4 / 3" } as CSSProperties} />;
-}
+/* a scene in its own frame, as wide as the card lets it be and no wider than on its page */
+const framed = (Scene: ComponentType) => function Shown() {
+  return <div className="flex w-full justify-center [&>*]:w-full [&>*]:max-w-96"><Scene /></div>;
+};
 
 function Shirt() {
   const [pick, setPick] = useState("sage");
@@ -109,7 +111,10 @@ const SHOWN: Record<string, ComponentType> = {
   swarm: orb("swarm", 0),
   spike: orb("spike", 1),
   slider: Volume,
-  "photo-viewer": Album,
+  "delete-items": () => <Photos bare />,
+  "pagination-dots": framed(Workout),
+  popover: framed(Files),
+  "toast-stack": framed(SharedDoc),
   "colour-swatches": Shirt,
   "avatar-group": () => <AvatarGroup people={TEAM} size={48} />,
   taffy: orb("taffy", 2),

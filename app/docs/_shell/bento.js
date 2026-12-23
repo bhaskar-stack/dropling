@@ -16,20 +16,23 @@
     @type {[slug: string, size: Size, line: string][]} */
 export const CARDS = [
   ["mascot", "big", "A drop of goo with moods"],
-  ["swarm", "small", "Grains that flock to a voice"],
-  ["taffy", "small", "Folds like pulled sugar"],
+  ["colour-swatches", "tall", "Pick one and it pours in"],
   ["stepper", "small", "Each guest takes a seat"],
   ["slider", "wide", "The number grows out of the thumb"],
-  ["photo-viewer", "wide", "Each photo opens from its thumbnail"],
-  ["colour-swatches", "tall", "Pick one and it pours in"],
+  ["delete-items", "wide", "Each one pours into the bin"],
+  ["swarm", "small", "Grains that flock to a voice"],
   ["avatar-group", "small", "Point at them and they part"],
   ["swipe-to-confirm", "small", "All the way across, or it slips back"],
-  ["spike", "small", "Bristles to the sound of a voice"],
+  ["taffy", "small", "Folds like pulled sugar"],
+  ["pagination-dots", "tall", "The dot stretches to the next page"],
   ["dial", "wide", "Every stop holds until you turn past it"],
+  ["spike", "small", "Bristles to the sound of a voice"],
+  ["action-button", "small", "Press it and the rest bud out"],
   ["group-select", "wide", "Seats that stay together"],
   ["persona", "tall", "A face for your agent"],
+  ["popover", "tall", "Menus pour out of their button"],
+  ["toast-stack", "tall", "A few in a row merge into one"],
   ["glaze", "small", "Icing that pours as it speaks"],
-  ["action-button", "small", "Press it and the rest bud out"],
 ];
 const SIZES = Object.fromEntries(CARDS.map(([slug, size]) => [slug, size]));
 
