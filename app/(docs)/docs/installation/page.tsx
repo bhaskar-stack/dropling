@@ -16,6 +16,7 @@ const SECTIONS: TocItem[] = [
   { id: "tokens", title: "2. Tokens" },
   { id: "theming", title: "Theming" },
   { id: "agents", title: "For coding agents" },
+  { id: "licence", title: "Licence" },
 ];
 
 const step = "text-sm leading-relaxed";
@@ -74,6 +75,13 @@ export default function Installation() {
           A guide for Claude Code, Cursor and others: which component fits, how to install it, and a working example of each.
         </p>
         <CodeBlock label="Command" code={GUIDE_COMMAND} />
+      </Section>
+
+      <Section id="licence" title="Licence">
+        <p className={step}>
+          Free to use, in personal and commercial work, but not to resell. Keep the <code className={code}>goo/LICENSE</code> file that installs with them. The details are in the{" "}
+          <Link href="/terms" className="font-medium underline decoration-line underline-offset-2 hover:decoration-fg">Terms of Use</Link>.
+        </p>
       </Section>
     </Page>
   );

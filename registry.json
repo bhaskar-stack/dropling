@@ -72,6 +72,11 @@
           "path": "theme/tokens.css",
           "type": "registry:file",
           "target": "goo/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "goo/LICENSE"
         }
       ],
       "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { Calendar03Icon, Image01Icon, Note01Icon } from \"@hugeicons/core-free-icons\";\nimport { ActionButton } from \"@/goo/components/action-button/action-button\";\n\nexport function NewButton({ onCreate }: { onCreate: (kind: \"note\" | \"photo\" | \"event\") => void }) {\n  return (\n    <ActionButton\n      label=\"Create\"\n      actions={[\n        { label: \"Note\", icon: Note01Icon, onSelect: () => onCreate(\"note\") },\n        { label: \"Photo\", icon: Image01Icon, onSelect: () => onCreate(\"photo\") },\n        { label: \"Event\", icon: Calendar03Icon, onSelect: () => onCreate(\"event\") },\n      ]}\n    />\n  );\n}"
@@ -131,6 +136,11 @@
           "path": "theme/tokens.css",
           "type": "registry:file",
           "target": "goo/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "goo/LICENSE"
         }
       ],
       "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useRef, useState } from \"react\";\nimport { AddToCart, CartCount } from \"@/goo/components/add-to-cart/add-to-cart\";\n\nexport function Product() {\n  const cart = useRef<HTMLButtonElement>(null);\n  const [count, setCount] = useState(0);\n  return (\n    <>\n      {/* the drop travels to whatever cart points at */}\n      <button ref={cart} type=\"button\">Cart <CartCount count={count} /></button>\n      <AddToCart cart={cart} onAdd={() => setCount((n) => n + 1)} />\n    </>\n  );\n}"
@@ -240,6 +250,11 @@
           "path": "theme/tokens.css",
           "type": "registry:file",
           "target": "goo/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "goo/LICENSE"
         }
       ],
       "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { AvatarGroup } from \"@/goo/components/avatar-group/avatar-group\";\n\nexport function Attendees() {\n  return (\n    <AvatarGroup\n      label=\"Going\"\n      max={4}\n      people={[{ name: \"Ana Ruiz\" }, { name: \"Tom Becker\" }, { name: \"Mei Lin\" }, { name: \"Omar Said\" }, { name: \"Priya Nair\" }]}\n    />\n  );\n}"
@@ -299,6 +314,11 @@
           "path": "theme/tokens.css",
           "type": "registry:file",
           "target": "goo/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "goo/LICENSE"
         }
       ],
       "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { Badge } from \"@/goo/components/badge/badge\";\n\nexport function InboxButton({ unread }: { unread: number }) {\n  return (\n    <Badge count={unread}>\n      <button type=\"button\" aria-label={unread ? `Inbox, ${unread} unread` : \"Inbox\"}>Inbox</button>\n    </Badge>\n  );\n}"
@@ -393,6 +413,11 @@
           "path": "theme/tokens.css",
           "type": "registry:file",
           "target": "goo/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "goo/LICENSE"
         }
       ],
       "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { Blob } from \"@/goo/components/blob/blob\";\n\n/* the same seed always gives the same character, so use something that stays put, like an id */\nexport function Author({ id, name }: { id: string; name: string }) {\n  return (\n    <span>\n      <Blob seed={id} size={32} /> {name}\n    </span>\n  );\n}"
@@ -452,6 +477,11 @@
           "path": "theme/tokens.css",
           "type": "registry:file",
           "target": "goo/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "goo/LICENSE"
         }
       ],
       "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { CheckboxList } from \"@/goo/components/checkbox-list/checkbox-list\";\n\nexport function Packing() {\n  const [packed, setPacked] = useState<string[]>([\"passport\"]);\n  return (\n    <CheckboxList\n      aria-label=\"Packing list\"\n      selectAll=\"Everything\"\n      options={[\n        { value: \"passport\", label: \"Passport\" },\n        { value: \"charger\", label: \"Charger\" },\n        { value: \"raincoat\", label: \"Raincoat\", description: \"Rain on Tuesday\" },\n      ]}\n      value={packed}\n      onValueChange={setPacked}\n    />\n  );\n}"
@@ -516,6 +546,11 @@
           "path": "theme/tokens.css",
           "type": "registry:file",
           "target": "goo/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "goo/LICENSE"
         }
       ],
       "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { ChipGroup, type ChipSet } from \"@/goo/components/chip-group/chip-group\";\n\nexport function Tables() {\n  const [sets, setSets] = useState<ChipSet[]>([\n    { id: \"window\", label: \"Window table\", chips: [{ id: \"ana\", label: \"Ana\" }, { id: \"tom\", label: \"Tom\" }] },\n    { id: \"garden\", label: \"Garden table\", chips: [{ id: \"mei\", label: \"Mei\" }] },\n  ]);\n  return <ChipGroup aria-label=\"Seating\" value={sets} onValueChange={setSets} />;\n}"
@@ -585,6 +620,11 @@
           "path": "theme/tokens.css",
           "type": "registry:file",
           "target": "goo/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "goo/LICENSE"
         }
       ],
       "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useRef, type CSSProperties } from \"react\";\nimport { ColourSwatches } from \"@/goo/components/colour-swatches/colour-swatches\";\n\nconst COLOURS = [\n  { value: \"sand\", label: \"Sand\", color: \"#d8c3a5\" },\n  { value: \"moss\", label: \"Moss\", color: \"#6b7f5c\" },\n  { value: \"ink\", label: \"Ink\", color: \"#2a2f45\" },\n];\n\nexport function MugColour() {\n  const mug = useRef<HTMLDivElement>(null);\n  return (\n    <>\n      {/* pourInto is optional. With this class the element is painted for you: say what colour it starts, and each pick floods in */}\n      <div ref={mug} className=\"gk-colour-swatches-target\" style={{ width: 120, height: 120, borderRadius: 16, \"--gk-colour-swatches-from\": \"#d8c3a5\" } as CSSProperties} />\n      <ColourSwatches aria-label=\"Mug colour\" options={COLOURS} defaultValue=\"sand\" pourInto={mug} />\n    </>\n  );\n}"
@@ -688,6 +728,11 @@
           "path": "theme/tokens.css",
           "type": "registry:file",
           "target": "goo/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "goo/LICENSE"
         }
       ],
       "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { File01Icon, Image01Icon } from \"@hugeicons/core-free-icons\";\nimport { Composer, ComposerFiles, ComposerPhotos } from \"@/goo/components/composer/composer\";\n\nexport function MessageBox({ onSend }: { onSend: (text: string, attached: string[]) => void }) {\n  return (\n    <Composer\n      placeholder=\"Message Ana\"\n      onSend={({ text, attachments }) => onSend(text, attachments.map((a) => a.id))}\n      kinds={[\n        {\n          label: \"Photos\",\n          icon: Image01Icon,\n          tray: (t) => <ComposerPhotos {...t} photos={[{ id: \"p1\", label: \"Harbour\", thumb: <img src=\"/harbour.jpg\" alt=\"\" /> }]} />,\n        },\n        {\n          label: \"Files\",\n          icon: File01Icon,\n          tray: (t) => <ComposerFiles {...t} files={[{ id: \"f1\", name: \"Lease.pdf\", meta: \"240 KB\", type: \"PDF\", tint: \"#c2410c\" }]} />,\n        },\n      ]}\n    />\n  );\n}"
@@ -747,6 +792,11 @@
           "path": "theme/tokens.css",
           "type": "registry:file",
           "target": "goo/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "goo/LICENSE"
         }
       ],
       "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { DatePicker } from \"@/goo/components/date-picker/date-picker\";\n\nexport function Appointment() {\n  const [day, setDay] = useState<Date | null>(null);\n  return (\n    <DatePicker\n      aria-label=\"Appointment day\"\n      value={day}\n      onValueChange={setDay}\n      isDateUnavailable={(date) => date.getDay() === 0}\n    />\n  );\n}\n\n/* mode=\"range\" picks a start and an end, and changes the value's type to match */\nexport function Stay() {\n  const [stay, setStay] = useState<{ start: Date; end: Date } | null>(null);\n  return <DatePicker mode=\"range\" aria-label=\"Your stay\" value={stay} onValueChange={setStay} />;\n}"
@@ -806,6 +856,11 @@
           "path": "theme/tokens.css",
           "type": "registry:file",
           "target": "goo/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "goo/LICENSE"
         }
       ],
       "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useRef, useState } from \"react\";\nimport { DeleteItems, flip, type DeleteItemsHandle } from \"@/goo/components/delete-items/delete-items\";\n\nconst MEMOS = [{ id: \"m1\", name: \"Standup\" }, { id: \"m2\", name: \"Song idea\" }, { id: \"m3\", name: \"Groceries\" }];\n\nexport function Memos() {\n  const [memos, setMemos] = useState(MEMOS);\n  const list = useRef<HTMLUListElement>(null);\n  const bin = useRef<DeleteItemsHandle>(null);\n  const gone = useRef<{ memo: (typeof MEMOS)[number]; at: number } | null>(null);\n  const row = (id: string) => list.current!.querySelector<HTMLElement>(`[data-id=\"${id}\"]`)!;\n\n  /* take it out of the list in the last argument, which runs once the row has gone in, not before */\n  const remove = (memo: (typeof MEMOS)[number], at: number) => {\n    gone.current = { memo, at };\n    void bin.current?.swallow([row(memo.id)], `${memo.name} deleted`, () => setMemos((all) => all.filter((m) => m.id !== memo.id)));\n  };\n  /* put it back in the list first, then pour it out into its place */\n  const undo = () => {\n    if (!gone.current) return;\n    const { memo, at } = gone.current;\n    flip([list.current], () => setMemos((all) => all.toSpliced(at, 0, memo)));\n    void bin.current?.release([row(memo.id)]);\n  };\n\n  return (\n    <>\n      <DeleteItems ref={bin} onUndo={undo} />\n      <ul ref={list}>\n        {memos.map((m, i) => (\n          <li key={m.id} data-id={m.id}>\n            {m.name} <button type=\"button\" aria-label={`Delete ${m.name}`} onClick={() => remove(m, i)}>Delete</button>\n          </li>\n        ))}\n      </ul>\n    </>\n  );\n}"
@@ -865,6 +920,11 @@
           "path": "theme/tokens.css",
           "type": "registry:file",
           "target": "goo/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "goo/LICENSE"
         }
       ],
       "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { Dial } from \"@/goo/components/dial/dial\";\n\n/* values are strings: a dial turns through named stops, not a run of numbers */\nconst HEATS = [\"Off\", \"Low\", \"Medium\", \"High\"].map((label) => ({ value: label.toLowerCase(), label }));\n\nexport function Hob() {\n  const [heat, setHeat] = useState(\"low\");\n  return <Dial aria-label=\"Hob heat\" stops={HEATS} value={heat} onValueChange={setHeat} />;\n}"
@@ -934,6 +994,11 @@
           "path": "theme/tokens.css",
           "type": "registry:file",
           "target": "goo/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "goo/LICENSE"
         }
       ],
       "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { DropTarget } from \"@/goo/components/drop-target/drop-target\";\n\nconst FILES = [\n  { id: \"lease\", name: \"Lease.pdf\", label: \"Lease.pdf\" },\n  { id: \"harbour\", name: \"Harbour.jpg\", label: \"Harbour.jpg\" },\n];\n\nexport function Sorter() {\n  const [placed, setPlaced] = useState<Record<string, string>>({});\n  const count = (folder: string) => Object.values(placed).filter((f) => f === folder).length;\n  return (\n    <DropTarget\n      aria-label=\"Sort your files\"\n      items={FILES.filter((f) => !placed[f.id])}\n      targets={[\n        { id: \"home\", label: \"Home\", count: count(\"home\") },\n        { id: \"photos\", label: \"Photos\", count: count(\"photos\") },\n      ]}\n      onDrop={(item, target) => setPlaced((all) => ({ ...all, [item]: target }))}\n    />\n  );\n}"
@@ -997,6 +1062,11 @@
           "path": "theme/tokens.css",
           "type": "registry:file",
           "target": "goo/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "goo/LICENSE"
         }
       ],
       "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { ExpandableCard } from \"@/goo/components/expandable-card/expandable-card\";\n\nexport function Trips() {\n  return (\n    <ExpandableCard\n      aria-label=\"Trips\"\n      columns={2}\n      items={[\n        { label: \"Lisbon\", card: <p>Lisbon, 3 nights</p>, title: \"Lisbon\", detail: <p>Alfama flat, 12 to 15 May. Check-in from 3 pm.</p> },\n        { label: \"Porto\", card: <p>Porto, 2 nights</p>, title: \"Porto\", detail: <p>Riverside room, 15 to 17 May. Breakfast included.</p> },\n      ]}\n    />\n  );\n}"
@@ -1061,6 +1131,11 @@
           "path": "theme/tokens.css",
           "type": "registry:file",
           "target": "goo/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "goo/LICENSE"
         }
       ],
       "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { FileUpload, type FileUploadItem } from \"@/goo/components/file-upload/file-upload\";\n\n/* it shows the files and their progress; the uploading is yours. Set progress (0 to 1) as each one goes, or error if it fails */\nexport function Receipts({ upload }: { upload: (file: File, onProgress: (p: number) => void) => Promise<void> }) {\n  const [files, setFiles] = useState<FileUploadItem[]>([]);\n  const change = (id: string, to: Partial<FileUploadItem>) => setFiles((all) => all.map((f) => (f.id === id ? { ...f, ...to } : f)));\n\n  const add = (picked: File[]) => picked.forEach((file) => {\n    const id = crypto.randomUUID();\n    setFiles((all) => [{ id, name: file.name, size: file.size, type: file.type, progress: 0 }, ...all]);\n    upload(file, (progress) => change(id, { progress })).then(() => change(id, { progress: 1 }), () => change(id, { error: \"Didn't upload\" }));\n  });\n\n  return (\n    <FileUpload\n      files={files}\n      accept=\"image/*,.pdf\"\n      hint=\"Images or PDF\"\n      onFilesAdded={add}\n      onRemove={(id) => setFiles((all) => all.filter((f) => f.id !== id))}\n    />\n  );\n}"
@@ -1120,6 +1195,11 @@
           "path": "theme/tokens.css",
           "type": "registry:file",
           "target": "goo/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "goo/LICENSE"
         }
       ],
       "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { GroupSelect } from \"@/goo/components/group-select/group-select\";\n\n/* null leaves a gap, such as an aisle */\nconst ROWS = [\"A\", \"B\", \"C\"].map((row) => [1, 2, null, 3, 4].map((n) => (n ? { id: `${row}${n}`, label: `${row}${n}`, disabled: row === \"A\" && n === 1 } : null)));\n\nexport function Seats() {\n  const [picked, setPicked] = useState<string[]>([]);\n  return (\n    <>\n      <GroupSelect aria-label=\"Pick two seats together\" rows={ROWS} rowLabels={[\"A\", \"B\", \"C\"]} size={2} onValueChange={(_, seats) => setPicked(seats)} />\n      <p>{picked.length ? picked.join(\" and \") : \"No seats yet\"}</p>\n    </>\n  );\n}"
@@ -1219,6 +1299,11 @@
           "path": "theme/tokens.css",
           "type": "registry:file",
           "target": "goo/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "goo/LICENSE"
         }
       ],
       "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { Mascot } from \"@/goo/components/mascot/mascot\";\n\nexport function ChatHeader({ status }: { status: \"ready\" | \"streaming\" | \"failed\" }) {\n  return <Mascot name=\"Pip\" size={56} state={status === \"streaming\" ? \"thinking\" : status === \"failed\" ? \"error\" : \"idle\"} />;\n}"
@@ -1353,6 +1438,11 @@
           "path": "theme/tokens.css",
           "type": "registry:file",
           "target": "goo/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "goo/LICENSE"
         }
       ],
       "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { Orb } from \"@/goo/components/orb/orb\";\n\n/* one size and material for one agent, everywhere it shows. level takes a function, read every frame, so a mic's level never re-renders the page */\nexport function VoiceAgent({ state, micLevel }: { state: \"listening\" | \"thinking\" | \"speaking\"; micLevel: () => number }) {\n  return <Orb material=\"spike\" name=\"Assistant\" size={160} state={state} level={micLevel} />;\n}"
@@ -1412,6 +1502,11 @@
           "path": "theme/tokens.css",
           "type": "registry:file",
           "target": "goo/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "goo/LICENSE"
         }
       ],
       "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { OtpInput } from \"@/goo/components/otp-input/otp-input\";\n\nexport function Verify({ check }: { check: (code: string) => Promise<boolean> }) {\n  const [status, setStatus] = useState<\"typing\" | \"checking\" | \"valid\" | \"invalid\">(\"typing\");\n  return (\n    <OtpInput\n      aria-label=\"6-digit code\"\n      onValueChange={() => setStatus(\"typing\")}\n      onComplete={async (code) => {\n        setStatus(\"checking\");\n        setStatus((await check(code)) ? \"valid\" : \"invalid\");\n      }}\n      checking={status === \"checking\"}\n      valid={status === \"valid\"}\n      invalid={status === \"invalid\"}\n      invalidLabel=\"That code didn't match\"\n    />\n  );\n}"
@@ -1481,6 +1576,11 @@
           "path": "theme/tokens.css",
           "type": "registry:file",
           "target": "goo/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "goo/LICENSE"
         }
       ],
       "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { PaginationDots } from \"@/goo/components/pagination-dots/pagination-dots\";\n\nconst TIPS = [\"Swipe a memo to delete it\", \"Hold a row to move it\", \"Pull down to refresh\"];\n\n/* pages count from 0 */\nexport function Tour() {\n  const [page, setPage] = useState(0);\n  return (\n    <>\n      <p>{TIPS[page]}</p>\n      <PaginationDots aria-label=\"Tour\" count={TIPS.length} value={page} onValueChange={setPage} />\n    </>\n  );\n}"
@@ -1540,6 +1640,11 @@
           "path": "theme/tokens.css",
           "type": "registry:file",
           "target": "goo/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "goo/LICENSE"
         }
       ],
       "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { PasswordField } from \"@/goo/components/password-field/password-field\";\n\nexport function NewPassword() {\n  const [password, setPassword] = useState(\"\");\n  return <PasswordField aria-label=\"New password\" name=\"password\" value={password} onValueChange={setPassword} />;\n}\n\n/* signing in: no strength to show */\nexport function CurrentPassword() {\n  return <PasswordField aria-label=\"Password\" name=\"password\" autoComplete=\"current-password\" meter={false} />;\n}"
@@ -1644,6 +1749,11 @@
           "path": "theme/tokens.css",
           "type": "registry:file",
           "target": "goo/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "goo/LICENSE"
         }
       ],
       "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { Persona } from \"@/goo/components/persona/persona\";\n\nexport function VoiceScreen({ state, level }: { state: \"idle\" | \"listening\" | \"thinking\" | \"speaking\"; level: number }) {\n  return <Persona name=\"Pip\" size={280} state={state} level={level} announce />;\n}"
@@ -1707,6 +1817,11 @@
           "path": "theme/tokens.css",
           "type": "registry:file",
           "target": "goo/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "goo/LICENSE"
         }
       ],
       "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { PhotoViewer } from \"@/goo/components/photo-viewer/photo-viewer\";\n\nexport function Album() {\n  return (\n    <PhotoViewer\n      aria-label=\"Lisbon\"\n      photos={[\n        { src: \"/harbour.jpg\", alt: \"Boats in the harbour at dusk\", caption: \"Harbour\", width: 1600, height: 1200 },\n        { src: \"/tram.jpg\", alt: \"A yellow tram on a steep street\", caption: \"Tram 28\", width: 1600, height: 1200 },\n      ]}\n    />\n  );\n}"
@@ -1780,6 +1895,11 @@
           "path": "theme/tokens.css",
           "type": "registry:file",
           "target": "goo/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "goo/LICENSE"
         }
       ],
       "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { Copy01Icon, Delete02Icon, Share01Icon } from \"@hugeicons/core-free-icons\";\nimport { Popover, PopoverHints } from \"@/goo/components/popover/popover\";\n\n/* a menu */\nexport function MemoMenu({ onDelete }: { onDelete: () => void }) {\n  return (\n    <Popover\n      trigger=\"More\"\n      items={[\n        { label: \"Copy link\", icon: Copy01Icon },\n        { label: \"Share\", icon: Share01Icon, items: [{ label: \"Ana\" }, { label: \"Tom\" }] },\n        { label: \"Delete\", icon: Delete02Icon, tone: \"danger\", onSelect: onDelete },\n      ]}\n    />\n  );\n}\n\n/* a panel of your own */\nexport function Details() {\n  return <Popover trigger=\"Details\" panelLabel=\"Flight details\" width={240}><p>Gate 14, boarding at 9:20</p></Popover>;\n}\n\n/* one hint that slides between a row of buttons: one hint for each, in order */\nexport function Toolbar() {\n  return (\n    <PopoverHints role=\"toolbar\" aria-label=\"Format\" hints={[\"Bold\", \"Italic\"]}>\n      <button type=\"button\" aria-label=\"Bold\">B</button>\n      <button type=\"button\" aria-label=\"Italic\">I</button>\n    </PopoverHints>\n  );\n}"
@@ -1843,6 +1963,11 @@
           "path": "theme/tokens.css",
           "type": "registry:file",
           "target": "goo/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "goo/LICENSE"
         }
       ],
       "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { ProgressSteps } from \"@/goo/components/progress-steps/progress-steps\";\n\nconst STEPS = [{ label: \"Bag\" }, { label: \"Delivery\" }, { label: \"Payment\" }];\n\n/* value is the step you're on, from 0; STEPS.length means they're all done */\nexport function Checkout() {\n  const [step, setStep] = useState(1);\n  return (\n    <>\n      <ProgressSteps aria-label=\"Checkout\" steps={STEPS} value={step} onStepSelect={setStep} />\n      <button type=\"button\" onClick={() => setStep((s) => Math.min(s + 1, STEPS.length))}>Continue</button>\n    </>\n  );\n}"
@@ -1902,6 +2027,11 @@
           "path": "theme/tokens.css",
           "type": "registry:file",
           "target": "goo/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "goo/LICENSE"
         }
       ],
       "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { PullToRefresh, PullToRefreshItem } from \"@/goo/components/pull-to-refresh/pull-to-refresh\";\n\n/* onRefresh returns a promise: the goo waits for it, then pours in the rows that are new. Each row needs a steady key */\nexport function Inbox({ load }: { load: () => Promise<{ id: string; subject: string }[]> }) {\n  const [mail, setMail] = useState([{ id: \"1\", subject: \"Dinner on Friday?\" }]);\n  return (\n    <PullToRefresh label=\"Inbox\" style={{ height: 420 }} onRefresh={async () => setMail(await load())}>\n      <ul>{mail.map((m) => <PullToRefreshItem key={m.id}>{m.subject}</PullToRefreshItem>)}</ul>\n    </PullToRefresh>\n  );\n}"
@@ -1966,6 +2096,11 @@
           "path": "theme/tokens.css",
           "type": "registry:file",
           "target": "goo/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "goo/LICENSE"
         }
       ],
       "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { RadioGroup } from \"@/goo/components/radio-group/radio-group\";\n\nexport function Delivery() {\n  const [speed, setSpeed] = useState(\"standard\");\n  return (\n    <RadioGroup\n      aria-label=\"Delivery\"\n      name=\"delivery\"\n      value={speed}\n      onValueChange={setSpeed}\n      options={[\n        { value: \"standard\", label: \"Standard\", description: \"3 to 5 days, free\" },\n        { value: \"express\", label: \"Express\", description: \"Tomorrow, £6\" },\n      ]}\n    />\n  );\n}"
@@ -2030,6 +2165,11 @@
           "path": "theme/tokens.css",
           "type": "registry:file",
           "target": "goo/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "goo/LICENSE"
         }
       ],
       "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { RangeCalendar } from \"@/goo/components/range-calendar/range-calendar\";\n\nexport function Stay() {\n  const [stay, setStay] = useState<{ start: Date; end: Date } | null>(null);\n  return <RangeCalendar aria-label=\"Your stay\" min={new Date()} value={stay} onValueChange={setStay} />;\n}"
@@ -2089,6 +2229,11 @@
           "path": "theme/tokens.css",
           "type": "registry:file",
           "target": "goo/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "goo/LICENSE"
         }
       ],
       "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { RangeSlider } from \"@/goo/components/range-slider/range-slider\";\n\nexport function PriceFilter({ onFilter }: { onFilter: (range: [number, number]) => void }) {\n  const [price, setPrice] = useState<[number, number]>([40, 180]);\n  return (\n    <RangeSlider\n      aria-label=\"Price\"\n      thumbLabels={[\"Lowest price\", \"Highest price\"]}\n      max={300}\n      step={10}\n      minGap={20}\n      value={price}\n      onValueChange={setPrice}\n      onValueCommit={onFilter}\n      formatValue={(v) => `£${v}`}\n      getAriaValueText={(v) => `${v} pounds`}\n    />\n  );\n}"
@@ -2153,6 +2298,11 @@
           "path": "theme/tokens.css",
           "type": "registry:file",
           "target": "goo/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "goo/LICENSE"
         }
       ],
       "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { Rating } from \"@/goo/components/rating/rating\";\n\nexport function RateStay() {\n  const [stars, setStars] = useState(0);\n  return <Rating aria-label=\"Rate your stay\" value={stars} onValueChange={setStars} clearable />;\n}"
@@ -2212,6 +2362,11 @@
           "path": "theme/tokens.css",
           "type": "registry:file",
           "target": "goo/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "goo/LICENSE"
         }
       ],
       "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { ReactionPicker } from \"@/goo/components/reaction-picker/reaction-picker\";\n\n/* count is everyone else's; yours is added to it */\nexport function PostReactions({ others }: { others: number }) {\n  const [mine, setMine] = useState<string | null>(null);\n  return <ReactionPicker count={others} value={mine} onValueChange={setMine} />;\n}"
@@ -2271,6 +2426,11 @@
           "path": "theme/tokens.css",
           "type": "registry:file",
           "target": "goo/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "goo/LICENSE"
         }
       ],
       "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { SearchField } from \"@/goo/components/search-field/search-field\";\n\nconst PLACES = [\"Lisbon\", \"Porto\", \"Faro\"];\n\nexport function PlaceSearch() {\n  const [query, setQuery] = useState(\"\");\n  return (\n    <>\n      <SearchField aria-label=\"Search places\" aria-controls=\"places\" value={query} onValueChange={setQuery} />\n      <ul id=\"places\">{PLACES.filter((p) => p.toLowerCase().includes(query.toLowerCase())).map((p) => <li key={p}>{p}</li>)}</ul>\n    </>\n  );\n}"
@@ -2335,6 +2495,11 @@
           "path": "theme/tokens.css",
           "type": "registry:file",
           "target": "goo/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "goo/LICENSE"
         }
       ],
       "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { SegmentedControl } from \"@/goo/components/segmented-control/segmented-control\";\n\nexport function ViewPicker() {\n  const [view, setView] = useState(\"week\");\n  return (\n    <SegmentedControl\n      aria-label=\"Calendar view\"\n      options={[{ value: \"day\", label: \"Day\" }, { value: \"week\", label: \"Week\" }, { value: \"month\", label: \"Month\" }]}\n      value={view}\n      onValueChange={setView}\n    />\n  );\n}"
@@ -2394,6 +2559,11 @@
           "path": "theme/tokens.css",
           "type": "registry:file",
           "target": "goo/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "goo/LICENSE"
         }
       ],
       "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { Select } from \"@/goo/components/select/select\";\n\nexport function Country() {\n  const [country, setCountry] = useState<string | null>(null);\n  return (\n    <Select\n      aria-label=\"Country\"\n      placeholder=\"Choose a country\"\n      options={[{ value: \"pt\", label: \"Portugal\" }, { value: \"es\", label: \"Spain\" }, { value: \"fr\", label: \"France\" }]}\n      value={country}\n      onValueChange={setCountry}\n    />\n  );\n}"
@@ -2453,6 +2623,11 @@
           "path": "theme/tokens.css",
           "type": "registry:file",
           "target": "goo/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "goo/LICENSE"
         }
       ],
       "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { Slider } from \"@/goo/components/slider/slider\";\n\n/* onValueChange runs as it moves; onValueCommit once, when it's let go */\nexport function Tip({ onSave }: { onSave: (percent: number) => void }) {\n  const [tip, setTip] = useState(15);\n  return (\n    <Slider\n      aria-label=\"Tip\"\n      max={30}\n      stops={[10, 15, 20]}\n      value={tip}\n      onValueChange={setTip}\n      onValueCommit={onSave}\n      formatValue={(v) => `${v}%`}\n      getAriaValueText={(v) => `${v} percent`}\n    />\n  );\n}"
@@ -2522,6 +2697,11 @@
           "path": "theme/tokens.css",
           "type": "registry:file",
           "target": "goo/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "goo/LICENSE"
         }
       ],
       "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { SortableList, type SortableItem } from \"@/goo/components/sortable-list/sortable-list\";\n\n/* name is what's read out; content is what's shown, if it's more than the name */\nexport function Stops() {\n  const [stops, setStops] = useState<SortableItem[]>([\n    { id: \"cafe\", name: \"Coffee\" },\n    { id: \"museum\", name: \"Museum\" },\n    { id: \"lunch\", name: \"Lunch by the river\" },\n  ]);\n  return <SortableList aria-label=\"Today's stops\" value={stops} onValueChange={setStops} />;\n}"
@@ -2581,6 +2761,11 @@
           "path": "theme/tokens.css",
           "type": "registry:file",
           "target": "goo/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "goo/LICENSE"
         }
       ],
       "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { Stepper } from \"@/goo/components/stepper/stepper\";\n\nexport function Guests() {\n  const [guests, setGuests] = useState(2);\n  return (\n    <Stepper aria-label=\"Guests\" min={1} max={8} value={guests} onValueChange={setGuests} getAriaValueText={(n) => `${n} ${n === 1 ? \"guest\" : \"guests\"}`} />\n  );\n}"
@@ -2640,6 +2825,11 @@
           "path": "theme/tokens.css",
           "type": "registry:file",
           "target": "goo/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "goo/LICENSE"
         }
       ],
       "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { SwipeToConfirm } from \"@/goo/components/swipe-to-confirm/swipe-to-confirm\";\n\nexport function PlaceOrder({ onOrder }: { onOrder: () => void }) {\n  const [placed, setPlaced] = useState(false);\n  return (\n    <SwipeToConfirm\n      label=\"Swipe to order\"\n      confirmedLabel=\"Order placed\"\n      confirmed={placed}\n      onConfirm={() => { setPlaced(true); onOrder(); }}\n    />\n  );\n}"
@@ -2699,6 +2889,11 @@
           "path": "theme/tokens.css",
           "type": "registry:file",
           "target": "goo/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "goo/LICENSE"
         }
       ],
       "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { Switch } from \"@/goo/components/switch/switch\";\n\nexport function Wifi() {\n  const [on, setOn] = useState(true);\n  return (\n    <label>\n      Wi-Fi <Switch checked={on} onCheckedChange={setOn} />\n    </label>\n  );\n}"
@@ -2763,6 +2958,11 @@
           "path": "theme/tokens.css",
           "type": "registry:file",
           "target": "goo/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "goo/LICENSE"
         }
       ],
       "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { Tabs } from \"@/goo/components/tabs/tabs\";\n\nexport function Listing() {\n  return (\n    <Tabs\n      aria-label=\"About this flat\"\n      items={[\n        { value: \"about\", label: \"About\", content: <p>Two bedrooms above a bakery in Alfama.</p> },\n        { value: \"rules\", label: \"House rules\", content: <p>Quiet after 10 pm.</p> },\n      ]}\n    />\n  );\n}"
@@ -2822,6 +3022,11 @@
           "path": "theme/tokens.css",
           "type": "registry:file",
           "target": "goo/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "goo/LICENSE"
         }
       ],
       "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { TagInput } from \"@/goo/components/tag-input/tag-input\";\n\nexport function Skills() {\n  const [tags, setTags] = useState([\"Prototyping\"]);\n  return <TagInput aria-label=\"Skills\" placeholder=\"Add a skill\" max={5} value={tags} onValueChange={setTags} />;\n}"
@@ -2885,6 +3090,11 @@
           "path": "theme/tokens.css",
           "type": "registry:file",
           "target": "goo/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "goo/LICENSE"
         }
       ],
       "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useRef } from \"react\";\nimport { Tick01Icon } from \"@hugeicons/core-free-icons\";\nimport { ToastStack, type ToastStackHandle } from \"@/goo/components/toast-stack/toast-stack\";\n\n/* one stack for the whole app, near its root. Toasts of the same kind merge into one, which summary words */\nexport function App() {\n  const toasts = useRef<ToastStackHandle>(null);\n  const saved = () => toasts.current?.toast({ kind: \"saved\", title: \"Photo saved\", icon: Tick01Icon, summary: (n) => `${n} photos saved` });\n  return (\n    <>\n      <button type=\"button\" onClick={saved}>Save photo</button>\n      <ToastStack ref={toasts} />\n    </>\n  );\n}"
@@ -2949,6 +3159,11 @@
           "path": "theme/tokens.css",
           "type": "registry:file",
           "target": "goo/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "goo/LICENSE"
         }
       ],
       "docs": "Once per project:\n- Import goo/theme/tokens.css in the app's root stylesheet or entry file.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\nimport { useState } from \"react\";\nimport { ToggleGroup } from \"@/goo/components/toggle-group/toggle-group\";\n\nexport function RepeatDays() {\n  const [days, setDays] = useState<string[]>([\"mon\", \"tue\"]);\n  return (\n    <ToggleGroup\n      aria-label=\"Repeat on\"\n      items={[\n        { value: \"mon\", label: \"M\", ariaLabel: \"Monday\" },\n        { value: \"tue\", label: \"T\", ariaLabel: \"Tuesday\" },\n        { value: \"wed\", label: \"W\", ariaLabel: \"Wednesday\" },\n      ]}\n      value={days}\n      onValueChange={setDays}\n    />\n  );\n}"
