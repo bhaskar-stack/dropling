@@ -44,11 +44,6 @@ function Billing() {
   );
 }
 
-/* the hero: the pricing toggle */
-export function Hero() {
-  return <Billing />;
-}
-
 const VIEWS = ["Day", "Week", "Month", "Year"];
 const SHOWING: Record<string, string> = { Day: "Tuesday, 8 December", Week: "7 – 13 December", Month: "December 2026", Year: "2026" };
 

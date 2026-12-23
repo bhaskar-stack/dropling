@@ -30,16 +30,6 @@ function SmallRow({ label, defaultChecked = false }: { label: string; defaultChe
   );
 }
 
-/* the hero: a short settings list */
-export function Hero() {
-  return (
-    <div className="flex w-72 flex-col divide-y divide-line">
-      <Row label="Notifications" hint="When someone replies to you" />
-      <Row label="Auto-save" hint="Every few seconds while you type" defaultChecked />
-    </div>
-  );
-}
-
 function Controlled() {
   const [on, setOn] = useState(false);
   const id = useId();

@@ -410,16 +410,6 @@ function Tile({ icon, label, value }: { icon: typeof Timer02Icon; label: string;
 
 /* ---- the pages ---- */
 
-export function SwarmHero() { return <Research />; }
-export function TaffyHero() { return <Call size={140} />; }
-export function SpikeHero() { return <Dictate auto />; }
-export function UrchinHero() { return <Warm />; }
-export function ShellHero() { return <Find />; }
-export function BeadHero() { return <Chat />; }
-export function LavaHero() { return <Meeting />; }
-export function HuddleHero() { return <Evening />; }
-export function GlazeHero() { return <Kitchen />; }
-export function KnotHero() { return <Bill />; }
 
 export function SwarmDemos() {
   return <DemoStage tall scenes={[{ name: "States", demo: <States material="swarm" /> }, { name: "Research", demo: <Research /> }]} />;

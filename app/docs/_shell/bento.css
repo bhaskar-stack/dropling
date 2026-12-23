@@ -1,0 +1,31 @@
+/* The overview's grid. The page hands every card its place for two and for three columns; the grid picks by its
+   own width, not the window's, so the sidebar coming and going never leaves it a column too many. */
+.bento-frame { container-type: inline-size; }
+.bento { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+.bento > * { min-width: 0; }
+/* the same quiet wash as the current page in the sidebar, mixed rather than see-through so nothing shows through it.
+   A row is tall enough that whatever is on the card has air all round it */
+.bento-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 300px;
+  padding: 52px 20px 28px;
+  border: .5px solid var(--site-color-line);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--site-color-fg) 6%, var(--site-color-bg));
+}
+/* a menu that opens past its card lies over the cards after it */
+.bento > :hover { z-index: 1; }
+.bento > :focus-within { z-index: 2; }
+
+/* a card is never narrower than it is on a phone, about 340px, so any demo that fits there fits here */
+@container (min-width: 690px) {
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bento > * { grid-area: var(--at-2); }
+}
+@container (min-width: 1050px) {
+  .bento { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .bento > * { grid-area: var(--at-3); }
+}

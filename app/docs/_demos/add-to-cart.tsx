@@ -59,10 +59,6 @@ function AddOns() {
   );
 }
 
-export function Hero() {
-  return <Shop />;
-}
-
 export function Demos() {
   return (
     <DemoStage tall scenes={[

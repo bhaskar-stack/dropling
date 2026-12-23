@@ -28,11 +28,6 @@ function Delivery() {
   );
 }
 
-/* the hero: the checkout field */
-export function Hero() {
-  return <Delivery />;
-}
-
 const COUNTRIES = ["Australia", "Brazil", "Canada", "Denmark", "France", "Germany", "India", "Ireland", "Italy", "Japan",
   "Mexico", "Netherlands", "Norway", "Portugal", "Singapore", "Spain", "Sweden", "United Kingdom", "United States"]
   .map((c) => ({ value: c.toLowerCase().replace(/ /g, "-"), label: c }));

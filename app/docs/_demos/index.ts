@@ -1,5 +1,5 @@
-/* Which live demos belong to which docs entry. The hero is the one the
-   overview shows; Demos is the full set on the component's own page. */
+/* Which live demos belong to which docs entry: the full set on the component's
+   own page. The overview's cards are in _shell/highlights.tsx. */
 
 import type { ComponentType } from "react";
 import * as slider from "./slider";
@@ -46,7 +46,7 @@ import * as mascotDemos from "./mascot";
 import * as personaDemos from "./persona";
 import * as avatarGroupDemos from "./avatar-group";
 
-export const DEMOS: Record<string, { Hero: ComponentType; Demos: ComponentType }> = {
+export const DEMOS: Record<string, { Demos: ComponentType }> = {
   "slider": slider,
   switch: switchDemos,
   "range-slider": rangeSlider,
@@ -83,16 +83,16 @@ export const DEMOS: Record<string, { Hero: ComponentType; Demos: ComponentType }
   "delete-items": deleteItems,
   "photo-viewer": photoViewer,
   "expandable-card": expandableCard,
-  swarm: { Hero: orb.SwarmHero, Demos: orb.SwarmDemos },
-  taffy: { Hero: orb.TaffyHero, Demos: orb.TaffyDemos },
-  urchin: { Hero: orb.UrchinHero, Demos: orb.UrchinDemos },
-  shell: { Hero: orb.ShellHero, Demos: orb.ShellDemos },
-  bead: { Hero: orb.BeadHero, Demos: orb.BeadDemos },
-  lava: { Hero: orb.LavaHero, Demos: orb.LavaDemos },
-  spike: { Hero: orb.SpikeHero, Demos: orb.SpikeDemos },
-  huddle: { Hero: orb.HuddleHero, Demos: orb.HuddleDemos },
-  glaze: { Hero: orb.GlazeHero, Demos: orb.GlazeDemos },
-  knot: { Hero: orb.KnotHero, Demos: orb.KnotDemos },
+  swarm: { Demos: orb.SwarmDemos },
+  taffy: { Demos: orb.TaffyDemos },
+  urchin: { Demos: orb.UrchinDemos },
+  shell: { Demos: orb.ShellDemos },
+  bead: { Demos: orb.BeadDemos },
+  lava: { Demos: orb.LavaDemos },
+  spike: { Demos: orb.SpikeDemos },
+  huddle: { Demos: orb.HuddleDemos },
+  glaze: { Demos: orb.GlazeDemos },
+  knot: { Demos: orb.KnotDemos },
   popover,
   "action-button": actionButton,
   composer,

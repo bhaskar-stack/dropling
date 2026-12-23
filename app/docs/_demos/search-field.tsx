@@ -34,11 +34,6 @@ function Directory() {
   );
 }
 
-/* the hero: the directory */
-export function Hero() {
-  return <Directory />;
-}
-
 /* a shop's search, already filled in: clear it and watch the text go */
 function Shop() {
   const [last, setLast] = useState("");

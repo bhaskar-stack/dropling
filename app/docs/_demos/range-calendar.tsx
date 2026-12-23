@@ -35,10 +35,6 @@ function Report() {
   );
 }
 
-export function Hero() {
-  return <Leave />;
-}
-
 export function Demos() {
   return (
     <DemoStage tall scenes={[

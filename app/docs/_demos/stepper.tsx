@@ -18,7 +18,7 @@ function Row({ title, note, children }: { title: string; note?: string; children
 }
 
 /* the pictures on the units, so each reads as what it counts */
-const PERSON = <><circle cx="8" cy="5.5" r="2.5" /><path d="M3.5 13.5c.6-2.6 2.4-4 4.5-4s3.9 1.4 4.5 4" /></>;
+export const PERSON = <><circle cx="8" cy="5.5" r="2.5" /><path d="M3.5 13.5c.6-2.6 2.4-4 4.5-4s3.9 1.4 4.5 4" /></>;
 const GLASS = <><path d="M4 2.5h8l-1.1 11H5.1z" /><path d="M4.5 7.5h7" /></>;
 const CHAIR = <path d="M5 2.5v11M5 8.5h6.5v5" />;
 
@@ -32,11 +32,6 @@ function Guests() {
         unitLayout="ring" unitIcon={PERSON} showSlots getAriaValueText={(n) => `${n} ${n === 1 ? "guest" : "guests"}`} />
     </div>
   );
-}
-
-/* the hero: a table that takes a guest at a time */
-export function Hero() {
-  return <Guests />;
 }
 
 /* tickets, with the total following */
