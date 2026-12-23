@@ -9,7 +9,8 @@ import type { ReactNode } from "react";
 export function Page({ children, aside, wide = false }: { children: ReactNode; aside?: ReactNode; wide?: boolean }) {
   return (
     <>
-      <div className={`px-4 py-10 sm:px-8 lg:py-14 ${wide ? "" : "lg:px-12"}`}>
+      {/* clipped at the sides: a figure's canvas can be wider than what's drawn on it, and on a small phone that would let the page slide */}
+      <div className={`overflow-x-clip px-4 py-10 sm:px-8 lg:py-14 ${wide ? "" : "lg:px-12"}`}>
         <article className={`mx-auto flex flex-col gap-14 ${wide ? "max-w-6xl" : "max-w-[880px]"}`}>{children}</article>
       </div>
       {aside && <aside className="fixed top-14 right-0 bottom-0 z-20 hidden w-12 lg:block">{aside}</aside>}
