@@ -24,7 +24,7 @@ It grows out of the gooey screens in the AI-masti lab. Start with [docs/README.m
 npm run dev
 ```
 
-The site is at `http://localhost:3000`, the docs at `/docs`, and the tuning playground at `/playground` (development only). `npm test` runs the core's tests.
+The site is at `http://localhost:3000`, the overview at `/overview`, and the tuning playground at `/playground` (development only). `npm test` runs the core's tests.
 
 ## Adding a component to the docs
 

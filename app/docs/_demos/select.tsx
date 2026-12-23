@@ -5,6 +5,7 @@
 
 import { useId, useState } from "react";
 import { Select } from "../../../components/select/select";
+import { DemoFrame } from "../_shell/demo-frame";
 import { DemoStage } from "../_shell/demo-stage";
 
 const DELIVERY = [
@@ -14,16 +15,21 @@ const DELIVERY = [
   { value: "locker", label: "Parcel locker" },
 ];
 
+const PRICES: Record<string, string> = { standard: "Free", express: "€9.90", pickup: "Free", locker: "€1.50" };
+
 /* checkout: how it gets to you */
 function Delivery() {
   const id = useId();
   const [v, setV] = useState("standard");
-  const price = { standard: "Free", express: "€9.90", pickup: "Free", locker: "€1.50" }[v];
+  const price = PRICES[v];
   return (
     <div className="flex w-64 flex-col gap-2">
-      <span id={id} className="text-sm font-medium">Delivery</span>
+      {/* the price is up here, clear of the list, which opens where a line under the field would be */}
+      <div className="flex items-baseline justify-between gap-3">
+        <span id={id} className="text-sm font-medium">Delivery</span>
+        <span className="text-xs text-muted">{price}</span>
+      </div>
       <Select aria-labelledby={id} options={DELIVERY} value={v} onValueChange={setV} />
-      <span className="text-xs text-muted">{price}</span>
     </div>
   );
 }
@@ -40,6 +46,24 @@ function Country() {
       <span id={id} className="text-sm font-medium">Country</span>
       <Select aria-labelledby={id} options={COUNTRIES} placeholder="Choose a country" name="country" />
     </div>
+  );
+}
+
+/* the overview's: where it's going and how, with what that costs across from the heading */
+export function Shipping() {
+  const country = useId(), delivery = useId();
+  const [v, setV] = useState("standard");
+  return (
+    <DemoFrame heading="Shipping" status={PRICES[v]}>
+      <div className="flex flex-col gap-2">
+        <span id={country} className="text-sm font-medium">Country</span>
+        <Select aria-labelledby={country} options={COUNTRIES} defaultValue="portugal" />
+      </div>
+      <div className="flex flex-col gap-2">
+        <span id={delivery} className="text-sm font-medium">Delivery</span>
+        <Select aria-labelledby={delivery} options={DELIVERY} value={v} onValueChange={setV} />
+      </div>
+    </DemoFrame>
   );
 }
 

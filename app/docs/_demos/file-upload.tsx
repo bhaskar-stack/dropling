@@ -29,8 +29,8 @@ const sizeOf = (f: File) => SAMPLES.find((s) => s.name === f.name)?.size ?? f.si
 type Upload = FileUploadItem & { failAt?: number; step: number };
 
 /* files, each uploading at its own pace until it's done or fails */
-function useUploads(limit: number) {
-  const [files, setFiles] = useState<Upload[]>([]);
+function useUploads(limit: number, there: Upload[] = [], room = ROOM) {
+  const [files, setFiles] = useState(there);
   const failedOnce = useRef(new Set<string>());
   const busy = files.some((f) => !f.error && f.progress !== undefined && f.progress < 1);
   useEffect(() => {
@@ -61,7 +61,7 @@ function useUploads(limit: number) {
   // would find the first failure already used up, so the zip would sail through
   const add = (list: { name: string; size: number; type?: string }[]) => {
     const made = list.map(start).reverse();
-    setFiles((all) => [...made, ...all].slice(0, ROOM));
+    setFiles((all) => [...made, ...all].slice(0, room));
   };
   const retry = (id: string) =>
     setFiles((all) => all.map((f) => (f.id === id ? { ...f, error: undefined, progress: 0, failAt: undefined } : f)));
@@ -75,7 +75,7 @@ function useUploads(limit: number) {
    touching the zone it's dropped in as a real (tiny) file. Over the zone its goo has run into the zone's, so the pill lifts out as a card of its own, or
    it would vanish and its words would land on the zone's. Click one, or press Enter on it, to add it without the drag. */
 const PILL = "light-dark(#ffffff, #212121)";   /* the zone's panel colour, the same as the goo a carried pill turns into */
-function Samples({ samples, target, onPick }: { samples: Sample[]; target: RefObject<FileUploadHandle | null>; onPick: (s: Sample) => void }) {
+function Samples({ samples, target, onPick, bare = false }: { bare?: boolean; samples: Sample[]; target: RefObject<FileUploadHandle | null>; onPick: (s: Sample) => void }) {
   type Press = { s: Sample; x: number; y: number; dx: number; dy: number; w: number; h: number; moved: boolean };
   const press = useRef<Press | null>(null);
   const dragged = useRef(false);
@@ -92,7 +92,7 @@ function Samples({ samples, target, onPick }: { samples: Sample[]; target: RefOb
   };
   return (
     <div className="flex flex-col items-center gap-1.5">
-      <span className="text-xs text-muted">Drag a sample file in</span>
+      {!bare && <span className="text-xs text-muted">Drag a sample file in</span>}
       <div className="flex flex-wrap justify-center gap-1.5">
         {samples.map((s) => (
           <button key={s.name} type="button"
@@ -118,7 +118,7 @@ function Samples({ samples, target, onPick }: { samples: Sample[]; target: RefOb
             style={held?.s.name === s.name ? undefined : { background: PILL }}
             className={`flex h-7 shrink-0 cursor-grab touch-none items-center gap-1.5 rounded-lg border px-2.5 text-xs whitespace-nowrap select-none ${
               held?.s.name === s.name ? "cursor-grabbing border-dashed border-line opacity-40" : "border-line"}`}>
-            <SampleLabel s={s} />
+            <SampleLabel s={s} bare={bare} />
           </button>
         ))}
       </div>
@@ -127,31 +127,34 @@ function Samples({ samples, target, onPick }: { samples: Sample[]; target: RefOb
         <div aria-hidden="true" className={`pointer-events-none fixed z-50 flex items-center gap-1.5 rounded-lg border px-2.5 text-xs whitespace-nowrap transition-[border-color,background-color] duration-150 ${
           held.over ? "border-line" : "border-transparent"}`}
           style={{ left: held.px - held.dx, top: held.py - held.dy, width: held.w, height: held.h, background: held.over ? PILL : "transparent" }}>
-          <SampleLabel s={held.s} />
+          <SampleLabel s={held.s} bare={bare} />
         </div>
       )}
     </div>
   );
 }
-const SampleLabel = ({ s }: { s: Sample }) => (
+const SampleLabel = ({ s, bare }: { s: Sample; bare: boolean }) => (
   <>
     <span className="text-muted"><FileKindIcon name={s.name} type={s.type} size={14} /></span>
     {s.name}
-    <span className="text-muted">{formatBytes(s.size)}</span>
+    {!bare && <span className="text-muted">{formatBytes(s.size)}</span>}
   </>
 );
 
-/* attachments: anything up to 20 MB */
-function Attachments() {
-  const { files, add, retry, remove, clear } = useUploads(20 * MB);
+/* one that's already up, for the overview, so its card shows where files go before anyone has dropped a thing */
+const UP: Upload[] = [{ ...PHOTO, id: "up", progress: 1, step: 0 }];
+
+/* attachments: anything up to 20 MB. bare: for a card on the overview, which says what to do in its own line */
+export function Attachments({ bare = false }: { bare?: boolean }) {
+  const { files, add, retry, remove, clear } = useUploads(20 * MB, bare ? UP : undefined, bare ? 2 : ROOM);
   const up = useRef<FileUploadHandle>(null);
   return (
-    <div className="flex h-full w-full flex-col items-center justify-between gap-4">
-      <div className="w-full max-w-96">
+    <div className={`flex w-full flex-col items-center justify-between gap-4 ${bare ? "h-[344px]" : "h-full"}`}>
+      <div className={`w-full ${bare ? "max-w-[480px]" : "max-w-96"}`}>
         <FileUpload ref={up} files={files} onRemove={remove} onRetry={retry} onClear={clear} hint="Images, PDFs and ZIPs, up to 20 MB each"
           onFilesAdded={(list) => add(list.map((f) => ({ name: f.name, size: sizeOf(f), type: f.type })))} />
       </div>
-      <Samples samples={[PHOTO, ASSETS, DEMO_CUT]} target={up} onPick={(s) => add([s])} />
+      <Samples bare={bare} samples={bare ? [ASSETS, INVOICE] : [PHOTO, ASSETS, DEMO_CUT]} target={up} onPick={(s) => add([s])} />
     </div>
   );
 }
