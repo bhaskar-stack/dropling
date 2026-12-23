@@ -15,8 +15,10 @@ export function Home({ count }: { count: number }) {
   return (
     <main>
       <section className="land-first">
+        {/* two facts that go together, so they're joined, the way things in the kit are */}
+        <p className="land-chip"><span>{count} components</span><svg width="22" height="28" viewBox="0 0 22 28" aria-hidden><path d="M0 .46A10 10 0 0 1 5.66 5Q9.1 11 11 11T16.34 5A10 10 0 0 1 22 .46V27.54A10 10 0 0 1 16.34 23Q12.9 17 11 17T5.66 23A10 10 0 0 1 0 27.54Z" /></svg><span>Free to use</span></p>
         <GoesWith />
-        <p>{count} React components that show how things are connected.</p>
+        <p>React components that show people where they are, what they picked and where it went.</p>
         <div className="land-ways"><Link className="land-go" href="/overview">Browse components</Link><Link className="land-go" data-quiet="" href="/docs/installation">How to use</Link></div>
         <Field />
       </section>

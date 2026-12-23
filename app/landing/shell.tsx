@@ -3,7 +3,8 @@
 /* What the public pages share: the bar, the footer, and a question with its answer beside it, in a card. */
 
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, type ReactNode } from "react";
 import { Mark } from "../docs/_shell/docs-bar";
 import { MotionSwitch, ThemeSwitch } from "../docs/_shell/preferences";
 import { Field } from "./field";
@@ -29,11 +30,26 @@ export function Ask({ question, answer, children }: { question: string; answer: 
 
 const GITHUB = "https://github.com/bhaskar-stack/goo-kit";
 
+/* The line under the bar is there to part it from what's passing behind it, so while nothing is, there's no line. It comes
+   as the first thing on the page reaches the bar, and goes once that's clear of it again. */
+function useLine() {
+  const bar = useRef<HTMLElement>(null), path = usePathname();
+  useEffect(() => {
+    const head = bar.current!, tall = head.offsetHeight, first = [...document.querySelectorAll(".land-chip, .land-reading h1")].find((e) => e.getClientRects().length);
+    if (!first) return;
+    const io = new IntersectionObserver(([e]) => { head.toggleAttribute("data-over", e.intersectionRatio < 1 && e.boundingClientRect.top < tall); }, { rootMargin: `-${tall}px 0px 0px`, threshold: 1 });
+    io.observe(first);
+    return () => { io.disconnect(); head.removeAttribute("data-over"); };
+  }, [path]);
+  return bar;
+}
+
 export function Shell({ children }: { children: ReactNode }) {
+  const bar = useLine();
   return (
     <div className="land">
       {/* the docs' own bar, to the pixel, so the logo and the theme switch stay where they are from one to the other */}
-      <header className="sticky top-0 z-50 border-b border-line bg-bg/85 backdrop-blur">
+      <header ref={bar} className="land-head sticky top-0 z-50 border-b bg-bg/85 backdrop-blur">
         <div className="land-bar h-14 px-4 sm:px-6">
           <div className="flex items-center gap-3 justify-self-start"><Link href="/" className="flex items-center whitespace-nowrap gap-2 rounded-md font-semibold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fg"><Mark /> <span>Goo Kit</span></Link><span aria-hidden className="land-docs rounded-full border border-line px-2 text-xs leading-5 text-muted">Docs</span></div>
           <SiteNav />

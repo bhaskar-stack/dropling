@@ -20,10 +20,10 @@ export function Mark() {
 export function DocsBar({ menu }: { menu?: NavGroup[] }) {
   return (
     <div className="flex h-14 items-center gap-3 px-4 sm:px-6">
-      <Link href="/" className="flex items-center gap-2 rounded-md font-semibold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fg">
+      <Link href="/" className="flex items-center gap-2 whitespace-nowrap rounded-md font-semibold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fg">
         <Mark /> Goo Kit
       </Link>
-      <span className="rounded-full border border-line px-2 text-xs leading-5 text-muted">Docs</span>
+      <span className="rounded-full border border-line px-2 text-xs leading-5 text-muted max-[359px]:hidden">Docs</span>
       <div className="ml-auto flex items-center gap-2">
         <MotionSwitch />
         <ThemeSwitch />
