@@ -12,7 +12,7 @@
 .gk-range-slider {
   --gk-range-slider-ink: var(--gk-color-ink);                     /* thumbs, neck, bubble, filled track */
   --gk-range-slider-on-ink: var(--gk-color-ink-contrast);        /* the label on the bubble */
-  --gk-range-slider-track: color-mix(in srgb, var(--gk-color-fg) 14%, transparent);
+  --gk-range-slider-track: color-mix(in srgb, var(--gk-color-fg) 14%, var(--gk-color-ground, transparent));
   --gk-range-slider-tick: color-mix(in srgb, var(--gk-color-fg) 20%, transparent);
   --gk-range-slider-muted: var(--gk-color-muted);
   position: relative;

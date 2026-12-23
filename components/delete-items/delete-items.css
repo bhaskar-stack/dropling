@@ -33,7 +33,7 @@
   min-height: 32px;
   padding: 0 4px 0 12px;
   border-radius: 10px;
-  background: color-mix(in srgb, var(--gk-color-fg) 7%, transparent);
+  background: color-mix(in srgb, var(--gk-color-fg) 7%, var(--gk-color-ground, transparent));
   font-size: 13px;
   color: var(--gk-color-fg);
   white-space: nowrap;

@@ -5,7 +5,7 @@
 */
 
 .gk-stepper {
-  --gk-stepper-track: color-mix(in srgb, var(--gk-color-fg) 7%, transparent);
+  --gk-stepper-track: color-mix(in srgb, var(--gk-color-fg) 7%, var(--gk-color-ground, transparent));
   --gk-stepper-button-hover: color-mix(in srgb, var(--gk-color-fg) 8%, transparent);
   --gk-stepper-text: var(--gk-color-fg);
   --gk-stepper-muted: var(--gk-color-muted);

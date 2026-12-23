@@ -1,13 +1,8 @@
 /*
-  Mascot. A square that scales its 100 × 100 drawing to the size given. Its
-  body is goo in the accent, in the seed's shade, with a lighter sheen on its
-  upper side and a faint glow on the floor under it; the eyes and mouth take
-  the colour that sits on the accent.
-
-  By default its colour stays the accent whatever it's doing, so it follows
-  the picker, but the shade moves a step with its mood: a little brighter when
-  done, dimmer asleep. The only other colour is the danger red, for the drop it
-  drips when something's gone wrong.
+  Mascot. A square, with a canvas that runs past it on every side so an arm, an
+  ear or a hop isn't cut off. It's goo in the accent, black and white included,
+  shaded in flat tones the engine works out from that one colour; the eyes and
+  mouth take the colour that sits on the accent.
 
   With colors on (data-colors), each state has a colour of its own instead,
   eased from one to the next as the state changes. They're set here on the
@@ -27,18 +22,19 @@
 
 .gk-mascot {
   --gk-mascot-hue: var(--gk-color-accent);
-  --gk-mascot-base: color-mix(in oklab, var(--gk-mascot-hue), var(--gk-color-muted) var(--gk-mascot-shade, 0%));
-  --gk-mascot-ink: var(--gk-mascot-base);
   --gk-mascot-eye: var(--gk-color-accent-contrast);
 
+  position: relative;
   display: inline-block;
   flex-shrink: 0;
+  user-select: none;                          /* poked twice, it doesn't pick up the text beside it */
+  -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;   /* a poke squashes it; no grey flash on top */
   vertical-align: middle;
   line-height: 0;
 }
 /* colors on: the state's own colour, and eyes that sit on all of them (white in light, near black in dark, as the colours are lighter there) */
-.gk-mascot[data-colors] { --gk-mascot-eye: light-dark(#fff, #111114); --gk-mascot-drop: color-mix(in oklab, var(--gk-color-danger), black 30%); }
+.gk-mascot[data-colors] { --gk-mascot-eye: light-dark(#fff, #111114); }
 .gk-mascot[data-colors][data-state="idle"] { --gk-mascot-hue: var(--gk-mascot-idle); }
 .gk-mascot[data-colors][data-state="listening"] { --gk-mascot-hue: var(--gk-mascot-listening); }
 .gk-mascot[data-colors][data-state="thinking"] { --gk-mascot-hue: var(--gk-mascot-thinking); }
@@ -47,34 +43,16 @@
 .gk-mascot[data-colors][data-state="error"] { --gk-mascot-hue: var(--gk-mascot-error); }
 .gk-mascot[data-colors][data-state="sleeping"] { --gk-mascot-hue: var(--gk-mascot-sleeping); }
 
-.gk-mascot[data-state="done"] { --gk-mascot-ink: color-mix(in oklab, var(--gk-mascot-base), white 16%); }
-.gk-mascot[data-state="sleeping"] { --gk-mascot-ink: color-mix(in oklab, var(--gk-mascot-base), var(--gk-color-muted) 38%); }
+.gk-mascot :is(canvas, svg) { position: absolute; inset: -20%; width: 140%; height: 140%; pointer-events: none; }
+/* neither the outline nor the caret is ever drawn: they're how the engine learns the colours of the eyes and of its shadow */
+.gk-mascot canvas { color: var(--gk-mascot-hue); outline: 0 none var(--gk-mascot-eye); caret-color: light-dark(rgb(0 0 0 / .1), rgb(0 0 0 / .34)); transition: color .5s, outline-color .5s; }
 
-.gk-mascot svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;       /* an arm, a bubble or a tick can reach past the box */
-}
-.gk-mascot-body {
-  color: var(--gk-mascot-ink);
-  fill: currentColor;
-  transition: color .5s;   /* the shade eases into a new mood */
-}
-/* the eyes and the mouth are thick round strokes, so a mood is the same stroke bending */
-.gk-mascot-eyes { fill: none; stroke: var(--gk-mascot-eye); stroke-linecap: round; stroke-linejoin: round; transition: stroke .5s; }
-/* the tail, seen from behind: the body's own colour a good step darker, or lighter on a body that's near black, so it shows on any accent */
-.gk-mascot-tail { fill: none; stroke: color-mix(in oklab, var(--gk-mascot-ink), black 24%); stroke-linecap: round; transition: stroke .3s; }
-@supports (color: oklch(from red l c h)) {
-  .gk-mascot-tail { stroke: oklch(from var(--gk-mascot-ink) calc(l + clamp(-0.17, (0.3 - l) * 100, 0.55 - min(l, 0.55))) c h); }
-}
-/* the sheen: a lighter drop of the body's own colour, light on jelly without a gradient */
-.gk-mascot-sheen { fill: color-mix(in oklab, var(--gk-mascot-ink), white 38%); transition: fill .5s; }
-/* the floor glow: the body's colour, soft and faint */
-.gk-mascot-glow { fill: var(--gk-mascot-ink); transition: fill .5s; }
-.gk-mascot-tick { fill: var(--gk-mascot-ink); transition: fill .5s; }
-/* the error drop; darker on a red body, so it still shows */
-.gk-mascot-drip { fill: var(--gk-mascot-drop, var(--gk-color-danger)); }
+/* the still: flat, until the first frame is on the canvas, and for good where there's no card to draw one */
+.gk-mascot-body { fill: var(--gk-mascot-hue); }
+.gk-mascot-shade { fill: color-mix(in srgb, var(--gk-mascot-hue), light-dark(#fff, #000) 34%); }
+.gk-mascot-face { fill: var(--gk-mascot-eye); }
+.gk-mascot svg[data-flip] { transform: scaleX(-1); }
+.gk-mascot[data-live] svg { visibility: hidden; }
 
 .gk-mascot-sr {
   position: absolute;
@@ -86,6 +64,4 @@
   white-space: nowrap;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .gk-mascot-body, .gk-mascot-sheen, .gk-mascot-tail, .gk-mascot-glow, .gk-mascot-tick { transition: none; }
-}
+@media (prefers-reduced-motion: reduce) { .gk-mascot canvas { transition: none; } }

@@ -1,42 +1,32 @@
 /*
-  Blob. A square that scales its 100 × 100 drawing to the size given. The body
-  is goo in the accent, darkened toward the muted grey by the seed's shade, so
-  a family varies without leaving the kit's one colour (and follows it, black
-  and white included), with a lighter sheen on its upper side and a faint glow
-  on the floor under it. The eyes take the colour that sits on the accent.
+  Blob. A square, with a canvas that runs past it on every side so a hop or a
+  drop off its head isn't cut off. It's goo in the accent, black and white
+  included, taken toward the muted grey by the seed's shade, so a family varies
+  without leaving the kit's one colour; the engine shades it in flat tones
+  worked out from that. The eyes take the colour that sits on the accent.
 */
 
 .gk-blob {
   --gk-blob-ink: color-mix(in oklab, var(--gk-color-accent), var(--gk-color-muted) var(--gk-blob-shade, 0%));
   --gk-blob-eye: var(--gk-color-accent-contrast);
 
+  position: relative;
   display: inline-block;
   flex-shrink: 0;
+  user-select: none;                          /* poked twice, it doesn't pick up the text beside it */
+  -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;   /* a poke squashes it; no grey flash on top */
   vertical-align: middle;
   line-height: 0;
 }
-.gk-blob svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;       /* the antenna's swing and a breath can reach past the box */
-}
-.gk-blob-body {
-  color: var(--gk-blob-ink);
-  fill: currentColor;
-  transition: color .3s;   /* a new seed's shade eases in as the shape morphs */
-}
-/* the eyes are thick round strokes, so a mood is the same stroke bending */
-.gk-blob-eyes { fill: none; stroke: var(--gk-blob-eye); stroke-linecap: round; stroke-linejoin: round; }
-/* the tail, seen from behind: the body's own colour a good step darker, or lighter on a body that's near black, so it shows on any accent */
-.gk-blob-tail { fill: none; stroke: color-mix(in oklab, var(--gk-blob-ink), black 24%); stroke-linecap: round; transition: stroke .3s; }
-@supports (color: oklch(from red l c h)) {
-  .gk-blob-tail { stroke: oklch(from var(--gk-blob-ink) calc(l + clamp(-0.17, (0.3 - l) * 100, 0.55 - min(l, 0.55))) c h); }
-}
-/* the sheen: a lighter drop of the body's own colour, light on jelly without a gradient */
-.gk-blob-sheen { fill: color-mix(in oklab, var(--gk-blob-ink), white 38%); transition: fill .3s; }
-/* the floor glow: the body's colour, soft and faint, so it reads as a glow in the dark and a shadow in the light */
-.gk-blob-glow { fill: var(--gk-blob-ink); }
+.gk-blob :is(canvas, svg) { position: absolute; inset: -20%; width: 140%; height: 140%; pointer-events: none; }
+/* neither the outline nor the caret is ever drawn: they're how the engine learns the colours of the eyes and of its shadow */
+.gk-blob canvas { color: var(--gk-blob-ink); outline: 0 none var(--gk-blob-eye); caret-color: light-dark(rgb(0 0 0 / .1), rgb(0 0 0 / .34)); transition: color .3s; }
 
-@media (prefers-reduced-motion: reduce) { .gk-blob-body, .gk-blob-sheen, .gk-blob-tail { transition: none; } }
+/* the still: flat, until the first frame is on the canvas, and for good where there's no card to draw one */
+.gk-blob-body { fill: var(--gk-blob-ink); }
+.gk-blob-shaded { fill: color-mix(in srgb, var(--gk-blob-ink), light-dark(#fff, #000) 34%); }
+.gk-blob-eyes { fill: var(--gk-blob-eye); }
+.gk-blob[data-live] svg { visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) { .gk-blob canvas { transition: none; } }

@@ -4,8 +4,8 @@ Every component, by what it's for. Open its page before using it: the example, p
 
 ## Characters
 
-- [Blob](components/blob.md) (`blob`): A goo character to give an empty state or an assistant some life: it breathes, blinks and watches the pointer.
-- [Mascot](components/mascot.md) (`mascot`): A Blob that shows what an agent is doing by how its goo behaves.
+- [Blob](components/blob.md) (`blob`): A small goo creature for every name, in twelve shapes: it breathes, blinks and watches the pointer.
+- [Mascot](components/mascot.md) (`mascot`): A drop of goo with a face, that shows what an agent is doing by the shape it takes.
 - [Persona](components/persona.md) (`persona`): The agent's full figure: a goo bust that grows its body and glows in its state's colours.
 
 ## Orbs

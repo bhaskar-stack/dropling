@@ -1,50 +1,74 @@
-/* Blob's seed promises, checked without a browser: a seed always gives the
-   same Blob, every Blob fits its box and sits on its bottom, the eyes sit on
-   the body, and a family of names comes out varied. */
-
-import { test } from "node:test";
+import test from "node:test";
 import assert from "node:assert/strict";
 
-const { blobShape, BLOB } = await import("./blob.js");
+const { BLOB_SHAPES, blobKin, blobStill } = await import("./blob.js");
 
-const NAMES = Array.from({ length: 400 }, (_, i) => `user-${i}`);
+const many = Array.from({ length: 400 }, (_, i) => blobKin(i));
+const points = (d) => { const at = d.match(/-?[\d.]+/g).map(Number); return { xs: at.filter((_, j) => j % 2 === 0), ys: at.filter((_, j) => j % 2) }; };
 
 test("a seed always gives the same Blob, and another seed another", () => {
-  assert.deepEqual(blobShape("Ada"), blobShape("Ada"));
-  assert.deepEqual(blobShape(7), blobShape("7"), "numbers and their strings agree");
-  assert.notDeepEqual(blobShape("Ada"), blobShape("Bea"));
+  assert.deepEqual(blobKin("Ada"), blobKin("Ada"));
+  assert.deepEqual(blobKin(7), blobKin("7"));
+  assert.notDeepEqual(blobKin("Ada"), blobKin("Bea"));
 });
 
-test("every Blob fits its box and sits on its bottom", () => {
-  for (const n of NAMES) {
-    const { parts, eyes } = blobShape(n);
-    const used = Object.values(parts).filter((c) => c.r > 0);
-    for (const c of used) {
-      assert.ok(c.x - c.r >= 6.9 && c.x + c.r <= 93.1, `${n} fits across`);
-      assert.ok(c.y - c.r >= 7.9 && c.y + c.r <= 92.01, `${n} fits top to bottom`);
-    }
-    assert.ok(Math.abs(Math.max(...used.map((c) => c.y + c.r)) - 92) < 1e-9, `${n} sits on y = 92`);
-    for (const e of eyes) {
-      const on = used.some((c) => Math.hypot(e.x - c.x, e.y - c.y) + e.r <= c.r);
-      assert.ok(on, `${n}'s eyes sit inside a lobe`);
-    }
+test("there are twelve shapes, and seeds come out about evenly across them", () => {
+  assert.equal(BLOB_SHAPES.length, 12);
+  for (const s of BLOB_SHAPES) assert.ok(many.filter((b) => b.shape === s).length > 12, s);
+});
+
+test("a shape can be picked, and everything else about it is still the seed's", () => {
+  const own = blobKin("Ada"), star = blobKin("Ada", "star");
+  assert.equal(star.shape, "star");
+  assert.equal(star.shade, own.shade);
+  assert.equal(star.kin.ball, own.kin.ball);
+});
+
+test("some have two antennas, at every shape, and they never touch", () => {
+  const pairs = many.filter((b) => b.kin.twin);
+  assert.ok(pairs.length > 100 && pairs.length < 220, `${pairs.length} of 400`);
+  for (const s of BLOB_SHAPES) assert.ok(pairs.some((b) => b.shape === s), s);
+  for (const b of pairs) {
+    const [l, r] = blobStill(b).drops;
+    assert.ok(r.x - l.x > (+l.r + +r.r) * 1.2, b.shape);
   }
 });
 
-test("unused parts sit at nothing, so any Blob can morph into any other", () => {
-  for (const n of NAMES.slice(0, 50)) {
-    const { parts, lobes, topper } = blobShape(n);
-    assert.equal(Object.keys(parts).length, 8);
-    assert.equal(["lobe1", "lobe2", "lobe3"].filter((k) => parts[k].r > 0).length, lobes - 1);
-    if (topper === "none") assert.equal(parts.stem.r + parts.tip.r + parts.budL.r + parts.budR.r, 0);
-    if (topper === "antenna") assert.ok(parts.tip.r > 0 && parts.budL.r === 0);
-    if (topper === "sprout") assert.ok(parts.budL.r > 0 && parts.tip.r === 0);
+test("no two shapes have nearly the same outline", () => {
+  const all = BLOB_SHAPES.map((s) => blobKin("a", s).waves);
+  all.forEach((a, i) => all.slice(i + 1).forEach((b, j) => {
+    const apart = Math.sqrt(a.reduce((sum, w, k) => sum + (w - b[k]) ** 2, 0));
+    assert.ok(apart > 0.035, `${BLOB_SHAPES[i]} and ${BLOB_SHAPES[i + 1 + j]}: ${apart}`);
+  }));
+});
+
+test("every Blob is made of the same numbers, so any can grow into any other", () => {
+  const keys = Object.keys(many[0].kin).sort();
+  for (const { kin } of many) {
+    assert.deepEqual(Object.keys(kin).sort(), keys);
+    for (const k in kin) assert.ok(Number.isFinite(kin[k]), k);
   }
 });
 
-test("a family of names comes out varied", () => {
-  const shapes = NAMES.map(blobShape);
-  for (const k of [1, 2, 3, 4]) assert.ok(shapes.some((s) => s.lobes === k), `some have ${k} lobe(s)`);
-  for (const t of ["none", "antenna", "sprout"]) assert.ok(shapes.some((s) => s.topper === t), `some have ${t}`);
-  for (const sh of BLOB.SHADES) assert.ok(shapes.some((s) => s.shade === sh), `some are shade ${sh}`);
+test("every Blob stands on the floor, and it and its antenna fit on the sheet", () => {
+  for (const b of many) {
+    const { body, drops } = blobStill(b), { xs, ys } = points(body);
+    /* the drawing is 140 across, and its box is the middle 100 of that */
+    assert.ok(Math.min(...xs) > 20 && Math.max(...xs) < 120, `${b.shape} is too wide`);
+    assert.ok(Math.min(...drops.map((d) => d.y - d.r)) > 15, `${b.shape} is too tall`);
+    assert.ok(Math.abs(Math.max(...ys) - 110.6) < 1, `${b.shape} floats: ${Math.max(...ys)}`);
+  }
+});
+
+test("its face is on its body, at every shape", () => {
+  for (const b of many) {
+    const { body, eyes } = blobStill(b), { xs, ys } = points(body);
+    for (const e of eyes) assert.ok(+e.y - +e.ry > Math.min(...ys) && +e.y + +e.ry < Math.max(...ys) && +e.x > Math.min(...xs) && +e.x < Math.max(...xs), b.shape);
+  }
+});
+
+test("turned away there's no face, and to one side it moves round", () => {
+  const ada = blobKin("Ada");
+  assert.equal(blobStill(ada, "away").eyes.length, 0);
+  assert.ok(+blobStill(ada, "right").eyes[0].x > +blobStill(ada).eyes[0].x);
 });

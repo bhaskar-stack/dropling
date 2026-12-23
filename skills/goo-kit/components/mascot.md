@@ -1,6 +1,6 @@
 # Mascot
 
-A Blob that shows what an agent is doing by how its goo behaves.
+A drop of goo with a face, that shows what an agent is doing by the shape it takes.
 
 ```bash
 npx shadcn@latest add bhaskar-stack/goo-kit/mascot
@@ -25,23 +25,23 @@ export function ChatHeader({ status }: { status: "ready" | "streaming" | "failed
 
 ## States
 
-- **Idle:** Breathes, blinks and watches the pointer.
-- **Listening:** Leans in and reaches an arm toward the input.
-- **Thinking:** Glances up as a drop buds off and circles its head.
-- **Speaking:** Its mouth moves with the voice; little drops pop off.
-- **Done:** Gulps, wobbles and smiles; a goo tick draws itself.
-- **Error:** Shudders, looks worried and drips a red drop.
-- **Sleeping:** Sags, shuts its eyes and blows bubbles.
+- **Idle:** Breathes, blinks, looks about and turns toward the pointer.
+- **Listening:** Leans toward the input and grows an ear that swells with the voice.
+- **Thinking:** Its curl winds up like soft serve, faster the harder it works.
+- **Speaking:** Its mouth opens with the voice, and each word runs up its curl.
+- **Done:** Squashes, hops twice with its arms up and lands grinning.
+- **Error:** Melts into a puddle, its eyes sliding down.
+- **Sleeping:** Sinks flat, eyes shut, with a bubble that fills as it breathes out.
 
 ## Props
 
 | Prop | Type | Default | What it does |
 |---|---|---|---|
 | `state` | `"idle" \| "listening" \| "thinking" \| "speaking" \| "done" \| "error" \| "sleeping"` | `"idle"` | What the agent is doing. |
-| `intensity` | `number` | `0.5` | How hard it's working, 0 to 1: more drops, faster, and quicker breathing. |
-| `level` | `number` | – | The voice, 0 to 1: drives the mouth when speaking and the reach when listening. Leave it out and it babbles on its own. |
-| `toward` | `"down" \| "up" \| "left" \| "right"` | `"down"` | Where the input is, so listening leans and reaches that way. |
-| `seed` | `string \| number` | `"mascot"` | Its body: the same seed always gives the same Mascot, so a product can pick its own. |
+| `intensity` | `number` | `0.5` | How hard it's working, 0 to 1: its curl winds tighter and faster, and it breathes quicker. |
+| `level` | `number` | – | The voice, 0 to 1: drives its mouth when speaking and its ear when listening. Leave it out and it babbles on its own. |
+| `toward` | `"down" \| "up" \| "left" \| "right"` | `"down"` | Where the input is, so listening leans that way and grows its ear on that side. |
+| `seed` | `string \| number` | `"mascot"` | Its build, a little wider, taller or wider-eyed: the same seed always gives the same Mascot, so a product can pick its own. |
 | `size` | `number` | `96` | Width and height in px. |
 | `name` | `string` | `"Assistant"` | Who it is, for its label: "Assistant, thinking". |
 | `labels` | `Partial<Record<state, string>>` | – | The words for each state in its label and announcements, to change them or translate them. |
@@ -61,9 +61,9 @@ export function ChatHeader({ status }: { status: "ready" | "streaming" | "failed
 - The words for each state can be changed or translated with labels; an error reads "ran into a problem" by default.
 - Facing away isn't announced. When it means something, say so on the page or through labels.
 - A poke (click or tap) is only for delight and does nothing else, so there's nothing a keyboard user misses.
-- The state never rests on colour alone, with or without colors: the error's red comes with worried eyes and a shudder, done's green or brighter shade with a smile and a tick.
+- The state never rests on colour alone, with or without colors: every state has an outline of its own, so error is a puddle and done has its arms up, whatever the colour.
 - With colors, the eyes turn white on the light theme and near black on the dark one, where the colours are lighter, so they keep their contrast on every state.
 
 ## Reduced motion
 
-Each state is a still pose and changes cut from one to the next: the arm reached out, one drop above its head, the mouth half open, the tick drawn, the red drop hanging, one bubble afloat, the sag and shut eyes. No breathing, blinking, fidgeting or reacting, and it faces another way at once. The sheen, the floor glow and the shade shift stay.
+Each state is a still pose and changes cut from one to the next: the ear out, the curl wound, the mouth open, the arms up, the puddle, the bubble half full. No breathing, blinking, hopping or reacting, and it faces another way at once.
