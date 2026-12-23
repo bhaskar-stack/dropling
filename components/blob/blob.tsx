@@ -10,7 +10,7 @@
   decoration otherwise, hidden from screen readers.
 */
 
-import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { mount } from "../../core/mount.js";
 import { gooBlob, blobKin, blobStill, type BlobShape } from "../../engines/blob.js";
 import "./blob.css";
@@ -34,6 +34,9 @@ export interface BlobProps {
   style?: CSSProperties;
 }
 
+/* made before the browser paints, so one taking another character's place never shows its still first */
+const useBeforePaint = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
 export function Blob({ seed, shape, size = 48, watch = true, facing = "front", label, className = "", style }: BlobProps) {
   const made = useMemo(() => blobKin(seed, shape), [seed, shape]);
   const still = useMemo(() => blobStill(made, facing), [made, facing]);
@@ -43,7 +46,7 @@ export function Blob({ seed, shape, size = 48, watch = true, facing = "front", l
   const root = useRef<HTMLSpanElement>(null);
   const api = useRef<ReturnType<typeof gooBlob> | null>(null);
 
-  useEffect(() => {
+  useBeforePaint(() => {
     const { api: blob, unmount } = mount(root.current!, gooBlob, first);
     api.current = blob;
     return () => { unmount(); api.current = null; };

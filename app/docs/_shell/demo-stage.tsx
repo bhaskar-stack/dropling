@@ -31,8 +31,9 @@ export interface Scene {
 }
 
 /** tall: for a component that grows a long way down. roomy: 80px more, for scenes whose card holds a list or
-    a panel that reads cramped at the usual height (the card grows to match, so it still sits 41px clear). */
-export function DemoStage({ scenes, tall = false, roomy = false }: { scenes: Scene[]; tall?: boolean; roomy?: boolean }) {
+    a panel that reads cramped at the usual height (the card grows to match, so it still sits 41px clear).
+    foot: a control of the demo's own, where the scenes would be, for when there's only one. */
+export function DemoStage({ scenes, tall = false, roomy = false, foot }: { scenes: Scene[]; tall?: boolean; roomy?: boolean; foot?: ReactNode }) {
   const [name, setName] = useState(scenes[0].name);
   const scene = scenes.find((s) => s.name === name) ?? scenes[0];
   return (
@@ -45,9 +46,13 @@ export function DemoStage({ scenes, tall = false, roomy = false }: { scenes: Sce
       </div>
       <div className="flex flex-col items-center gap-2.5 px-3 pb-5 sm:px-6">
         {scenes.length > 1 && (
-          <SegmentedControl aria-label="Demo" className="demo-stage-scenes" value={scene.name} onValueChange={setName}
-            options={scenes.map((s) => ({ value: s.name, label: s.name }))} />
+          /* more scenes than fit across a phone, and the row scrolls */
+          <div className="max-w-full rounded-2xl max-sm:overflow-x-auto">
+            <SegmentedControl aria-label="Demo" className="demo-stage-scenes" value={scene.name} onValueChange={setName}
+              options={scenes.map((s) => ({ value: s.name, label: s.name }))} />
+          </div>
         )}
+        {foot}
       </div>
     </div>
   );

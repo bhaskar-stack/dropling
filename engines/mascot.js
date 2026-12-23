@@ -24,7 +24,7 @@
 */
 
 import { alive } from "./alive.js";
-import { PLAIN, REST, dice, drawCreature, pose } from "./creature.js";
+import { PLAIN, REST, dice, pose, seeCreature } from "./creature.js";
 import { clamp, ease, mix } from "./orb-math.js";
 
 /** @typedef {import("./creature.js").Mood} MascotState */
@@ -80,7 +80,7 @@ export function gooMascot(root, scope, { state: first = "idle", intensity = 0.5,
   const talks = () => state === "speaking" || state === "listening";
 
   const life = alive(root, scope, {
-    kin: mascotKin(seed), draw: drawCreature, facing, watch,
+    kin: mascotKin(seed), see: seeCreature, facing, watch,
     held() { spin = 1; heard = talks() ? 0.6 : 0; return held(state, input); },
     want({ t, dt, gaze, glance }) {
       since += dt;
