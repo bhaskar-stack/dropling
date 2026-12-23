@@ -7,24 +7,16 @@ import { join } from "node:path";
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { addCommand } from "../../registry/address";
-import { agentPrompt, usage } from "../../registry/prompt";
-import { entryBySlug, READY } from "../../registry/entries";
-import { Page } from "./_shell/page-parts";
-import { CARDS, pack } from "./_shell/bento";
-import { Highlight } from "./_shell/highlights";
-import { InstallButton } from "./_shell/install-button";
-import "./_shell/bento.css";
+import { addCommand } from "../../../registry/address";
+import { agentPrompt, usage } from "../../../registry/prompt";
+import { entryBySlug, READY } from "../../../registry/entries";
+import { Page } from "../../docs/_shell/page-parts";
+import { CARDS } from "../../docs/_shell/bento";
+import { Highlight } from "../../docs/_shell/highlights";
+import { InstallButton } from "../../docs/_shell/install-button";
+import "../../docs/_shell/bento.css";
 
 export const metadata: Metadata = { title: "Overview" };
-
-const area = ({ row, col, w, h }: { row: number; col: number; w: number; h: number }) => `${row + 1} / ${col + 1} / span ${h} / span ${w}`;
-
-/* On the page the cards follow the three-column grid's reading order, so the tab key moves the way the eye does.
-   Two columns are packed from that same order and stay close to it. */
-const three = pack(CARDS.map(([slug]) => slug), 3);
-const two = new Map(pack(three.map((s) => s.slug), 2).map((s) => [s.slug, s]));
-const LINES = new Map(CARDS.map(([slug, , line]) => [slug, line]));
 
 /* what a card's Install can copy, read from the same example the agent guide is made from */
 function copies(slug: string) {
@@ -46,19 +38,18 @@ export default function Overview() {
 
       <section aria-label="Components" className="bento-frame">
         <div className="bento">
-          {three.map((s) => {
-            const { title } = entryBySlug(s.slug)!;
+          {CARDS.map(([spot, size, slug, line]) => {
+            const { title } = entryBySlug(slug)!;
             return (
-              <article key={s.slug} data-size={s.h > 1 ? "deep" : undefined}
-                style={{ "--at-3": area(s), "--at-2": area(two.get(s.slug)!) } as CSSProperties} className="bento-card">
-                <div className="flex w-full flex-1 items-center justify-center"><Highlight slug={s.slug} /></div>
+              <article key={slug} data-size={size} style={{ "--spot": spot } as CSSProperties} className="bento-card">
+                <div className="flex w-full flex-1 items-center justify-center"><Highlight slug={slug} /></div>
                 <div className="flex flex-col items-center gap-0.5 text-center">
                   <h2 className="text-base font-medium">
-                    <Link href={`/docs/${s.slug}`} className="underline-offset-4 hover:underline">{title}</Link>
+                    <Link href={`/docs/${slug}`} className="underline-offset-4 hover:underline">{title}</Link>
                   </h2>
-                  <p className="text-sm text-muted">{LINES.get(s.slug)}</p>
+                  <p className="text-sm text-muted">{line}</p>
                 </div>
-                <InstallButton title={title} copies={copies(s.slug)} />
+                <InstallButton title={title} copies={copies(slug)} />
               </article>
             );
           })}

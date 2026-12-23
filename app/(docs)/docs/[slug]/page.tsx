@@ -12,13 +12,13 @@ import { Fragment, Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { READY, entryBySlug } from "../../../registry/entries";
-import registry from "../../../registry.json";
-import { addCommand } from "../../../registry/address.js";
-import { DEMOS } from "../_demos";
-import { CodeBlock } from "../_shell/code-block";
-import { TickToc, type TocItem } from "../_shell/tick-toc";
-import { Page, Section } from "../_shell/page-parts";
+import { READY, entryBySlug } from "../../../../registry/entries";
+import registry from "../../../../registry.json";
+import { addCommand } from "../../../../registry/address.js";
+import { DEMOS } from "../../../docs/_demos";
+import { CodeBlock } from "../../../docs/_shell/code-block";
+import { TickToc, type TocItem } from "../../../docs/_shell/tick-toc";
+import { Page, Section } from "../../../docs/_shell/page-parts";
 
 export function generateStaticParams() {
   return READY.map(({ slug }) => ({ slug }));

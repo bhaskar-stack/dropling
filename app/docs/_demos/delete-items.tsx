@@ -55,8 +55,7 @@ function Footer({ slot, children }: { slot: (el: HTMLDivElement | null) => void;
 const POUR: Record<string, string> = { tram: "#e0ab2f", harbour: "#e58a3a", bookstall: "#c98a94", bridge: "#7f9fcb", castle: "#c2664d", viewpoint: "#1f8fae", belem: "#a994c4", alfama: "#a9552f" };
 const PHOTOS = LISBON.map((p) => ({ id: p.file, label: p.place, src: `/demos/lisbon/${p.file}.webp`, colour: POUR[p.file] }));
 
-/* bare, it's the photos and their Delete button alone, in a broad grid, with the bin beside the button */
-export function Photos({ bare = false }: { bare?: boolean }) {
+function Photos() {
   const [photos, setPhotos] = useState(PHOTOS);
   const [picked, setPicked] = useState<string[]>(["harbour", "castle", "belem"]);
   const [busy, setBusy] = useState(false);
@@ -87,14 +86,15 @@ export function Photos({ bare = false }: { bare?: boolean }) {
   const toggle = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
 
   /* the grid keeps the room for two rows, so nothing jumps when a row's gone */
-  const album = (
-      <div className={`@container flex w-full flex-col gap-3 ${bare ? "max-w-[540px]" : ""}`}>
-        <div ref={grid} className="grid min-h-[calc((100cqw-24px)*2/3+8px)] grid-cols-4 content-start gap-2 @md:min-h-[calc((100cqw-24px)*3/8+8px)]" role="group" aria-label="Photos">
+  return (
+    <DemoFrame heading="Album" className="w-96" status={<Status ref={bin} onUndo={undo} undoIn={slot}>{picked.length ? `${picked.length} selected` : plural(photos.length, "photo")}</Status>}>
+      <div className="@container flex w-full flex-col gap-3">
+        <div ref={grid} className="grid min-h-[calc((100cqw-24px)*2/3+8px)] grid-cols-4 content-start gap-2" role="group" aria-label="Photos">
           {photos.map((p) => {
             const on = picked.includes(p.id);
             return (
               <button key={p.id} type="button" data-photo={p.id} aria-pressed={on} aria-label={p.label} onClick={() => toggle(p.id)}
-                className="group relative aspect-[3/4] overflow-hidden rounded-xl bg-cover bg-center outline-none @md:aspect-[4/3]"
+                className="group relative aspect-[3/4] overflow-hidden rounded-xl bg-cover bg-center outline-none"
                 style={{ backgroundImage: `url(${p.src})`, ["--gk-delete-items-color" as string]: p.colour }}>
                 {/* keyboard focus: the photo brightens, no ring */}
                 <span className="absolute inset-0 rounded-xl bg-white/0 transition-colors group-hover:bg-white/10 group-focus-visible:bg-white/25" aria-hidden />
@@ -106,7 +106,6 @@ export function Photos({ bare = false }: { bare?: boolean }) {
           })}
         </div>
         <Footer slot={setSlot}>
-          {bare && <DeleteItems ref={bin} onUndo={undo} undoIn={slot} className="self-center" />}
           {!photos.length && <button type="button" className={button} onClick={() => { gone.current = []; bin.current?.dismiss(); setPhotos(PHOTOS); }}>Bring back</button>}
           {/* on a narrow card, Undo needs the room more than a Delete with nothing to delete */}
           <button type="button" className={`${button} ${picked.length ? "" : "@max-[320px]:hidden"}`} disabled={busy || !picked.length} onClick={del}>
@@ -115,11 +114,6 @@ export function Photos({ bare = false }: { bare?: boolean }) {
           </button>
         </Footer>
       </div>
-  );
-  if (bare) return album;
-  return (
-    <DemoFrame heading="Album" className="w-96" status={<Status ref={bin} onUndo={undo} undoIn={slot}>{picked.length ? `${picked.length} selected` : plural(photos.length, "photo")}</Status>}>
-      {album}
     </DemoFrame>
   );
 }
