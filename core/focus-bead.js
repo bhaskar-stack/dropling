@@ -19,7 +19,8 @@
   One layer serves the whole page, fixed over it, so a drop is never cut off
   by a parent that clips. Its colour is --gk-focus-bead, or the accent, as the
   focused element sees them; a component can opt out with
-  --gk-focus-bead: none (and show focus its own way).
+  --gk-focus-bead: none (and show focus its own way). A page that wants it for
+  the keyboard alone sets --gk-hover-bead: none, on itself or any part of it.
 */
 
 import { spring, SPRINGS, onFrame, animate, requestPaint, reduced } from "./spring.js";
@@ -152,6 +153,8 @@ function onFocusOut(/** @type {FocusEvent} */ e) {
 
 /* what the pointer can point at: the options inside a component, not the gaps between them */
 const POINTABLE = 'button, a[href], input, select, textarea, [role="option"], [role="gridcell"][tabindex], [role="tab"], [role="radio"], [role="checkbox"], [role="switch"], [role="slider"], [role="spinbutton"]';
+/** Whether the drop goes to what's pointed at here, or keeps to the keyboard. */
+const follows = (/** @type {Element} */ el) => getComputedStyle(el).getPropertyValue("--gk-hover-bead").trim() !== "none";
 /** Which end of a sided row the pointer is nearer; true if that changed. */
 function aim(/** @type {PointerEvent} */ e, /** @type {Element} */ el) {
   if (!sided(el)) return false;
@@ -170,7 +173,7 @@ function onPointerOver(/** @type {PointerEvent} */ e) {
   const t = /** @type {Element} */ (e.target);
   const root = t.closest?.("[data-mounted]");
   const el = root && t.closest(POINTABLE);
-  if (el && root.contains(el) && !el.matches(':disabled, [aria-disabled="true"]')) {
+  if (el && root.contains(el) && !el.matches(':disabled, [aria-disabled="true"]') && follows(el)) {
     const flipped = aim(e, el);
     if (hovered?.el === el && !flipped) return;
     hovered = { root, el };

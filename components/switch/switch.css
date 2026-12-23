@@ -1,14 +1,16 @@
 /*
   Switch. The track is the button; the knob is a goo layer inside it, so it
-  can stretch and pinch as it crosses (engines/switch.js). Off is a quiet
-  grey track, on is the accent.
+  can stretch and pinch as it crosses (engines/switch.js). Off, it recedes: a
+  track a step off the page and a grey knob, which is what you see it by. On,
+  the track fills with the accent and the knob takes what reads on it.
 */
 
 .gk-switch {
-  --gk-switch-track: var(--gk-color-edge);
-  --gk-switch-track-hover: var(--gk-color-edge-hover);
-  --gk-switch-track-on: var(--gk-color-accent);
-  --gk-switch-knob: #ffffff;
+  --gk-switch-track: color-mix(in srgb, var(--gk-color-fg) 12%, var(--gk-color-ground, transparent));
+  --gk-switch-track-hover: color-mix(in srgb, var(--gk-color-fg) 19%, var(--gk-color-ground, transparent));
+  /* a white accent is taken down a touch, or a list of these is the brightest thing on a dark page; colours are left as they are */
+  --gk-switch-track-on: oklch(from var(--gk-color-accent) min(l, .905) c h);
+  --gk-switch-knob: var(--gk-color-muted);
   /* on, the knob sits on the accent, so it takes what reads on the accent: white on a colour, dark on a white accent */
   --gk-switch-knob-on: var(--gk-color-accent-contrast);
 
