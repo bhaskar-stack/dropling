@@ -5,6 +5,7 @@
 
 import { useId, useState } from "react";
 import { Switch } from "../../../components/switch/switch";
+import { DemoFrame } from "../_shell/demo-frame";
 import { DemoStage } from "../_shell/demo-stage";
 
 function Row({ label, hint, defaultChecked = false, disabled = false }: { label: string; hint?: string; defaultChecked?: boolean; disabled?: boolean }) {
@@ -17,6 +18,33 @@ function Row({ label, hint, defaultChecked = false, disabled = false }: { label:
       </label>
       <Switch id={id} defaultChecked={defaultChecked} disabled={disabled} />
     </div>
+  );
+}
+
+/* a page of settings, with one that's out of reach */
+const SETTINGS = [
+  { id: "replies", label: "Notifications", hint: "When someone replies to you" },
+  { id: "save", label: "Auto-save", hint: "Every few seconds while you type" },
+  { id: "digest", label: "Weekly digest", hint: "A summary every Monday" },
+  { id: "library", label: "Shared library", hint: "Comes with the Team plan", locked: true },
+];
+export function Preferences() {
+  const [on, setOn] = useState(["replies", "digest"]);
+  const name = useId();
+  return (
+    <DemoFrame heading="Preferences" className="w-96 max-w-full" status={`${on.length} on`}>
+      <div className="-my-1 flex flex-col">
+        {SETTINGS.map(({ id, label, hint, locked }) => (
+          <label key={id} htmlFor={name + id} className={`flex items-center justify-between gap-6 border-t-[0.5px] border-fg/[0.16] py-3 first:border-t-0 first:pt-0 last:pb-0 ${locked ? "" : "cursor-pointer"}`}>
+            <span className={`flex min-w-0 flex-col ${locked ? "opacity-45" : ""}`}>
+              <span className="text-sm font-medium">{label}</span>
+              <span className="text-xs text-muted">{hint}</span>
+            </span>
+            <Switch id={name + id} checked={on.includes(id)} disabled={locked} onCheckedChange={(v) => setOn((was) => (v ? [...was, id] : was.filter((x) => x !== id)))} />
+          </label>
+        ))}
+      </div>
+    </DemoFrame>
   );
 }
 
@@ -47,13 +75,7 @@ function Controlled() {
 export function Demos() {
   return (
     <DemoStage scenes={[
-      { name: "Settings", demo: (
-        <div className="flex w-full max-w-sm flex-col divide-y divide-line">
-          <Row label="Notifications" hint="When someone replies to you" />
-          <Row label="Auto-save" hint="Every few seconds while you type" defaultChecked />
-          <Row label="Weekly digest" hint="A summary every Monday" />
-        </div>
-      ) },
+      { name: "Settings", demo: <Preferences /> },
       { name: "Controlled", demo: <Controlled /> },
       { name: "Sizes", demo: (
         <div className="flex w-full max-w-sm flex-col divide-y divide-line">

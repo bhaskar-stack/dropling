@@ -3,10 +3,10 @@
 
 import type { Metadata } from "next";
 import Link from "next/link";
-import { GUIDE_COMMAND, addCommand } from "../../../registry/address.js";
-import { CodeBlock } from "../_shell/code-block";
-import { TickToc, type TocItem } from "../_shell/tick-toc";
-import { Page, Section } from "../_shell/page-parts";
+import { GUIDE_COMMAND, addCommand } from "../../../../registry/address.js";
+import { CodeBlock } from "../../../docs/_shell/code-block";
+import { TickToc, type TocItem } from "../../../docs/_shell/tick-toc";
+import { Page, Section } from "../../../docs/_shell/page-parts";
 
 export const metadata: Metadata = { title: "Installation", description: "Add the components to a React project." };
 
