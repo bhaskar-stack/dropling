@@ -1,0 +1,13 @@
+/* The components page in its frame (window.tsx): solid, so the dots behind it stop at its edge. */
+.window {
+  --gk-color-ground: var(--site-color-bg);
+  height: 100%; display: flex; flex-direction: column; overflow: hidden; isolation: isolate;
+  border: 1px solid var(--site-color-line); border-radius: 12px; background: var(--site-color-bg);
+}
+.window > header { flex: none; border-bottom: 1px solid var(--site-color-line); }
+.window-body { flex: 1; min-height: 0; display: flex; }
+.window-body > * { overflow: hidden; overscroll-behavior: auto; }   /* where it can't scroll, or has no more to, the landing does */
+@media (hover: hover) { .window[data-scrolls] .window-body > * { overflow-y: auto; } }
+.window-page { flex: 1; min-width: 0; }
+/* the frame's margins would cost a small laptop the page's five columns; the sidebar has the room to give */
+@media (min-width: 1024px) and (max-width: 1340px) { .window-body > aside { width: 224px; } }
