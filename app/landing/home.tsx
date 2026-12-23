@@ -34,8 +34,8 @@ export function Home({ count }: { count: number }) {
       </section>
       <section className="land-take"><div>
         <div className="land-text">
-          <h2>You get the code, <i>not a package.</i></h2>
-          <p>Everything a component needs, copied into your project.</p>
+          <h2>Add one, then <i>make it yours.</i></h2>
+          <p>The code is copied into your project, not installed as a package.</p>
           <ol className="land-steps">
             <li><h3>Add it</h3><p>Its files go into one <code>goo</code> folder. Nothing joins your package.json.</p></li>
             <li><h3>Bring in the colours, once</h3><p>Import <code>goo/theme/tokens.css</code> where your app starts.</p></li>
@@ -47,7 +47,7 @@ export function Home({ count }: { count: number }) {
       </div></section>
       <section className="land-last">
         <h2>Fewer things <i>to explain.</i></h2>
-        <Link className="land-go" href="/overview">See all {count}</Link>
+        <div className="land-ways"><Link className="land-go" href="/overview">See all {count} components</Link><Link className="land-go" data-quiet="" href="/docs/installation">See how it works</Link></div>
       </section>
     </main>
   );
