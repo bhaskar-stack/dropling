@@ -20,12 +20,21 @@
   the pulse when it's done, the shake and the trying again when it's failed, and
   holding still under reduced motion.
 
+  Six of them are nothing but grains (swarm, taffy, urchin, shell, bead and
+  lava), and one of those turns into another with the same grains: they fly from
+  where the old one has them to where the new one wants them (orb-morph.js). That
+  goes for an orb given another material, and for one that takes another's place
+  on the page: it carries on from the old one's last frame. The solid ones have
+  no grains to hand over, so they swell up afresh.
+
   The level (0 to 1) is read every frame, so listening and speaking move with
   what's actually said.
 */
 
 import { spring, reduced } from "../core/spring.js";
 import { ensureGooFilter } from "../core/filter.js";
+import { drawGrains, letGo, tint } from "./orb-gpu.js";
+import { PER, TAKES, fly, pairs, taker } from "./orb-morph.js";
 import { TURN, clamp, ease, mix, shake, slip, touched } from "./orb-math.js";
 import * as swarm from "./orb-swarm.js";
 import * as taffy from "./orb-taffy.js";
@@ -41,18 +50,26 @@ import * as knot from "./orb-knot.js";
 /** @typedef {"swarm" | "taffy" | "spike" | "urchin" | "shell" | "bead" | "lava" | "huddle" | "glaze" | "knot"} Material */
 export const BODIES = { swarm, taffy, spike, urchin, shell, bead, lava, huddle, glaze, knot };
 
+/** The ones that are nothing but grains, and can turn into each other. */
+export const GRAINY = ["swarm", "taffy", "urchin", "shell", "bead", "lava"];
+
 export const ORB_STATES = ["listening", "thinking", "searching", "speaking", "done", "error"];
 /* how fast it turns in each, in radians a second */
 const SPIN = { listening: 0.12, thinking: 0.5, searching: 0.15, speaking: 0.3, done: 0.12, error: 0.03 };
 const TALKS = { listening: true, speaking: true };
+
+/* the orb that has just left the page, for the one taking its place to carry on from: only in the same breath, at the same size, and near enough the same spot */
+let left = /** @type {any} */ (null);
+const follows = (box, wide) => left && performance.now() - left.when < 120 && left.wide === wide && Math.hypot(left.box.x - box.x, left.box.y - box.y) < wide;
 
 /**
  * @param {HTMLCanvasElement} canvas  the Orb's canvas; the server's empty ball behind it goes once this has drawn
  * @param {import("../core/mount.js").Scope} scope
  * @param {{ material: Material, state: string, level: () => number, toward?: () => number, touch?: () => boolean }} opts  toward: the voice's direction, degrees (0 right, 90 down)
  */
-export function orb(canvas, scope, { material, state: first, level, toward = () => 90, touch = () => true }) {
-  const { layers, make } = BODIES[material];
+export function orb(canvas, scope, { material: made, state: first, level, toward = () => 90, touch = () => true }) {
+  let material = made;
+  const { layers } = BODIES[material];
   /* what's round the back is drawn on a canvas of its own, behind and paler */
   const behind = layers.back ? scope.append(canvas.parentElement, document.createElement("canvas"), canvas) : null;
   /* and under that, for a body that has one, the ball the goo is on: fainter still, and left out of the goo */
@@ -64,6 +81,7 @@ export function orb(canvas, scope, { material, state: first, level, toward = () 
   const pulse = spring(1, { stiffness: 220, damping: 11 });
   const w = Object.fromEntries(ORB_STATES.map((s) => [s, s === first ? 1 : 0]));   // how much of each state it's in; they add up to 1
   let state = first, t = 0, turn = 0, heard = 0, born = 0, side = toward(), since = 0, open = 1, body = null, wide = 0, px = 0;
+  let going = /** @type {any} */ (null);            // on its way to being another orb
   const at = { on: false, x: 0, y: 0, press: 0 };
 
   /* ---- colour: read off the page, so it follows the accent and the theme ---- */
@@ -101,7 +119,8 @@ export function orb(canvas, scope, { material, state: first, level, toward = () 
     const soft = Math.max(8, Math.round(wide / 8) * 8), url = layers.goo.length ? ensureGooFilter(`gk-orb-goo-${soft}${layers.blur ? `-${material}` : ""}`, { blur: soft * (layers.blur ?? 0.0135), alpha: 20, bias: -8.6, crisp: false, region: [0, 0] }) : "";
     canvas.style.filter = layers.goo.includes("front") ? url : "";
     if (behind) behind.style.filter = layers.goo.includes("back") ? url : "";
-    body = make(wide);
+    body = BODIES[material].make(wide);
+    if (going) drop();                              // a new size part way: straight to the new one
     if (born) body.step(9, look());                 // a new size starts where it was, not from nothing
   };
 
@@ -115,7 +134,7 @@ export function orb(canvas, scope, { material, state: first, level, toward = () 
     };
   }
 
-  function paint(k) {
+  function paint(k, dt = 0) {
     for (const c of [front, back, ball]) {
       if (!c) continue;
       c.setTransform(1, 0, 0, 1, 0, 0);
@@ -123,11 +142,62 @@ export function orb(canvas, scope, { material, state: first, level, toward = () 
       c.translate(px / 2, px / 2);
       c.fillStyle = c.strokeStyle = ink;
     }
-    const how = body.draw(front, back, (px / 2 / 1.35) * (0.3 + 0.7 * born), k, px, ball);
+    const s = (px / 2 / 1.35) * (0.3 + 0.7 * born), how = going ? change(s, k, dt) : body.draw(front, back, s, k, px, ball);
     if (how === "waiting") return false;
     canvas.setAttribute("data-live", how);
     return true;
   }
+
+  /* ---- turning into another ---- */
+
+  /** A frame of it on its way. Until there's somewhere to go it's still the old one. */
+  function change(s, k, dt) {
+    const { body: next, from, to } = going, there = next.draw(to, null, s, k, px);
+    if (!going.plan) {
+      if (!from.list) body.draw(from, null, s, k, px);
+      if (from.list && to.list && there !== "waiting") {
+        going.plan = pairs(from.list.slice(0, from.n * PER), from.n, to.list, to.n);
+        if (!going.plan.many) { settle(); return body.draw(front, back, s, k, px, ball); }
+      } else if (!going.held) return body.draw(front, back, s, k, px, ball);
+      else { const how = drawGrains(front, px, from.list, from.n); tint(front, px, k.ink); return how; }     // turned aside part way: held where they are
+    }
+    going.p += dt / TAKES;
+    if (going.p >= 1) { settle(); return body.draw(front, back, s, k, px, ball); }
+    const n = fly(going.plan, to.list, to.n, going.p, dt), how = drawGrains(front, px, going.plan.sent, n);
+    going.n = n;
+    tint(front, px, k.ink);
+    return how;
+  }
+
+  function settle() {
+    body = going.body;
+    drop();
+  }
+  function drop() {
+    letGo(going.from); letGo(going.to);
+    going = null;
+  }
+
+  function become(next) {
+    if (next === material) return;
+    const grainy = GRAINY.includes(next) && GRAINY.includes(material) && !reduced() && body && born > 0.05;
+    material = next;
+    const is = BODIES[next].make(wide);
+    is.step(9, look());
+    if (!grainy) {
+      if (going) drop();
+      body = is;
+      if (!reduced()) born = 0;
+      return;
+    }
+    /* turned aside part way, they set off again from wherever they've got to */
+    const from = taker(), held = !!(going?.plan || going?.held);
+    if (going?.plan) { from.list = going.plan.sent.slice(0, going.n * PER); from.n = going.n; }
+    else if (held) { from.list = going.from.list; from.n = going.from.n; }
+    if (going) drop();
+    going = { body: is, from, to: taker(), held, plan: null, p: 0, n: 0 };
+  }
+
   const size = () => {
     const aside = state === "error" && !reduced() ? shake(since) : 0;
     for (const c of sheets) { c.style.scale = pulse.x === 1 ? "" : pulse.x.toFixed(4); c.style.translate = aside ? `${(aside * 100).toFixed(2)}% 0` : ""; }
@@ -145,7 +215,8 @@ export function orb(canvas, scope, { material, state: first, level, toward = () 
     heard += (said - heard) * ease(dt, said > heard ? 18 : 7);   // quick to rise with a sound, slower to fall away
     at.press += ((at.on && touch() ? 1 : 0) - at.press) * ease(dt, 8);
     const k = look();
-    body.step(dt, k);
+    if (!going?.plan) body.step(dt, k);
+    going?.body.step(dt, k);
     return k;
   }
 
@@ -156,10 +227,10 @@ export function orb(canvas, scope, { material, state: first, level, toward = () 
     if (reduced()) { hold(); return; }
     const dt = Math.min(0.033, Math.max(0, now - last) / 1000);
     last = now;
-    if (looks++ % 12 === 0) colours();
+    if (looks++ % 12 === 0) { colours(); box = canvas.getBoundingClientRect(); }
     const k = step(dt);
     size();
-    if (paint(k)) born += (1 - born) * ease(dt, 4);     // the goo swells up out of nothing the first time
+    if (paint(k, dt)) born += (1 - born) * ease(dt, 4);     // the goo swells up out of nothing the first time
     raf = requestAnimationFrame(loop);
   };
   const run = () => {
@@ -174,6 +245,7 @@ export function orb(canvas, scope, { material, state: first, level, toward = () 
      coming back (a playground's switch, say), the theme, or a shader still compiling */
   function hold() {
     pulse.jump(1); size();
+    if (going) settle();
     for (const s of ORB_STATES) w[s] = s === state ? 1 : 0;
     t = 1.6; turn = 0.35; open = 1; born = 1; side = toward(); at.press = 0;
     heard = TALKS[state] ? 0.55 : 0;
@@ -204,14 +276,34 @@ export function orb(canvas, scope, { material, state: first, level, toward = () 
   scope.frame(size);
 
   colours();
+  /* in the place of one that's just gone: it takes over where that one was, and turns into itself from there */
+  let box = canvas.getBoundingClientRect();
+  if (!reduced() && GRAINY.includes(made) && follows(box, canvas.clientWidth)) {
+    ({ material, body, going, wide, t, turn, heard, born, side, since, open } = left);    // part way to being another, if that's how it left
+    Object.assign(w, left.w);
+  }
+  left = null;
   measure();
+  if (material !== made) become(made);
+  if (born && !reduced()) paint(look());             // and on the page at once, so there's never a gap
   scope.resize(canvas, () => { measure(); run(); });
   const io = scope.observe(new IntersectionObserver(([entry]) => { shown = entry.isIntersecting; run(); }));
   io.observe(canvas);
-  scope.defer(() => { cancelAnimationFrame(raf); canvas.removeAttribute("data-live"); canvas.style.scale = canvas.style.translate = canvas.style.filter = ""; });
+  scope.defer(() => {
+    left = body && born > 0.05 && GRAINY.includes(material) ? { when: performance.now(), box, material, body, going, wide, w, t, turn, heard, born, side, since, open } : null;
+    cancelAnimationFrame(raf); canvas.removeAttribute("data-live"); canvas.style.scale = canvas.style.translate = canvas.style.filter = "";
+  });
   run();
 
   return {
+    /**
+     * Be another orb: with the same grains, if both are made of them.
+     * @param {Material} m
+     */
+    setMaterial(m) {
+      become(m);
+      if (reduced()) hold();
+    },
     /** Move to another state. */
     setState(s) {
       if (s === state) return;
