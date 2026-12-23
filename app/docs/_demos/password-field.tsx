@@ -4,21 +4,13 @@
    something that follows its strength, so the bar growing a segment at a time
    reads as the password getting stronger. */
 
-import { useId, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { PasswordField, guessStrength } from "../../../components/password-field/password-field";
 import { DemoStage } from "../_shell/demo-stage";
+import { Field } from "../_shell/form";
 
-function Field({ label, children }: { label: string; children: (id: string) => ReactNode }) {
-  const id = useId();
-  return (
-    <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-sm font-medium">{label}</label>
-      {children(id)}
-    </div>
-  );
-}
 const Button = ({ on, children }: { on: boolean; children: ReactNode }) => (
-  <button type="button" disabled={!on} className="h-10 rounded-2xl bg-fg text-sm font-medium text-bg transition-opacity duration-200 disabled:opacity-30">{children}</button>
+  <button type="button" disabled={!on} className="cta">{children}</button>
 );
 
 /* sign-up: the account can be made once the password is good */
@@ -26,7 +18,7 @@ function SignUp() {
   const [pw, setPw] = useState("");
   return (
     <div className="flex w-80 flex-col gap-4">
-      <Field label="Email">{(id) => <input id={id} type="email" defaultValue="sam@studio.co" className="h-11 rounded-2xl bg-surface px-[18px] text-[15px] shadow-[0_0_0_1px_var(--color-line)] outline-none" />}</Field>
+      <Field label="Email">{(id) => <input id={id} type="email" defaultValue="sam@studio.co" className="text-field" />}</Field>
       <Field label="Password">{(id) => <PasswordField id={id} value={pw} onValueChange={setPw} placeholder="At least 10 characters" />}</Field>
       <Button on={guessStrength(pw) >= 3}>Create account</Button>
     </div>

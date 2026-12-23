@@ -9,6 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import { Mascot, type MascotState } from "../../../components/mascot/mascot";
 import { PasswordField } from "../../../components/password-field/password-field";
 import { DemoStage } from "../_shell/demo-stage";
+import { Field } from "../_shell/form";
 import { Sizes } from "../_shell/sizes";
 import { StatePicker } from "../_shell/state-picker";
 
@@ -62,8 +63,8 @@ function Chat() {
       </div>
       <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); send(); }}>
         <input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Ask the assistant…" aria-label="Message"
-          className="min-w-0 flex-1 rounded-lg border border-line bg-surface px-3 py-2 text-sm outline-none focus-visible:border-fg/40" />
-        <button type="submit" className="rounded-lg bg-fg px-3 py-2 text-sm font-semibold text-surface">Send</button>
+          className="text-field flex-1" />
+        <button type="submit" className="cta">Send</button>
       </form>
     </div>
   );
@@ -87,8 +88,7 @@ function Voice() {
   return (
     <div className="flex flex-col items-center gap-6 self-center">
       <Mascot state={on ? "speaking" : "idle"} level={on ? level : undefined} size={220} intensity={0.7} name="Voice assistant" />
-      <button type="button" onClick={() => setOn(!on)} aria-pressed={on}
-        className="rounded-lg border border-line px-3 py-1.5 text-sm">{on ? "Stop talking" : "Talk"}</button>
+      <button type="button" onClick={() => setOn(!on)} aria-pressed={on} className="cta" data-small data-quiet>{on ? "Stop talking" : "Talk"}</button>
     </div>
   );
 }
@@ -101,16 +101,14 @@ function SignIn() {
     <form className="flex w-full max-w-[22rem] items-center gap-5 self-center sm:max-w-md sm:gap-9" onSubmit={(e) => { e.preventDefault(); (document.activeElement as HTMLElement | null)?.blur(); setDone(true); }}>
       <Mascot size={96} className="sm:h-36! sm:w-36!" name="Pip" seed="Pip" colors toward="right" state={done ? "done" : on === "email" ? "listening" : "idle"} facing={on === "password" ? "away" : "front"} />
       <div className="flex min-w-0 flex-1 flex-col gap-4">
-        <label className="flex flex-col gap-1.5 text-sm">
-          <span className="text-muted">Email</span>
-          <input type="email" defaultValue="wren@example.com" autoComplete="off" onFocus={() => { setOn("email"); setDone(false); }} onBlur={() => setOn(null)}
-            className="w-full min-w-0 rounded-lg border border-line bg-surface px-3 py-2 text-base outline-none focus-visible:border-fg/40" />
-        </label>
-        <div className="flex flex-col gap-1.5 text-sm" onFocus={() => { setOn("password"); setDone(false); }} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOn(null); }}>
-          <label htmlFor="mascot-password" className="text-muted">Password</label>
-          <PasswordField id="mascot-password" meter={false} autoComplete="current-password" />
+        <Field label="Email">{(id) => (
+          <input id={id} type="email" defaultValue="wren@example.com" autoComplete="off" onFocus={() => { setOn("email"); setDone(false); }} onBlur={() => setOn(null)}
+            className="text-field" />
+        )}</Field>
+        <div onFocus={() => { setOn("password"); setDone(false); }} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOn(null); }}>
+          <Field label="Password">{(id) => <PasswordField id={id} meter={false} autoComplete="current-password" />}</Field>
         </div>
-        <button type="submit" className="rounded-lg bg-fg px-3 py-2 text-sm font-semibold text-surface">Sign in</button>
+        <button type="submit" className="cta">Sign in</button>
       </div>
     </form>
   );

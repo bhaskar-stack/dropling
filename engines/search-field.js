@@ -30,11 +30,11 @@ import { ensureGooFilter } from "../core/filter.js";
 import { neck } from "../core/neck.js";
 import { LIFE } from "../core/lifecycle.js";
 
-const FIELD_R = 16;           // the field's corner radius, shared with search-field.css (the kit keeps corners at 16px or less)
+const FIELD_R = 12;           // the field's corner radius, and the button's, shared with search-field.css
+const EDGE_PX = 2;            // how far inside its box the shape is drawn: the goo swells a pixel past it, and the edge line takes the other
 const NS = "http://www.w3.org/2000/svg";
 
-const BUTTON_PX = 40;                // the clear button
-const BUTTON_R = 14;                 // its corners: the field's 16px, scaled to its size (search-field.css)
+const BUTTON_PX = 44;                // the clear button: as tall as the field it comes out of
 const GAP_PX = 8;                    // between the field and the button once it's let go
 const NECK_PX = 16;                  // the neck at its thickest, as the button leaves
 const LET_GO_PX = 7;                 // the neck has gone by this much gap
@@ -99,18 +99,18 @@ export function searchField(root, scope, { prefix = "gk-search-field" } = {}) {
     el.setAttribute("rx", Math.min(r, w / 2, h / 2).toFixed(2));
   };
   // the button: a drop while it buds (its corners can't be rounder than it), a rounded square once it's out
-  const dot = (cx, cy, r) => { r = Math.max(0, r); rect(buttonDot, cx - r, cy - r, r * 2, r * 2, BUTTON_R); };
+  const dot = (cx, cy, r) => { r = Math.max(0, r); rect(buttonDot, cx - r, cy - r, r * 2, r * 2, FIELD_R - EDGE_PX); };
 
   function paint() {
     const R = BUTTON_PX / 2, give = BUTTON_PX + GAP_PX;
     const u = Math.max(0, o.x), k = Math.min(1, u);
     // the field pulls in as the button comes out of it, and grows back as it goes in
     const fieldW = W - give * k;
-    rect(fieldRect, 0, 0, fieldW, H, FIELD_R);
+    rect(fieldRect, EDGE_PX, EDGE_PX, fieldW - EDGE_PX * 2, H - EDGE_PX * 2, FIELD_R - EDGE_PX);
     if (u > 0.003) {
       // from inside the field's round end to its own seat; the spring's give carries it a touch past
       const cx = lerp(W - H / 2, W - R, u);
-      const r = R * lerp(LIFE.BUD_FROM, 1, k) * (1 + Math.max(-0.3, gulp.x));
+      const r = (R - EDGE_PX) * lerp(LIFE.BUD_FROM, 1, k) * (1 + Math.max(-0.3, gulp.x));
       dot(cx, H / 2, r);
       const gap = cx - r - fieldW;
       neck(buttonNeck, { x: fieldW - H / 4, y: H / 2 }, { x: cx, y: H / 2 }, NECK_PX * clamp01(1 - gap / LET_GO_PX) * k);

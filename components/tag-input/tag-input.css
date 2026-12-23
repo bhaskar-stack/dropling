@@ -6,7 +6,7 @@
 
 .gk-tag-input {
   --gk-tag-input-surface: light-dark(#ffffff, #1c1c1c);
-  --gk-tag-input-edge: var(--gk-color-edge);
+  --gk-tag-input-edge: var(--gk-color-edge-soft);
   --gk-tag-input-focus: var(--gk-color-accent);
   --gk-tag-input-ink: color-mix(in srgb, var(--gk-color-accent) 15%, var(--gk-tag-input-surface));
   --gk-tag-input-text: var(--gk-color-accent-text);
@@ -20,16 +20,18 @@
   min-width: 0;
   min-height: 44px;
   box-sizing: border-box;
-  padding: 6px;
-  border-radius: 16px;
-  background: var(--gk-tag-input-surface);
-  box-shadow: 0 0 0 1px var(--gk-tag-input-edge);
+  padding: 5px;
+  border: 1px solid transparent;     /* the edge line's own pixel, outside the surface */
+  border-radius: var(--gk-radius-field);
+  corner-shape: var(--gk-corner);
+  background: var(--gk-tag-input-surface) padding-box;
+  filter: drop-shadow(0 0 var(--gk-edge-blur) var(--gk-tag-input-edge)) drop-shadow(0 0 var(--gk-edge-blur) var(--gk-tag-input-edge));
   color: var(--gk-color-fg);
   cursor: text;
-  transition: box-shadow .18s ease;
+  transition: filter .18s ease;
 }
 /* focus: the field's own edge takes the accent, with no halo round it */
-.gk-tag-input:focus-within { box-shadow: 0 0 0 1px var(--gk-tag-input-focus); }
+.gk-tag-input:focus-within { filter: drop-shadow(0 0 var(--gk-edge-blur) var(--gk-tag-input-focus)) drop-shadow(0 0 var(--gk-edge-blur) var(--gk-tag-input-focus)); }
 .gk-tag-input[data-disabled] { opacity: .45; cursor: not-allowed; }
 
 /* the list is only for assistive tech: its tags flow in the field's rows with the text */
@@ -45,7 +47,7 @@
   max-width: 100%;
   box-sizing: border-box;
   padding: 0 4px 0 12px;
-  border-radius: 10px;               /* TAG_R in the engine */
+  border-radius: 6px;                /* TAG_R in the engine: the field's 12px less the 6px it sits in */
   color: var(--gk-tag-input-text);
   font-size: 14px;
   font-weight: 500;
@@ -67,7 +69,7 @@
   height: 22px;
   padding: 0;
   border: 0;
-  border-radius: 6px;                /* the tag's 10px less the 4px it sits in */
+  border-radius: 4px;
   background: none;
   color: inherit;
   opacity: .7;
@@ -93,6 +95,7 @@
   font-size: 15px;
   outline: none;
 }
+@media (pointer: coarse) { .gk-tag-input-input { font-size: 16px; } }   /* any smaller, and an iPhone zooms in on it */
 .gk-tag-input-input::placeholder { color: var(--gk-color-muted); opacity: 1; }
 
 /* the ink layer covers the field, under the tags */

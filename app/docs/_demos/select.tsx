@@ -42,7 +42,7 @@ const COUNTRIES = ["Australia", "Brazil", "Canada", "Denmark", "France", "German
 function Country() {
   const id = useId();
   return (
-    <div className="flex w-64 flex-col gap-2">
+    <div className="flex w-64 flex-col gap-1.5">
       <span id={id} className="text-sm font-medium">Country</span>
       <Select aria-labelledby={id} options={COUNTRIES} placeholder="Choose a country" name="country" />
     </div>

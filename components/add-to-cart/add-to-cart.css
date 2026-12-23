@@ -6,15 +6,16 @@
 */
 
 .gk-add-to-cart {
-  height: 40px;
-  padding: 0 18px;
+  height: 44px;
+  padding: 0 20px;
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--gk-radius-field);
+  corner-shape: var(--gk-corner);
   background: var(--gk-color-accent);
   color: var(--gk-color-accent-contrast);
   font: inherit;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 500;
   cursor: pointer;
   outline: none;
   transition: filter .15s, transform .15s;
