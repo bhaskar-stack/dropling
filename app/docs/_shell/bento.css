@@ -1,32 +1,74 @@
-/* The overview's grid. The page hands every card its place for two and for three columns; the grid picks by its
-   own width, not the window's, so the sidebar coming and going never leaves it a column too many. */
+/* The overview's grid, drawn as a map: every letter is a card (bento.js). It goes by its own width, not the window's,
+   so the sidebar coming and going never leaves it a column too many. */
 .bento-frame { container-type: inline-size; }
-.bento { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+.bento { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
 .bento > * { min-width: 0; }
-/* the same quiet wash as the current page in the sidebar, mixed rather than see-through so nothing shows through it.
-   A row is tall enough that whatever is on the card has air all round it */
+/* the same quiet wash as the current page in the sidebar, mixed rather than see-through so nothing shows through it */
 .bento-card {
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 20px;
-  min-height: 300px;
-  padding: 52px 20px 28px;
+  min-height: 400px;
+  padding: 52px 20px 32px;
   border: .5px solid var(--site-color-line);
   border-radius: 16px;
+  --gk-hover-bead: none;      /* enough goes on here already; it still shows where the keyboard is */
   --gk-color-ground: color-mix(in srgb, var(--site-color-fg) 6%, var(--site-color-bg));
   background: var(--gk-color-ground);
 }
+/* a small one is short, and holds things that are short */
+.bento-card[data-size="small"] { min-height: 264px; gap: 12px; padding: 44px 16px 24px; }
+/* a tall one is as narrow, and holds a panel, which needs the width */
+.bento-card[data-size="tall"] { padding-inline: 16px; }
 /* a menu that opens past its card lies over the cards after it */
 .bento > :hover { z-index: 1; }
 .bento > :focus-within { z-index: 2; }
 
-/* a card is never narrower than it is on a phone, about 340px, so any demo that fits there fits here */
-@container (min-width: 690px) {
-  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .bento > * { grid-area: var(--at-2); }
+@container (min-width: 640px) {
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "a a"
+      "b c"
+      "d d"
+      "e e"
+      "f g"
+      "h h"
+      "i i"
+      "j j"
+      "k k"
+      "l l"
+      "m m"
+      "n n";
+  }
+  .bento > * { grid-area: var(--spot); }
 }
-@container (min-width: 1050px) {
-  .bento { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .bento > * { grid-area: var(--at-3); }
+/* five columns, so a big card is three to a small one's two. At two to one the big ones looked blown up beside small
+   ones with no room to breathe */
+@container (min-width: 940px) {
+  .bento {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: repeat(12, minmax(264px, auto));
+    grid-template-areas:
+      "a a a b b"
+      "a a a c c"
+      "d d d e e"
+      "d d d e e"
+      "f f h h h"
+      "g g h h h"
+      "i i j j j"
+      "i i j j j"
+      "k k k l l"
+      "k k k l l"
+      "m m m n n"
+      "m m m n n";
+  }
+}
+
+/* Install waits for the card to be pointed at, so at rest a card is only its component. A finger can't point, so there
+   it's always up; and it stays while it's open, or has the keyboard */
+@media (hover: hover) {
+  .bento-card .install { transition: opacity .15s; }
+  .bento-card:not(:hover, :has(:focus-visible)) .install:not([data-goo]) { opacity: 0; }
 }

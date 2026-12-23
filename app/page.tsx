@@ -20,7 +20,7 @@ export default function Home() {
           Components where things that belong together{" "}
           <span className="text-muted">stick together</span>.
         </h1>
-        <Link href="/docs" className="w-fit rounded-full bg-fg px-4 py-1.5 text-sm font-medium text-bg hover:opacity-90">
+        <Link href="/overview" className="w-fit rounded-full bg-fg px-4 py-1.5 text-sm font-medium text-bg hover:opacity-90">
           See the components
         </Link>
       </header>

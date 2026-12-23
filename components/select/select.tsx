@@ -88,7 +88,12 @@ export function Select({
     api.current?.highlight(active);
     const opening = open && !wasOpen.current;
     wasOpen.current = open;
-    if (open && active >= 0 && (opening || fromKeys.current)) document.getElementById(optionId(active))?.scrollIntoView({ block: "nearest" });
+    const row = open && active >= 0 && (opening || fromKeys.current) ? document.getElementById(optionId(active)) : null;
+    // a long list opens with the choice in the middle, what's either side of it in view. Measured from the layout, as
+    // the options are still sliding into place
+    const list = row?.parentElement;
+    if (opening && row && list) list.scrollTop = row.offsetTop - (list.clientHeight - row.offsetHeight) / 2;
+    row?.scrollIntoView({ block: "nearest" });
     // optionId is derived from a stable id
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active, open]);

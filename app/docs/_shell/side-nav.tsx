@@ -22,7 +22,7 @@ import type { NavGroup } from "../../../registry/entries";
 import "./side-nav.css";
 
 const GUIDES = [
-  { href: "/docs", title: "Overview" },
+  { href: "/overview", title: "Overview" },
   { href: "/docs/installation", title: "Installation" },
 ];
 

@@ -2,14 +2,15 @@
   The docs frame: a top bar, the sidebar against the left edge, the page in
   the middle and, on pages that have one, its index against the right edge.
   The sidebar is built from the registry entries, so a new component appears
-  in it, under its kind, as soon as its entry is added.
+  in it, under its kind, as soon as its entry is added. The overview and the
+  docs share it, so going from one to the other leaves the sidebar where it is.
 */
 
 import Link from "next/link";
 import { navGroups } from "../../registry/entries";
-import { SideNav } from "./_shell/side-nav";
-import { MobileNav } from "./_shell/mobile-nav";
-import { MotionSwitch, ThemeSwitch } from "./_shell/preferences";
+import { SideNav } from "../docs/_shell/side-nav";
+import { MobileNav } from "../docs/_shell/mobile-nav";
+import { MotionSwitch, ThemeSwitch } from "../docs/_shell/preferences";
 
 /* two drops joined by a neck: the whole idea, small */
 function Mark() {
@@ -22,7 +23,7 @@ function Mark() {
   );
 }
 
-export default function DocsLayout({ children }: LayoutProps<"/docs">) {
+export default function DocsLayout({ children }: LayoutProps<"/">) {
   const groups = navGroups();
   return (
     <div className="flex flex-1 flex-col font-sans">
