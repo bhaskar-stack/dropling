@@ -50,7 +50,7 @@
 */
 
 import { spring, reduced, animate, requestPaint } from "../core/spring.js";
-import { watchPointer } from "./character.js";
+import { watchPointer } from "./pointer.js";
 import { babble } from "./mascot.js";
 
 /** @typedef {import("./mascot.js").MascotState} PersonaState */

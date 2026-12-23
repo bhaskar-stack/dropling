@@ -111,17 +111,17 @@ function Share() {
       <div className="flex h-[316px] flex-col gap-3">
         <div className="flex items-center justify-between">
           <div className="flex flex-col gap-2" aria-hidden="true">
-            <span className="h-3 w-40 rounded bg-fg/10" />
-            <span className="h-2 w-28 rounded bg-fg/5" />
+            <span className="h-3 w-40 rounded bg-tint-strong" />
+            <span className="h-2 w-28 rounded bg-tint" />
           </div>
           <Popover align="end" width={288} panelLabel="Share Q3 plan" onOpenChange={(o) => { if (!o) setCopied(false); }}
             trigger={<><HugeiconsIcon icon={Share08Icon} size={16} strokeWidth={1.7} />Share</>}>
             <div className="flex flex-col gap-3">
-              <div className="flex items-center gap-2 rounded-lg bg-fg/5 py-1.5 pr-1.5 pl-2.5">
+              <div className="flex items-center gap-2 rounded-lg bg-tint py-1.5 pr-1.5 pl-2.5">
                 <HugeiconsIcon icon={Link01Icon} size={16} strokeWidth={1.7} className="shrink-0 text-muted" />
                 <span className="min-w-0 flex-1 truncate text-[13px] text-muted">goo.kit/d/q3-plan-8f2a</span>
                 <button type="button" onClick={() => setCopied(true)}
-                  className="cursor-pointer rounded-md px-2 py-1 text-[12px] font-semibold outline-none hover:bg-fg/5 focus-visible:bg-fg/10" style={{ color: "var(--gk-color-accent-text)" }}>
+                  className="cursor-pointer rounded-md px-2 py-1 text-[12px] font-semibold outline-none hover:bg-tint focus-visible:bg-tint-strong" style={{ color: "var(--gk-color-accent-text)" }}>
                   {copied ? "Copied" : "Copy"}
                 </button>
               </div>
@@ -161,7 +161,7 @@ function Toolbar() {
           {TOOLS.map((t) => (
             <button key={t.key} type="button" aria-label={t.label} aria-pressed={toggles(t.key) ? !!on[t.key] : undefined}
               onClick={toggles(t.key) ? () => setOn((o) => ({ ...o, [t.key]: !o[t.key] })) : undefined}
-              className="grid size-9 cursor-pointer place-items-center rounded-xl outline-none hover:bg-fg/5 focus-visible:bg-fg/10 aria-pressed:text-[color:var(--gk-color-accent-text)]">
+              className="grid size-9 cursor-pointer place-items-center rounded-xl outline-none hover:bg-tint focus-visible:bg-tint-strong aria-pressed:text-[color:var(--gk-color-accent-text)]">
               <HugeiconsIcon icon={t.icon} size={18} strokeWidth={1.7} />
             </button>
           ))}

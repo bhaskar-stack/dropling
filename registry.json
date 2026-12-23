@@ -162,6 +162,11 @@
           "target": "goo/components/blob/blob.tsx"
         },
         {
+          "path": "engines/alive.js",
+          "type": "registry:file",
+          "target": "goo/engines/alive.js"
+        },
+        {
           "path": "engines/avatar-group.js",
           "type": "registry:file",
           "target": "goo/engines/avatar-group.js"
@@ -172,19 +177,29 @@
           "target": "goo/engines/blob.js"
         },
         {
-          "path": "engines/character.js",
+          "path": "engines/creature.js",
           "type": "registry:file",
-          "target": "goo/engines/character.js"
+          "target": "goo/engines/creature.js"
         },
         {
-          "path": "engines/turn.js",
+          "path": "engines/orb-gpu.js",
           "type": "registry:file",
-          "target": "goo/engines/turn.js"
+          "target": "goo/engines/orb-gpu.js"
         },
         {
-          "path": "core/body.js",
+          "path": "engines/orb-math.js",
           "type": "registry:file",
-          "target": "goo/core/body.js"
+          "target": "goo/engines/orb-math.js"
+        },
+        {
+          "path": "engines/orb-morph.js",
+          "type": "registry:file",
+          "target": "goo/engines/orb-morph.js"
+        },
+        {
+          "path": "engines/pointer.js",
+          "type": "registry:file",
+          "target": "goo/engines/pointer.js"
         },
         {
           "path": "core/filter.js",
@@ -287,7 +302,7 @@
       "name": "blob",
       "type": "registry:item",
       "title": "Blob",
-      "description": "A goo character to give an empty state or an assistant some life: it breathes, blinks and watches the pointer. Use for: Avatars for agents, bots or people without a photo: a name always gives the same Blob. Showing who's away: it turns its back. Empty states and placeholders that should feel alive. Not for: Showing what an agent is doing: use Mascot.",
+      "description": "A small goo creature for every name, in twelve shapes: it breathes, blinks and watches the pointer. Use for: Avatars for agents, bots or people without a photo: a name always gives the same Blob. Showing who's away: it turns its back. Empty states and placeholders that should feel alive. Not for: Showing what an agent is doing: use Mascot.",
       "files": [
         {
           "path": "components/blob/blob.tsx",
@@ -300,24 +315,39 @@
           "target": "goo/components/blob/blob.css"
         },
         {
+          "path": "engines/alive.js",
+          "type": "registry:file",
+          "target": "goo/engines/alive.js"
+        },
+        {
           "path": "engines/blob.js",
           "type": "registry:file",
           "target": "goo/engines/blob.js"
         },
         {
-          "path": "engines/character.js",
+          "path": "engines/creature.js",
           "type": "registry:file",
-          "target": "goo/engines/character.js"
+          "target": "goo/engines/creature.js"
         },
         {
-          "path": "engines/turn.js",
+          "path": "engines/orb-gpu.js",
           "type": "registry:file",
-          "target": "goo/engines/turn.js"
+          "target": "goo/engines/orb-gpu.js"
         },
         {
-          "path": "core/body.js",
+          "path": "engines/orb-math.js",
           "type": "registry:file",
-          "target": "goo/core/body.js"
+          "target": "goo/engines/orb-math.js"
+        },
+        {
+          "path": "engines/orb-morph.js",
+          "type": "registry:file",
+          "target": "goo/engines/orb-morph.js"
+        },
+        {
+          "path": "engines/pointer.js",
+          "type": "registry:file",
+          "target": "goo/engines/pointer.js"
         },
         {
           "path": "core/filter.js",
@@ -1088,7 +1118,7 @@
       "name": "mascot",
       "type": "registry:item",
       "title": "Mascot",
-      "description": "A Blob that shows what an agent is doing by how its goo behaves. Use for: The face of an assistant or AI feature, beside a chat or an input. Showing what an agent is doing at a glance. Not for: Screens where the agent is the whole page: use Persona.",
+      "description": "A drop of goo with a face, that shows what an agent is doing by the shape it takes. Use for: The face of an assistant or AI feature, beside a chat or an input. Showing what an agent is doing at a glance. Not for: Screens where the agent is the whole page: use Persona.",
       "files": [
         {
           "path": "components/mascot/mascot.tsx",
@@ -1101,9 +1131,19 @@
           "target": "goo/components/mascot/mascot.css"
         },
         {
-          "path": "engines/character.js",
+          "path": "engines/alive.js",
           "type": "registry:file",
-          "target": "goo/engines/character.js"
+          "target": "goo/engines/alive.js"
+        },
+        {
+          "path": "engines/creature.js",
+          "type": "registry:file",
+          "target": "goo/engines/creature.js"
+        },
+        {
+          "path": "engines/mascot-still.js",
+          "type": "registry:file",
+          "target": "goo/engines/mascot-still.js"
         },
         {
           "path": "engines/mascot.js",
@@ -1111,14 +1151,24 @@
           "target": "goo/engines/mascot.js"
         },
         {
-          "path": "engines/turn.js",
+          "path": "engines/orb-gpu.js",
           "type": "registry:file",
-          "target": "goo/engines/turn.js"
+          "target": "goo/engines/orb-gpu.js"
         },
         {
-          "path": "core/body.js",
+          "path": "engines/orb-math.js",
           "type": "registry:file",
-          "target": "goo/core/body.js"
+          "target": "goo/engines/orb-math.js"
+        },
+        {
+          "path": "engines/orb-morph.js",
+          "type": "registry:file",
+          "target": "goo/engines/orb-morph.js"
+        },
+        {
+          "path": "engines/pointer.js",
+          "type": "registry:file",
+          "target": "goo/engines/pointer.js"
         },
         {
           "path": "core/filter.js",
@@ -1496,9 +1546,14 @@
           "target": "goo/components/persona/persona.css"
         },
         {
-          "path": "engines/character.js",
+          "path": "engines/alive.js",
           "type": "registry:file",
-          "target": "goo/engines/character.js"
+          "target": "goo/engines/alive.js"
+        },
+        {
+          "path": "engines/creature.js",
+          "type": "registry:file",
+          "target": "goo/engines/creature.js"
         },
         {
           "path": "engines/mascot.js",
@@ -1506,19 +1561,29 @@
           "target": "goo/engines/mascot.js"
         },
         {
+          "path": "engines/orb-gpu.js",
+          "type": "registry:file",
+          "target": "goo/engines/orb-gpu.js"
+        },
+        {
+          "path": "engines/orb-math.js",
+          "type": "registry:file",
+          "target": "goo/engines/orb-math.js"
+        },
+        {
+          "path": "engines/orb-morph.js",
+          "type": "registry:file",
+          "target": "goo/engines/orb-morph.js"
+        },
+        {
           "path": "engines/persona.js",
           "type": "registry:file",
           "target": "goo/engines/persona.js"
         },
         {
-          "path": "engines/turn.js",
+          "path": "engines/pointer.js",
           "type": "registry:file",
-          "target": "goo/engines/turn.js"
-        },
-        {
-          "path": "core/body.js",
-          "type": "registry:file",
-          "target": "goo/core/body.js"
+          "target": "goo/engines/pointer.js"
         },
         {
           "path": "core/filter.js",

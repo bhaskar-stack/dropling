@@ -68,7 +68,7 @@
 }
 
 .gk-tabs-panel { padding-top: 16px; outline: none; border-radius: 8px; }
-.gk-tabs-panel:focus-visible { background: color-mix(in srgb, var(--gk-color-fg) 4%, transparent); }
+.gk-tabs-panel:focus-visible { background: color-mix(in srgb, var(--gk-color-fg) 4%, var(--gk-color-ground, transparent)); }
 
 @media (prefers-reduced-motion: reduce) {
   .gk-tabs-tab { transition: none; }

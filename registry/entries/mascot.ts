@@ -5,27 +5,27 @@ export const mascotEntry: DocsEntry = {
   title: "Mascot",
   category: "Characters",
   relationships: ["Attraction", "Commitment", "Origin", "Removal"],
-  summary: "A Blob that shows what an agent is doing by how its goo behaves.",
+  summary: "A drop of goo with a face, that shows what an agent is doing by the shape it takes.",
   whenToUse: [
     "The face of an assistant or AI feature, beside a chat or an input.",
     "Showing what an agent is doing at a glance.",
   ],
   notFor: "Screens where the agent is the whole page: use Persona.",
   states: [
-    { name: "Idle", color: "var(--gk-mascot-idle)", does: "Breathes, blinks and watches the pointer." },
-    { name: "Listening", color: "var(--gk-mascot-listening)", does: "Leans in and reaches an arm toward the input." },
-    { name: "Thinking", color: "var(--gk-mascot-thinking)", does: "Glances up as a drop buds off and circles its head." },
-    { name: "Speaking", color: "var(--gk-mascot-speaking)", does: "Its mouth moves with the voice; little drops pop off." },
-    { name: "Done", color: "var(--gk-mascot-done)", does: "Gulps, wobbles and smiles; a goo tick draws itself." },
-    { name: "Error", color: "var(--gk-mascot-error)", does: "Shudders, looks worried and drips a red drop." },
-    { name: "Sleeping", color: "var(--gk-mascot-sleeping)", does: "Sags, shuts its eyes and blows bubbles." },
+    { name: "Idle", color: "var(--gk-mascot-idle)", does: "Breathes, blinks, looks about and turns toward the pointer." },
+    { name: "Listening", color: "var(--gk-mascot-listening)", does: "Leans toward the input and grows an ear that swells with the voice." },
+    { name: "Thinking", color: "var(--gk-mascot-thinking)", does: "Its curl winds up like soft serve, faster the harder it works." },
+    { name: "Speaking", color: "var(--gk-mascot-speaking)", does: "Its mouth opens with the voice, and each word runs up its curl." },
+    { name: "Done", color: "var(--gk-mascot-done)", does: "Squashes, hops twice with its arms up and lands grinning." },
+    { name: "Error", color: "var(--gk-mascot-error)", does: "Melts into a puddle, its eyes sliding down." },
+    { name: "Sleeping", color: "var(--gk-mascot-sleeping)", does: "Sinks flat, eyes shut, with a bubble that fills as it breathes out." },
   ],
   props: [
     { name: "state", type: "\"idle\" | \"listening\" | \"thinking\" | \"speaking\" | \"done\" | \"error\" | \"sleeping\"", default: "\"idle\"", description: "What the agent is doing." },
-    { name: "intensity", type: "number", default: "0.5", description: "How hard it's working, 0 to 1: more drops, faster, and quicker breathing." },
-    { name: "level", type: "number", description: "The voice, 0 to 1: drives the mouth when speaking and the reach when listening. Leave it out and it babbles on its own." },
-    { name: "toward", type: "\"down\" | \"up\" | \"left\" | \"right\"", default: "\"down\"", description: "Where the input is, so listening leans and reaches that way." },
-    { name: "seed", type: "string | number", default: "\"mascot\"", description: "Its body: the same seed always gives the same Mascot, so a product can pick its own." },
+    { name: "intensity", type: "number", default: "0.5", description: "How hard it's working, 0 to 1: its curl winds tighter and faster, and it breathes quicker." },
+    { name: "level", type: "number", description: "The voice, 0 to 1: drives its mouth when speaking and its ear when listening. Leave it out and it babbles on its own." },
+    { name: "toward", type: "\"down\" | \"up\" | \"left\" | \"right\"", default: "\"down\"", description: "Where the input is, so listening leans that way and grows its ear on that side." },
+    { name: "seed", type: "string | number", default: "\"mascot\"", description: "Its build, a little wider, taller or wider-eyed: the same seed always gives the same Mascot, so a product can pick its own." },
     { name: "size", type: "number", default: "96", description: "Width and height in px." },
     { name: "name", type: "string", default: "\"Assistant\"", description: "Who it is, for its label: \"Assistant, thinking\"." },
     { name: "labels", type: "Partial<Record<state, string>>", description: "The words for each state in its label and announcements, to change them or translate them." },
@@ -43,15 +43,14 @@ export const mascotEntry: DocsEntry = {
     "The words for each state can be changed or translated with labels; an error reads \"ran into a problem\" by default.",
     "Facing away isn't announced. When it means something, say so on the page or through labels.",
     "A poke (click or tap) is only for delight and does nothing else, so there's nothing a keyboard user misses.",
-    "The state never rests on colour alone, with or without colors: the error's red comes with worried eyes and a shudder, done's green or brighter shade with a smile and a tick.",
+    "The state never rests on colour alone, with or without colors: every state has an outline of its own, so error is a puddle and done has its arms up, whatever the colour.",
     "With colors, the eyes turn white on the light theme and near black on the dark one, where the colours are lighter, so they keep their contrast on every state.",
   ],
   reducedMotion:
-    "Each state is a still pose and changes cut from one to the next: the arm reached out, one drop above its head, the mouth half open, " +
-    "the tick drawn, the red drop hanging, one bubble afloat, the sag and shut eyes. No breathing, blinking, fidgeting or reacting, and it faces another way at once. " +
-    "The sheen, the floor glow and the shade shift stay.",
+    "Each state is a still pose and changes cut from one to the next: the ear out, the curl wound, the mouth open, the arms up, the puddle, the bubble half full. " +
+    "No breathing, blinking, hopping or reacting, and it faces another way at once.",
   clip:
-    "10 s loop: idle and watching; text is typed below and it leans in, reaching toward it; sent, it thinks, drops starting to circle " +
-    "faster as intensity rises; the reply streams in and its mouth talks, popping drops; done, it gulps and the tick draws itself; a short " +
-    "error shudders and drips red; then it sags and falls asleep, bubbles floating off.",
+    "10 s loop: idle and watching; text is typed beside it and it leans in, growing an ear; sent, its curl winds up, faster as intensity rises; " +
+    "the reply streams in and its mouth talks, each word running up the curl; done, it hops with its arms up; an error melts it into a puddle; " +
+    "then it gathers itself up, sinks and falls asleep, a bubble filling as it breathes.",
 };

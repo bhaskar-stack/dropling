@@ -30,6 +30,8 @@
 .gk-persona {
   display: inline-block;
   flex-shrink: 0;
+  user-select: none;                          /* poked twice, it doesn't pick up the text beside it */
+  -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;   /* a poke startles it; no grey flash on top */
   vertical-align: middle;
   line-height: 0;

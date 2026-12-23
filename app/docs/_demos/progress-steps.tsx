@@ -11,7 +11,7 @@ import { DemoStage } from "../_shell/demo-stage";
 import { DemoFrame } from "../_shell/demo-frame";
 
 const PRIMARY = "h-8 rounded-lg bg-fg px-3 text-sm font-medium text-bg hover:opacity-90 disabled:opacity-40";
-const QUIET = "h-8 rounded-lg border border-[color:var(--gk-color-edge)] px-3 text-sm hover:bg-fg/5 disabled:opacity-40 disabled:hover:bg-transparent";
+const QUIET = "h-8 rounded-lg border border-[color:var(--gk-color-edge)] px-3 text-sm hover:bg-tint disabled:opacity-40 disabled:hover:bg-transparent";
 
 /* by hand: Continue pours the bar on, Back draws it in, and a finished step takes you back to it */
 const CHECKOUT = [{ label: "Cart" }, { label: "Shipping" }, { label: "Payment" }, { label: "Review" }];
