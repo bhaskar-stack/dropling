@@ -79,9 +79,9 @@ function Autofill() {
   const [code, setCode] = useState("");
   return (
     <div className="flex flex-col items-center gap-5">
-      <div className="flex w-72 items-center gap-3 rounded-2xl border border-line bg-surface px-3 py-2.5 text-sm">
+      <div className="flex w-72 items-center gap-3 rounded-2xl border border-line bg-surface py-1.5 pr-1.5 pl-4 text-sm">
         <span className="flex-1 text-muted">Your code is <b className="font-semibold text-fg tabular-nums">739 204</b></span>
-        <button type="button" className="rounded-lg bg-fg px-3 py-1 text-xs font-medium text-bg" onClick={() => setCode(code ? "" : "739204")}>
+        <button type="button" className="cta" data-small onClick={() => setCode(code ? "" : "739204")}>
           {code ? "Clear" : "Fill in"}
         </button>
       </div>

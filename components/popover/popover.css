@@ -26,7 +26,8 @@
   height: 36px;
   padding: 0 14px 0 12px;
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--gk-radius-small);
+  corner-shape: var(--gk-corner);
   background: transparent;
   color: var(--gk-color-fg);
   font: inherit;

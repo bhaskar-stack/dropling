@@ -24,7 +24,7 @@ function useTicker(tick: () => void, ms: number) {
     return () => clearInterval(t);
   }, [paused, ms]);
   return (
-    <button type="button" onClick={() => setPaused((p) => !p)} className="h-8 rounded-lg border border-[color:var(--gk-color-edge)] px-3 text-sm hover:bg-tint">
+    <button type="button" onClick={() => setPaused((p) => !p)} className="cta" data-small data-quiet>
       {paused ? "Resume" : "Pause"}
     </button>
   );
@@ -54,8 +54,8 @@ function Waitlist() {
         <label className="sr-only" htmlFor="gk-demo-waitlist-email">Email</label>
         <input id="gk-demo-waitlist-email" type="email" autoComplete="email" placeholder="you@example.com" value={email} disabled={joined}
           onChange={(e) => setEmail(e.target.value)}
-          className="h-10 min-w-0 flex-1 rounded-xl border border-[color:var(--gk-color-edge)] bg-bg px-3 text-sm outline-none placeholder:text-muted focus-visible:border-fg disabled:opacity-60" />
-        <button type="submit" disabled={joined} className="h-10 rounded-xl bg-fg px-4 text-sm font-medium text-bg disabled:opacity-60">
+          className="text-field flex-1" />
+        <button type="submit" disabled={joined} className="cta">
           {joined ? "You're in" : "Join waitlist"}
         </button>
       </form>

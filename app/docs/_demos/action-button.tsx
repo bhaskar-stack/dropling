@@ -103,9 +103,9 @@ function Chat() {
         ))}
         <div className="mt-2 flex items-center gap-2">
           <ActionButton label="Attach" then="right" onOpenChange={setOpen}
-            style={{ ["--gk-action-button-size" as string]: "40px" }}
+            style={{ ["--gk-action-button-size" as string]: "44px" }}
             actions={Object.entries(SENDS).map(([label, s]) => ({ label, icon: s.icon, onSelect: () => send(label) }))} />
-          <span className="flex h-10 flex-1 items-center rounded-xl bg-surface px-3.5 text-sm text-muted">Message</span>
+          <span className="text-field flex flex-1 items-center text-muted!">Message</span>
         </div>
       </div>
     </DemoFrame>

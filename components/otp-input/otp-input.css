@@ -7,7 +7,7 @@
 
 .gk-otp-input {
   --gk-otp-input-well: color-mix(in srgb, var(--gk-color-fg) 5%, var(--gk-color-bg));   /* solid, so nothing behind the field shows through an empty cell */
-  --gk-otp-input-edge: var(--gk-color-edge);
+  --gk-otp-input-edge: var(--gk-color-edge-soft);
   --gk-otp-input-focus: var(--gk-color-accent);
   --gk-otp-input-ink: var(--gk-color-accent);
   --gk-otp-input-ink-text: var(--gk-color-accent-contrast);
@@ -30,13 +30,15 @@
   width: 44px;
   height: 52px;
   box-sizing: border-box;
-  border: 1px solid var(--gk-otp-input-edge);
-  border-radius: 12px;
-  background: var(--gk-otp-input-well);
-  transition: opacity .12s ease .14s, border-color .15s ease;
+  border: 1px solid transparent;     /* the edge line's own pixel, outside the well */
+  border-radius: var(--gk-radius-field);
+  corner-shape: var(--gk-corner);
+  background: var(--gk-otp-input-well) padding-box;
+  filter: drop-shadow(0 0 var(--gk-edge-blur) var(--gk-otp-input-edge)) drop-shadow(0 0 var(--gk-edge-blur) var(--gk-otp-input-edge));
+  transition: opacity .12s ease .14s, filter .15s ease;
 }
 .gk-otp-input-cell[data-filled] { opacity: 0; transition-delay: .14s, 0s, 0s; }
-.gk-otp-input-cell[data-active] { border-color: var(--gk-otp-input-focus); }
+.gk-otp-input-cell[data-active] { filter: drop-shadow(0 0 var(--gk-edge-blur) var(--gk-otp-input-focus)) drop-shadow(0 0 var(--gk-edge-blur) var(--gk-otp-input-focus)); }
 
 .gk-otp-input-ink-layer { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
 .gk-otp-input-ink, .gk-otp-input-nub, .gk-otp-input-drop { fill: var(--gk-otp-input-ink); transition: fill .2s ease; }
@@ -103,7 +105,7 @@
 .gk-otp-input-field::selection { background: transparent; }
 .gk-otp-input-field:disabled { cursor: not-allowed; }
 
-.gk-otp-input[data-invalid] .gk-otp-input-cell[data-active] { border-color: var(--gk-otp-input-wrong); }
+.gk-otp-input[data-invalid] .gk-otp-input-cell[data-active] { filter: drop-shadow(0 0 var(--gk-edge-blur) var(--gk-otp-input-wrong)) drop-shadow(0 0 var(--gk-edge-blur) var(--gk-otp-input-wrong)); }
 
 @media (prefers-reduced-motion: reduce) {
   .gk-otp-input-cell, .gk-otp-input-char, .gk-otp-input-char[data-on], .gk-otp-input-ink { transition: none; }

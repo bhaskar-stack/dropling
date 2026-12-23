@@ -7,7 +7,7 @@
 
 .gk-composer {
   --gk-composer-surface: light-dark(#ffffff, #1f1f1f);
-  --gk-composer-edge: light-dark(rgb(0 0 0 / .14), rgb(255 255 255 / .16));
+  --gk-composer-edge: var(--gk-color-edge-soft);
   --gk-composer-chip: 56px;
   /* focus shows by colour in here, never a ring */
   --gk-focus-bead: none;
@@ -27,7 +27,7 @@
   overflow: visible;
   pointer-events: none;
   z-index: 0;
-  filter: drop-shadow(0 0 .7px light-dark(rgb(0 0 0 / .3), rgb(255 255 255 / .28)));
+  filter: drop-shadow(0 0 var(--gk-edge-blur) var(--gk-composer-edge)) drop-shadow(0 0 var(--gk-edge-blur) var(--gk-composer-edge));
 }
 .gk-composer-goo g { fill: var(--gk-composer-surface); stroke: var(--gk-composer-surface); }
 .gk-composer-goo rect { stroke: none; }

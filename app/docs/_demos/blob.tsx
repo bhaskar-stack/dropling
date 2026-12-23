@@ -9,6 +9,7 @@ import { Blob, type BlobShape } from "../../../components/blob/blob";
 import { SegmentedControl } from "../../../components/segmented-control/segmented-control";
 import { DemoFrame } from "../_shell/demo-frame";
 import { DemoStage } from "../_shell/demo-stage";
+import { Field } from "../_shell/form";
 import { Sizes } from "../_shell/sizes";
 import { CornerPicker } from "../_shell/state-picker";
 
@@ -100,11 +101,7 @@ function NameIt() {
   return (
     <div className="flex w-72 flex-col items-center gap-6 self-center">
       <Blob seed={seed} size={190} label={`The Blob for ${seed}`} />
-      <label className="flex w-full flex-col gap-1.5 text-sm">
-        <span className="text-muted">Name</span>
-        <input value={name} onChange={(e) => setName(e.target.value)} spellCheck={false} autoComplete="off"
-          className="rounded-lg border border-line bg-surface px-3 py-2 text-base outline-none focus-visible:border-fg/40" />
-      </label>
+      <Field label="Name" className="w-full">{(id) => <input id={id} value={name} onChange={(e) => setName(e.target.value)} spellCheck={false} autoComplete="off" className="text-field" />}</Field>
     </div>
   );
 }

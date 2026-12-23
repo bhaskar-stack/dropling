@@ -154,7 +154,7 @@ function Consent() {
             { value: "age", label: "I'm 16 or older" },
           ]} />
           <button type="button" disabled={!ready}
-            className="mt-2 h-10 rounded-2xl bg-fg text-sm font-medium text-bg transition-opacity duration-200 disabled:opacity-30">
+            className="cta mt-2">
             Create account
           </button>
         </>
