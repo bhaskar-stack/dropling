@@ -32,6 +32,7 @@
   drop hanging, one bubble afloat.
 */
 
+import { narrow, GONE } from "./turn.js";
 import { spring } from "../core/spring.js";
 import { ensureGooFilter } from "../core/filter.js";
 import { character } from "./character.js";
@@ -237,7 +238,7 @@ const SLEEP_SAG = sag(0.86, 1.1), ERROR_SAG = sag(0.95, 1.03);
 /**
  * Everything a state adds to the body, for the server to draw at rest (and
  * the same as the still pose under reduced motion).
- * @param {import("./character.js").BlobShape} shape
+ * @param {Pick<import("./character.js").BlobShape, "parts">} shape  turned, if it is (turnShape)
  * @param {MascotState} state
  * @param {Toward} toward
  */
@@ -274,13 +275,13 @@ export const tickAt = (shape) => {
 /**
  * @param {SVGSVGElement} svg
  * @param {import("../core/mount.js").Scope} scope
- * @param {{ seed: string | number, state?: MascotState, intensity?: number, level?: number | null, toward?: Toward, watch?: boolean }} options
+ * @param {{ seed: string | number, state?: MascotState, intensity?: number, level?: number | null, toward?: Toward, watch?: boolean, facing?: import("./turn.js").Facing }} options
  */
-export function gooMascot(svg, scope, { seed, state: first = "idle", intensity = 0.5, level = null, toward = "down", watch = true }) {
+export function gooMascot(svg, scope, { seed, state: first = "idle", intensity = 0.5, level = null, toward = "down", watch = true, facing = "front" }) {
   let state = first, breathAt = intensity;
   /* each state's goo comes in and draws back on its own spring, so a change flows */
   const amounts = Object.fromEntries(["reach", "orbit", "drip", "bubble"].map((n) => [n, spring(0, AMOUNT)]));
-  const tick = spring(0, TICK);
+  const tick = spring(0, TICK), tickX = spring(0, AMOUNT), tickY = spring(0, AMOUNT);
   const mouth = { pts: Array.from({ length: 6 }, () => spring(0, MOUTH)), w: spring(0, MOUTH) };
   const born = performance.now();
   /** @type {{ t: number, side: number }[]} */
@@ -299,7 +300,7 @@ export function gooMascot(svg, scope, { seed, state: first = "idle", intensity =
     extras, paint,
   });
 
-  const c = character(svg, scope, { seed, watch, cls: "gk-mascot", act: actFor(state) });
+  const c = character(svg, scope, { seed, watch, facing, cls: "gk-mascot", act: actFor(state) });
   const dripLayer = c.layer("drip", { goo: true });
   const dripEls = [0, 1].map(() => dripLayer.appendChild(document.createElementNS("http://www.w3.org/2000/svg", "circle")));
   const tickLayer = c.layer("tick", { goo: ensureGooFilter("gk-mascot-tick", TICK_GOO) });
@@ -337,7 +338,10 @@ export function gooMascot(svg, scope, { seed, state: first = "idle", intensity =
   function paint(ctx) {
     const { main, face, now } = ctx, t = now - born;
     const d = dripCircles(main, ctx.calm ? 0.42 : (t % DRIP_MS) / DRIP_MS, amounts.drip.x);
-    const tk = tickCircles(...tickAt(c.shape()), main.r / 28, ctx.calm ? (state === "done" ? 1 : 0) : clamp01(tick.x));
+    /* the tick keeps to the corner with the most room, so it moves over if it turns round while it's out */
+    const spot = tickAt(c.stance()), out = tick.x > 0.02 && !ctx.calm;
+    [tickX, tickY].forEach((s, i) => { if (s.target !== spot[i]) { if (out) s.set(spot[i]); else s.jump(spot[i]); } });
+    const tk = tickCircles(tickX.x, tickY.x, main.r / 28, ctx.calm ? (state === "done" ? 1 : 0) : clamp01(tick.x));
     const place = (els, cs) => els.forEach((el, i) => {
       const cc = cs[i] ?? { x: 0, y: 0, r: 0 };
       el.setAttribute("cx", cc.x.toFixed(2));
@@ -351,6 +355,8 @@ export function gooMascot(svg, scope, { seed, state: first = "idle", intensity =
     m.pts.forEach((v, i) => to(mouth.pts[i], v, ctx.calm));
     to(mouth.w, m.w, ctx.calm);
     mouthEl.setAttribute("d", mouthPath(face.x, face.y + face.r * 2.3, mouth.pts.map((s) => s.x)));
+    mouthEl.setAttribute("transform", narrow(face.x, face.k) ?? "");
+    mouthEl.setAttribute("visibility", face.k < GONE ? "hidden" : "inherit");
     mouthEl.setAttribute("stroke-width", Math.max(0, mouth.w.x).toFixed(2));
   }
 
@@ -407,5 +413,6 @@ export function gooMascot(svg, scope, { seed, state: first = "idle", intensity =
     setToward(to) { toward = to; c.setAct(actFor(state)); },
     setSeed: c.setSeed,
     setWatch: c.setWatch,
+    setFacing: c.setFacing,
   };
 }

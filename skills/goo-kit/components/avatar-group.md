@@ -33,7 +33,7 @@ export function Attendees() {
 
 | Prop | Type | Default | What it does |
 |---|---|---|---|
-| `people` | `{ name: string; src?: string }[]` | – | Who's in the group. A face without a photo is the Blob for that name. |
+| `people` | `{ name: string; src?: string; away?: boolean }[]` | – | Who's in the group. A face without a photo is the Blob for that name. Someone away turns their back (a photo fades). |
 | `size` | `number` | `36` | Face size in px, rim included. At 36 each face's visible slice is at least 24px wide. |
 | `max` | `number` | – | Most faces to show; the rest fold into a "+N" face that lists them. Pressing it pours them out of it, and pressing again drains them back. |
 | `rowSize` | `number` | – | Faces per row; past it they wrap onto the next row, which fuses with the one above. Defaults to one row, or to max + 1 with max. |
@@ -53,6 +53,7 @@ export function Attendees() {
 ## Accessibility
 
 - The group is a named group ("5 people: Ada, Bea and 3 more"); each face is an image or a button named for its person, and "+N" names everyone it hides.
+- Someone away has it in their name ("Ada, away"), so it isn't told by the turn or the fade alone.
 - "+N" is a button with aria-expanded; pressing it shows everyone (and the group's name already lists the count).
 - People joining and leaving change the group's name; the component doesn't announce each one, so a live list can say it in a way that suits the page.
 - Focus shows as the fan, the lift and the name pill, with no ring.

@@ -43,7 +43,7 @@ export function DemoStage({ scenes, tall = false, roomy = false }: { scenes: Sce
       <div key={scene.name} className={`flex ${tall ? (roomy ? "h-136 pb-6" : "h-116 pb-6") : roomy ? "h-113 pb-8" : "h-93 pb-8"} w-full items-start justify-center px-6 pt-8 sm:px-15`}>
         {scene.demo}
       </div>
-      <div className="flex flex-col items-center gap-2.5 px-6 pb-5">
+      <div className="flex flex-col items-center gap-2.5 px-3 pb-5 sm:px-6">
         {scenes.length > 1 && (
           <SegmentedControl aria-label="Demo" className="demo-stage-scenes" value={scene.name} onValueChange={setName}
             options={scenes.map((s) => ({ value: s.name, label: s.name }))} />

@@ -63,6 +63,11 @@
 }
 /* the eyes and the mouth are thick round strokes, so a mood is the same stroke bending */
 .gk-mascot-eyes { fill: none; stroke: var(--gk-mascot-eye); stroke-linecap: round; stroke-linejoin: round; transition: stroke .5s; }
+/* the tail, seen from behind: the body's own colour a good step darker, or lighter on a body that's near black, so it shows on any accent */
+.gk-mascot-tail { fill: none; stroke: color-mix(in oklab, var(--gk-mascot-ink), black 24%); stroke-linecap: round; transition: stroke .3s; }
+@supports (color: oklch(from red l c h)) {
+  .gk-mascot-tail { stroke: oklch(from var(--gk-mascot-ink) calc(l + clamp(-0.17, (0.3 - l) * 100, 0.55 - min(l, 0.55))) c h); }
+}
 /* the sheen: a lighter drop of the body's own colour, light on jelly without a gradient */
 .gk-mascot-sheen { fill: color-mix(in oklab, var(--gk-mascot-ink), white 38%); transition: fill .5s; }
 /* the floor glow: the body's colour, soft and faint */
@@ -82,5 +87,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gk-mascot-body, .gk-mascot-sheen, .gk-mascot-glow, .gk-mascot-tick { transition: none; }
+  .gk-mascot-body, .gk-mascot-sheen, .gk-mascot-tail, .gk-mascot-glow, .gk-mascot-tick { transition: none; }
 }
