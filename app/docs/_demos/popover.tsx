@@ -40,7 +40,7 @@ const copyName = (name: string, taken: string[]) => {
   for (let n = 1; ; n++) { const c = `${stem} copy${n > 1 ? ` ${n}` : ""}${ext}`; if (!taken.includes(c)) return c; }
 };
 
-function Files() {
+export function Files() {
   const [files, setFiles] = useState(START);
   const [said, setSaid] = useState("");
   const rows = useRef<HTMLUListElement>(null);
@@ -73,10 +73,10 @@ function Files() {
         {said || `${files.length} ${files.length === 1 ? "file" : "files"}`}
       </span>
     }>
-      {/* five whole rows fit, never part of one; it scrolls once there are more than that; a menu opens up or down to stay inside it (and the list scrolls
+      {/* five whole rows fit, never part of one. It scrolls once there are more than that, and only then: until it does, a menu may reach past its edge. A menu opens up or down to stay inside it (and the list scrolls
           a little first, if it must). It reaches into the panel's padding at the sides, so a submenu fits beside a menu,
           and both slim down in a narrow frame so it still does */}
-      <ul ref={rows} className="@container -mx-3 -my-3 flex h-[340px] flex-col overflow-y-auto px-3 [scrollbar-width:thin]">
+      <ul ref={rows} className={`@container -mx-3 -my-3 flex h-[340px] flex-col px-3 [scrollbar-width:thin] ${files.length > 5 ? "overflow-y-auto" : ""}`}>
         {files.map((f) => (
           <li key={f.name} data-file={f.name} className="flex h-[68px] shrink-0 items-center gap-3 border-t-[0.5px] border-fg/[0.16] first:border-t-0">
             <HugeiconsIcon icon={File01Icon} size={18} strokeWidth={1.6} className="shrink-0 text-muted" />

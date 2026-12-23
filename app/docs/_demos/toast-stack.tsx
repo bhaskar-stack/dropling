@@ -150,16 +150,23 @@ const SCRIPT = [
   ["join", "Lena"], ["rest"], ["online"], ["rest"], ["rest"], ["rest"], ["rest"], ["rest"], ["rest"],
 ] as const;
 
-function SharedDoc() {
+export function SharedDoc() {
   const toasts = useRef<ToastStackHandle>(null);
   const [paused, setPaused] = useState(false);
-  const [here, setHere] = useState<string[]>([]);
-  const step = useRef(0);
+  const [here, setHere] = useState<string[]>(["Ana"]);
+  const step = useRef(1);     // Ana's there already, so there's something to see soon after
   const hold = useRef(false);
   useEffect(() => { hold.current = paused; }, [paused]);
+  /* nobody joins or writes while it's out of sight, or a screen reader would hear about a doc further down the page */
+  const doc = useRef<HTMLDivElement>(null), seen = useRef(false);
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => { seen.current = e.isIntersecting; });
+    io.observe(doc.current!);
+    return () => io.disconnect();
+  }, []);
   useEffect(() => {
     const t = setInterval(() => {
-      if (hold.current) return;
+      if (hold.current || !seen.current) return;
       const line = SCRIPT[step.current++ % SCRIPT.length];
       if (step.current % SCRIPT.length === 1) setHere([]);
       // a new round starts clean: last round's mentions (kept while someone was reading) go
@@ -194,7 +201,7 @@ function SharedDoc() {
       </span>
     }>
       <Surface toasts={toasts} onPause={setPaused}>
-        <div className="flex flex-col gap-2.5">
+        <div ref={doc} className="flex flex-col gap-2.5">
           <span className="h-3 w-2/3 rounded bg-tint-strong" aria-hidden="true" />
           <span className="h-2 w-full rounded bg-tint" aria-hidden="true" />
           <span className="h-2 w-11/12 rounded bg-tint" aria-hidden="true" />

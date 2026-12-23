@@ -41,7 +41,7 @@ const LIFT_IN_MS = 220;          // the lift coming up as it's picked, like a ho
 /* pulled by hand (a swipe): a little slack while the band reaches out for the bin, then the thing goes with the
    pointer one to one; let go short and it springs back */
 const PULL_SLACK_PX = 18, PULL_REACH_PX = 70, PULL_LIFT_PX = 14, RETURN_MS = 260;
-const BEADS = 40;                // drops along the band, close enough that the goo melts them into one shape
+const BEADS = 40, BEAD_PX = 5;   // drops along the band, and never further apart than this, so the goo melts them into one shape however far off the bin is
 const HEAD_PX = 5;               // the band's tip, going into the bin
 const ROOT_MAX_PX = 24;          // the band's root at most (a tall thing squashes down to meet it)
 const STAGGER_MS = 90;           // between one thing and the next
@@ -159,7 +159,7 @@ export function deleteItems(root, scope) {
       const a = { x: r.left + x0 + rootR * 0.35, y: r.top + y0 + cy };   // over the mouth, so the cut end is rounded off
       const grow = Math.min(1, reach * 4);
       d.parts.forEach((bead, i) => {
-        const q = i / (BEADS - 1), u = tail + (reach - tail) * q, p = along(a, b, u);
+        const q = i / (d.parts.length - 1), u = tail + (reach - tail) * q, p = along(a, b, u);
         const rad = !started ? 0 : (HEAD_PX + (rootR - HEAD_PX) * (1 - q) ** 2.8) * grow;
         bead.setAttribute("cx", p.x.toFixed(2));
         bead.setAttribute("cy", p.y.toFixed(2));
@@ -195,15 +195,15 @@ export function deleteItems(root, scope) {
   /** One pour, starting now: its band, in its own colour, and the thing measured where it stands. */
   function begin(/** @type {HTMLElement} */ el, /** @type {boolean} */ back, /** @type {() => void} */ done) {
     const make = () => { const e = document.createElementNS(NS, "circle"); e.setAttribute("r", "0"); g.append(e); return e; };
-    const parts = Array.from({ length: BEADS }, make);
+    // measured without anything left on it, so the mouth sits on its real left end
+    el.style.translate = el.style.clipPath = "";
+    const from = el.getBoundingClientRect(), to = mouth(), far = Math.hypot(to.x - from.left, to.y - from.top - from.height / 2) + ARC_PX;
+    const parts = Array.from({ length: Math.min(200, Math.max(BEADS, Math.ceil(far / BEAD_PX))) }, make);
     // it pours in its own colour: what it looks like where it stands, or one it names (a photo, its photo's)
     const own = getComputedStyle(el).getPropertyValue("--gk-delete-items-color").trim();
     const seen = seenAs(el);
     const colour = own || seen.colour;
     parts.forEach((e) => { e.style.fill = colour; });
-    // measured without anything left on it, so the mouth sits on its real left end
-    el.style.translate = el.style.clipPath = "";
-    const from = el.getBoundingClientRect();
     // a thing with no background of its own is lifted while it goes, as a hover would lift it, or its funnel
     // would be invisible against what's behind it: a rounded lift round its content, a little past it, so it
     // reads as that row picked up and not as a slab cut out of the list (its dividers stay out of it)
