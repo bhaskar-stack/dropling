@@ -84,12 +84,12 @@ vec4 grain(vec3 unused) {
 }`;
 
 const smooth = (a, b, v) => { const k = clamp((v - a) / (b - a)); return k * k * (3 - 2 * k); };
-const apart = (size) => clamp(1.95 + size * 0.0052, 2.1, 3.1), BALL = 0.64;
+const apart = (size) => clamp(1.95 + size * 0.0052, 2.1, 3.1), BALL = 0.8, LONGEST = 0.5;    // a ball near the others' size, with room left in the frame for its spines
 
 /** The grains: for each spine so many lines, and so many on each, enough for the longest it gets. */
 export function sown(size) {
   const n = size > 150 ? 39 : size > 50 ? 26 : 16, gap = apart(size) / (size / 2.7), wide = Math.sqrt(4 / n) * 1.45, out = [];
-  const lines = Math.max(8, Math.round((TURN * wide * BALL) / gap / 8) * 8), each = Math.ceil((0.66 + 0.55) / gap);
+  const lines = Math.max(8, Math.round((TURN * wide * BALL) / gap / 8) * 8), each = Math.ceil((1.03 * BALL + LONGEST) / gap);
   for (let i = 0; i < n; i++) for (let l = 0; l < lines; l++) for (let k = 0; k < each; k++) out.push(i, l, k);
   return { n, gap, lines, places: new Float32Array(out) };
 }
@@ -159,7 +159,7 @@ export function make(size) {
       const quick = { speaking: 18, listening: 18, searching: 10 }[k.state] ?? 6, { thinking, done } = k.w;
       goo.creep = (goo.creep + dt * (0.5 + 2.2 * k.lv + 1.4 * thinking + 1.2 * k.w.searching) * (1 - 0.8 * done)) % 1;
       if (k.still) goo.creep = 0.5;
-      goo.ball = BALL + 0.15 * done + 0.04 * thinking + 0.02 * k.w.error;
+      goo.ball = BALL + 0.12 * done + 0.02 * thinking - 0.08 * k.w.error;
       goo.limp = k.w.error * mix(0.55, 1, smooth(0.42, 1, k.open));
       /* thinking, most of them slide in to a belt round its middle, and the belt tumbles; the few left over lie flat at either end */
       const roll = thinking * (k.still ? 0.5 : 0.5 + 0.75 * Math.sin(k.t * 0.8)), pitch = thinking * (k.still ? -0.2 : 0.34 * Math.sin(k.t * 0.57 + 1) - 0.1), cr = Math.cos(roll), sr = Math.sin(roll);
@@ -169,11 +169,11 @@ export function make(size) {
         let to = Math.sign(y) * mix(0.34, 1, (Math.abs(y) - 0.62) / 0.38), turned = 0;
         if (slot >= 0) { to = slot % 2 ? 0.15 : -0.15; turned = (slot / belt.length) * TURN - Math.PI - a; turned -= Math.round(turned / TURN) * TURN; }
         const up = mix(y, to, thinking), wide = Math.sqrt(Math.max(0, 1 - up * up)), round = a + turned * thinking;
-        const d = face([Math.cos(round) * wide, up, Math.sin(round) * wide]), row = slot >= 0 ? thinking * (0.36 + 0.14 * Math.sin(round * 3 - k.t * 5)) : 0;
+        const d = face([Math.cos(round) * wide, up, Math.sin(round) * wide]), row = slot >= 0 ? thinking * (0.34 + 0.12 * Math.sin(round * 3 - k.t * 5)) : 0;
         const close = Math.max(0, d[0] * k.finger[0] + d[1] * k.finger[1] + d[2] * k.finger[2]);
         const want = length(d, i, k) + 0.34 * k.press * close ** 14;                                   // a pointer is a magnet
         long[i] += (want - long[i]) * ease(dt, k.state === "done" ? 4 + 9 * (0.5 + 0.5 * d[1]) : quick);   // done, they settle from the top down
-        P.set([...d, Math.min(0.58, long[i] + row)], i * 4); Q.set(face(first[i]), i * 4);
+        P.set([...d, Math.min(LONGEST, long[i] * 0.95 + row)], i * 4); Q.set(face(first[i]), i * 4);
       }
     },
     draw(front, _back, s, k, px) {
