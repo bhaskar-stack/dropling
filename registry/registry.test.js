@@ -30,7 +30,7 @@ test("every component on disk can be installed, and has an example that uses it"
 test("an install brings what's needed several imports deep, and no tests", () => {
   const { files, packages } = filesFor("avatar-group");
   /* its faces are Blobs, whose body is in an engine only Blob's engine imports */
-  for (const f of ["components/blob/blob.tsx", "components/blob/blob.css", "engines/character.js", "core/focus-bead.js", "theme/tokens.css"]) assert.ok(files.includes(f), f);
+  for (const f of ["components/blob/blob.tsx", "components/blob/blob.css", "engines/creature.js", "core/focus-bead.js", "theme/tokens.css"]) assert.ok(files.includes(f), f);
   assert.deepEqual(files.filter((f) => f.includes(".test.")), []);
   assert.deepEqual(packages, []);
   assert.deepEqual(filesFor("popover").packages, ["@hugeicons/core-free-icons", "@hugeicons/react"]);

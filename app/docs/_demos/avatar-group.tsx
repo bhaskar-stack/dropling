@@ -24,7 +24,7 @@ function useTicker(tick: () => void, ms: number) {
     return () => clearInterval(t);
   }, [paused, ms]);
   return (
-    <button type="button" onClick={() => setPaused((p) => !p)} className="h-8 rounded-lg border border-[color:var(--gk-color-edge)] px-3 text-sm hover:bg-fg/5">
+    <button type="button" onClick={() => setPaused((p) => !p)} className="h-8 rounded-lg border border-[color:var(--gk-color-edge)] px-3 text-sm hover:bg-tint">
       {paused ? "Resume" : "Pause"}
     </button>
   );

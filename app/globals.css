@@ -23,6 +23,9 @@
   --color-fg: var(--site-color-fg);
   --color-muted: var(--site-color-muted);
   --color-line: var(--site-color-line);
+  /* quiet fills, solid so nothing behind them shows through */
+  --color-tint: color-mix(in srgb, var(--site-color-fg) 5%, var(--gk-color-ground, var(--site-color-surface)));
+  --color-tint-strong: color-mix(in srgb, var(--site-color-fg) 10%, var(--gk-color-ground, var(--site-color-surface)));
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -41,21 +44,21 @@ html, body, .no-scrollbar { overscroll-behavior: none; }
 html::-webkit-scrollbar, .no-scrollbar::-webkit-scrollbar { display: none; }
 
 /* The demo stage's tools: the colour picker and the reduce-motion switch.
-   They're the kit's own Segmented Control and Switch, set in panes of
-   frosted glass and kept in the site's black and white whatever colour the
+   They're the kit's own Segmented Control and Switch, on solid panes with
+   a lit top edge, and kept in the site's black and white whatever colour the
    demos are in. The picker's colours are small glossy beads, and the chosen
    one sits on a raised tile: the Segmented Control's capsule, so it lets go
    of one colour and lands on the next. The tile has to be opaque, or the goo
    filter would cut it away. */
 :root {
-  --stage-tool-glass: color-mix(in srgb, var(--site-color-fg) 4%, rgb(255 255 255 / .6));
+  --stage-tool-pane: color-mix(in srgb, var(--site-color-fg) 4%, #fdfdfd);
   --stage-tool-edge: color-mix(in srgb, var(--site-color-fg) 9%, transparent);
   --stage-tool-shine: rgb(255 255 255 / .9);
   --stage-tool-tile: #ffffff;
   --stage-tool-lift: drop-shadow(0 1px 1.5px rgb(0 0 0 / .14)) drop-shadow(0 2px 5px rgb(0 0 0 / .07));
 }
 :root[data-gk-theme="dark"] {
-  --stage-tool-glass: color-mix(in srgb, var(--site-color-fg) 6%, rgb(18 18 18 / .6));
+  --stage-tool-pane: color-mix(in srgb, var(--site-color-fg) 6%, var(--site-color-surface));
   --stage-tool-edge: color-mix(in srgb, var(--site-color-fg) 10%, transparent);
   --stage-tool-shine: rgb(255 255 255 / .08);
   --stage-tool-tile: color-mix(in srgb, var(--site-color-fg) 16%, var(--site-color-surface));
@@ -63,13 +66,11 @@ html::-webkit-scrollbar, .no-scrollbar::-webkit-scrollbar { display: none; }
 }
 .gk-segmented-control.accent-picker {
   --gk-color-accent: var(--site-color-fg);
-  -webkit-backdrop-filter: blur(12px) saturate(1.4);
-  backdrop-filter: blur(12px) saturate(1.4);
   box-shadow: inset 0 0 0 1px var(--stage-tool-edge), inset 0 1px 0 var(--stage-tool-shine);
 }
 
 .gk-segmented-control.accent-picker {
-  --gk-segmented-control-track: var(--stage-tool-glass);
+  --gk-segmented-control-track: var(--stage-tool-pane);
   --gk-segmented-control-ink: var(--stage-tool-tile);
   gap: 2px;
 }
@@ -135,13 +136,14 @@ html[data-site-accent="green"] .accent-picker[data-static] [data-accent-option="
 .motion-switch .gk-switch-goo g { transition: fill .2s ease, stroke .2s ease; }
 @media (prefers-reduced-motion: reduce) { .accent-picker-bead, .motion-switch label, .motion-switch .gk-switch-goo g { transition: none; } }
 
-/* the demo stage: a faint dot grid, like a bench to try things on */
+/* the demo stage: plain, so the component is the only thing on it to look at */
 .demo-stage {
-  background-color: var(--site-color-surface);
-  background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--site-color-fg) 9%, transparent) 1px, transparent 0);
-  background-size: 18px 18px;
-  background-position: center;
+  background: var(--site-color-surface);
+  --gk-color-ground: var(--site-color-surface);        /* the controls on it are solid, tinted from this */
+  user-select: none;                                 /* it's for playing with: two quick clicks shouldn't pick up a label nearby */
+  -webkit-user-select: none;
 }
+.demo-stage :is(input, textarea, [contenteditable]) { user-select: text; -webkit-user-select: text; }
 /* its scene switcher is the site's, not a demo: black and white whatever colour the demos are in */
 .demo-stage .demo-stage-scenes {
   --gk-segmented-control-ink: var(--site-color-fg);
@@ -154,13 +156,10 @@ html[data-site-accent="green"] .accent-picker[data-static] [data-accent-option="
 /* closer together on a phone, so five scenes fit across the stage */
 @media (max-width: 480px) { .demo-stage .demo-stage-scenes .gk-segmented-control-item { padding-inline: 8px; } }
 
-/* the Mascot and Persona effort picker, stacked in the stage's corner: compact rows, labels on one left edge, and the
-   track's corners its pill's radius plus its padding, so the two curves run parallel */
-.demo-effort .gk-segmented-control[data-orientation="vertical"] { border-radius: 16px; }
-.demo-effort .gk-segmented-control-item { padding: 5px 14px 5px 10px; font-size: 13px; line-height: 16px; text-align: left; }
-
-/* and their seven states, a touch tighter than the control's own spacing so all of them fit along the stage's bottom */
-.demo-states .gk-segmented-control-item { padding: 6px 11px; }
+/* the Mascot and Persona state picker, stacked in the stage's corner: compact rows, dots and names on one left edge.
+   Lying in a row on a phone, its track runs the whole way under the states, past the edge it scrolls at */
+.demo-states .gk-segmented-control { max-width: none; }
+.demo-states .gk-segmented-control-item { padding: 6px 14px 6px 10px; font-size: 13px; line-height: 16px; text-align: left; }
 
 /* the demo total's bump as a let-go tip arrives */
 .demo-bump { animation: demo-bump .42s cubic-bezier(.3, 1.6, .5, 1); }

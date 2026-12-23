@@ -42,7 +42,7 @@
 .gk-expandable-card-card:focus-visible { outline: none; }   /* the focus bead shows where focus is */
 .gk-expandable-card-face { display: block; transition: opacity .12s ease; }
 /* while it's out, the slot is empty (the drop sits in it) and its face has melted away; home, the face is back at once */
-.gk-expandable-card-card[data-out] { border-color: transparent; background: color-mix(in srgb, var(--gk-color-fg) 5%, transparent); }
+.gk-expandable-card-card[data-out] { border-color: transparent; background: color-mix(in srgb, var(--gk-color-fg) 5%, var(--gk-color-ground, transparent)); }
 .gk-expandable-card-card[data-out] .gk-expandable-card-face { opacity: 0; transition-duration: .1s; }
 
 /* ---- the stage ---- */

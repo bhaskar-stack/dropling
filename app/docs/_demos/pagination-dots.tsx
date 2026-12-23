@@ -18,7 +18,7 @@ const Chevron = ({ back }: { back?: boolean }) => (
     <path d={back ? "M10 3.5 5.5 8l4.5 4.5" : "m6 3.5 4.5 4.5L6 12.5"} stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
-const ARROW = "grid size-8 place-items-center rounded-full text-muted transition-colors hover:bg-fg/5 hover:text-fg disabled:opacity-30 disabled:hover:bg-transparent";
+const ARROW = "grid size-8 place-items-center rounded-full text-muted transition-colors hover:bg-tint hover:text-fg disabled:opacity-30 disabled:hover:bg-transparent";
 
 /* a card of slides with the dots and arrows under it; the dots and slides are linked as tabs and panels. art sits
    across the top of the card, shared by every slide. With gooText the title and the count morph through goo on a
