@@ -13,10 +13,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { READY, entryBySlug } from "../../../../registry/entries";
-import registry from "../../../../registry.json";
-import { addCommand } from "../../../../registry/address.js";
 import { DEMOS } from "../../../docs/_demos";
 import { CodeBlock } from "../../../docs/_shell/code-block";
+import { Command, Files } from "../../../docs/_shell/get";
+import { asFile, pick } from "../../../docs/_shell/picks";
 import { TickToc, type TocItem } from "../../../docs/_shell/tick-toc";
 import { Page, Section } from "../../../docs/_shell/page-parts";
 
@@ -74,8 +74,7 @@ async function Entry({ params }: { params: PageProps<"/docs/[slug]">["params"] }
   const demos = DEMOS[slug];
   if (!entry || !demos) notFound();
   const { Demos } = demos;
-  const item = registry.items.find((i) => i.name === (entry.item ?? slug));
-  if (!item) notFound();
+  const { name, files, code } = pick(slug);
 
   return (
     <>
@@ -112,12 +111,13 @@ async function Entry({ params }: { params: PageProps<"/docs/[slug]">["params"] }
       )}
 
       <Section id="installation" title="Installation">
-        <p className="text-sm text-muted">
-          One command brings in the component and everything it needs. The tokens are imported once; see{" "}
-          <Link href="/docs/installation" className="font-medium underline decoration-line underline-offset-2 hover:decoration-fg">Installation</Link> for the setup.
+        <p className="text-sm text-muted text-pretty">
+          If it’s your first, there’s one import to add as well: see{" "}
+          <Link href="/docs/installation" className="font-medium text-fg underline decoration-line underline-offset-2 hover:decoration-fg">Installation</Link>.
         </p>
-        <CodeBlock label="Command" code={addCommand(item.name)} />
-        <CodeBlock label="Files" code={item.files.map((f) => f.target).join("\n")} />
+        <Command name={name} />
+        <Files name={name} files={files} />
+        <CodeBlock label="Example" code={asFile(code)} />
       </Section>
 
       <Section id="props" title="Props">

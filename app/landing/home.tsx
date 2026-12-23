@@ -2,19 +2,15 @@
    take one. The components do the showing; nothing here is a picture of them. */
 
 import Link from "next/link";
-import registry from "../../registry.json";
-import { READY, navGroups } from "../../registry/entries";
+import { navGroups } from "../../registry/entries";
 import { DocsBar } from "../docs/_shell/docs-bar";
 import { Overview } from "../docs/_shell/overview";
+import { PICKS } from "../docs/_shell/picks";
 import { Field } from "./field";
 import { GoesWith } from "./goes-with";
 import { Window, WindowNav } from "./window";
 import { Yours } from "./yours";
 
-/* a few to look through, with the files the command really brings (registry.json is what it reads) */
-const KEPT = ["slider", "tabs", "select", "switch", "stepper", "dial"].map((name) => ({
-  name, title: READY.find((e) => e.slug === name)!.title, files: registry.items.find((i) => i.name === name)!.files.map((f) => f.path),
-}));
 
 export function Home({ count }: { count: number }) {
   return (
@@ -42,12 +38,12 @@ export function Home({ count }: { count: number }) {
           <p>Everything a component needs, copied into your project.</p>
           <ol className="land-steps">
             <li><h3>Add it</h3><p>Its files go into one <code>goo</code> folder. Nothing joins your package.json.</p></li>
-            <li><h3>Bring in the colours, once</h3><p>Import <code>goo/theme/tokens.css</code> in your main stylesheet.</p></li>
+            <li><h3>Bring in the colours, once</h3><p>Import <code>goo/theme/tokens.css</code> where your app starts.</p></li>
             <li><h3>Make it fit</h3><p>Change how it looks or moves. No update will undo it.</p></li>
           </ol>
           <Link className="land-guide" href="/docs/installation">Read the installation guide</Link>
         </div>
-        <Yours items={KEPT} />
+        <Yours picks={PICKS.map(({ name, title, files }) => ({ name, title, files }))} />
       </div></section>
       <section className="land-last">
         <h2>Fewer things <i>to explain.</i></h2>

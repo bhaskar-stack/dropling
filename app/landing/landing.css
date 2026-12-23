@@ -85,13 +85,7 @@
 .land-steps h3 { font-size: 15px; line-height: 24px; font-weight: 500; } .land .land-steps p { font-size: 14px; max-width: 46ch; } .land-steps code { font-family: var(--font-geist-mono); font-size: .92em; color: var(--ink); }
 .land-guide { align-self: start; margin: auto 0 -6px; padding: 6px 0; font-size: 14px; font-weight: 500; text-decoration: underline; text-decoration-color: var(--site-color-line); text-underline-offset: 4px; transition: text-decoration-color .15s; } .land-guide:hover { text-decoration-color: var(--ink); }
 .land-guide:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
-.land-yours { min-width: 0; display: grid; gap: 20px; }
-.land-command { position: relative; display: flex; align-items: center; min-height: 56px; padding: 8px 52px 8px 16px; border-radius: 10px; background: var(--site-color-bg); }
-.land-command code { font-family: var(--font-geist-mono); font-size: 12.5px; line-height: 20px; overflow-wrap: anywhere; }
-.land-command button { position: absolute; right: 10px; top: calc(50% - 16px); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 6px; color: var(--site-color-muted); transition: color .15s, background .15s; } .land-command button:hover { color: var(--ink); background: var(--card); }
-.land-command button:focus-visible { color: var(--ink); outline: 2px solid var(--ink); outline-offset: -2px; }
-.land-files { padding: 16px; border-radius: 10px; background: var(--site-color-bg); font-family: var(--font-geist-mono); font-size: 12.5px; line-height: 24px; color: var(--site-color-muted); }
-.land-files ul { padding-left: 2ch; } .land-files [data-own] { color: var(--ink); } .land-files span { margin-left: 1ch; font-family: var(--font-geist-sans); }
+.land-yours { --get-box: var(--site-color-bg); --get-line: transparent; min-width: 0; display: grid; gap: 20px; }
 
 @media (max-width: 760px) {
   .land-reading { padding: 56px 20px 200px; gap: 44px; }
@@ -104,5 +98,4 @@
 @media (max-width: 1100px) { .land-take > div { gap: 40px; } }
 @media (max-width: 860px) { .land-take > div { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 760px) { .land-take > div { gap: 32px; padding: 28px 20px 20px; } }
-@media (min-width: 861px) and (max-width: 1060px) { .land-command { min-height: 76px; } }   /* room for the longest command, so the card doesn't jump between them */
-@media (max-width: 379px) { .land-command { min-height: 96px; } .land-files span { display: none; } }
+@media (min-width: 861px) and (max-width: 1060px) { .land-yours .get-command { min-height: 76px; } }   /* room for the longest command, so the card doesn't jump between them */

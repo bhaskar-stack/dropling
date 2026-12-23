@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Slider } from "@/goo/components/slider/slider";
 
 /* onValueChange runs as it moves; onValueCommit once, when it's let go */
-export function Tip({ onSave }: { onSave: (percent: number) => void }) {
+export function Tip({ onSave }: { onSave?: (percent: number) => void }) {
   const [tip, setTip] = useState(15);
   return (
     <Slider
