@@ -2,8 +2,8 @@
 
 /*
   The two things a reviewer wants to flip while looking at goo: the theme, and
-  whether motion is reduced. The theme sticks (localStorage); on a first visit
-  it starts from the system's. A script in the root layout applies it before
+  whether motion is reduced. The theme sticks (localStorage); a first visit
+  starts in dark. A script in the root layout applies it before
   the first paint, so a dark page never flashes light. Reduced motion is for this visit only: it's a preview of the
   fallback, not a setting anyone should forget they turned on.
 */
