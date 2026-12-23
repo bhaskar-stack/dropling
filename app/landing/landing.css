@@ -49,6 +49,7 @@
 .land-goes svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: var(--ink); pointer-events: none; }
 .land :is(.land-text, .land-last) h2 { text-wrap: balance; font-size: clamp(30px, 3vw, 36px); line-height: 1.15; letter-spacing: -.03em; font-weight: 500; }
 .land main > section > p, .land-text p { font-size: 16px; line-height: 1.5; color: var(--site-color-muted); max-width: 40ch; text-wrap: pretty; }
+.land .land-text h2 + p { max-width: none; text-wrap: balance; }   /* one line where it fits, and two even ones where it doesn't */
 .land main > section { max-width: 1224px; margin: auto; padding: 72px 24px; }
 /* the first screen: the words with room round them, and the top of the window coming up from below */
 .land main > .land-first { position: relative; padding: 120px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -66,7 +67,7 @@
 .land main > .land-take { width: calc(100% - 48px); padding-inline: 0; }   /* the card is the section's full width, and only keeps off the screen's edges */
 .land-take > div { display: grid; grid-template-columns: 1fr 1.1fr; gap: 72px; padding: 40px; background: var(--card); border: .5px solid var(--site-color-line); border-radius: 16px; }
 .land-text { display: flex; flex-direction: column; gap: 14px; }
-.land main > .land-last { min-height: min(760px, 88svh); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; text-align: center; }
+.land main > .land-last { min-height: min(760px, 88svh); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; text-align: center; } .land-last .land-ways { margin-top: 0; }
 .land-go { display: grid; place-items: center; height: 36px; padding: 0 16px; border-radius: var(--gk-radius-small); corner-shape: var(--gk-corner); background: var(--ink); color: var(--gk-color-ink-contrast); font-size: 14px; font-weight: 500; white-space: nowrap; transition: background .15s; }
 .land-go:hover { background: color-mix(in srgb, var(--ink) 84%, var(--site-color-bg)); }
 .land-go[data-quiet] { background: var(--card); color: var(--ink); } .land-go[data-quiet]:hover { background: var(--groove); }
