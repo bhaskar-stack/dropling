@@ -49,6 +49,12 @@ The files land in `goo/` (or `src/goo/`), with everything the component needs. W
 npx skills add bhaskar-stack/goo-kit
 ```
 
+## Licence
+
+Free to use, in personal and commercial work, including products you charge for. You can't sell the components themselves, alone or as part of a kit or template pack that is mostly them. Keep the `LICENSE` file that installs with them.
+
+That's the short version; [LICENSE](LICENSE) (MIT with the Commons Clause) is the one that counts. The photos, the 3D model and the decoder in `public/demos/` belong to their makers and aren't covered by it.
+
 ## Naming
 
 See [docs/CONVENTIONS.md](docs/CONVENTIONS.md), which also covers comments and commit messages. "Goo Kit", `goo-kit` and the `gk` prefix are placeholders until the name is chosen.

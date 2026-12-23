@@ -1,6 +1,7 @@
 ---
 name: goo-kit
 description: Add and use Goo Kit, a set of React components whose gooey motion shows how things relate (sliders, switches, selects, date pickers, drag and drop, toasts, AI agent orbs and characters, and more). Use when a task mentions Goo Kit, goo, gooey or liquid UI, when a project has a goo/ folder or --gk- tokens, or when someone wants an animated agent orb or mascot in React.
+license: MIT with the Commons Clause (free to use, including commercially; not to be resold)
 ---
 
 # Goo Kit
@@ -19,7 +20,7 @@ React components installed as source into one `goo/` folder. The goo is there to
 npx shadcn@latest add bhaskar-stack/goo-kit/slider bhaskar-stack/goo-kit/switch
 ```
 
-It brings in everything the component needs, and works without a `components.json` or Tailwind. Files land in `goo/`, or `src/goo/` in a project with a `src` folder. Keep that layout: the files import each other by relative path.
+It brings in everything the component needs, and works without a `components.json` or Tailwind. Files land in `goo/`, or `src/goo/` in a project with a `src` folder. Keep that layout: the files import each other by relative path. Keep `goo/LICENSE` too; the licence asks for it.
 
 If the repository is private, the person needs access to it and the GitHub CLI signed in (`gh auth login`). Ask them to sign in; don't copy the source from somewhere else.
 

@@ -19,6 +19,8 @@ const GUIDE = "skills/goo-kit";
 /** The one folder everything lands in, laid out as it is here so the imports between files still hold. */
 const HOME = "goo";
 const TOKENS = "theme/tokens.css";
+/** Goes along with every install, since the licence asks that its notice stays with the code. */
+const LICENCE = "LICENSE";
 
 const read = (file) => readFileSync(path.join(ROOT, file), "utf8");
 const exists = (file) => existsSync(path.join(ROOT, file));
@@ -53,7 +55,7 @@ export function filesFor(item) {
     const [x, y] = [rank(a), rank(b)];
     return x[0] - y[0] || x[1] - y[1] || (x[0] ? 0 : x[2] - y[2]) || a.localeCompare(b);
   });
-  return { files: [...sorted, TOKENS], packages: [...packages].filter((p) => p !== "react" && p !== "react-dom").sort() };
+  return { files: [...sorted, TOKENS, LICENCE], packages: [...packages].filter((p) => p !== "react" && p !== "react-dom").sort() };
 }
 
 /** Every component as it installs. The orbs have a page each but are one component, so they come as one. */

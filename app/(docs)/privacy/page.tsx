@@ -1,0 +1,40 @@
+/* What the site knows about whoever's reading it, which is next to nothing. It's a promise, so anything added later that
+   counts visits, sends a form or loads from someone else's server has to be said here first. */
+
+import type { Metadata } from "next";
+import { Page, Section } from "../../docs/_shell/page-parts";
+import { REPO } from "../../../registry/address.js";
+
+export const metadata: Metadata = { title: "Privacy", description: "What this site keeps, and what it doesn't." };
+
+const text = "max-w-[62ch] text-sm leading-relaxed text-pretty";
+const link = "font-medium underline decoration-line underline-offset-2 hover:decoration-fg";
+
+export default function Privacy() {
+  return (
+    <Page>
+      <header className="flex flex-col gap-3">
+        <h1 className="text-2xl font-semibold tracking-tight">Privacy</h1>
+        <p className="text-base text-muted text-pretty">No accounts, no cookies, no analytics and no ads.</p>
+        <p className="text-sm text-muted">Last changed 23 December 2026</p>
+      </header>
+
+      <Section id="browser" title="What stays in your browser">
+        <p className={text}>Two choices are saved so the site looks the same next time: light or dark, and the demo colour you picked. They aren&apos;t sent anywhere, and clearing this site&apos;s data removes them.</p>
+        <p className={text}>The same goes for the demos. A file you drop or a code you type in one is never uploaded, and it&apos;s gone when you leave the page.</p>
+      </Section>
+
+      <Section id="host" title="What our host may see">
+        <p className={text}>Like any website, this one is served by a hosting company. It may keep standard logs of requests, such as your IP address, your browser and the page you asked for, to run the site and keep it secure.</p>
+      </Section>
+
+      <Section id="installing" title="Installing a component">
+        <p className={text}>The install command fetches the code from GitHub, so GitHub&apos;s own privacy policy applies there. The components don&apos;t report anything back to us from your project.</p>
+      </Section>
+
+      <Section id="changes" title="Changes and questions">
+        <p className={text}>If the site ever starts to collect something, this page will say so and the date above will change. For questions, <a className={link} href={`https://github.com/${REPO}/issues`} target="_blank" rel="noopener noreferrer">open an issue on GitHub</a>. Issues are public, so leave out anything personal.</p>
+      </Section>
+    </Page>
+  );
+}
