@@ -62,11 +62,10 @@
 .land-field { position: absolute; z-index: -1; top: calc(38svh - 57px); left: calc(50% - 50vw); width: 100vw; height: 62svh; pointer-events: none; }
 .land-foot > .land-field { top: auto; bottom: 100%; left: 0; width: 100%; height: min(38svh, 320px); }
 .land:not(:has(.land-last)) .land-foot > .land-field { display: none; }
-.land-ask { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 72px; }
-.land-text { display: grid; gap: 14px; }
-.land-card { position: relative; min-height: min(500px, 58svh); padding: 30px; display: grid; place-items: center; grid-template-columns: minmax(0, 1fr); background: var(--card); border: .5px solid var(--site-color-line); border-radius: 16px; }
-.land-scene { width: 100%; max-width: 420px; }
-.land-seats { display: flex; flex-direction: column; align-items: center; gap: 26px; max-width: 100%; }
+/* one wide card: the words, and beside them the thing itself */
+.land main > .land-take { width: calc(100% - 48px); padding-inline: 0; }   /* the card is the section's full width, and only keeps off the screen's edges */
+.land-take > div { display: grid; grid-template-columns: 1fr 1.1fr; gap: 72px; padding: 40px; background: var(--card); border: .5px solid var(--site-color-line); border-radius: 16px; }
+.land-text { display: flex; flex-direction: column; gap: 14px; }
 .land main > .land-last { min-height: min(760px, 88svh); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; text-align: center; }
 .land-go { display: grid; place-items: center; height: 36px; padding: 0 16px; border-radius: 8px; background: var(--ink); color: var(--gk-color-ink-contrast); font-size: 14px; font-weight: 500; white-space: nowrap; transition: background .15s; }
 .land-go:hover { background: color-mix(in srgb, var(--ink) 84%, var(--site-color-bg)); }
@@ -79,16 +78,31 @@
 .land .land-reading h2 { font-size: 20px; line-height: 1.3; letter-spacing: -.015em; font-weight: 500; }
 .land-lead { margin-top: 22px; font-size: 19px; line-height: 1.5; text-wrap: pretty; } .land-when { margin-top: 10px; font-size: 14px; color: var(--site-color-muted); }
 
+/* what you end up with (yours.tsx): three steps in words, and beside them the command and the files */
+.land-steps { margin-top: 18px; border-bottom: 1px solid var(--site-color-line); counter-reset: step; }
+.land-steps li { position: relative; padding: 16px 0 16px 36px; border-top: 1px solid var(--site-color-line); counter-increment: step; }
+.land-steps li::before { content: counter(step); position: absolute; left: 0; font-size: 15px; line-height: 24px; color: var(--site-color-muted); font-variant-numeric: tabular-nums; }
+.land-steps h3 { font-size: 15px; line-height: 24px; font-weight: 500; } .land .land-steps p { font-size: 14px; max-width: 46ch; } .land-steps code { font-family: var(--font-geist-mono); font-size: .92em; color: var(--ink); }
+.land-guide { align-self: start; margin: auto 0 -6px; padding: 6px 0; font-size: 14px; font-weight: 500; text-decoration: underline; text-decoration-color: var(--site-color-line); text-underline-offset: 4px; transition: text-decoration-color .15s; } .land-guide:hover { text-decoration-color: var(--ink); }
+.land-guide:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+.land-yours { min-width: 0; display: grid; gap: 20px; }
+.land-command { position: relative; display: flex; align-items: center; min-height: 56px; padding: 8px 52px 8px 16px; border-radius: 10px; background: var(--site-color-bg); }
+.land-command code { font-family: var(--font-geist-mono); font-size: 12.5px; line-height: 20px; overflow-wrap: anywhere; }
+.land-command button { position: absolute; right: 10px; top: calc(50% - 16px); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 6px; color: var(--site-color-muted); transition: color .15s, background .15s; } .land-command button:hover { color: var(--ink); background: var(--card); }
+.land-command button:focus-visible { color: var(--ink); outline: 2px solid var(--ink); outline-offset: -2px; }
+.land-files { padding: 16px; border-radius: 10px; background: var(--site-color-bg); font-family: var(--font-geist-mono); font-size: 12.5px; line-height: 24px; color: var(--site-color-muted); }
+.land-files ul { padding-left: 2ch; } .land-files [data-own] { color: var(--ink); } .land-files span { margin-left: 1ch; font-family: var(--font-geist-sans); }
+
 @media (max-width: 760px) {
   .land-reading { padding: 56px 20px 200px; gap: 44px; }
-  .land main > section { padding: 44px 20px; } .land .land-ask { grid-template-columns: minmax(0, 1fr); gap: 24px; align-content: center; } .land-card { min-height: 300px; padding: 20px; }
+  .land main > section { padding: 44px 20px; } .land main > .land-take { width: calc(100% - 24px); padding-inline: 0; }
 }
 @media (max-width: 760px) {
   .land main > .land-first { padding: 36px 20px 40px; } .land main > .land-kit { padding: 12px; margin-block: 0 32px; }
   .land-ways { width: 100%; max-width: 288px; flex-direction: column; } .land-go { height: 44px; min-width: 200px; }
 }
-@media (max-width: 1100px) { .land-seats .gk-group-select { --gk-group-select-seat: 24px; } .land-seats .gk-group-select-row { gap: 3px; } }
-.land-card > * { max-width: 100%; }
-@media (max-width: 1000px) { .land-face { zoom: .8; } }
-@media (max-width: 380px) { .land-face { zoom: .7; } }
-@media (max-width: 380px) { .land-seats .gk-group-select { --gk-group-select-seat: 20px; } .land-seats .gk-group-select-row { gap: 2px; } }
+@media (max-width: 1100px) { .land-take > div { gap: 40px; } }
+@media (max-width: 860px) { .land-take > div { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .land-take > div { gap: 32px; padding: 28px 20px 20px; } }
+@media (min-width: 861px) and (max-width: 1060px) { .land-command { min-height: 76px; } }   /* room for the longest command, so the card doesn't jump between them */
+@media (max-width: 379px) { .land-command { min-height: 96px; } .land-files span { display: none; } }
