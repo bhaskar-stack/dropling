@@ -13,7 +13,7 @@
   for when nothing else on the page says the agent is working.
 */
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { mount } from "../../core/mount.js";
 import { gooMascot, MASCOT_WORDS, type MascotState, type Toward } from "../../engines/mascot.js";
 import { STILLS } from "../../engines/mascot-still.js";
@@ -55,6 +55,9 @@ export interface MascotProps {
 }
 
 
+/* made before the browser paints, so one taking another character's place never shows its still first */
+const useBeforePaint = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
 export function Mascot({
   state = "idle", intensity = 0.5, level, toward = "down", seed = "mascot", size = 96,
   name = "Assistant", labels, announce = false, colors = false, watch = true, facing = "front", className = "", style,
@@ -65,7 +68,7 @@ export function Mascot({
   const [first] = useState(() => ({ seed, state, intensity, level: level ?? null, toward, watch, facing }));
   const root = useRef<HTMLSpanElement>(null);
   const api = useRef<ReturnType<typeof gooMascot> | null>(null);
-  useEffect(() => {
+  useBeforePaint(() => {
     const { api: m, unmount } = mount(root.current!, gooMascot, first);
     api.current = m;
     return () => { unmount(); api.current = null; };

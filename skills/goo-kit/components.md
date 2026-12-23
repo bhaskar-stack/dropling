@@ -6,7 +6,7 @@ Every component, by what it's for. Open its page before using it: the example, p
 
 - [Blob](components/blob.md) (`blob`): A small goo creature for every name, in twelve shapes: it breathes, blinks and watches the pointer.
 - [Mascot](components/mascot.md) (`mascot`): A drop of goo with a face, that shows what an agent is doing by the shape it takes.
-- [Persona](components/persona.md) (`persona`): The agent's full figure: a goo bust that grows its body and glows in its state's colours.
+- [Persona](components/persona.md) (`persona`): The agent as a whole figure that acts out what it's doing: a goo person, the Mascot grown up, or a portrait.
 
 ## Orbs
 

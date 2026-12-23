@@ -177,6 +177,11 @@
           "target": "goo/engines/blob.js"
         },
         {
+          "path": "engines/character-melt.js",
+          "type": "registry:file",
+          "target": "goo/engines/character-melt.js"
+        },
+        {
           "path": "engines/creature.js",
           "type": "registry:file",
           "target": "goo/engines/creature.js"
@@ -323,6 +328,11 @@
           "path": "engines/blob.js",
           "type": "registry:file",
           "target": "goo/engines/blob.js"
+        },
+        {
+          "path": "engines/character-melt.js",
+          "type": "registry:file",
+          "target": "goo/engines/character-melt.js"
         },
         {
           "path": "engines/creature.js",
@@ -1136,6 +1146,11 @@
           "target": "goo/engines/alive.js"
         },
         {
+          "path": "engines/character-melt.js",
+          "type": "registry:file",
+          "target": "goo/engines/character-melt.js"
+        },
+        {
           "path": "engines/creature.js",
           "type": "registry:file",
           "target": "goo/engines/creature.js"
@@ -1533,7 +1548,7 @@
       "name": "persona",
       "type": "registry:item",
       "title": "Persona",
-      "description": "The agent's full figure: a goo bust that grows its body and glows in its state's colours. Use for: Screens where the agent is the whole page: an assistant's landing, voice mode, onboarding. A large, expressive presence that grows a body when it gets to work. Not for: Small spots beside a chat or an input: use Mascot.",
+      "description": "The agent as a whole figure that acts out what it's doing: a goo person, the Mascot grown up, or a portrait. Use for: Screens where the agent is the whole page: an assistant's landing, voice mode, onboarding. A large, expressive presence: a lone head that pours out a body when it gets to work. A tile in a call or a voice screen: the portrait fills its own frame. Not for: Small spots beside a chat or an input: use Mascot.",
       "files": [
         {
           "path": "components/persona/persona.tsx",
@@ -1549,6 +1564,11 @@
           "path": "engines/alive.js",
           "type": "registry:file",
           "target": "goo/engines/alive.js"
+        },
+        {
+          "path": "engines/character-melt.js",
+          "type": "registry:file",
+          "target": "goo/engines/character-melt.js"
         },
         {
           "path": "engines/creature.js",
@@ -1574,6 +1594,11 @@
           "path": "engines/orb-morph.js",
           "type": "registry:file",
           "target": "goo/engines/orb-morph.js"
+        },
+        {
+          "path": "engines/persona-still.js",
+          "type": "registry:file",
+          "target": "goo/engines/persona-still.js"
         },
         {
           "path": "engines/persona.js",
