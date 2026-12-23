@@ -1,0 +1,31 @@
+/* The site's plain fields and buttons, in one place, so a form reads as one thing whether a part of it is the kit's or
+   not. A field and the button that goes with it are 44px tall, the kit's own fields' measures; a smaller
+   button, in a card's footer or beside a line of text, is 36px. Their corners and soft edge are the goo's, from the
+   kit's tokens. Edges are drawn inside, so a field and a button of the same width line up. */
+@layer components {
+  .text-field {
+    width: 100%; min-width: 0; height: 44px; padding: 0 15px;
+    border: 1px solid transparent; border-radius: var(--gk-radius-field); corner-shape: var(--gk-corner);
+    background: light-dark(#ffffff, #1c1c1c) padding-box; filter: drop-shadow(0 0 var(--gk-edge-blur) var(--gk-color-edge-soft)) drop-shadow(0 0 var(--gk-edge-blur) var(--gk-color-edge-soft));
+    color: var(--site-color-fg); font-size: 15px; outline: none; transition: filter .18s ease;
+  }
+  .text-field::placeholder { color: var(--site-color-muted); opacity: 1; }
+  .text-field:focus { filter: drop-shadow(0 0 var(--gk-edge-blur) var(--gk-color-accent)) drop-shadow(0 0 var(--gk-edge-blur) var(--gk-color-accent)); }
+  .text-field:disabled { opacity: .45; }
+  @media (pointer: coarse) { .text-field { font-size: 16px; } }   /* any smaller, and an iPhone zooms in on it */
+
+  .cta {
+    display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 8px;
+    height: 44px; padding: 0 20px; border-radius: var(--gk-radius-field); corner-shape: var(--gk-corner);
+    background: var(--site-color-fg); color: var(--site-color-bg);
+    font-size: 15px; font-weight: 500; white-space: nowrap; outline: none; transition: background .15s, opacity .2s;
+  }
+  .cta:hover { background: color-mix(in srgb, var(--site-color-fg) 84%, var(--site-color-bg)); }
+  .cta:focus-visible { background: color-mix(in srgb, var(--site-color-fg) 70%, var(--site-color-bg)); }
+  .cta[data-small] { height: 36px; padding: 0 14px; gap: 6px; border-radius: var(--gk-radius-small); font-size: 14px; }
+  /* the quieter one of a pair */
+  .cta[data-quiet] { background: color-mix(in srgb, var(--site-color-fg) 10%, var(--gk-color-ground, var(--site-color-surface))); color: var(--site-color-fg); }
+  .cta[data-quiet]:hover { background: color-mix(in srgb, var(--site-color-fg) 15%, var(--gk-color-ground, var(--site-color-surface))); }
+  .cta[data-quiet]:focus-visible { background: color-mix(in srgb, var(--site-color-fg) 24%, var(--gk-color-ground, var(--site-color-surface))); }
+  .cta:disabled { opacity: .4; pointer-events: none; }
+}

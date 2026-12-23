@@ -34,7 +34,9 @@ import { letGoShare } from "../core/lifecycle.js";
 
 const NS = "http://www.w3.org/2000/svg";
 
+const EDGE_PX = 2;                   // how far inside its box the shape is drawn: the goo swells a pixel past it, and the edge line takes the other
 const TRIGGER_R = 12;                // the trigger's corner radius, shared with select.css
+const BARE_R = 10;                   // a bare trigger's: it's a small button, not a field (popover.css)
 const MENU_R = 14;
 const OVERLAP_PX = 8;                // the drop starts this far up inside the trigger
 const NECK_PX = 16;                  // the neck between trigger and menu at its thickest
@@ -158,8 +160,8 @@ export function select(root, scope, { prefix = "gk-select", item = '[role="optio
     if (bare) {
       // a bare button fills with goo from its middle before the menu comes out, and empties once it's back in
       const k = smooth(clamp01((shown ? Math.max(0, o.x) : 0) / FILL_BELOW)) + Math.max(0, p) * 0.04;
-      rect(trigRect, tW * (1 - k) / 2 - p * 2, tH * (1 - k) / 2 - p * 3, tW * k + p * 4, tH * k + p * 6, TRIGGER_R);
-    } else rect(trigRect, -p * 2, -p * 3, tW + p * 4, tH + p * 6, TRIGGER_R);
+      rect(trigRect, tW * (1 - k) / 2 - p * 2, tH * (1 - k) / 2 - p * 3, tW * k + p * 4, tH * k + p * 6, BARE_R);
+    } else rect(trigRect, EDGE_PX - p * 2, EDGE_PX - p * 3, tW - EDGE_PX * 2 + p * 4, tH - EDGE_PX * 2 + p * 6, TRIGGER_R - EDGE_PX);
 
     // the menu: a drop out of the trigger's bottom that swells, widens and falls into place,
     // all on the one spring, so it lands as one. As it lands it wobbles like jelly, hanging
@@ -181,7 +183,8 @@ export function select(root, scope, { prefix = "gk-select", item = '[role="optio
       // comes out of the button, and goes back into it, rather than closing on a spot beside it
       const cx = bare ? lerp(tW / 2, lLeft + lW / 2, u) : lLeft + lW / 2;
       const y = up ? tH - top - h : top;
-      rect(menuRect, cx - w / 2, y, w, h, MENU_R);
+      const edge = bare ? 0 : EDGE_PX;   // in line with the field over it
+      rect(menuRect, cx - w / 2 + edge, y, w - edge * 2, h, MENU_R);
       box = { x: cx - w / 2, y, w, h };
       // the options only show inside the drop as it grows, and the clip comes off once it's whole
       const whole = t >= 0.999 && o === opener && o.settled && wob.settled;

@@ -47,6 +47,7 @@ import { letGoShare } from "../core/lifecycle.js";
 
 const NS = "http://www.w3.org/2000/svg";
 
+const EDGE_PX = 2;                   // how far inside its box the shape is drawn: the goo swells a pixel past it, and the edge line takes the other
 const TRIGGER_R = 12;                // the field's corner radius, shared with date-picker.css
 const PANEL_R = 16;
 const DAY_R = 10;                   // a day's corners (date-picker.css): its ink, a range's ends and band are rounded squares too
@@ -168,7 +169,7 @@ export function datePicker(root, scope, { prefix = "gk-date-picker" } = {}) {
       if (waitGulp) { waitGulp = false; if (waiting) melt(); }
     }
     const p = gulp.x;
-    rect(trigRect, -p * 2.5, p * 1.2, tW + p * 5, tH - p * 2.4, TRIGGER_R);
+    rect(trigRect, EDGE_PX - p * 2.5, EDGE_PX + p * 1.2, tW - EDGE_PX * 2 + p * 5, tH - EDGE_PX * 2 - p * 2.4, TRIGGER_R - EDGE_PX);
 
     // the calendar: a drop out of the field's bottom that swells, widens and falls into place, all on
     // the one spring, so it lands as one; as it lands it wobbles like jelly, hanging from the top
@@ -184,7 +185,7 @@ export function datePicker(root, scope, { prefix = "gk-date-picker" } = {}) {
       const w = (lerp(Math.min(tW, cW) * 0.3, cW, u) * (1 - wob.x * 0.6) - Math.max(0, t - 1) * cW * 1.5) * size;
       const h = cH * (t + wob.x * 0.6);
       const cx = lerp(tW / 2, cLeft + cW / 2, u);
-      rect(calRect, cx - w / 2, top, w, h, PANEL_R);
+      rect(calRect, cx - w / 2 + EDGE_PX, top, w - EDGE_PX * 2, h, PANEL_R);
       // what's inside only shows within the drop as it grows, and the clip comes off once it's whole
       const whole = t >= 0.999 && o === opener && o.settled && wob.settled;
       const cut = (v) => Math.max(0, v).toFixed(1);

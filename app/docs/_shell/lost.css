@@ -3,6 +3,6 @@
 .lost .lost-title { margin-top: 28px; font-size: 24px; line-height: 1.25; font-weight: 600; letter-spacing: -.02em; }
 .lost .lost-line { margin-top: 8px; max-width: 44ch; font-size: 16px; line-height: 1.55; color: var(--site-color-muted); text-wrap: balance; }
 .lost-path { color: var(--site-color-fg); overflow-wrap: anywhere; }
-.lost-go { display: grid; place-items: center; height: 44px; margin-top: 28px; padding: 0 20px; border-radius: 10px; background: var(--site-color-fg); color: var(--site-color-bg); font-size: 15px; font-weight: 500; transition: opacity .15s; }
+.lost-go { display: grid; place-items: center; height: 44px; margin-top: 28px; padding: 0 20px; border-radius: var(--gk-radius-field); corner-shape: var(--gk-corner); background: var(--site-color-fg); color: var(--site-color-bg); font-size: 15px; font-weight: 500; transition: opacity .15s; }
 .lost-go:hover { opacity: .88; }
 .lost-go:focus-visible { outline: 2px solid var(--site-color-fg); outline-offset: 3px; }

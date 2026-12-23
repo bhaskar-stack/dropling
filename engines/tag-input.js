@@ -28,7 +28,7 @@ import { spring, SPRINGS, reduced } from "../core/spring.js";
 import { ensureGooFilter } from "../core/filter.js";
 import { LIFE } from "../core/lifecycle.js";
 
-const TAG_R = 10;            // a tag's corners, shared with tag-input.css: rounded rects, like the box they sit in
+const TAG_R = 6;             // a tag's corners, shared with tag-input.css: rounded rects, like the box they sit in
 const NS = "http://www.w3.org/2000/svg";
 
 const STAGGER_MS = 60;        // several tags at once (a paste): each a beat after the last

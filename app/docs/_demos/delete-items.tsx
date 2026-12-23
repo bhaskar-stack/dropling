@@ -16,7 +16,6 @@ import { DemoStage } from "../_shell/demo-stage";
 import { LISBON } from "./lisbon";
 import { DemoFrame } from "../_shell/demo-frame";
 
-const button = "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium outline-none transition-colors bg-fg/[0.06] hover:bg-fg/[0.1] focus-visible:bg-fg/[0.14] disabled:cursor-default disabled:opacity-40 disabled:hover:bg-fg/[0.06]";
 /* a hairline between rows, strong enough to see at half a pixel */
 const divided = "border-t-[0.5px] border-fg/[0.16] first:border-t-0";
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
@@ -106,9 +105,9 @@ function Photos() {
           })}
         </div>
         <Footer slot={setSlot}>
-          {!photos.length && <button type="button" className={button} onClick={() => { gone.current = []; bin.current?.dismiss(); setPhotos(PHOTOS); }}>Bring back</button>}
+          {!photos.length && <button type="button" className="cta" data-small data-quiet onClick={() => { gone.current = []; bin.current?.dismiss(); setPhotos(PHOTOS); }}>Bring back</button>}
           {/* on a narrow card, Undo needs the room more than a Delete with nothing to delete */}
-          <button type="button" className={`${button} ${picked.length ? "" : "@max-[320px]:hidden"}`} disabled={busy || !picked.length} onClick={del}>
+          <button type="button" className={`cta ${picked.length ? "" : "@max-[320px]:hidden"}`} data-small data-quiet disabled={busy || !picked.length} onClick={del}>
             <HugeiconsIcon icon={Delete02Icon} size={16} strokeWidth={1.8} />
             Delete{picked.length ? ` ${picked.length}` : ""}
           </button>
@@ -171,7 +170,7 @@ function Memos() {
           {!memos.length && (
             <li className="grid flex-1 place-items-center content-center gap-3 text-sm text-muted">
               No memos.
-              <button type="button" className={button} onClick={() => { toasts.current?.dismissKind("memo-deleted"); bin.current?.dismiss(); setMemos(MEMOS); }}>Bring back</button>
+              <button type="button" className="cta" data-small data-quiet onClick={() => { toasts.current?.dismissKind("memo-deleted"); bin.current?.dismiss(); setMemos(MEMOS); }}>Bring back</button>
             </li>
           )}
         </ul>
@@ -289,7 +288,7 @@ function Notifications() {
           {!notes.length && (
             <li className="grid flex-1 place-items-center content-center gap-3 text-sm text-muted">
               All caught up.
-              <button type="button" className={button} onClick={() => { toasts.current?.dismissKind("note-dismissed"); bin.current?.dismiss(); setNotes(NOTES); }}>Bring back</button>
+              <button type="button" className="cta" data-small data-quiet onClick={() => { toasts.current?.dismissKind("note-dismissed"); bin.current?.dismiss(); setNotes(NOTES); }}>Bring back</button>
             </li>
           )}
         </ul>
