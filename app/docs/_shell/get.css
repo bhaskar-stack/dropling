@@ -1,0 +1,12 @@
+/* The command and the files (get.tsx). In a card of another colour, set --get-box and --get-line on it. */
+.get-command, .get-files { background: var(--get-box, var(--site-color-surface)); box-shadow: inset 0 0 0 1px var(--get-line, var(--site-color-line)); font-family: var(--font-geist-mono); }
+.get-command { position: relative; display: flex; align-items: center; min-height: 56px; padding: 8px 52px 8px 16px; border-radius: 10px; }
+.get-command code { font-size: 12.5px; line-height: 20px; overflow-wrap: anywhere; }
+.get-command .copy-button { position: absolute; right: 10px; top: calc(50% - 16px); }
+.get-files { padding: 16px; border-radius: 10px; font-size: 12.5px; line-height: 24px; color: var(--site-color-muted); overflow-wrap: anywhere; }
+.get-files ul { padding-left: 2ch; } .get-files [data-own] { color: var(--site-color-fg); } .get-files span { margin-left: 1ch; font-family: var(--font-geist-sans); }
+.copy-button { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 6px; color: var(--site-color-muted); transition: color .15s, background .15s; }
+.copy-button:hover { color: var(--site-color-fg); background: color-mix(in srgb, var(--site-color-fg) 8%, var(--get-box, var(--site-color-surface))); }
+.copy-button:focus-visible { color: var(--site-color-fg); outline: 2px solid var(--site-color-fg); outline-offset: -2px; }
+/* room for the longest command, so nothing jumps between them */
+@media (max-width: 379px) { .get-command { min-height: 96px; } .get-files span { display: none; } }

@@ -3,13 +3,12 @@
    the sidebar has every component, and each one's page has the rest. The
    landing shows this same page in a window. */
 
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { addCommand } from "../../../registry/address";
 import { entryBySlug, READY } from "../../../registry/entries";
-import { agentPrompt, usage } from "../../../registry/prompt";
+import { agentPrompt } from "../../../registry/prompt";
+import { pick } from "./picks";
 import { Page } from "./page-parts";
 import { CARDS } from "./bento";
 import { Highlight } from "./highlights";
@@ -18,8 +17,7 @@ import "./bento.css";
 
 /* what a card's Install can copy, read from the same example the agent guide is made from */
 function copies(slug: string) {
-  const { title, summary, notFor, item } = entryBySlug(slug)!, name = item ?? slug;
-  const code = usage(readFileSync(join(process.cwd(), "registry/examples", `${name}.tsx`), "utf8"), slug, name);
+  const { summary, notFor } = entryBySlug(slug)!, { name, title, code } = pick(slug);
   return { command: addCommand(name), code, prompt: agentPrompt({ title, name, summary, notFor, code }) };
 }
 
