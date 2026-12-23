@@ -43,6 +43,7 @@ const SUB_NECK_PX = 14;              // the bridge from an item to its submenu
 const HOLD_PX = 9;                   // a bare trigger's menu stays joined to it by a stem this thick while it's open
 const PICK_R = 6;                    // the picked ink, rounded into a drop on its way up
 const POP_KICK = 26;
+const FILL_BELOW = 0.12;             // a bare button is full of goo by this much open, before the drop leaves it, and only empties once the drop is back in
 const SHRINK_BELOW = 0.2;            // under this much open, the drop shrinks to nothing rather than blinking out
 const OPEN = { stiffness: 200, damping: 28 };      // the drop falling into place, no overshoot: the wobble is its own
 const CLOSE = { stiffness: 240, damping: 31 };     // and going back up: no bounce, it just goes
@@ -142,6 +143,7 @@ export function select(root, scope, { prefix = "gk-select", item = '[role="optio
   /** @type {{fromX: number, fromY: number, w: number, h: number, landed: boolean} | null} */
   let carried = null;
   const centre = (i) => opts[i].y + opts[i].h / 2;
+  let box = { x: 0, y: 0, w: 0, h: 0 };                // the menu as it's drawn just now
 
   const rect = (el, x, y, w, h, r) => {
     w = Math.max(0, w); h = Math.max(0, h);
@@ -154,8 +156,8 @@ export function select(root, scope, { prefix = "gk-select", item = '[role="optio
     // the trigger, with a pop when it takes the pick in
     const p = pop.x;
     if (bare) {
-      // a bare button fills with goo from its middle as the menu comes out, and empties as it goes back in
-      const k = smooth(clamp01((shown ? Math.max(0, o.x) : 0) * 3)) + Math.max(0, p) * 0.04;
+      // a bare button fills with goo from its middle before the menu comes out, and empties once it's back in
+      const k = smooth(clamp01((shown ? Math.max(0, o.x) : 0) / FILL_BELOW)) + Math.max(0, p) * 0.04;
       rect(trigRect, tW * (1 - k) / 2 - p * 2, tH * (1 - k) / 2 - p * 3, tW * k + p * 4, tH * k + p * 6, TRIGGER_R);
     } else rect(trigRect, -p * 2, -p * 3, tW + p * 4, tH + p * 6, TRIGGER_R);
 
@@ -165,18 +167,22 @@ export function select(root, scope, { prefix = "gk-select", item = '[role="optio
     if (o === opener && !wobbled && o.x >= WOBBLE_AT) { wobbled = true; wob.kick(WOBBLE_KICK); }
     const t = Math.max(0, o.x), u = Math.min(1, t);
     if (shown && t > 0.002) {
-      const size = smooth(clamp01(t / SHRINK_BELOW));
+      const size = smooth(clamp01((bare ? t - FILL_BELOW * 0.7 : t) / SHRINK_BELOW));
       // a menu placed above its trigger (no room below) drips up out of it: the same drop, mirrored about the
       // trigger's middle, so it hangs from its trigger's side either way. Worked out as if below, then turned over.
       const up = lTop + lH <= tH;
       const mTop = up ? tH - lTop - lH : lTop;
-      const top = lerp(tH - OVERLAP_PX, mTop, u);
+      // out of a bare button the drop starts in its middle: starting at its foot, it would be left as a bead under it
+      const top = lerp(bare ? tH / 2 : tH - OVERLAP_PX, mTop, u);
       // jelly keeps its area: as much narrower, proportionally, as it is taller
       const w = (lerp(tW * 0.3, lW, u) * (1 - wob.x) - Math.max(0, t - 1) * lW * 1.5) * size;
-      const h = lH * (t + wob.x);
-      const cx = lLeft + lW / 2;
+      const h = lH * (t + wob.x) * (bare ? size : 1);
+      // a small button's menu lines up with one of its edges, so its middle is off to one side: the drop still
+      // comes out of the button, and goes back into it, rather than closing on a spot beside it
+      const cx = bare ? lerp(tW / 2, lLeft + lW / 2, u) : lLeft + lW / 2;
       const y = up ? tH - top - h : top;
       rect(menuRect, cx - w / 2, y, w, h, MENU_R);
+      box = { x: cx - w / 2, y, w, h };
       // the options only show inside the drop as it grows, and the clip comes off once it's whole
       const whole = t >= 0.999 && o === opener && o.settled && wob.settled;
       const cut = (v) => Math.max(0, v).toFixed(1);
@@ -304,25 +310,32 @@ export function select(root, scope, { prefix = "gk-select", item = '[role="optio
      It's tucked behind the menu's edge, level with the item it belongs to. Out, it slides from behind the
      edge and grows from that corner, joined to its item by a bridge of goo across the gap; with one already
      out, pointing at another item glides it up or down to that one rather than closing it and opening again.
-     Let go, it slides back in behind the menu and the goo takes it in. */
+     Let go, it slides back in behind the menu and the goo takes it in. When the menu itself closes, it goes
+     in with it: held to the menu's edge as that draws up, and gone inside it well before the button takes it. */
+  const SUB_IN = 0.35;               // how far open the menu still is when its submenu is all the way in
   const subOut = spring(0, OPEN), subY = spring(0, TRAVEL);
   let subOn = false, subRow = -1, subLeftSide = false, sW = 0, sH = 0;
+  let ride = 0, rideFrom = 1;        // closing with the menu: how far out it was, and how open the menu was, as it began
   function paintSub() {
     if (!subList) return;
-    const t = Math.max(0, subOut.x), u = Math.min(1, t);
+    const riding = ride > 0;
+    const t = riding ? ride * smooth(clamp01((o.x / rideFrom - SUB_IN) / (1 - SUB_IN))) : Math.max(0, subOut.x), u = Math.min(1, t);
     if (t < 0.002 && !subOn) {
+      ride = 0;
       rect(subRect, 0, 0, 0, 0, 0); neck(subNeck, { x: 0, y: 0 }, { x: 0, y: 0 }, 0);
       if (subOut.settled && !subList.hidden) subList.hidden = true;
       return;
     }
-    const w = sW * (0.4 + 0.6 * u), h = sH * (0.3 + 0.7 * u);
-    const edge = subLeftSide ? lLeft : lLeft + lW;
+    const small = riding ? lerp(0.3, 1, u) : 1;                 // the menu it hides in is shrinking too
+    const w = sW * (0.4 + 0.6 * u) * small, h = sH * (0.3 + 0.7 * u) * small;
+    const edge = riding ? (subLeftSide ? box.x : box.x + box.w) : subLeftSide ? lLeft : lLeft + lW;
     // tucked: wholly behind the menu; out: a gap's width off its edge
     const left = subLeftSide ? lerp(edge, edge - SUB_GAP - w, u) : lerp(edge - w, edge + SUB_GAP, u);
-    const top = subY.x;
+    const inside = (v, room) => Math.max(box.y + room, Math.min(box.y + box.h - room, v));
+    const top = riding ? lerp(inside(subY.x + h / 2, h / 2) - h / 2, subY.x, u) : subY.x;
     rect(subRect, left, top, w, h, MENU_R);
     const row = opts[subRow];
-    const cy = row ? lTop + row.y - list.scrollTop + row.h / 2 : top + 18;
+    const at = row ? lTop + row.y - list.scrollTop + row.h / 2 : top + 18, cy = riding ? inside(at, 8) : at;
     neck(subNeck, { x: subLeftSide ? edge + 8 : edge - 8, y: cy }, { x: subLeftSide ? left + w - 8 : left + 8, y: Math.max(top + 12, Math.min(top + h - 12, cy)) }, SUB_NECK_PX * u);
     // the items ride in the panel, and never show in front of the menu while it's behind it
     const hidden = subLeftSide ? Math.max(0, left + w - edge) : Math.max(0, edge - left);
@@ -372,14 +385,16 @@ export function select(root, scope, { prefix = "gk-select", item = '[role="optio
       if (active >= 0) { inkY.jump(centre(active)); inkSize.jump(1); } else inkSize.jump(0);
       tail.jump(0);
       wob.jump(0); wobbled = false;
+      if (ride) { subOut.jump(ride * clamp01(o.x)); subOut.set(0); ride = 0; }    // opened again before it was all in
       drive(opener, 1);
     },
     /** Close; picked, the active option's ink is drawn up into the trigger. */
     close(picked) {
       if (!shown) return;
       closing = true;
-      // a submenu goes in with it, at once: the menu it came out of is going
-      if (subOn) { subOn = false; subOut.jump(0); }
+      // a submenu that's out goes in with it (the shell may have let go of it already, a moment ago)
+      if (subList && subOut.x > 0.002) { ride = reduced() ? 0 : Math.min(1, subOut.x); rideFrom = Math.max(0.01, o.x); }
+      subOn = false; subOut.jump(0);
       const a = opts[active];
       if (picked && a && !reduced()) {
         // the drop starts exactly where the ink is, at the size it is, and the two swap in one frame
@@ -394,7 +409,7 @@ export function select(root, scope, { prefix = "gk-select", item = '[role="optio
       }
       wob.jump(0); wobbled = true;
       drive(closer, 0);
-      paint();
+      paint(); paintSub();
     },
     /** Option i is now the active one: the ink travels to it. */
     highlight(i) {
