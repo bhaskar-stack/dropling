@@ -13,6 +13,7 @@
 
   position: relative;
   display: inline-block;
+  --gk-focus-bead-place: side;       /* the focus bead keeps to one end: under the field it would hang over the open list */
   width: 100%;                       /* it fills what it's put in, like a field; size it with its container */
   min-width: 0;
   vertical-align: middle;
@@ -80,6 +81,7 @@
    fully in however long the list is */
 .gk-select-option {
   --gk-select-in: clamp(0, calc(var(--gk-select-open, 0) * 2.2 - .6 - clamp(0, var(--i, 0) - var(--gk-select-first, 0), 7) * .08), 1);
+  --gk-focus-bead-gap: 9px;           /* the usual 3, and the list's padding: the bead runs down beside the list, in line with the field's */
   position: relative;
   z-index: 1;
   display: flex;

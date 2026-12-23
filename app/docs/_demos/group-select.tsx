@@ -8,10 +8,10 @@ import { GroupSelect, type Seat } from "../../../components/group-select/group-s
 import { Stepper } from "../../../components/stepper/stepper";
 import { DemoStage } from "../_shell/demo-stage";
 
-export const SEAT_ROWS = ["D", "E", "F"];
+const SEAT_ROWS = ["D", "E", "F"];
 const TAKEN = new Set(["D3", "D4", "E8", "E9", "F1", "F2", "F7"]);
 /* three rows of ten with an aisle after the fifth seat */
-export const SEATS = SEAT_ROWS.map((r) => Array.from({ length: 11 }, (_, i): Seat | null => {
+const SEATS = SEAT_ROWS.map((r) => Array.from({ length: 11 }, (_, i): Seat | null => {
   if (i === 5) return null;
   const n = i < 5 ? i + 1 : i;
   const id = `${r}${n}`;
