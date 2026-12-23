@@ -1,0 +1,59 @@
+/* The site's own colours, the same as the components page: its page, its cards, its greys and hairlines, in both modes.
+   The one thing said here is that the ink is the site's black or white, whatever colour the demos are in. */
+.land {
+  --card: color-mix(in srgb, var(--site-color-fg) 6%, var(--site-color-bg)); --ink: var(--site-color-fg); --groove: color-mix(in srgb, var(--site-color-fg) 14%, var(--card));
+  --gk-color-ground: var(--card); --gk-color-ink: var(--ink); --gk-color-ink-contrast: var(--site-color-bg);
+  --gk-color-accent: var(--ink); --gk-color-accent-contrast: var(--site-color-bg); --gk-color-accent-text: var(--ink); --gk-color-goo: var(--ink);
+  --gk-hover-bead: none;   /* there's one drop on this page, and it's the one being followed */
+  position: relative; flex: 1; background: var(--site-color-bg); color: var(--ink); font-family: var(--font-geist-sans); overflow-x: clip;
+}
+/* solid, a touch softer than the ink so it isn't the brightest thing on a dark page */
+.land-github { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 11px 0 9px; border-radius: 9px; background: light-dark(#171717, #e0e0e0); color: light-dark(#fff, #0a0a0a); font-size: 13px; font-weight: 500; transition: background .15s; }
+.land-github:hover { background: light-dark(#333, #f5f5f5); }
+.land-github:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+/* equal sides, so the links sit at the true centre however wide the name or the buttons are */
+.land-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; }
+.land-nav { display: flex; gap: 8px; font-size: 14px; color: var(--site-color-muted); }
+.land-nav a { padding: 8px 10px; border-radius: 8px; transition: color .15s; } .land-nav a:hover { color: var(--ink); }
+.land-nav a:focus-visible { color: var(--ink); outline: 2px solid var(--ink); outline-offset: -2px; }
+/* a phone keeps the mark and both links; the name is still there to be read out */
+@media (max-width: 560px) { .land-bar { grid-template-columns: auto 1fr auto; gap: 4px; } .land-nav { justify-content: center; gap: 2px; white-space: nowrap; } .land-bar > a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@media (max-width: 350px) { .land-nav a { padding: 8px 5px; font-size: 13px; } }
+.land :is(h1, h2) { font-weight: 450; text-wrap: balance; } .land :is(h1, h2) i { font-style: normal; color: var(--site-color-muted); }
+.land h1 { font-size: clamp(46px, 8vw, 116px); line-height: 1; letter-spacing: -.05em; }
+.land h2 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.08; letter-spacing: -.038em; }
+.land main > section > p, .land-text p { font-size: 17px; line-height: 1.55; color: var(--site-color-muted); max-width: 40ch; text-wrap: pretty; }
+.land main > section { max-width: 1168px; margin: auto; padding: 60px 24px; }
+.land main > .land-first > p { max-width: none; }
+/* every section is one screen, less the bar, and the scroll comes to rest on one (pages.tsx) */
+.land [data-land] { min-height: calc(100svh - 57px); scroll-snap-align: start; scroll-snap-stop: always; }
+html[data-land-paged] { scroll-snap-type: y mandatory; scroll-padding-top: 57px; }
+.land-first { display: flex; flex-direction: column; justify-content: center; gap: 30px; }
+.land-dot { display: inline-block; width: .17em; height: .17em; margin-left: .05em; border-radius: 50%; background: var(--ink); }
+.land-stop { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 72px; }
+.land-flipped { grid-template-columns: 1.1fr 1fr; } .land-flipped > .land-text { order: 2; }
+.land-text { display: grid; gap: 14px; }
+.land-card { position: relative; min-height: 380px; padding: 30px; display: grid; place-items: center; grid-template-columns: minmax(0, 1fr); background: var(--card); border: .5px solid var(--site-color-line); border-radius: 16px; }
+.land-scene { width: 100%; max-width: 400px; }
+.land-last { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; text-align: center; }
+.land-go { display: grid; place-items: center; width: 232px; height: 54px; border-radius: 10px; background: var(--ink); color: var(--gk-color-ink-contrast); font-weight: 500; position: relative; z-index: 41; }
+/* over the last section's empty foot, so that's one screen too */
+.land-foot { position: absolute; inset: auto 0 0; border-top: 1px solid var(--site-color-line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 20px 24px; font-size: 13px; color: var(--site-color-muted); }
+.land-foot nav { display: flex; flex-wrap: wrap; margin: 0 -8px; } .land-foot a { padding: 8px; border-radius: 8px; transition: color .15s; } .land-foot a:hover { color: var(--ink); }
+.land-foot a:focus-visible { color: var(--ink); outline: 2px solid var(--ink); outline-offset: -2px; }
+.land-switch { --gk-switch-track: var(--groove); --gk-switch-track-hover: var(--groove); --gk-switch-track-on: var(--groove); --gk-switch-knob: var(--ink); --gk-switch-knob-on: var(--ink); }
+.land-body { position: absolute; width: 180px; height: 160px; left: calc(50% - 90px); top: calc(50% - 50px); }
+
+/* until the drop is in, a component is waiting for its ink. Without the script it has it from the start */
+[data-live] .land-dot { background: none; }
+[data-live] [data-land]:not([data-in]) :is(.gk-switch-goo, .gk-slider-goo, .gk-tabs-goo) { opacity: 0; }
+.land-face { position: relative; z-index: 41; transform-origin: 50% calc(50% + 30px); } [data-land]:not([data-in]) .land-face { pointer-events: none; }
+[data-live] [data-land]:not([data-in]) .land-go { background: none; color: transparent; }
+.land-ink { color: var(--ink); position: fixed; inset: 0; width: 100%; height: 100%; z-index: 40; pointer-events: none; }
+
+@media (max-width: 480px) { .land-github { width: 30px; padding: 0; justify-content: center; } .land-github span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@media (max-width: 760px) {
+  .land main > section { padding: 28px 20px; } .land .land-stop { grid-template-columns: minmax(0, 1fr); gap: 24px; align-content: center; } .land-flipped > .land-text { order: 0; } .land-card { min-height: 300px; padding: 20px; }
+}
+/* a phone with its browser's bars showing: closer together, so a section still fits */
+@media (max-width: 760px) and (max-height: 720px) { .land main > section { padding-block: 14px; } .land .land-stop { gap: 18px; } .land-card { min-height: 280px; padding: 8px 20px; } }
