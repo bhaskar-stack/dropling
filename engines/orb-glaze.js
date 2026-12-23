@@ -12,12 +12,14 @@
 
 import { TURN, clamp, mix, spread } from "./orb-math.js";
 import { drawShader } from "./orb-gpu.js";
-import { common, facing, layers, seenAt, smooth, solid, unit } from "./orb-solid.js";
+import { CREASE, common, facing, layers, seenAt, smooth, solid, unit } from "./orb-solid.js";
 
 export { layers };
 export const SIZE = 0.96;
 
-const GLAZE = solid("uniform vec4 St, Dr, F; uniform vec2 Fi; uniform vec3 X, Y, Z, V, C; uniform float swirl, run;", `
+/** @type {import("./orb-solid.js").Part} */
+export const PART = { size: SIZE, pace: 0.3, loosens: true, uniforms: "uniform vec4 St, Dr, F; uniform vec2 Fi; uniform vec3 X, Y, Z, V, C; uniform float swirl, run;", goo: `
+float loose = 0.;
 float cut(float a, float n, float k) { return pow(.5 + .5 * cos(a * n), k); }
 /* how far inside the goo's edge a place on the ball is: less than nothing, it's bare */
 float edge(vec3 d) {
@@ -29,19 +31,20 @@ float edge(vec3 d) {
   /* searching: a streak, thick at its head and drawn out to nothing behind */
   if (St.z > .003) { vec3 r = vec3(q.x, q.y * .92 - q.z * .38, q.z * .92 + q.y * .38); float g = mod(run - atan(r.z, r.x), 6.28318); e += St.z * ((g > 5.6 ? .52 - length(vec2((6.28318 - g) , r.y)) * 1. : .55 * pow(max(1. - g / 5.4, 0.), .8) - .03 - abs(r.y)) ); }
   /* a belt whose edges jump, like a sound drawn round it */
-  if (St.w > .003) { float up = .5 + .5 * sin(a * 6. + sin(a * 2. + t * 1.7) * 1.4 + t * 2.), down = .5 + .5 * sin(a * 5. - sin(a * 3. - t * 1.3) * 1.2 - t * 2.4 + 2.); e += St.w * (.17 + lv * .78 * mix(down * down, up * up, smoothstep(-.2, .2, q.y)) - abs(q.y) + .06 * lv); }
+  if (St.w > .003) { float up = .5 + .5 * sin(a * 6. + sin(a * 2. + t * 1.7) * 1.4 + t * 2.), down = .5 + .5 * sin(a * 5. - sin(a * 3. - t * 1.3) * 1.2 - t * 2.4 + 2.); e += St.w * (.17 + lv * .78 * mix(down * down, up * up, smoothstep(-.2, .2, q.y)) * mix(1., smoothstep(0., .5, length(q.xz)), min(loose * 6., 1.)) - abs(q.y) + .06 * lv); }
   /* done: a cap over the top, with drips round its rim */
   if (Fi.x > .003) e += Fi.x * (dot(d, C) - .12 + .42 * cut(a + .3 * sin(a * 3.), 3.5, 2.) * (.6 + .4 * sin(a * 2. + 1.)) + .12 * cut(a, 7.5, 3.));
   /* failed: what's left of it, low down, with thin runs up to where it slid from */
   if (Fi.y > .003) { vec3 u = normalize(cross(C, vec3(0, .1, 1))); float f = atan(dot(d, u), dot(d, cross(C, u))); e += Fi.y * (dot(d, C) - .5 + cut(f + .25 * sin(f * 2.), 3., 7.) * (.75 + .35 * sin(f * 2. + 1.))); }
   e += F.w * .45 * smoothstep(.6, 1., dot(d, F.xyz));   /* it gathers under a pointer */
-  return e;
+  return e + 1.7 * loose;      /* gone soft, it runs over the whole ball */
 }
 float coat(vec3 d) { float e = clamp(edge(d) / .24, 0., 1.); return (.17 + .1 * St.x * lv * max(dot(d, V), 0.) + .16 * St.w * lv) * pow(e * (2. - e), .75); }
-float goo(vec3 p) { float l = length(p), g = l - .72; if (l < 1.12) g = l - .72 - coat(p / max(l, 1e-4)); else g = l - 1.05; if (Dr.w > .003) { float h, d = rod(p, vec3(Dr.x * .8, -.7, Dr.z * .8), Dr.xyz, h); g = smin(g, d - Dr.w * mix(.75, 1., h * h), .2); } return g; }`, {
-  size: SIZE, pace: 0.3,
-  look: "bool bare = length(p) / (born * " + SIZE.toFixed(3) + ") < .738 && edge(normalize(p)) < .004; c = bare ? mix(side, page, .5 + .18 * smoothstep(.2 + w, .2 - w, l)) : tones(l, w, shut);",
-});
+float goo(vec3 p) { float l = length(p), g = l - .72; if (l < 1.12) g = l - .72 - coat(p / max(l, 1e-4)); else g = l - 1.05; if (Dr.w > .003) { float h, d = rod(p, vec3(Dr.x * .8, -.7, Dr.z * .8), Dr.xyz, h); g = smin(g, d - Dr.w * mix(.75, 1., h * h), .2); } return g; }`,
+  shut: CREASE,
+  skin: "if (length(p) / (born * " + SIZE.toFixed(3) + ") < .738 && edge(normalize(p)) < .004) c = mix(side, page, .5 + .18 * smoothstep(.2 + w, .2 - w, l));",      // the bare ball
+};
+const GLAZE = solid(PART);
 
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
@@ -71,6 +74,9 @@ export function make(size) {
   const goo = { swirl: 0.6, run: 0, C: [0, 1, 0], St: new Float32Array(4), Fi: [0, 0], F: new Float32Array(4), Dr: new Float32Array(4) };
   return {
     goo,
+    code: GLAZE,
+    gives: () => goo,
+    glint: (k) => k.rgb.glint.map((v) => mix(v, 1, 0.8)),     // nearly white: any greyer, on a light page, and a glint looks like a hole down to the ball
     step(dt, k) {
       const { w } = k, a = 2.5 * w.error * (0.45 + 0.55 * Math.min(1.05, k.open));
       if (k.still) { goo.swirl = 0.6; goo.run = 1.9; }
@@ -82,7 +88,7 @@ export function make(size) {
       Object.assign(goo, facing(k.turn, 0.42), { V: unit([k.voice[0], k.voice[1], 0.35]) });
     },
     draw(front, _back, s, k, px) {
-      const how = drawShader(front, "glaze", GLAZE, px, { ...common(k), glint: k.rgb.glint.map((v) => mix(v, 1, 0.8)), ...goo });   // nearly white: any greyer, on a light page, and a glint looks like a hole down to the ball
+      const how = drawShader(front, "glaze", GLAZE, px, { ...common(k), glint: this.glint(k), ...goo });
       if (how !== "none") return how;
 
       /* flat, without a card: the ball, then the goo on the half you can see */

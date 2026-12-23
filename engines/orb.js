@@ -24,8 +24,10 @@
   lava), and one of those turns into another with the same grains: they fly from
   where the old one has them to where the new one wants them (orb-morph.js). That
   goes for an orb given another material, and for one that takes another's place
-  on the page: it carries on from the old one's last frame. The solid ones have
-  no grains to hand over, so they swell up afresh.
+  on the page: it carries on from the old one's last frame. The solid ones melt
+  into each other the same way, the goo of one drawing in as the other's fills
+  out (orb-melt.js). Between one of grains and a solid one there's nothing to
+  hand over, so the new one swells up afresh.
 
   The level (0 to 1) is read every frame, so listening and speaking move with
   what's actually said.
@@ -34,6 +36,7 @@
 import { spring, reduced } from "../core/spring.js";
 import { ensureGooFilter } from "../core/filter.js";
 import { drawGrains, letGo, tint } from "./orb-gpu.js";
+import { MELTS, melt } from "./orb-melt.js";
 import { PER, TAKES, fly, pairs, taker } from "./orb-morph.js";
 import { TURN, clamp, ease, mix, shake, slip, touched } from "./orb-math.js";
 import * as swarm from "./orb-swarm.js";
@@ -52,6 +55,10 @@ export const BODIES = { swarm, taffy, spike, urchin, shell, bead, lava, huddle, 
 
 /** The ones that are nothing but grains, and can turn into each other. */
 export const GRAINY = ["swarm", "taffy", "urchin", "shell", "bead", "lava"];
+/** The ones that are solid goo, and melt into each other. */
+export const SOLID = ["spike", "huddle", "glaze", "knot"];
+/* two that have something to hand each other */
+const kin = (a, b) => GRAINY.includes(a) === GRAINY.includes(b);
 
 export const ORB_STATES = ["listening", "thinking", "searching", "speaking", "done", "error"];
 /* how fast it turns in each, in radians a second */
@@ -142,7 +149,7 @@ export function orb(canvas, scope, { material: made, state: first, level, toward
       c.translate(px / 2, px / 2);
       c.fillStyle = c.strokeStyle = ink;
     }
-    const s = (px / 2 / 1.35) * (0.3 + 0.7 * born), how = going ? change(s, k, dt) : body.draw(front, back, s, k, px, ball);
+    const s = (px / 2 / 1.35) * (0.3 + 0.7 * born), how = going ? (going.melts ? melting(s, k, dt) : change(s, k, dt)) : body.draw(front, back, s, k, px, ball);
     if (how === "waiting") return false;
     canvas.setAttribute("data-live", how);
     return true;
@@ -169,8 +176,32 @@ export function orb(canvas, scope, { material: made, state: first, level, toward
     return how;
   }
 
+  /** The same for solid goo. Until the card's ready to draw the two as one, it's still the old one. */
+  function melting(s, k, dt) {
+    const { from, into, next, back: undo } = going, how = melt(front, from, into, going.p, k, px);
+    if (how === "waiting") return body.draw(front, back, s, k, px, ball);
+    if (how === "none") { settle(); return body.draw(front, back, s, k, px, ball); }
+    going.p = clamp(going.p + ((undo ? -1 : 1) * dt * (next ? 2.4 : 1)) / MELTS);        // in a hurry if it's wanted as something else already
+    if (going.p === (undo ? 0 : 1)) {
+      body = undo ? from.body : into.body;
+      going = null;
+      if (next) melts(undo ? from.name : into.name, body, next);
+    }
+    return how;
+  }
+  function melts(name, was, next) {
+    const to = BODIES[next].make(wide);
+    to.step(9, look());
+    going = { melts: true, from: { name, part: BODIES[name].PART, body: was }, into: { name: next, part: BODIES[next].PART, body: to }, next: null, back: false, p: 0 };
+  }
+
+  /** Straight to what it was turning into. */
   function settle() {
-    body = going.body;
+    if (going.melts) {
+      const at = [going.into, going.from].find((o) => o.name === material);
+      if (at) body = at.body;
+      else { body = BODIES[material].make(wide); body.step(9, look()); }
+    } else body = going.body;
     drop();
   }
   function drop() {
@@ -180,8 +211,15 @@ export function orb(canvas, scope, { material: made, state: first, level, toward
 
   function become(next) {
     if (next === material) return;
-    const grainy = GRAINY.includes(next) && GRAINY.includes(material) && !reduced() && body && born > 0.05;
+    const flows = kin(next, material) && !reduced() && body && born > 0.05, grainy = flows && GRAINY.includes(next), was = material;
     material = next;
+    if (flows && !grainy) {
+      if (!going) melts(was, body, next);
+      /* asked for something else part way: back the way it came if that's what's wanted, or on to the end and then there */
+      else if (next === going.from.name) { going.back = true; going.next = null; }
+      else { going.back = false; going.next = next === going.into.name ? null : next; }
+      return;
+    }
     const is = BODIES[next].make(wide);
     is.step(9, look());
     if (!grainy) {
@@ -215,6 +253,7 @@ export function orb(canvas, scope, { material: made, state: first, level, toward
     heard += (said - heard) * ease(dt, said > heard ? 18 : 7);   // quick to rise with a sound, slower to fall away
     at.press += ((at.on && touch() ? 1 : 0) - at.press) * ease(dt, 8);
     const k = look();
+    if (going?.melts) { going.from.body.step(dt, k); going.into.body.step(dt, k); return k; }
     if (!going?.plan) body.step(dt, k);
     going?.body.step(dt, k);
     return k;
@@ -278,7 +317,7 @@ export function orb(canvas, scope, { material: made, state: first, level, toward
   colours();
   /* in the place of one that's just gone: it takes over where that one was, and turns into itself from there */
   let box = canvas.getBoundingClientRect();
-  if (!reduced() && GRAINY.includes(made) && follows(box, canvas.clientWidth)) {
+  if (!reduced() && follows(box, canvas.clientWidth) && kin(made, left.material)) {
     ({ material, body, going, wide, t, turn, heard, born, side, since, open } = left);    // part way to being another, if that's how it left
     Object.assign(w, left.w);
   }
@@ -290,14 +329,14 @@ export function orb(canvas, scope, { material: made, state: first, level, toward
   const io = scope.observe(new IntersectionObserver(([entry]) => { shown = entry.isIntersecting; run(); }));
   io.observe(canvas);
   scope.defer(() => {
-    left = body && born > 0.05 && GRAINY.includes(material) ? { when: performance.now(), box, material, body, going, wide, w, t, turn, heard, born, side, since, open } : null;
+    left = body && born > 0.05 ? { when: performance.now(), box, material, body, going, wide, w, t, turn, heard, born, side, since, open } : null;
     cancelAnimationFrame(raf); canvas.removeAttribute("data-live"); canvas.style.scale = canvas.style.translate = canvas.style.filter = "";
   });
   run();
 
   return {
     /**
-     * Be another orb: with the same grains, if both are made of them.
+     * Be another orb: with the same grains if both are made of them, or melting into it if both are solid.
      * @param {Material} m
      */
     setMaterial(m) {
