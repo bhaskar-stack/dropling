@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Suspense } from "react";
+import { Rise } from "./landing/rise";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -14,7 +16,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: { default: "Goo Kit", template: "%s · Goo Kit" },
-  description: "Components where things that belong together stick together.",
+  description: "React components that show how things are connected.",
 };
 
 /* Runs before the first paint: the saved theme, or dark on a first visit,
@@ -34,7 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">{children}<Suspense><Rise /></Suspense></body>
     </html>
   );
 }
