@@ -41,11 +41,11 @@ const LEAST_MELT = 0.35;    // and even a small change melts a little, so it rea
 const MUSCLE_EASY = 0.58, MUSCLE_HARD = 0.86, MUSCLE_STILL = 0.74;
 const MUSCLE_FEEL = { stiffness: 260, damping: 16 };   // swells with a little give, like a squeeze
 
-/* the tints, nearer is stronger, all mixed into the card's own colour so they stay flat */
-const tint = (share: number) => `color-mix(in srgb, var(--gk-color-accent) ${share}%, var(--site-color-surface))`;
+/* the tints, nearer is stronger, all mixed into the colour of the card it's on so they stay flat */
+const tint = (share: number) => `color-mix(in srgb, var(--gk-color-accent) ${share}%, var(--gk-color-ground, var(--site-color-surface)))`;
 const INKS = {
   far: tint(18), trunk: tint(34), arm: tint(52), muscle: "var(--gk-color-accent)",
-  weight: "color-mix(in srgb, var(--gk-color-fg) 72%, var(--site-color-surface))",   // a prop, so a neutral ink, not the body's
+  weight: "color-mix(in srgb, var(--gk-color-fg) 72%, var(--gk-color-ground, var(--site-color-surface)))",   // a prop, so a neutral ink, not the body's
 };
 
 export function WorkoutFigure({ move, className = "" }: { move: MoveName; className?: string }) {
@@ -122,12 +122,12 @@ export function WorkoutFigure({ move, className = "" }: { move: MoveName; classN
   return (
     <div className={`relative ${className}`} aria-hidden="true">
       {/* the legend: the solid dot is the muscles' colour on the figure */}
-      <span className="absolute left-4 top-3 flex items-center gap-1.5 text-xs text-muted">
+      <span className="absolute left-0 top-0 flex items-center gap-1.5 text-xs text-muted">
         <span className="size-2 rounded-full" style={{ background: INKS.muscle }} />
         <span ref={legend} className="inline-grid [&>*]:[grid-area:1/1]"><span>{MOVES[move].muscles.label}</span></span>
       </span>
       <svg className="block size-full" viewBox="0 -15 320 121">
-        <line x1={28} x2={292} y1={100} y2={100} className="stroke-line" strokeWidth={1} />
+        <line x1={0} x2={320} y1={100} y2={100} className="stroke-fg/[0.16]" strokeWidth={1} />
         <g ref={far} style={{ color: INKS.far }} />
         <g ref={trunk} style={{ color: INKS.trunk }} />
         <g ref={head} style={{ color: INKS.trunk }} />

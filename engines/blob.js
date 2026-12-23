@@ -27,7 +27,7 @@
 */
 
 import { alive, FACING } from "./alive.js";
-import { REST, creature, dice, draw } from "./creature.js";
+import { REST, creature, dice, seen } from "./creature.js";
 import { mix } from "./orb-math.js";
 
 const FLOOR = -0.74;
@@ -168,8 +168,8 @@ float goo(vec3 p){
 bool skin(vec3 q,out vec2 f){vec3 l=round_(q);f=vec2(l.x-look.x*.12,l.y-stand.z-look.y);return l.z>0.;}
 `);
 
-/** @param {CanvasRenderingContext2D} to @param {number} px @param {typeof REST} x @param {import("./creature.js").Look} look */
-const drawBlob = (to, px, x, look) => draw(to, px, "blob", BODY, x, look, {
+/** A Blob, as it is. @param {number} px @param {typeof REST} x @param {import("./creature.js").Look} look */
+export const seeBlob = (px, x, look) => seen(px, "blob", BODY, x, look, {
   form: Array.from({ length: WAVES }, (_, i) => look.kin[`w${i}`]), stand: [look.kin.middle, look.kin.top, look.kin.face, DEPTH], stalk: [look.kin.long, look.kin.ball, look.kin.apart],
   pair: [look.kin.feet, look.kin.fan, look.kin.root, REST.tx * look.kin.way * look.kin.twin],
 });
@@ -213,7 +213,7 @@ export function gooBlob(root, scope, { seed, shape, watch = true, facing = "fron
   let made = blobKin(seed, shape), hopped = 0, rest = 5 + Math.random() * 9;
   const mouth = () => (root.clientWidth >= MOUTH_FROM ? { mc: made.smile, mw: 0.05 } : { mw: 0 });
   const life = alive(root, scope, {
-    kin: made.kin, draw: drawBlob, facing, watch,
+    kin: made.kin, see: seeBlob, facing, watch,
     held: () => ({ ...REST, ...mouth() }),
     want({ t, dt, gaze, glance, hover, rush, poked }) {
       const pose = { ...mouth(), lx: 0.3 * glance + 0.42 * gaze[0], ly: 0.08 * gaze[1], lean: 0.05 * glance + 0.07 * gaze[0], tx: 0.17 - 0.16 * glance - 0.12 * gaze[0] + 0.03 * Math.sin(t * 1.7) };

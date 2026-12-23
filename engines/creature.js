@@ -19,27 +19,31 @@ import { drawShader } from "./orb-gpu.js";
 /** Its canvas is this much bigger than its box, for the arms, the ear and the hop. */
 export const ROOM = 1.4;
 
-/* What every body shares: its pose, and ways of joining goo to goo. */
-const HEAD = `#version 300 es
+/* What every character shares: its face and its tones, and ways of joining goo to goo. */
+export const GOO = `#version 300 es
 precision highp float;out vec4 o;
-uniform vec2 res;uniform float t,sy,hop,lean,melt,ear,lv,arms,breath,small;
-uniform float side_;         /* which side the ear is on: 1 right, -1 left */
-uniform vec3 swirl;          /* how wound up the top is, how far round, and the bubble at its end */
+uniform vec2 res;uniform float t,sy,melt,ear,lv,breath,small;
 uniform vec2 talk;           /* how much it's talking, and how far its mouth is open */
-uniform vec3 turn;           /* round an upright line: its head, its middle, its foot */
 uniform vec3 kin;            /* its own build: how wide, how long its curl, how far apart its eyes are */
 uniform vec4 popA,popB;      /* two drops knocked off its head: where, and how big */
-uniform vec3 tip;            /* where the curl points: x, height, z */
-uniform vec2 look;           /* where it's looking, over the skin: round, up */
 uniform vec4 eyeL,eyeR;      /* slide x, slide y, how open, how big */
 uniform vec3 mood;           /* smiling eyes (or shut ones, below nothing), worried brows, grin */
 uniform vec2 lips;           /* mouth curve, width */
 uniform vec3 ink,mid,side,glint,dark,shine;
-const float F=-.74;
 float smin(float a,float b,float k){k*=1.5;float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*h*k/6.;}
 float smax(float a,float b,float k){return -smin(-a,-b,k);}
 float ell(vec3 p,vec3 r){float a=length(p/r),b=length(p/(r*r));return a*(a-1.)/max(b,1e-4);}
 float cone(vec3 p,vec3 a,vec3 b,float ra,float rb){vec3 ab=b-a;float h=clamp(dot(p-a,ab)/dot(ab,ab),0.,1.);return length(p-a-ab*h)-mix(ra,rb,h);}
+`;
+
+/* The creature's own: how it stands. */
+const HEAD = GOO + `uniform float hop,lean,arms;
+uniform float side_;         /* which side the ear is on: 1 right, -1 left */
+uniform vec3 swirl;          /* how wound up the top is, how far round, and the bubble at its end */
+uniform vec3 turn;           /* round an upright line: its head, its middle, its foot */
+uniform vec3 tip;            /* where the curl points: x, height, z */
+uniform vec2 look;           /* where it's looking, over the skin: round, up */
+const float F=-.74;
 /* its tail is bigger as it gets smaller, like its eyes: it's how you know a back from a face with nothing on it */
 #define TAIL (.135+.06*small)
 /* undo the pose: where p would be on the creature standing still */
@@ -85,8 +89,8 @@ bool skin(vec3 q,out vec2 f){float a=atan(q.x,q.z)-look.x-turn.x;a-=6.28318*floo
   f=vec2(mix(a*mix(.5,length(q.xz),.6),q.x-(look.x+sin(turn.x))*.55,melt),q.y-look.y);return abs(a)<1.5;}
 `;
 
-/* Then the light on it, and its face. A body says how far off it is (goo), where its tail is, and where its face lies (skin). */
-const LIGHT = `/* how much of a pixel is inside, for something drawn on the skin */
+/* The face, painted on the skin: every character has the same eyes and mouth. */
+export const FACE = `/* how much of a pixel is inside, for something drawn on the skin */
 float edge(float d,float w){return 1.-smoothstep(-w,w,d);}
 float eye(vec2 f,vec4 E,float s,out float gl){
   vec2 c=f-vec2(s*.185*kin.z+E.x,.005+E.y);float z=E.w*mix(1.,1.34,small);gl=9.;
@@ -99,7 +103,34 @@ float eye(vec2 f,vec4 E,float s,out float gl){
   if(abs(mood.x)<.4&&mood.y<.4&&open>.6)gl=length(c-vec2(-.022,.045*open)*z)-.024*z;
   return mix(drop,happy,smoothstep(.3,.7,abs(mood.x)));
 }
-void main(){
+/* f: where on the face; fw: how wide a pixel is there; low: how far under the eyes its mouth is */
+vec3 face(vec3 c,vec2 f,float fw,float low){
+  float gl,gr;float el=eye(f,eyeL,-1.,gl),er=eye(f,eyeR,1.,gr);
+  float E=min(el,er),G=min(gl,gr);
+  c=mix(c,dark,edge(E,fw));c=mix(c,shine,edge(G,fw)*(1.-small)*step(0.,shine.x));
+  vec2 m=f-vec2(.5*(eyeL.x+eyeR.x),low+min(eyeL.y,eyeR.y)*1.05);
+  float line=length(vec2(max(abs(m.x)-lips.y,0.),m.y-lips.x*(m.x*m.x/(lips.y*lips.y+1e-4)-.5)*lips.y))-.0165;
+  c=mix(c,dark,edge(line,fw)*smoothstep(.004,.016,lips.y)*(1.-smoothstep(.3,.6,mood.z))*(1.-smoothstep(.2,.6,talk.x)));
+  /* talking: a round mouth, as open as the voice is loud */
+  vec2 mr=vec2(.056+.03*talk.y,.016+.095*talk.y);float say=(length((m+vec2(0,.012))/mr)-1.)*min(mr.x,mr.y);c=mix(c,dark,edge(say,fw)*smoothstep(.2,.6,talk.x));
+  /* the grin: open, flat along the top, a tongue in it */
+  vec2 g=m-vec2(0,.035);float top=g.y-.10*g.x*g.x*8.;float grin=smax(length(g*vec2(.86,1.))-.135*mood.z,top,.03);
+  c=mix(c,dark,edge(grin,fw)*smoothstep(.3,.6,mood.z));
+  float tongue=max(grin+.016,length((g-vec2(.0,-.125))*vec2(.8,1.))-.075);return mix(c,side,edge(tongue,fw)*smoothstep(.6,.9,mood.z));
+}
+`;
+
+/* Then the light on it. A body says how far off it is (goo), where its tail is, and where its face lies (skin). */
+/* What's particular about how it's coloured in: nothing under the shine, a shine all over, and a face that goes over the
+   edge with its skin. fw: a pixel's width; seen: how much of the face there is. */
+const DRESS = `vec3 under(vec3 c,vec3 p){return c;}
+float gloss(vec3 p){return 1.;}
+float folds(){return 1.;}
+vec3 dress(vec3 c,vec3 p,float facing,float fw,float seen){vec2 f;
+  /* going over the edge it's drawn too thin to see cleanly, so it fades there */
+  return seen>0.&&skin(still(p),f)?mix(c,face(c,f,fw*1.1,-.185),seen*max(melt,smoothstep(.1,.3,facing))):c;}
+`;
+const LIGHT = FACE + DRESS + `void main(){
   vec2 uv=(gl_FragCoord.xy/res*2.-1.)*1.06;
   float cp=cos(.2),sp=sin(.2);mat3 cam=mat3(1,0,0, 0,cp,-sp, 0,sp,cp);
   vec3 ro=cam*vec3(uv,3.),rd=normalize(cam*vec3(-uv*.03+uv*.09,-1.));
@@ -119,21 +150,7 @@ void main(){
     c=mix(c,mix(c,side,.75),max(edge(off,e)*step(0.,k)*step(length(v),.42),small*(1.-smoothstep(TAIL+.07,TAIL+.09,length(v))))*rim*(1.-smoothstep(0.,.5,melt)));}
   float g2=dot(n,normalize(vec3(-.74,.72,.34)))-shut,w2=clamp(fwidth(g2),.002,.05);c=mix(c,glint,smoothstep(.968-w2,.968+w2,g2));
   /* the face lies on the skin and goes round with it */
-  vec3 bare=c;vec2 f;float fw=px*1.1;
-  if(skin(q,f)){float gl,gr;float el=eye(f,eyeL,-1.,gl),er=eye(f,eyeR,1.,gr);
-    float E=min(el,er),G=min(gl,gr);
-    c=mix(c,dark,edge(E,fw));c=mix(c,shine,edge(G,fw)*(1.-small)*step(0.,shine.x));
-    vec2 m=f-vec2(.5*(eyeL.x+eyeR.x),-.185+min(eyeL.y,eyeR.y)*1.05);
-    float line=length(vec2(max(abs(m.x)-lips.y,0.),m.y-lips.x*(m.x*m.x/(lips.y*lips.y+1e-4)-.5)*lips.y))-.0165;
-    c=mix(c,dark,edge(line,fw)*smoothstep(.004,.016,lips.y)*(1.-smoothstep(.3,.6,mood.z))*(1.-smoothstep(.2,.6,talk.x)));
-    /* talking: a round mouth, as open as the voice is loud */
-    vec2 mr=vec2(.056+.03*talk.y,.016+.095*talk.y);float say=(length((m+vec2(0,.012))/mr)-1.)*min(mr.x,mr.y);c=mix(c,dark,edge(say,fw)*smoothstep(.2,.6,talk.x));
-    /* the grin: open, flat along the top, a tongue in it */
-    vec2 g=m-vec2(0,.035);float top=g.y-.10*g.x*g.x*8.;float grin=smax(length(g*vec2(.86,1.))-.135*mood.z,top,.03);
-    c=mix(c,dark,edge(grin,fw)*smoothstep(.3,.6,mood.z));
-    float tongue=max(grin+.016,length((g-vec2(.0,-.125))*vec2(.8,1.))-.075);c=mix(c,side,edge(tongue,fw)*smoothstep(.6,.9,mood.z));
-    /* going over the edge it's drawn too thin to see cleanly, so it fades there */
-    c=mix(bare,c,max(melt,smoothstep(.1,.3,-dot(n,rd))));}
+  c=dress(c,p,-dot(n,rd),px,1.);
   o=vec4(c*cover,cover);
 }`;
 
@@ -220,7 +237,8 @@ export function dice(seed) {
 }
 
 const NONE = [[0, 0, 0, 0], [0, 0, 0, 0]];
-const light = ([r, g, b]) => 0.299 * r + 0.587 * g + 0.114 * b;
+/** How light a colour is, 0 to 1. */
+export const light = ([r, g, b]) => 0.299 * r + 0.587 * g + 0.114 * b;
 
 /** Its flat tones, from the colour it is and the colour of its eyes. Each is three numbers, 0 to 1. */
 export function tones(ink, eye) {
@@ -231,36 +249,61 @@ export function tones(ink, eye) {
 }
 
 /**
- * Draw one, over a flat shadow on the floor.
- * @param {CanvasRenderingContext2D} to
+ * One character as it is this moment: its shader, everything the shader is told, and the shadow under it. It can be drawn, or
+ * handed to another that's taking its place (character-melt.js).
+ * @typedef {{
+ *   kind: string, fragment: string, px: number, fine: number, set: Record<string, any>,
+ *   lens: [tilt: number, spread: number], floor: { y: number, rx: number, ry: number, there: number, colour: string },
+ * }} Seen
+ *   fine: how many pixels across it's worked out in; lens: how far down it's looked at from, and how much its lines of sight spread;
+ *   floor: the shadow, as shares of half the canvas
+ *
+ * @typedef {{ t: number, lv: number, lid: number, spin: number, breath: number, side: number, turn: number[], small: number, kin: Kin, pops?: number[][], tones: ReturnType<typeof tones>, floor: string }} Look
+ */
+
+/**
  * @param {number} px  the canvas's width in real pixels
  * @param {string} kind  a name for the body, and its shader (from creature())
  * @param {string} fragment
  * @param {typeof REST} x  the pose it's in
  * @param {Look} look
  * @param {Record<string, number | number[]>} build  what the body itself needs to know
- * @returns {"goo" | "waiting" | "none"}
- *
- * @typedef {{ t: number, lv: number, lid: number, spin: number, breath: number, side: number, turn: number[], small: number, kin: Kin, pops?: number[][], tones: ReturnType<typeof tones>, floor: string }} Look
+ * @returns {Seen}
  */
-export function draw(to, px, kind, fragment, x, { t, lv, lid, spin, breath, side, turn, small, kin, pops = NONE, tones: c, floor }, build) {
-  const got = drawShader(to, kind, fragment, px, {
-    t, sy: x.sy, hop: x.hop, lean: x.lean, melt: clamp(x.melt), ear: Math.max(0, x.ear), lv, arms: Math.max(0, x.arms), breath, small, side_: side,
-    swirl: [Math.max(0, x.swirl), spin, Math.max(0, x.bubble)], talk: [clamp(x.talk), clamp(x.open)], turn, popA: pops[0], popB: pops[1],
-    tip: [x.tx * kin.way, x.ty, x.tz], look: [x.lx, x.ly], eyeL: [x.lax, x.lay, x.lao * lid, x.las * kin.eyes], eyeR: [x.rax, x.ray, x.rao * lid, x.ras * kin.eyes],
-    mood: [x.smile, x.worry, x.grin], lips: [x.mc, x.mw], ...c, ...build,
-  }, Math.min(px, 900));
-  if (got !== "goo") return got;
-  const k = px / 2 / 1.06 / 1.18, spread = ((kin.foot + 0.46 * clamp(x.melt)) * (1 - 0.6 * Math.min(1, x.hop / 0.4))) / Math.sqrt(x.sy);
+export function seen(px, kind, fragment, x, { t, lv, lid, spin, breath, side, turn, small, kin, pops = NONE, tones: c, floor }, build) {
+  const k = 1 / 1.06 / 1.18, spread = ((kin.foot + 0.46 * clamp(x.melt)) * (1 - 0.6 * Math.min(1, x.hop / 0.4))) / Math.sqrt(x.sy);
+  return {
+    kind, fragment, px, fine: Math.min(px, 900), lens: [0.2, 0.06],
+    floor: { y: k * 0.715, rx: k * spread * 1.02, ry: k * spread * 0.215, there: 1, colour: floor },
+    set: {
+      t, sy: x.sy, hop: x.hop, lean: x.lean, melt: clamp(x.melt), ear: Math.max(0, x.ear), lv, arms: Math.max(0, x.arms), breath, small, side_: side,
+      swirl: [Math.max(0, x.swirl), spin, Math.max(0, x.bubble)], talk: [clamp(x.talk), clamp(x.open)], turn, popA: pops[0], popB: pops[1],
+      tip: [x.tx * kin.way, x.ty, x.tz], look: [x.lx, x.ly], eyeL: [x.lax, x.lay, x.lao * lid, x.las * kin.eyes], eyeR: [x.rax, x.ray, x.rao * lid, x.ras * kin.eyes],
+      mood: [x.smile, x.worry, x.grin], lips: [x.mc, x.mw], ...c, ...build,
+    },
+  };
+}
+
+/** The flat shadow, under what's already drawn. @param {CanvasRenderingContext2D} to @param {number} px @param {Seen["floor"]} floor */
+export function ground(to, px, { y, rx, ry, there, colour }) {
+  if (there < 0.02) return;
+  const half = px / 2;
   to.save();
   to.globalCompositeOperation = "destination-over";
-  to.fillStyle = floor;
+  to.globalAlpha = there;
+  to.fillStyle = colour;
   to.beginPath();
-  to.ellipse(px / 2, px / 2 + k * 0.715, k * spread * 1.02, k * spread * 0.215, 0, 0, Math.PI * 2);
+  to.ellipse(half, half + half * y, half * rx, half * ry, 0, 0, Math.PI * 2);
   to.fill();
   to.restore();
+}
+
+/** Draw one, over its shadow. @param {CanvasRenderingContext2D} to @param {Seen} is @returns {"goo" | "waiting" | "none"} */
+export function draw(to, is) {
+  const got = drawShader(to, is.kind, is.fragment, is.px, is.set, is.fine);
+  if (got === "goo") ground(to, is.px, is.floor);
   return got;
 }
 
-/** Mascot, drawn. @param {CanvasRenderingContext2D} to @param {number} px @param {typeof REST} x @param {Look} look */
-export const drawCreature = (to, px, x, look) => draw(to, px, "creature", MASCOT, x, look, { kin: [look.kin.wide, look.kin.curl, look.kin.apart] });
+/** Mascot, as it is. @param {number} px @param {typeof REST} x @param {Look} look */
+export const seeCreature = (px, x, look) => seen(px, "creature", MASCOT, x, look, { kin: [look.kin.wide, look.kin.curl, look.kin.apart] });

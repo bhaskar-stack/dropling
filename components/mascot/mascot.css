@@ -47,9 +47,10 @@
 /* neither the outline nor the caret is ever drawn: they're how the engine learns the colours of the eyes and of its shadow */
 .gk-mascot canvas { color: var(--gk-mascot-hue); outline: 0 none var(--gk-mascot-eye); caret-color: light-dark(rgb(0 0 0 / .1), rgb(0 0 0 / .34)); transition: color .5s, outline-color .5s; }
 
-/* the still: flat, until the first frame is on the canvas, and for good where there's no card to draw one */
+/* the still: flat, until the first frame is on the canvas, and for good where there's no card to draw one.
+   Its shade goes the way the goo's does: darker, or a step lighter when it's near black, so there's a form to see */
 .gk-mascot-body { fill: var(--gk-mascot-hue); }
-.gk-mascot-shade { fill: color-mix(in srgb, var(--gk-mascot-hue), light-dark(#fff, #000) 34%); }
+.gk-mascot-shade { fill: color-mix(in srgb, var(--gk-mascot-hue), oklch(from var(--gk-mascot-hue) clamp(0, (0.32 - l) * 999, 1) 0 0) 38%); }
 .gk-mascot-face { fill: var(--gk-mascot-eye); }
 .gk-mascot svg[data-flip] { transform: scaleX(-1); }
 .gk-mascot[data-live] svg { visibility: hidden; }

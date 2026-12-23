@@ -1,15 +1,28 @@
 "use client";
 
-/* Live demos for Blob: a family that watches you, avatars in a thread, a
+/* Live demos for Blob: one, large, to try every shape on; a family that watches you, avatars in a thread, a
    team where someone away has their back to you, an empty state, and a name field
    that turns whatever you type into its Blob; then how small it goes. */
 
 import { useState } from "react";
-import { Blob } from "../../../components/blob/blob";
+import { Blob, type BlobShape } from "../../../components/blob/blob";
 import { SegmentedControl } from "../../../components/segmented-control/segmented-control";
 import { DemoFrame } from "../_shell/demo-frame";
 import { DemoStage } from "../_shell/demo-stage";
 import { Sizes } from "../_shell/sizes";
+import { CornerPicker } from "../_shell/state-picker";
+
+/* the playground: one Blob, large, with every shape it can be in the corner */
+const SHAPES: BlobShape[] = ["ball", "egg", "square", "tower", "loaf", "triangle", "dome", "hexagon", "diamond", "flower", "star", "heart"];
+function Playground() {
+  const [shape, setShape] = useState<BlobShape>("flower");
+  return (
+    <div className="flex h-full max-w-full flex-col items-center">
+      <CornerPicker label="Shape" value={shape} onChange={setShape} options={SHAPES.map((s) => [s, s[0].toUpperCase() + s.slice(1)])} />
+      <div className="flex flex-1 items-center"><Blob seed="Juno" shape={shape} size={260} label={`A Blob, ${shape}`} /></div>
+    </div>
+  );
+}
 
 /* a family from a list of names, one of every shape and some with two antennas: nobody drew any of them */
 const FAMILY = ["Gus", "Rae", "Uma", "Bea", "Jo", "Vera", "Ada", "Juno", "Kit", "Cleo", "Esme", "Pip"];
@@ -100,6 +113,7 @@ export function Demos() {
   return (
     <>
       <DemoStage tall scenes={[
+        { name: "Playground", demo: <Playground /> },
         { name: "Family", demo: <Family /> },
         { name: "Thread", demo: <Thread /> },
         { name: "Status", demo: <Around /> },
