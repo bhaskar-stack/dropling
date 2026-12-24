@@ -7,7 +7,6 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { addCommand } from "../../../registry/address";
 import { entryBySlug, READY } from "../../../registry/entries";
-import { agentPrompt } from "../../../registry/prompt";
 import { pick } from "./picks";
 import { Page } from "./page-parts";
 import { CARDS } from "./bento";
@@ -17,8 +16,8 @@ import "./bento.css";
 
 /* what a card's Install can copy, read from the same example the agent guide is made from */
 function copies(slug: string) {
-  const { summary, notFor } = entryBySlug(slug)!, { name, title, code } = pick(slug);
-  return { command: addCommand(name), code, prompt: agentPrompt({ title, name, summary, notFor, code }) };
+  const { name, code, prompt } = pick(slug);
+  return { command: addCommand(name), code, prompt };
 }
 
 /* `inside` is the landing's window, where the page around it already has the one main heading */
