@@ -10,13 +10,18 @@ import "./get.css";
 /* how each package manager runs something it hasn't installed */
 const RUNNERS = { npm: "npx", pnpm: "pnpm dlx", yarn: "yarn dlx", bun: "bunx --bun" };
 
-export function Command({ name }: { name: string }) {
-  return (
-    <Tabs aria-label="Package manager" items={Object.entries(RUNNERS).map(([value, run]) => {
-      const code = addCommand(name).replace("npx", run);
-      return { value, label: value, content: <div className="get-command"><code>{code}</code><CopyButton code={code} what="the command" /></div> };
-    })} />
-  );
+/* `prompt` adds one more way in: for someone who'd rather hand it to their coding agent. It shows how the prompt starts and
+   copies all of it, in a box the same size as a command's, so nothing moves going from one to the other. */
+export function Command({ name, prompt }: { name: string; prompt?: string }) {
+  const ways = Object.entries(RUNNERS).map(([value, run]) => {
+    const code = addCommand(name).replace("npx", run);
+    return { value, label: value, content: <div className="get-command"><code>{code}</code><CopyButton code={code} what="the command" /></div> };
+  });
+  if (prompt) ways.push({
+    value: "agent", label: "Agent",
+    content: <div className="get-command" data-prompt=""><p><code>{prompt.split("\n")[0].replace(/\.$/, "…")}</code><span>The full prompt for your coding agent.</span></p><CopyButton code={prompt} what="the prompt" /></div>,
+  });
+  return <Tabs aria-label={prompt ? "Ways to add it" : "Package manager"} items={ways} />;
 }
 
 /* what lands in the project. What's this component's is in ink, and what it shares with the rest of the kit is grey */

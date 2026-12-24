@@ -45,7 +45,7 @@ export function Home({ count }: { count: number }) {
           </ol>
           <Link className="land-guide" href="/docs/installation">Read the installation guide</Link>
         </div>
-        <Yours picks={PICKS.map(({ name, title, files }) => ({ name, title, files }))} />
+        <Yours picks={PICKS.map(({ name, title, files, prompt }) => ({ name, title, files, prompt }))} />
       </div></section>
       <section className="land-last">
         <h2>Fewer things <i>to explain.</i></h2>
