@@ -9,6 +9,8 @@ npx shadcn@latest add bhaskar-stack/goo-kit/add-to-cart
 ## Example
 
 ```tsx
+"use client";
+
 import { useRef, useState } from "react";
 import { AddToCart, CartCount } from "@/goo/components/add-to-cart/add-to-cart";
 

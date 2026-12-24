@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { Dial } from "@/goo/components/dial/dial";
 

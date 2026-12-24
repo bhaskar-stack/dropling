@@ -9,6 +9,8 @@ npx shadcn@latest add bhaskar-stack/goo-kit/tag-input
 ## Example
 
 ```tsx
+"use client";
+
 import { useState } from "react";
 import { TagInput } from "@/goo/components/tag-input/tag-input";
 

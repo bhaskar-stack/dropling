@@ -9,6 +9,8 @@ npx shadcn@latest add bhaskar-stack/goo-kit/toggle-group
 ## Example
 
 ```tsx
+"use client";
+
 import { useState } from "react";
 import { ToggleGroup } from "@/goo/components/toggle-group/toggle-group";
 

@@ -9,6 +9,8 @@ npx shadcn@latest add bhaskar-stack/goo-kit/swipe-to-confirm
 ## Example
 
 ```tsx
+"use client";
+
 import { useState } from "react";
 import { SwipeToConfirm } from "@/goo/components/swipe-to-confirm/swipe-to-confirm";
 

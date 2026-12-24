@@ -27,6 +27,11 @@ test("every component on disk can be installed, and has an example that uses it"
   for (const { name, example } of items) assert.ok(example.includes(`"@/goo/components/${name}/${name}"`), `${name}'s example doesn't import it`);
 });
 
+test("an example that keeps state or passes a function says it runs in the browser", async () => {
+  // Next.js won't build it otherwise, and these are copied as they are: from the cards, the pages, the guide and the terminal
+  for (const { name, example } of await loadItems()) if (/\buse[A-Z]|=>/.test(example)) assert.ok(example.startsWith('"use client";\n'), name);
+});
+
 test("an install brings what's needed several imports deep, and no tests", () => {
   const { files, packages } = filesFor("avatar-group");
   /* its faces are Blobs, whose body is in an engine only Blob's engine imports */

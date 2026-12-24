@@ -9,6 +9,8 @@ npx shadcn@latest add bhaskar-stack/goo-kit/dial
 ## Example
 
 ```tsx
+"use client";
+
 import { useState } from "react";
 import { Dial } from "@/goo/components/dial/dial";
 

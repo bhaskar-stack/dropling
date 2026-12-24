@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { GUIDE_COMMAND } from "../../../../registry/address.js";
 import { CodeBlock } from "../../../docs/_shell/code-block";
-import { PICKS, asFile } from "../../../docs/_shell/picks";
+import { PICKS } from "../../../docs/_shell/picks";
 import { TickToc, type TocItem } from "../../../docs/_shell/tick-toc";
 import { Page, Section } from "../../../docs/_shell/page-parts";
 import { Code, Steps } from "./steps";
@@ -49,7 +49,7 @@ export default function Installation() {
         </ul>
       </Section>
 
-      <Steps picks={PICKS.map((p) => ({ ...p, code: asFile(p.code) }))} />
+      <Steps picks={PICKS} />
 
       <Section id="yours" title="Make it yours">
         <p className={text}>

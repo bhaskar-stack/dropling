@@ -1,3 +1,5 @@
+"use client";
+
 import { Copy01Icon, Delete02Icon, Share01Icon } from "@hugeicons/core-free-icons";
 import { Popover, PopoverHints } from "@/goo/components/popover/popover";
 

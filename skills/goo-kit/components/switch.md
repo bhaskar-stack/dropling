@@ -9,6 +9,8 @@ npx shadcn@latest add bhaskar-stack/goo-kit/switch
 ## Example
 
 ```tsx
+"use client";
+
 import { useState } from "react";
 import { Switch } from "@/goo/components/switch/switch";
 

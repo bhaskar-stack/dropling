@@ -9,6 +9,8 @@ npx shadcn@latest add bhaskar-stack/goo-kit/colour-swatches
 ## Example
 
 ```tsx
+"use client";
+
 import { useRef, type CSSProperties } from "react";
 import { ColourSwatches } from "@/goo/components/colour-swatches/colour-swatches";
 

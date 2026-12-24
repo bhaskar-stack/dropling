@@ -9,6 +9,8 @@ npx shadcn@latest add bhaskar-stack/goo-kit/range-slider
 ## Example
 
 ```tsx
+"use client";
+
 import { useState } from "react";
 import { RangeSlider } from "@/goo/components/range-slider/range-slider";
 

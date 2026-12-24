@@ -9,6 +9,8 @@ npx shadcn@latest add bhaskar-stack/goo-kit/password-field
 ## Example
 
 ```tsx
+"use client";
+
 import { useState } from "react";
 import { PasswordField } from "@/goo/components/password-field/password-field";
 

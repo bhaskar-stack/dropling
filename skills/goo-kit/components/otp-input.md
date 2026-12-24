@@ -9,6 +9,8 @@ npx shadcn@latest add bhaskar-stack/goo-kit/otp-input
 ## Example
 
 ```tsx
+"use client";
+
 import { useState } from "react";
 import { OtpInput } from "@/goo/components/otp-input/otp-input";
 
