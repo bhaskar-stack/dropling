@@ -122,14 +122,17 @@ const shaders = /** @type {Record<string, string>} */ ({});
 export function turning(to, melt, is, box) {
   const { is: was, box: there } = melt.from, kind = `${was.kind} to ${is.kind}`, code = (shaders[kind] ??= between(was.fragment, is.fragment));
   const k = box.width / there.width, x = there.x + there.width / 2 - box.x - box.width / 2, y = there.y + there.height / 2 - box.y - box.height / 2;
+  /* the one shadow under both, v of the way from the old one's to the new one's */
+  const f = was.floor, g = is.floor, under = (v) => ground(to, is.px, { y: mix(f.y / k + (2 * y) / box.width, g.y, v), rx: mix(f.rx / k, g.rx, v), ry: mix(f.ry / k, g.ry, v), there: mix(f.there, g.there, v), colour: g.colour });
   /* the new one is drawn by itself as soon as it's there, so that has to be ready as well */
   if (!melt.ready && [readied(kind, code), readied(is.kind, is.fragment)].includes("waiting")) {
     const sheet = (melt.sheet ??= document.createElement("canvas")), scale = is.px / box.width, wide = there.width * scale;
     if (sheet.width !== was.px) sheet.width = sheet.height = was.px;
-    const got = draw(/** @type {CanvasRenderingContext2D} */ (sheet.getContext("2d")), was);
+    const got = drawShader(/** @type {CanvasRenderingContext2D} */ (sheet.getContext("2d")), was.kind, was.fragment, was.px, was.set, was.fine);
     if (got !== "goo") return got;
     to.clearRect(0, 0, is.px, is.px);
     to.drawImage(sheet, is.px / 2 + x * scale - wide / 2, is.px / 2 + y * scale - wide / 2, wide, wide);
+    under(0);
     return "goo";
   }
   melt.ready = true;
@@ -141,7 +144,6 @@ export function turning(to, melt, is, box) {
     fit: [((x * 2.12) / box.width) * far, ((-y * 2.12) / box.width) * far, closer, k], lens: [was.lens[0], is.lens[0], is.lens[1], 1.06 * (1 + 3 * was.lens[1])],
   }, fine);
   if (got !== "goo") { melt.go = 1; return draw(to, is); }
-  const v = go * go * (3 - 2 * go), f = was.floor, g = is.floor;
-  ground(to, is.px, { y: mix(f.y / k + (2 * y) / box.width, g.y, v), rx: mix(f.rx / k, g.rx, v), ry: mix(f.ry / k, g.ry, v), there: mix(f.there, g.there, v), colour: g.colour });
+  under(go * go * (3 - 2 * go));
   return got;
 }
