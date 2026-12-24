@@ -50,28 +50,28 @@ export function slider(root, scope, opts) {
   /* the parts: the goo layer (thumb, neck and bubble as one blob), the track, the label on top, the ruler.
      Adopted if they're already there, built (and removed again on unmount) if not. */
   const own = (cls, make) => root.querySelector(`:scope > .${cls}`) || scope.append(root, make());
-  const goo = own("gk-slider-goo", () => {
+  const goo = own("dl-slider-goo", () => {
     const svg = document.createElementNS(NS, "svg");
-    svg.setAttribute("class", "gk-slider-goo");
+    svg.setAttribute("class", "dl-slider-goo");
     svg.setAttribute("aria-hidden", "true");
-    svg.innerHTML = `<g><line class="gk-slider-neck"/><rect class="gk-slider-bubble"/><circle class="gk-slider-thumb" r="${THUMB_R}"/></g>`;
+    svg.innerHTML = `<g><line class="dl-slider-neck"/><rect class="dl-slider-bubble"/><circle class="dl-slider-thumb" r="${THUMB_R}"/></g>`;
     return svg;
   });
   const ink = goo.querySelector("g");
-  scope.attr(ink, "filter", ensureGooFilter("gk-slider-filter", GOO.slider));
-  const neck = goo.querySelector(".gk-slider-neck");
-  const bub = goo.querySelector(".gk-slider-bubble");
-  const thumb = goo.querySelector(".gk-slider-thumb");
-  const track = own("gk-slider-track", () => el("div", "gk-slider-track"));
-  const label = own("gk-slider-label", () => el("div", "gk-slider-label"));
-  const ruler = own("gk-slider-ruler", () => el("div", "gk-slider-ruler"));
+  scope.attr(ink, "filter", ensureGooFilter("dl-slider-filter", GOO.slider));
+  const neck = goo.querySelector(".dl-slider-neck");
+  const bub = goo.querySelector(".dl-slider-bubble");
+  const thumb = goo.querySelector(".dl-slider-thumb");
+  const track = own("dl-slider-track", () => el("div", "dl-slider-track"));
+  const label = own("dl-slider-label", () => el("div", "dl-slider-label"));
+  const ruler = own("dl-slider-ruler", () => el("div", "dl-slider-ruler"));
 
   /* the track: a segment per chapter (or one); the ruler's ticks */
   const bounds = [o.min, ...(o.segments || []), o.max];
-  if (!track.children.length) track.innerHTML = bounds.slice(1).map((b, i) => `<span class="gk-slider-segment" style="--len:${b - bounds[i]}"><i></i></span>`).join("");
+  if (!track.children.length) track.innerHTML = bounds.slice(1).map((b, i) => `<span class="dl-slider-segment" style="--len:${b - bounds[i]}"><i></i></span>`).join("");
   const segs = [...track.children];
   if (!ruler.children.length) ruler.innerHTML = (o.ticks || []).map((t) =>
-    `<span class="gk-slider-tick" data-v="${t.v}"${t.major ? " data-major" : ""} style="left:${(frac(t.v) * 100).toFixed(3)}%">${t.label ? `<b>${t.label}</b>` : ""}</span>`).join("");
+    `<span class="dl-slider-tick" data-v="${t.v}"${t.major ? " data-major" : ""} style="left:${(frac(t.v) * 100).toFixed(3)}%">${t.label ? `<b>${t.label}</b>` : ""}</span>`).join("");
   const ticks = [...ruler.children];
 
   let value = o.value, pressed = false, disabled = !!o.disabled, W = 0;

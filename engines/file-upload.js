@@ -42,7 +42,7 @@
   are the list's children with a data-id; their progress is read from
   data-progress (0 to 1), the bar's path from the row's track element and
   the tick's place from its kind (icon) element. The engine sets
-  --gk-file-upload-done (0 to 1) on each row as its tick rounds out, for the
+  --dl-file-upload-done (0 to 1) on each row as its tick rounds out, for the
   icon to give way to the tick's mark.
 
     const { api } = mount(root, fileUpload);
@@ -101,7 +101,7 @@ const clamp01 = (v) => Math.max(0, Math.min(1, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 
 /** @param {HTMLElement} root  @param {import("../core/mount.js").Scope} scope */
-export function fileUpload(root, scope, { prefix = "gk-file-upload" } = {}) {
+export function fileUpload(root, scope, { prefix = "dl-file-upload" } = {}) {
   const zoneEl = /** @type {HTMLElement} */ (root.querySelector(`.${prefix}-zone`));
   const listEl = /** @type {HTMLElement} */ (root.querySelector(`.${prefix}-list`));
 

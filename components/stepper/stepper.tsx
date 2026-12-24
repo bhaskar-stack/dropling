@@ -45,7 +45,7 @@ export interface StepperProps {
   "aria-labelledby"?: string;
 }
 
-const PREFIX = "gk-stepper";
+const PREFIX = "dl-stepper";
 
 /* where each unit sits, and how big: a row of small squares by default; with a picture on them they're bigger, in twos
    there's a gap after each pair, and round a table they're round seats evenly spaced from the top */

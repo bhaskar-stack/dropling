@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { RadioGroup } from "@/goo/components/radio-group/radio-group";
+import { RadioGroup } from "@/dropling/components/radio-group/radio-group";
 
 export function Delivery() {
   const [speed, setSpeed] = useState("standard");

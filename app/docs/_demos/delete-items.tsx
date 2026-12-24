@@ -94,7 +94,7 @@ function Photos() {
             return (
               <button key={p.id} type="button" data-photo={p.id} aria-pressed={on} aria-label={p.label} onClick={() => toggle(p.id)}
                 className="group relative aspect-[3/4] overflow-hidden rounded-xl bg-cover bg-center outline-none"
-                style={{ backgroundImage: `url(${p.src})`, ["--gk-delete-items-color" as string]: p.colour }}>
+                style={{ backgroundImage: `url(${p.src})`, ["--dl-delete-items-color" as string]: p.colour }}>
                 {/* keyboard focus: the photo brightens, no ring */}
                 <span className="absolute inset-0 rounded-xl bg-white/0 transition-colors group-hover:bg-white/10 group-focus-visible:bg-white/25" aria-hidden />
                 <span aria-hidden className={`absolute top-1.5 right-1.5 grid size-5 place-items-center rounded-full transition-colors ${on ? "bg-white text-black" : "bg-black/45 text-transparent"}`}>

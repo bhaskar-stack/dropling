@@ -35,7 +35,7 @@ export interface TagInputProps {
   "aria-describedby"?: string;
 }
 
-const PREFIX = "gk-tag-input";
+const PREFIX = "dl-tag-input";
 const SPLIT = /[,\n]+/;
 
 const Cross = () => (

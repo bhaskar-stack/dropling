@@ -130,7 +130,7 @@ export function AvatarGroup({ people, size = 36, max, label, rowSize, expandable
     if (active < 0) return;
     if (!root.current) return;
     {
-      const el = faces.current[active], pill = el?.querySelector<HTMLElement>(".gk-avatar-group-name");
+      const el = faces.current[active], pill = el?.querySelector<HTMLElement>(".dl-avatar-group-name");
       if (!el || !pill || !root.current) return;
       let frame: HTMLElement | null = root.current.parentElement;
       for (let up = 0; frame && frame !== document.body && up < 8; up++, frame = frame.parentElement) {
@@ -214,18 +214,18 @@ export function AvatarGroup({ people, size = 36, max, label, rowSize, expandable
         // eslint-disable-next-line @next/next/no-img-element -- the kit is plain React; a photo is the app's own URL
         ? <img src={person.src} alt="" data-away={person.away ? "" : undefined} draggable={false} />
         : <Blob seed={person.name} size={Math.round(size * 0.78)} watch={over || inside} facing={person.away ? "away" : "front"} />
-      : <span className="gk-avatar-group-count" aria-hidden="true">{expanded ? "−" : `+${compact(rest.length)}`}</span>;
+      : <span className="dl-avatar-group-count" aria-hidden="true">{expanded ? "−" : `+${compact(rest.length)}`}</span>;
     const common = {
       "data-face": "",
       "data-active": active === i && !hidden ? "" : undefined,
       "data-more": isMore ? "" : undefined,
-      className: "gk-avatar-group-face",
+      className: "dl-avatar-group-face",
       "data-i": i,
     };
     const placed = pillAt.for === i;
-    const tag = <span className="gk-avatar-group-name" aria-hidden="true" data-below={placed && pillAt.below ? "" : undefined}
+    const tag = <span className="dl-avatar-group-name" aria-hidden="true" data-below={placed && pillAt.below ? "" : undefined}
       data-placed={placed ? "" : undefined} data-side={placed && pillAt.side !== undefined ? "" : undefined}
-      style={placed ? { "--gk-avatar-group-shift": `${pillAt.shift}px`, "--gk-avatar-group-side": `${pillAt.side ?? 0}px`, maxWidth: pillAt.max } as CSSProperties : undefined}>{pill}</span>;
+      style={placed ? { "--dl-avatar-group-shift": `${pillAt.shift}px`, "--dl-avatar-group-side": `${pillAt.side ?? 0}px`, maxWidth: pillAt.max } as CSSProperties : undefined}>{pill}</span>;
     if (button) {
       return (
         <button key={person ? person.name : "+more"} type="button" {...common} ref={(el) => { faces.current[i] = el; }} aria-label={who}
@@ -233,13 +233,13 @@ export function AvatarGroup({ people, size = 36, max, label, rowSize, expandable
           tabIndex={i === (interactive ? current : count - 1) ? 0 : -1}
           onFocus={() => { setCurrent(i); pick(i); }}
           onClick={() => (isMore ? setExpanded((x) => !x) : onSelect?.(i))}>
-          <span className="gk-avatar-group-disc">{body}</span>{tag}
+          <span className="dl-avatar-group-disc">{body}</span>{tag}
         </button>
       );
     }
     return (
       <span key={person ? person.name : "+more"} {...common} ref={(el) => { faces.current[i] = el; }} role="img" aria-label={who}>
-        <span className="gk-avatar-group-disc">{body}</span>{tag}
+        <span className="dl-avatar-group-disc">{body}</span>{tag}
       </span>
     );
   };
@@ -248,12 +248,12 @@ export function AvatarGroup({ people, size = 36, max, label, rowSize, expandable
   function withLeavers(nodes: ReturnType<typeof face>[]) {
     const out = [...nodes];
     [...leaving].sort((a, b) => a.at - b.at).forEach((g) => {
-      const disc = <span className="gk-avatar-group-disc">{g.person.src
+      const disc = <span className="dl-avatar-group-disc">{g.person.src
         // eslint-disable-next-line @next/next/no-img-element -- as above
         ? <img src={g.person.src} alt="" data-away={g.person.away ? "" : undefined} draggable={false} />
         : <Blob seed={g.person.name} size={Math.round(size * 0.78)} watch={false} facing={g.person.away ? "away" : "front"} />}</span>;
       // the same kind of element it was, so it's the same element, still where the engine had it
-      const props = { "data-face": "", "data-leaving": "", className: "gk-avatar-group-face", "aria-hidden": true };
+      const props = { "data-face": "", "data-leaving": "", className: "dl-avatar-group-face", "aria-hidden": true };
       out.splice(Math.min(folds && g.at >= morePlace ? g.at + 1 : g.at, out.length), 0, interactive
         ? <button {...props} key={g.person.name} type="button" tabIndex={-1} disabled>{disc}</button>
         : <span {...props} key={g.person.name}>{disc}</span>);
@@ -263,8 +263,8 @@ export function AvatarGroup({ people, size = 36, max, label, rowSize, expandable
 
   return (
     <div ref={root} role="group" aria-label={name}
-      className={`gk-avatar-group ${className}`.trim()}
-      style={{ "--gk-avatar-group-size": `${size}px`, gridTemplateColumns: cols > 1 ? `repeat(${cols - 1}, ${step}px) ${size}px` : `${size}px`, ...style } as CSSProperties}
+      className={`dl-avatar-group ${className}`.trim()}
+      style={{ "--dl-avatar-group-size": `${size}px`, gridTemplateColumns: cols > 1 ? `repeat(${cols - 1}, ${step}px) ${size}px` : `${size}px`, ...style } as CSSProperties}
       data-open={over || inside ? "" : undefined}
       onPointerEnter={() => setOver(true)}
       onPointerMove={hover}

@@ -67,7 +67,7 @@ export interface DatePickerRangeProps extends DatePickerBase {
 }
 export type DatePickerProps = DatePickerSingleProps | DatePickerRangeProps;
 
-const PREFIX = "gk-date-picker";
+const PREFIX = "dl-date-picker";
 const PICK_CLOSE_MS = 170;           // after a pick: long enough to see the ink snap onto the day, then it's drawn back in
 
 const day = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());

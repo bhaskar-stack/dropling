@@ -1,6 +1,6 @@
 # Plan: a component library where things that belong together stick together
 
-Working name **Goo Kit** (a placeholder; see Phase 0). Read `CONTEXT.md` first for the background and the standing rules.
+The library is **Dropling** (it was called Goo Kit until the name was chosen). Read `CONTEXT.md` first for the background and the standing rules.
 
 ## The thesis
 
@@ -57,7 +57,7 @@ site/           landing, docs, live demos (Next.js App Router)
 ## Phases
 
 ### Phase 0: decisions (one session)
-- [ ] **Name.** *(Deferred: "Goo Kit" stays the placeholder. Shortlist from the Dec 7 check: Cohesion UI, which was free everywhere, then Cohesion Kit and Clasp UI.)* Check the domain, npm, GitHub and X handles. Keep clear of anything that implies a goo kit for its own sake. Directions: *Cohere*, *Tether*, *Kin*, *Bond*, *Meld*, *Gather*. Bhaskar decides.
+- [x] **Name.** *(Dropling, chosen on Dec 24. Before that, "Goo Kit" was the placeholder, with a shortlist from the Dec 7 check: Cohesion UI, which was free everywhere, then Cohesion Kit and Clasp UI.)* Check the domain, npm, GitHub and X handles. Keep clear of anything that implies a goo kit for its own sake. Directions: *Cohere*, *Tether*, *Kin*, *Bond*, *Meld*, *Gather*. Bhaskar decides.
 - [x] **New repo** (`feature/…` branches) and the stack: Next.js App Router, React 19, TypeScript for the shells, plain JS for core and engines, Tailwind only on the site.
 - [x] **The look:** one accent plus ink tokens. The signature accent is Best Seat's rose `#CC385A` (`theme/tokens.css`).
 
@@ -138,7 +138,7 @@ The Inputs added on Dec 8 are built in the order listed (Select, Search Field, F
 Specs to settle per component before building: props, states (idle, hover, pressed, dragging, disabled, invalid), the keyboard map, ARIA roles, the reduced-motion behaviour, and what the X clip shows (a 6–10s loop).
 
 ### Phase 3: site and registry
-- [x] Docs entries (one file per component) drive the docs pages, `registry.json` and the agent guide in `skills/goo-kit`. Installs straight from the GitHub repo, private or public.
+- [x] Docs entries (one file per component) drive the docs pages, `registry.json` and the agent guide in `skills/dropling`. Installs straight from the GitHub repo, private or public.
 - [ ] When the site is live: serve `registry.json` and each item from it (`shadcn build` into `public/r/`), so agents can browse it through shadcn's MCP server, and each docs page as Markdown with an `llms.txt`.
 - [ ] **Landing:** the thesis in one line, then a grid of live components. Each card says the relationship it shows ("Belonging", "Attraction" and so on): that's the story. Then the install command and an email list.
 - [ ] **Docs:** install, theming, each component with a live demo, props, the keyboard map and an accessibility note.

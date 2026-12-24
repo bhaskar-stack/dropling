@@ -71,7 +71,7 @@ export interface FileUploadProps {
   ref?: Ref<FileUploadHandle>;
 }
 
-const PREFIX = "gk-file-upload";
+const PREFIX = "dl-file-upload";
 /* after the last dragover, how long until the drag counts as gone (it left the window, or was let go elsewhere) */
 const DRAG_IDLE_MS = 150;
 

@@ -98,20 +98,20 @@ export function Mascot({
   return (
     <>
       <span ref={root} role="img" aria-label={`${name}, ${word}`} data-state={state} data-colors={colors ? "" : undefined}
-        className={`gk-mascot ${className}`.trim()}
+        className={`dl-mascot ${className}`.trim()}
         style={{
           width: size, height: size,
-          ...(typeof colors === "object" ? Object.fromEntries(Object.entries(colors).map(([k, v]) => [`--gk-mascot-${k}`, v])) : {}),
+          ...(typeof colors === "object" ? Object.fromEntries(Object.entries(colors).map(([k, v]) => [`--dl-mascot-${k}`, v])) : {}),
           ...style,
         } as CSSProperties}>
         <svg viewBox="0 0 140 140" aria-hidden="true" focusable="false" data-flip={state === "listening" && toward === "left" ? "" : undefined}>
-          <path className="gk-mascot-body" d={body} />
-          <path className="gk-mascot-shade" d={shade} />
-          {facing !== "away" && <path className="gk-mascot-face" d={face} />}
+          <path className="dl-mascot-body" d={body} />
+          <path className="dl-mascot-shade" d={shade} />
+          {facing !== "away" && <path className="dl-mascot-face" d={face} />}
         </svg>
         <canvas aria-hidden="true" />
       </span>
-      {announce && <span className="gk-mascot-sr" role="status">{said}</span>}
+      {announce && <span className="dl-mascot-sr" role="status">{said}</span>}
     </>
   );
 }

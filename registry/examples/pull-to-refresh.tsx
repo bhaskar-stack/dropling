@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { PullToRefresh, PullToRefreshItem } from "@/goo/components/pull-to-refresh/pull-to-refresh";
+import { PullToRefresh, PullToRefreshItem } from "@/dropling/components/pull-to-refresh/pull-to-refresh";
 
 /* onRefresh returns a promise: the goo waits for it, then pours in the rows that are new. Each row needs a steady key */
 export function Inbox({ load }: { load: () => Promise<{ id: string; subject: string }[]> }) {

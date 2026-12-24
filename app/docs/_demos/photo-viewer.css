@@ -1,8 +1,8 @@
 /* The stay's mosaic: one big photo down the left, four small ones in a square beside it. */
-.stay .gk-photo-viewer-grid { grid-template-columns: 2fr 1fr 1fr; grid-template-rows: repeat(2, 128px); }
-.stay .gk-photo-viewer-grid > li:first-child { grid-row: span 2; }
-.stay .gk-photo-viewer-thumb { aspect-ratio: auto; height: 100%; }
+.stay .dl-photo-viewer-grid { grid-template-columns: 2fr 1fr 1fr; grid-template-rows: repeat(2, 128px); }
+.stay .dl-photo-viewer-grid > li:first-child { grid-row: span 2; }
+.stay .dl-photo-viewer-thumb { aspect-ratio: auto; height: 100%; }
 
 /* The album: eight photos in three columns, the bridge across two of them, so the grid closes with no hole in it. */
-.album .gk-photo-viewer-grid > li:nth-child(4) { grid-column: span 2; }
-.album .gk-photo-viewer-grid > li:nth-child(4) .gk-photo-viewer-thumb { aspect-ratio: auto; height: 0; min-height: 100%; }   /* as tall as its neighbours make the row */
+.album .dl-photo-viewer-grid > li:nth-child(4) { grid-column: span 2; }
+.album .dl-photo-viewer-grid > li:nth-child(4) .dl-photo-viewer-thumb { aspect-ratio: auto; height: 0; min-height: 100%; }   /* as tall as its neighbours make the row */

@@ -69,14 +69,14 @@ export function Blob({ seed, shape, size = 48, watch = true, facing = "front", l
   );
   return (
     <span ref={root} role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : true}
-      className={`gk-blob ${className}`.trim()}
-      style={{ width: size, height: size, "--gk-blob-shade": `${made.shade}%`, ...style } as CSSProperties}>
+      className={`dl-blob ${className}`.trim()}
+      style={{ width: size, height: size, "--dl-blob-shade": `${made.shade}%`, ...style } as CSSProperties}>
       <svg viewBox="0 0 140 140" aria-hidden="true" focusable="false">
         {/* in shade, then the same shape again a little up and to the left, in the light */}
         <clipPath id={clip}>{drawn}</clipPath>
-        <g className="gk-blob-shaded">{drawn}</g>
-        <g clipPath={`url(#${clip})`}><g className="gk-blob-body" transform="translate(-3 -5)">{drawn}</g></g>
-        {still.eyes.map((e, i) => <ellipse key={i} className="gk-blob-eyes" cx={e.x} cy={e.y} rx={e.rx} ry={e.ry} />)}
+        <g className="dl-blob-shaded">{drawn}</g>
+        <g clipPath={`url(#${clip})`}><g className="dl-blob-body" transform="translate(-3 -5)">{drawn}</g></g>
+        {still.eyes.map((e, i) => <ellipse key={i} className="dl-blob-eyes" cx={e.x} cy={e.y} rx={e.rx} ry={e.ry} />)}
       </svg>
       <canvas aria-hidden="true" />
     </span>

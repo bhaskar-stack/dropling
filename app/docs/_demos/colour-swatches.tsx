@@ -40,7 +40,7 @@ function Cover() {
   return (
     <div className="flex w-80 flex-col gap-4">
       <div className="overflow-hidden rounded-2xl border border-line bg-surface">
-        <div ref={banner} className="gk-colour-swatches-target h-24" style={{ ["--gk-colour-swatches-from" as string]: "#58a6f0" }} />
+        <div ref={banner} className="dl-colour-swatches-target h-24" style={{ ["--dl-colour-swatches-from" as string]: "#58a6f0" }} />
         <div className="flex items-end gap-3 px-4 pb-4">
           <div className="-mt-8 size-16 rounded-full border-4 border-[var(--color-surface,#fff)] bg-[#e7ddd0]" />
           <div className="flex flex-col pb-0.5"><span className="font-semibold">Ana Ruiz</span><span className="text-xs text-muted">Product designer</span></div>
@@ -61,8 +61,8 @@ function Note() {
   const id = useId();
   return (
     <div className="flex w-72 flex-col items-center gap-5">
-      <div ref={note} className="gk-colour-swatches-target h-40 w-52 rotate-[-2deg] rounded-md p-4 text-[15px] leading-snug text-[#111]"
-        style={{ ["--gk-colour-swatches-from" as string]: "#fde68a" }}>
+      <div ref={note} className="dl-colour-swatches-target h-40 w-52 rotate-[-2deg] rounded-md p-4 text-[15px] leading-snug text-[#111]"
+        style={{ ["--dl-colour-swatches-from" as string]: "#fde68a" }}>
         Ship the pour demo.<br />Then the Dial.
       </div>
       <span id={id} className="sr-only">Note colour</span>
@@ -79,7 +79,7 @@ function Room() {
   const [pick, setPick] = useState<ColourSwatch>(PAINT[1]);
   return (
     <div className="flex w-80 flex-col gap-3">
-      <div ref={wall} className="gk-colour-swatches-target h-36 overflow-hidden rounded-2xl border border-line" style={{ ["--gk-colour-swatches-from" as string]: PAINT[1].color }}>
+      <div ref={wall} className="dl-colour-swatches-target h-36 overflow-hidden rounded-2xl border border-line" style={{ ["--dl-colour-swatches-from" as string]: PAINT[1].color }}>
         <div className="absolute inset-x-0 bottom-0 h-7 bg-[#d6cfc4]" />
         <div className="absolute bottom-7 left-6 h-14 w-10 rounded-t-full bg-white/50" />
         <div className="absolute bottom-7 right-8 h-7 w-24 rounded-t-lg bg-[#8a6f55]" />

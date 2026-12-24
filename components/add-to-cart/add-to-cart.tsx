@@ -26,7 +26,7 @@ export interface AddToCartProps {
   style?: CSSProperties;
 }
 
-const PREFIX = "gk-add-to-cart";
+const PREFIX = "dl-add-to-cart";
 
 export function AddToCart({ cart, onAdd, children = "Add to cart", addedLabel = "Added to cart", disabled = false, className = "", style }: AddToCartProps) {
   const button = useRef<HTMLButtonElement>(null);

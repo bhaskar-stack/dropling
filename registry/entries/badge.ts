@@ -18,7 +18,7 @@ export const badgeEntry: DocsEntry = {
     { name: "placement", type: "\"top-end\" | \"top-start\" | \"bottom-end\" | \"bottom-start\"", default: "\"top-end\"", description: "Which corner of its child it sits on." },
     { name: "inset", type: "number", default: "3", description: "How far in from that corner its middle sits, in px." },
     { name: "children", type: "ReactNode", description: "What it counts for: an icon, an avatar." },
-    { name: "--gk-badge-color", type: "CSS colour", default: "the accent", description: "A colour of its own where the badge means one thing whatever the accent, as online green on a presence dot; keep it 3:1 against what's behind it." },
+    { name: "--dl-badge-color", type: "CSS colour", default: "the accent", description: "A colour of its own where the badge means one thing whatever the accent, as online green on a presence dot; keep it 3:1 against what's behind it." },
   ],
   keyboard: [],
   accessibility: [

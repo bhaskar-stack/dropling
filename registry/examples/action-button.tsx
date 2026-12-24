@@ -1,7 +1,7 @@
 "use client";
 
 import { Calendar03Icon, Image01Icon, Note01Icon } from "@hugeicons/core-free-icons";
-import { ActionButton } from "@/goo/components/action-button/action-button";
+import { ActionButton } from "@/dropling/components/action-button/action-button";
 
 export function NewButton({ onCreate }: { onCreate: (kind: "note" | "photo" | "event") => void }) {
   return (

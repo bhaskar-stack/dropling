@@ -61,7 +61,7 @@ export function switches(bar) {
   const root = document.documentElement;
   const dark = box.querySelector('[data-k="dark"]'), still = box.querySelector('[data-k="reduced"]');
   dark.checked = matchMedia("(prefers-color-scheme: dark)").matches;
-  const theme = () => root.setAttribute("data-gk-theme", dark.checked ? "dark" : "light");
+  const theme = () => root.setAttribute("data-dl-theme", dark.checked ? "dark" : "light");
   theme();
   dark.addEventListener("change", theme);
   still.checked = matchMedia("(prefers-reduced-motion: reduce)").matches;

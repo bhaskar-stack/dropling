@@ -5,15 +5,15 @@
 */
 
 /* Popover hints: one hint for a row of buttons, sliding between them (engines/popover-hints.js) */
-.gk-popover-hints {
-  --gk-popover-surface: light-dark(#ffffff, #1c1c1c);
-  --gk-focus-bead: none;              /* the buttons show focus by their tint, and the hint by where it is */
+.dl-popover-hints {
+  --dl-popover-surface: light-dark(#ffffff, #1c1c1c);
+  --dl-focus-bead: none;              /* the buttons show focus by their tint, and the hint by where it is */
   position: relative;
   display: inline-flex;
   isolation: isolate;
 }
-.gk-popover-hints > :not(.gk-popover-hints-goo, .gk-popover-hints-bubble) { position: relative; z-index: 1; }
-.gk-popover-hints-goo {
+.dl-popover-hints > :not(.dl-popover-hints-goo, .dl-popover-hints-bubble) { position: relative; z-index: 1; }
+.dl-popover-hints-goo {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -21,13 +21,13 @@
   overflow: visible;
   pointer-events: none;
   z-index: 2;
-  filter: drop-shadow(0 0 max(.7px, var(--gk-edge-least)) var(--gk-hint-edge, light-dark(rgb(0 0 0 / .26), rgb(255 255 255 / .24))));
+  filter: drop-shadow(0 0 max(.7px, var(--dl-edge-least)) var(--dl-hint-edge, light-dark(rgb(0 0 0 / .26), rgb(255 255 255 / .24))));
 }
-/* the hint's colour: a component can set --gk-hint-surface and --gk-hint-ink to match the buttons it names, and then
-   --gk-hint-edge to transparent, so no line shows where the hint runs into its button */
-.gk-popover-hints-goo g { fill: var(--gk-hint-surface, var(--gk-popover-surface, light-dark(#ffffff, #1c1c1c))); stroke: var(--gk-hint-surface, var(--gk-popover-surface, light-dark(#ffffff, #1c1c1c))); }
-.gk-popover-hints-goo rect { stroke: none; }
-.gk-popover-hints-bubble {
+/* the hint's colour: a component can set --dl-hint-surface and --dl-hint-ink to match the buttons it names, and then
+   --dl-hint-edge to transparent, so no line shows where the hint runs into its button */
+.dl-popover-hints-goo g { fill: var(--dl-hint-surface, var(--dl-popover-surface, light-dark(#ffffff, #1c1c1c))); stroke: var(--dl-hint-surface, var(--dl-popover-surface, light-dark(#ffffff, #1c1c1c))); }
+.dl-popover-hints-goo rect { stroke: none; }
+.dl-popover-hints-bubble {
   position: absolute;
   left: 0;
   top: 0;
@@ -36,7 +36,7 @@
   font-size: 13px;
   line-height: 1.2;
   white-space: nowrap;
-  color: var(--gk-hint-ink, var(--gk-color-fg));
+  color: var(--dl-hint-ink, var(--dl-color-fg));
   opacity: 0;
 }
-.gk-popover-hints-bubble[hidden] { display: none; }
+.dl-popover-hints-bubble[hidden] { display: none; }

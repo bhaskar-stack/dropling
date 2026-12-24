@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ChipGroup, type ChipSet } from "@/goo/components/chip-group/chip-group";
+import { ChipGroup, type ChipSet } from "@/dropling/components/chip-group/chip-group";
 
 export function Tables() {
   const [sets, setSets] = useState<ChipSet[]>([

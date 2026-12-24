@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type CSSProperties } from "react";
-import { ColourSwatches } from "@/goo/components/colour-swatches/colour-swatches";
+import { ColourSwatches } from "@/dropling/components/colour-swatches/colour-swatches";
 
 const COLOURS = [
   { value: "sand", label: "Sand", color: "#d8c3a5" },
@@ -14,7 +14,7 @@ export function MugColour() {
   return (
     <>
       {/* pourInto is optional. With this class the element is painted for you: say what colour it starts, and each pick floods in */}
-      <div ref={mug} className="gk-colour-swatches-target" style={{ width: 120, height: 120, borderRadius: 16, "--gk-colour-swatches-from": "#d8c3a5" } as CSSProperties} />
+      <div ref={mug} className="dl-colour-swatches-target" style={{ width: 120, height: 120, borderRadius: 16, "--dl-colour-swatches-from": "#d8c3a5" } as CSSProperties} />
       <ColourSwatches aria-label="Mug colour" options={COLOURS} defaultValue="sand" pourInto={mug} />
     </>
   );

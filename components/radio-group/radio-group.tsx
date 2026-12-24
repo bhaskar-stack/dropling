@@ -43,7 +43,7 @@ export interface RadioGroupProps {
   "aria-describedby"?: string;
 }
 
-const PREFIX = "gk-radio-group";
+const PREFIX = "dl-radio-group";
 
 export function RadioGroup({
   options, value, defaultValue, onValueChange, orientation = "vertical", name, required, disabled = false,

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { SearchField } from "@/goo/components/search-field/search-field";
+import { SearchField } from "@/dropling/components/search-field/search-field";
 
 const PLACES = ["Lisbon", "Porto", "Faro"];
 

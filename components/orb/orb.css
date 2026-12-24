@@ -4,8 +4,8 @@
   the kit's accent, black and white included.
 */
 
-.gk-orb {
-  --gk-orb-ink: var(--gk-color-goo);
+.dl-orb {
+  --dl-orb-ink: var(--dl-color-goo);
 
   position: relative;
   display: inline-block;
@@ -14,20 +14,20 @@
   line-height: 0;
 }
 /* the outline is never drawn: it's how the engine learns the page's colour, to tell whether the goo is lighter or darker than it */
-.gk-orb canvas { position: relative; display: block; width: 100%; height: 100%; color: var(--gk-orb-ink); outline: 0 none var(--gk-color-bg); }
+.dl-orb canvas { position: relative; display: block; width: 100%; height: 100%; color: var(--dl-orb-ink); outline: 0 none var(--dl-color-bg); }
 
 /* the canvas for what's round the back lies under the other */
-.gk-orb canvas[aria-hidden] { position: absolute; inset: 0; pointer-events: none; }
+.dl-orb canvas[aria-hidden] { position: absolute; inset: 0; pointer-events: none; }
 
 /* an empty ball from the server, until the engine has drawn the first goo on it */
-.gk-orb::before {
+.dl-orb::before {
   content: "";
   position: absolute;
   inset: 15%;
   border-radius: 50%;
-  background: color-mix(in oklab, var(--gk-orb-ink) 9%, transparent);
+  background: color-mix(in oklab, var(--dl-orb-ink) 9%, transparent);
 }
-.gk-orb:is([data-material="swarm"], [data-material="bead"], [data-material="lava"])::before { inset: 10%; }   /* these are a ball all along, so it's already the right size */
-.gk-orb:has(canvas[data-live])::before { display: none; }
+.dl-orb:is([data-material="swarm"], [data-material="bead"], [data-material="lava"])::before { inset: 10%; }   /* these are a ball all along, so it's already the right size */
+.dl-orb:has(canvas[data-live])::before { display: none; }
 
-.gk-orb-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.dl-orb-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

@@ -1,87 +1,87 @@
 /* Photo Viewer: thumbnails in a grid, and a stage over the component's own box that a photo opens on. */
 
-.gk-photo-viewer {
-  --gk-photo-viewer-ink: var(--gk-color-goo);   /* the drop left in the slot, and the neck */
-  --gk-photo-viewer-gap: 6px;
-  --gk-photo-viewer-thumb-ratio: 1;
-  --gk-photo-viewer-radius: 8px;                /* a thumbnail's corners; an open photo's are 12px */
-  --gk-photo-viewer-frame-inset: 14px 56px 44px; /* where a photo may open to: clear of the arrows either side and the caption under it */
+.dl-photo-viewer {
+  --dl-photo-viewer-ink: var(--dl-color-goo);   /* the drop left in the slot, and the neck */
+  --dl-photo-viewer-gap: 6px;
+  --dl-photo-viewer-thumb-ratio: 1;
+  --dl-photo-viewer-radius: 8px;                /* a thumbnail's corners; an open photo's are 12px */
+  --dl-photo-viewer-frame-inset: 14px 56px 44px; /* where a photo may open to: clear of the arrows either side and the caption under it */
   position: relative;
   isolation: isolate;
 }
 
 /* ---- the thumbnails ---- */
-.gk-photo-viewer-grid {
+.dl-photo-viewer-grid {
   display: grid;
-  grid-template-columns: repeat(var(--gk-photo-viewer-columns, 3), minmax(0, 1fr));
-  gap: var(--gk-photo-viewer-gap);
+  grid-template-columns: repeat(var(--dl-photo-viewer-columns, 3), minmax(0, 1fr));
+  gap: var(--dl-photo-viewer-gap);
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.gk-photo-viewer-grid > li { display: grid; min-width: 0; }
-.gk-photo-viewer-thumb {
+.dl-photo-viewer-grid > li { display: grid; min-width: 0; }
+.dl-photo-viewer-thumb {
   display: block;
   width: 100%;
-  aspect-ratio: var(--gk-photo-viewer-thumb-ratio);
+  aspect-ratio: var(--dl-photo-viewer-thumb-ratio);
   padding: 0;
   border: 0;
-  border-radius: var(--gk-photo-viewer-radius);
+  border-radius: var(--dl-photo-viewer-radius);
   overflow: hidden;
   cursor: zoom-in;
   /* the empty slot while its photo's out: the drop sits on this */
-  background: color-mix(in srgb, var(--gk-color-fg) 7%, var(--gk-color-bg));
+  background: color-mix(in srgb, var(--dl-color-fg) 7%, var(--dl-color-bg));
 }
-.gk-photo-viewer-thumb img {
+.dl-photo-viewer-thumb img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: filter .2s ease;   /* no fade in or out: the photo in flight hands over to it in the same place */
 }
-.gk-photo-viewer-thumb:hover img { filter: brightness(1.06); }
-.gk-photo-viewer-thumb:focus-visible { outline: none; }   /* the focus bead shows where focus is */
-.gk-photo-viewer-thumb[data-out] img { opacity: 0; }   /* while the photo's out, the one in flight is it */
+.dl-photo-viewer-thumb:hover img { filter: brightness(1.06); }
+.dl-photo-viewer-thumb:focus-visible { outline: none; }   /* the focus bead shows where focus is */
+.dl-photo-viewer-thumb[data-out] img { opacity: 0; }   /* while the photo's out, the one in flight is it */
 
 /* ---- the stage ---- */
-.gk-photo-viewer-stage {
-  --gk-focus-bead: none;   /* its buttons show focus by their fill */
+.dl-photo-viewer-stage {
+  --dl-focus-bead: none;   /* its buttons show focus by their fill */
   position: absolute;
   inset: 0;
   z-index: 2;
   border-radius: inherit;
   pointer-events: none;
 }
-.gk-photo-viewer-stage:not([data-open]):not([data-busy]) { visibility: hidden; }
-.gk-photo-viewer-stage[data-open] { pointer-events: auto; user-select: none; -webkit-user-select: none; }
-.gk-photo-viewer-stage[data-dragging], .gk-photo-viewer-stage[data-dragging] * { cursor: grabbing; }
-.gk-photo-viewer-scrim {
+.dl-photo-viewer-stage:not([data-open]):not([data-busy]) { visibility: hidden; }
+.dl-photo-viewer-stage[data-open] { pointer-events: auto; user-select: none; -webkit-user-select: none; }
+.dl-photo-viewer-stage[data-dragging], .dl-photo-viewer-stage[data-dragging] * { cursor: grabbing; }
+.dl-photo-viewer-scrim {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: var(--gk-color-bg);   /* solid once it's up: a hint of the thumbnails would show through the caption and the buttons */
-  opacity: var(--gk-photo-viewer-scrim, 0);
+  background: var(--dl-color-bg);   /* solid once it's up: a hint of the thumbnails would show through the caption and the buttons */
+  opacity: var(--dl-photo-viewer-scrim, 0);
   cursor: zoom-out;
 }
-.gk-photo-viewer-frame { position: absolute; inset: var(--gk-photo-viewer-frame-inset); pointer-events: none; }
+.dl-photo-viewer-frame { position: absolute; inset: var(--dl-photo-viewer-frame-inset); pointer-events: none; }
 /* cut to the viewer's own box, corners and all: a photo swiped aside goes behind its edge, and its ink with it */
-.gk-photo-viewer-flight { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; border-radius: inherit; pointer-events: none; }
-.gk-photo-viewer-goo { fill: var(--gk-photo-viewer-ink); }
-.gk-photo-viewer-neck { stroke: none; }   /* a tapered shape, filled with the ink */
+.dl-photo-viewer-flight { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.dl-photo-viewer-goo { fill: var(--dl-photo-viewer-ink); }
+.dl-photo-viewer-neck { stroke: none; }   /* a tapered shape, filled with the ink */
 
 /* ---- the controls: in once the photo's landed ---- */
-.gk-photo-viewer-dialog { position: absolute; inset: 0; outline: none; pointer-events: none; }
-.gk-photo-viewer-dialog > :is(.gk-photo-viewer-button, .gk-photo-viewer-foot) {
+.dl-photo-viewer-dialog { position: absolute; inset: 0; outline: none; pointer-events: none; }
+.dl-photo-viewer-dialog > :is(.dl-photo-viewer-button, .dl-photo-viewer-foot) {
   position: absolute;
   opacity: 0;
   transition: opacity .2s ease;
 }
-.gk-photo-viewer-stage[data-landed] .gk-photo-viewer-dialog > * { opacity: 1; }
-.gk-photo-viewer-stage[data-open] .gk-photo-viewer-button { pointer-events: auto; }
-.gk-photo-viewer-button[data-place="prev"] { left: 10px; top: 50%; translate: 0 -50%; }
-.gk-photo-viewer-button[data-place="next"] { right: 10px; top: 50%; translate: 0 -50%; }
-.gk-photo-viewer-button[data-place="close"] { right: 10px; top: 10px; }
-.gk-photo-viewer-foot {
+.dl-photo-viewer-stage[data-landed] .dl-photo-viewer-dialog > * { opacity: 1; }
+.dl-photo-viewer-stage[data-open] .dl-photo-viewer-button { pointer-events: auto; }
+.dl-photo-viewer-button[data-place="prev"] { left: 10px; top: 50%; translate: 0 -50%; }
+.dl-photo-viewer-button[data-place="next"] { right: 10px; top: 50%; translate: 0 -50%; }
+.dl-photo-viewer-button[data-place="close"] { right: 10px; top: 10px; }
+.dl-photo-viewer-foot {
   left: 56px;
   right: 56px;
   bottom: 12px;
@@ -91,23 +91,23 @@
   gap: 10px;
   min-width: 0;
 }
-.gk-photo-viewer-count {
+.dl-photo-viewer-count {
   flex: none;
-  font-family: var(--gk-font-mono, var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace));
+  font-family: var(--dl-font-mono, var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace));
   font-size: 11px;
   letter-spacing: .08em;
-  color: var(--gk-color-muted);
+  color: var(--dl-color-muted);
 }
-.gk-photo-viewer-caption {
+.dl-photo-viewer-caption {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: 13px;
   line-height: 1.3;
-  color: var(--gk-color-fg);
+  color: var(--dl-color-fg);
 }
-.gk-photo-viewer-button {
+.dl-photo-viewer-button {
   display: grid;
   place-items: center;
   flex: none;
@@ -115,17 +115,17 @@
   height: 36px;
   border: 0;
   border-radius: 10px;
-  color: var(--gk-color-fg);
-  background: color-mix(in srgb, var(--gk-color-fg) 7%, var(--gk-color-bg));
+  color: var(--dl-color-fg);
+  background: color-mix(in srgb, var(--dl-color-fg) 7%, var(--dl-color-bg));
   cursor: pointer;
   transition: background .15s ease, color .15s ease;
 }
-.gk-photo-viewer-button:hover { background: color-mix(in srgb, var(--gk-color-fg) 12%, var(--gk-color-bg)); }
-.gk-photo-viewer-button:focus-visible { outline: none; color: var(--gk-color-accent-contrast); background: var(--gk-color-accent); }
-.gk-photo-viewer-button[aria-disabled] { color: var(--gk-color-muted); cursor: default; background: color-mix(in srgb, var(--gk-color-fg) 4%, var(--gk-color-bg)); }
+.dl-photo-viewer-button:hover { background: color-mix(in srgb, var(--dl-color-fg) 12%, var(--dl-color-bg)); }
+.dl-photo-viewer-button:focus-visible { outline: none; color: var(--dl-color-accent-contrast); background: var(--dl-color-accent); }
+.dl-photo-viewer-button[aria-disabled] { color: var(--dl-color-muted); cursor: default; background: color-mix(in srgb, var(--dl-color-fg) 4%, var(--dl-color-bg)); }
 
-.gk-photo-viewer-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.dl-photo-viewer-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 @media (prefers-reduced-motion: reduce) {
-  .gk-photo-viewer-thumb img, .gk-photo-viewer-dialog > * { transition: none; }
+  .dl-photo-viewer-thumb img, .dl-photo-viewer-dialog > * { transition: none; }
 }

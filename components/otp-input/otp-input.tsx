@@ -68,7 +68,7 @@ export interface OtpInputProps {
   "aria-describedby"?: string;
 }
 
-const PREFIX = "gk-otp-input";
+const PREFIX = "dl-otp-input";
 const pitch = CELL.WIDTH_PX + CELL.GAP_PX;
 const KEEP = { numeric: /\D/g, alphanumeric: /[^a-z0-9]/gi };
 
@@ -276,7 +276,7 @@ export function OtpInput({
       </div>
       {invalidLabel != null && (
         <div className={`${PREFIX}-error`} role="alert"
-          style={{ marginTop: FLOOR_PX - CELL.HEIGHT_PX + 6, "--gk-otp-input-drip": `${DRIP_LANDED_MS}ms` } as CSSProperties}>{invalid ? invalidLabel : null}</div>
+          style={{ marginTop: FLOOR_PX - CELL.HEIGHT_PX + 6, "--dl-otp-input-drip": `${DRIP_LANDED_MS}ms` } as CSSProperties}>{invalid ? invalidLabel : null}</div>
       )}
       {name && <input type="hidden" name={name} value={code} />}
     </div>

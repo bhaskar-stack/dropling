@@ -55,7 +55,7 @@ export interface PullToRefreshLabels {
   failed?: string;
 }
 
-const PREFIX = "gk-pull-to-refresh";
+const PREFIX = "dl-pull-to-refresh";
 const SAY = {
   refresh: "Refresh",
   pull: "Pull to refresh",

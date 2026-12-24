@@ -3,20 +3,20 @@
   under the real text (engines/date-picker.js), so the calendar can drip out
   of the field and be drawn back into it. The month, the weekdays and the
   weeks come in one after another as it opens (the engine sets
-  --gk-date-picker-open on the calendar, 0 to 1), and your day wears a drop
+  --dl-date-picker-open on the calendar, 0 to 1), and your day wears a drop
   of accent ink that the grid carries when it slides.
 
   No rings anywhere: the day the keys are on is tinted, the way a pointer's
   is, and the field shows focus by its icon going to full ink.
 */
 
-.gk-date-picker {
-  --gk-date-picker-surface: light-dark(#ffffff, #1c1c1c);
-  --gk-date-picker-edge: var(--gk-color-edge-soft);
-  --gk-date-picker-tint: color-mix(in srgb, var(--gk-color-accent) 13%, var(--gk-date-picker-surface));
-  --gk-date-picker-ink: var(--gk-color-accent);
-  --gk-date-picker-band: color-mix(in srgb, var(--gk-color-accent) 24%, var(--gk-date-picker-surface));
-  --gk-date-picker-day: 36px;
+.dl-date-picker {
+  --dl-date-picker-surface: light-dark(#ffffff, #1c1c1c);
+  --dl-date-picker-edge: var(--dl-color-edge-soft);
+  --dl-date-picker-tint: color-mix(in srgb, var(--dl-color-accent) 13%, var(--dl-date-picker-surface));
+  --dl-date-picker-ink: var(--dl-color-accent);
+  --dl-date-picker-band: color-mix(in srgb, var(--dl-color-accent) 24%, var(--dl-date-picker-surface));
+  --dl-date-picker-day: 36px;
 
   position: relative;
   display: inline-block;
@@ -24,10 +24,10 @@
   min-width: 0;
   vertical-align: middle;
 }
-.gk-date-picker[data-open],
-.gk-date-picker[data-shown] { z-index: 20; }
+.dl-date-picker[data-open],
+.dl-date-picker[data-shown] { z-index: 20; }
 
-.gk-date-picker-trigger {
+.dl-date-picker-trigger {
   position: relative;
   z-index: 3;
   display: flex;
@@ -38,10 +38,10 @@
   height: 44px;
   padding: 0 13px 0 16px;
   border: 0;
-  border-radius: var(--gk-radius-field);
-  corner-shape: var(--gk-corner);
+  border-radius: var(--dl-radius-field);
+  corner-shape: var(--dl-corner);
   background: transparent;
-  color: var(--gk-color-fg);
+  color: var(--dl-color-fg);
   font: inherit;
   font-size: 15px;
   text-align: left;
@@ -49,24 +49,24 @@
   outline: none;
   -webkit-tap-highlight-color: transparent;
 }
-.gk-date-picker-trigger:disabled { cursor: not-allowed; }
-.gk-date-picker[data-disabled] { opacity: .45; }
+.dl-date-picker-trigger:disabled { cursor: not-allowed; }
+.dl-date-picker[data-disabled] { opacity: .45; }
 /* before the engine runs, the field paints its own surface */
-.gk-date-picker:not([data-mounted]) .gk-date-picker-trigger { background: var(--gk-date-picker-surface); box-shadow: inset 0 0 0 1px var(--gk-date-picker-edge); }
+.dl-date-picker:not([data-mounted]) .dl-date-picker-trigger { background: var(--dl-date-picker-surface); box-shadow: inset 0 0 0 1px var(--dl-date-picker-edge); }
 
 /* the date, and the old one over it while it melts into the new one (engines/date-picker.js) */
-.gk-date-picker-text { display: grid; flex: 1; min-width: 0; }
-.gk-date-picker-text > * { grid-area: 1 / 1; }
-.gk-date-picker-value { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.gk-date-picker-ghost { visibility: hidden; pointer-events: none; }
-.gk-date-picker-value[data-placeholder] { color: var(--gk-color-muted); }
-.gk-date-picker-icon { flex: none; color: var(--gk-color-muted); transition: color .15s; }
+.dl-date-picker-text { display: grid; flex: 1; min-width: 0; }
+.dl-date-picker-text > * { grid-area: 1 / 1; }
+.dl-date-picker-value { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.dl-date-picker-ghost { visibility: hidden; pointer-events: none; }
+.dl-date-picker-value[data-placeholder] { color: var(--dl-color-muted); }
+.dl-date-picker-icon { flex: none; color: var(--dl-color-muted); transition: color .15s; }
 /* keyboard focus on the field: its icon and placeholder go to full ink, no ring */
-.gk-date-picker-trigger:focus-visible .gk-date-picker-icon,
-.gk-date-picker-trigger:focus-visible .gk-date-picker-value[data-placeholder],
-.gk-date-picker[data-open] .gk-date-picker-icon { color: var(--gk-color-fg); }
+.dl-date-picker-trigger:focus-visible .dl-date-picker-icon,
+.dl-date-picker-trigger:focus-visible .dl-date-picker-value[data-placeholder],
+.dl-date-picker[data-open] .dl-date-picker-icon { color: var(--dl-color-fg); }
 
-.gk-date-picker-calendar {
+.dl-date-picker-calendar {
   position: absolute;
   z-index: 1;
   top: calc(100% + 10px);
@@ -76,21 +76,21 @@
   padding: 10px 12px 12px;
   outline: none;
 }
-.gk-date-picker-calendar[hidden] { display: none; }
-.gk-date-picker:not([data-open]) .gk-date-picker-calendar { pointer-events: none; }
+.dl-date-picker-calendar[hidden] { display: none; }
+.dl-date-picker:not([data-open]) .dl-date-picker-calendar { pointer-events: none; }
 
 /* the month, the weekdays and each week come in a beat after the one above */
-.gk-date-picker-head,
-.gk-date-picker-weekdays,
-.gk-date-picker-week {
-  --gk-date-picker-in: clamp(0, calc(var(--gk-date-picker-open, 0) * 2.2 - .6 - var(--r, 0) * .07), 1);
-  opacity: var(--gk-date-picker-in);
-  transform: translateY(calc((1 - var(--gk-date-picker-in)) * -5px));
+.dl-date-picker-head,
+.dl-date-picker-weekdays,
+.dl-date-picker-week {
+  --dl-date-picker-in: clamp(0, calc(var(--dl-date-picker-open, 0) * 2.2 - .6 - var(--r, 0) * .07), 1);
+  opacity: var(--dl-date-picker-in);
+  transform: translateY(calc((1 - var(--dl-date-picker-in)) * -5px));
 }
 
-.gk-date-picker-head { display: flex; align-items: center; justify-content: space-between; height: 36px; margin-bottom: 4px; }
-.gk-date-picker-month { font-size: 14px; font-weight: 600; color: var(--gk-color-fg); }
-.gk-date-picker-turn {
+.dl-date-picker-head { display: flex; align-items: center; justify-content: space-between; height: 36px; margin-bottom: 4px; }
+.dl-date-picker-month { font-size: 14px; font-weight: 600; color: var(--dl-color-fg); }
+.dl-date-picker-turn {
   display: grid;
   place-items: center;
   width: 32px;
@@ -98,37 +98,37 @@
   border: 0;
   border-radius: 10px;
   background: transparent;
-  color: var(--gk-color-muted);
+  color: var(--dl-color-muted);
   cursor: pointer;
   outline: none;
   transition: background-color .15s, color .15s;
   -webkit-tap-highlight-color: transparent;
 }
-.gk-date-picker-turn:hover:not(:disabled),
-.gk-date-picker-turn:focus-visible { background: var(--gk-date-picker-tint); color: var(--gk-color-fg); }
-.gk-date-picker-turn:disabled { opacity: .35; cursor: not-allowed; }
+.dl-date-picker-turn:hover:not(:disabled),
+.dl-date-picker-turn:focus-visible { background: var(--dl-date-picker-tint); color: var(--dl-color-fg); }
+.dl-date-picker-turn:disabled { opacity: .35; cursor: not-allowed; }
 
-.gk-date-picker-weekdays,
-.gk-date-picker-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
-.gk-date-picker-weekdays { height: 26px; align-items: center; justify-items: center; font-size: 12px; color: var(--gk-color-muted); }
-.gk-date-picker-week + .gk-date-picker-week { margin-top: 4px; }
+.dl-date-picker-weekdays,
+.dl-date-picker-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.dl-date-picker-weekdays { height: 26px; align-items: center; justify-items: center; font-size: 12px; color: var(--dl-color-muted); }
+.dl-date-picker-week + .dl-date-picker-week { margin-top: 4px; }
 
 /* the days slide inside this; it clips the month going out and the one coming in */
-.gk-date-picker-view { position: relative; overflow: hidden; margin: 0 -4px; padding: 0 4px; }
-.gk-date-picker-grid { position: relative; outline: none; }
-.gk-date-picker-leaving { position: absolute; pointer-events: none; }
+.dl-date-picker-view { position: relative; overflow: hidden; margin: 0 -4px; padding: 0 4px; }
+.dl-date-picker-grid { position: relative; outline: none; }
+.dl-date-picker-leaving { position: absolute; pointer-events: none; }
 
-.gk-date-picker-day {
+.dl-date-picker-day {
   position: relative;
   z-index: 1;
   display: grid;
   place-items: center;
   justify-self: center;
   width: 100%;
-  max-width: var(--gk-date-picker-day);   /* as big as the column allows, up to this */
+  max-width: var(--dl-date-picker-day);   /* as big as the column allows, up to this */
   aspect-ratio: 1;
   border-radius: 10px;               /* DAY_R in the engine */
-  color: var(--gk-color-fg);
+  color: var(--dl-color-fg);
   font-size: 14px;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
@@ -136,20 +136,20 @@
   transition: background-color .15s, color .18s;
   -webkit-tap-highlight-color: transparent;
 }
-.gk-date-picker-blank { pointer-events: none; }
+.dl-date-picker-blank { pointer-events: none; }
 /* the day under the pointer or the keys: a tint, never a ring */
-.gk-date-picker-day:not(.gk-date-picker-blank):not([aria-disabled]):not([aria-selected="true"]):not([data-range]):hover,
-.gk-date-picker-day:not([aria-selected="true"]):not([data-range]):focus-visible { background: var(--gk-date-picker-tint); }
+.dl-date-picker-day:not(.dl-date-picker-blank):not([aria-disabled]):not([aria-selected="true"]):not([data-range]):hover,
+.dl-date-picker-day:not([aria-selected="true"]):not([data-range]):focus-visible { background: var(--dl-date-picker-tint); }
 /* your day (a range's ends): the ink under it is the engine's, the number turns to sit on it */
-.gk-date-picker-day[aria-selected="true"]:not([data-range="middle"]),
-.gk-date-picker-day[data-range="edge"] { color: var(--gk-color-accent-contrast); font-weight: 600; }
+.dl-date-picker-day[aria-selected="true"]:not([data-range="middle"]),
+.dl-date-picker-day[data-range="edge"] { color: var(--dl-color-accent-contrast); font-weight: 600; }
 /* the days between sit on the band in plain ink; the one the keys are on is a shade bolder */
-.gk-date-picker-day[data-range="middle"] { color: var(--gk-color-fg); }
-.gk-date-picker-day[data-range="middle"]:focus-visible { font-weight: 600; }
-.gk-date-picker:not([data-mounted]) .gk-date-picker-day[aria-selected="true"] { background: var(--gk-date-picker-ink); }
-.gk-date-picker-day[aria-disabled] { color: var(--gk-color-muted); opacity: .45; cursor: not-allowed; }
+.dl-date-picker-day[data-range="middle"] { color: var(--dl-color-fg); }
+.dl-date-picker-day[data-range="middle"]:focus-visible { font-weight: 600; }
+.dl-date-picker:not([data-mounted]) .dl-date-picker-day[aria-selected="true"] { background: var(--dl-date-picker-ink); }
+.dl-date-picker-day[aria-disabled] { color: var(--dl-color-muted); opacity: .45; cursor: not-allowed; }
 /* today: a small dot under its number */
-.gk-date-picker-day[aria-current="date"]::after {
+.dl-date-picker-day[aria-current="date"]::after {
   content: "";
   position: absolute;
   bottom: 5px;
@@ -158,13 +158,13 @@
   height: 4px;
   margin-left: -2px;
   border-radius: 50%;
-  background: var(--gk-color-accent-text);
+  background: var(--dl-color-accent-text);
 }
-.gk-date-picker-day[aria-current="date"][aria-selected="true"]::after { background: currentColor; }
+.dl-date-picker-day[aria-current="date"][aria-selected="true"]::after { background: currentColor; }
 
 /* the goo layers: surfaces under everything, the ink under the days */
-.gk-date-picker-panel,
-.gk-date-picker-ink {
+.dl-date-picker-panel,
+.dl-date-picker-ink {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -172,28 +172,28 @@
   overflow: visible;
   pointer-events: none;
 }
-.gk-date-picker-panel {
+.dl-date-picker-panel {
   z-index: 0;
   /* two shadows: an edge and a lift (the filter runs every frame the calendar moves) */
-  filter: drop-shadow(0 0 var(--gk-edge-blur) var(--gk-date-picker-edge)) drop-shadow(0 0 var(--gk-edge-blur) var(--gk-date-picker-edge));
+  filter: drop-shadow(0 0 var(--dl-edge-blur) var(--dl-date-picker-edge)) drop-shadow(0 0 var(--dl-edge-blur) var(--dl-date-picker-edge));
 }
-.gk-date-picker-panel g { fill: var(--gk-date-picker-surface); stroke: var(--gk-date-picker-surface); }
-.gk-date-picker-ink,
-.gk-date-picker-band { z-index: 0; }
-.gk-date-picker-band { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.gk-date-picker-band g { fill: var(--gk-date-picker-band); }
-.gk-date-picker-ink g { fill: var(--gk-date-picker-ink); stroke: var(--gk-date-picker-ink); }
-.gk-date-picker-panel rect,
-.gk-date-picker-ink rect,
-.gk-date-picker-band rect { stroke: none; }
+.dl-date-picker-panel g { fill: var(--dl-date-picker-surface); stroke: var(--dl-date-picker-surface); }
+.dl-date-picker-ink,
+.dl-date-picker-band { z-index: 0; }
+.dl-date-picker-band { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.dl-date-picker-band g { fill: var(--dl-date-picker-band); }
+.dl-date-picker-ink g { fill: var(--dl-date-picker-ink); stroke: var(--dl-date-picker-ink); }
+.dl-date-picker-panel rect,
+.dl-date-picker-ink rect,
+.dl-date-picker-band rect { stroke: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .gk-date-picker-day,
-  .gk-date-picker-turn,
-  .gk-date-picker-icon { transition: none; }
+  .dl-date-picker-day,
+  .dl-date-picker-turn,
+  .dl-date-picker-icon { transition: none; }
 }
 
 /* inline (Range Calendar): no field; the calendar is simply on the page, open */
-.gk-date-picker[data-inline] { display: block; width: 100%; max-width: 320px; }
-.gk-date-picker[data-inline] .gk-date-picker-calendar { position: relative; top: auto; --gk-date-picker-open: 1; }
-.gk-date-picker[data-inline]:not([data-mounted]) .gk-date-picker-calendar { background: var(--gk-date-picker-surface); border-radius: 16px; }
+.dl-date-picker[data-inline] { display: block; width: 100%; max-width: 320px; }
+.dl-date-picker[data-inline] .dl-date-picker-calendar { position: relative; top: auto; --dl-date-picker-open: 1; }
+.dl-date-picker[data-inline]:not([data-mounted]) .dl-date-picker-calendar { background: var(--dl-date-picker-surface); border-radius: 16px; }

@@ -87,29 +87,29 @@ export function rubber(raw) {
 }
 
 /**
- * @param {HTMLElement} root  the shell's root; its .gk-pull-to-refresh-scroll scrolls
+ * @param {HTMLElement} root  the shell's root; its .dl-pull-to-refresh-scroll scrolls
  * @param {import("../core/mount.js").Scope} scope
  * @param {{ onRefresh?: () => unknown, onState?: (s: "idle" | "pulling" | "armed" | "refreshing" | "done" | "failed", added?: number) => void, threshold?: number, haptics?: boolean }} opts
  */
 export function pullToRefresh(root, scope, { onRefresh, onState, threshold = THRESHOLD_PX, haptics = true } = {}) {
   const ARM_PX = Math.min(threshold, MAX_PX * 0.8);   // past this the rubber band could never get there
-  const scroller = /** @type {HTMLElement} */ (root.querySelector(".gk-pull-to-refresh-scroll"));
-  const pillEl = /** @type {HTMLElement | null} */ (root.querySelector(".gk-pull-to-refresh-pill"));
-  const hint = /** @type {HTMLElement | null} */ (root.querySelector(".gk-pull-to-refresh-hint"));
-  const tap = /** @type {HTMLElement | null} */ (root.querySelector(".gk-pull-to-refresh-tap"));
-  const goo = root.querySelector(":scope > .gk-pull-to-refresh-goo") || scope.append(root, (() => {
+  const scroller = /** @type {HTMLElement} */ (root.querySelector(".dl-pull-to-refresh-scroll"));
+  const pillEl = /** @type {HTMLElement | null} */ (root.querySelector(".dl-pull-to-refresh-pill"));
+  const hint = /** @type {HTMLElement | null} */ (root.querySelector(".dl-pull-to-refresh-hint"));
+  const tap = /** @type {HTMLElement | null} */ (root.querySelector(".dl-pull-to-refresh-tap"));
+  const goo = root.querySelector(":scope > .dl-pull-to-refresh-goo") || scope.append(root, (() => {
     const svg = document.createElementNS(NS, "svg");
-    svg.setAttribute("class", "gk-pull-to-refresh-goo");
+    svg.setAttribute("class", "dl-pull-to-refresh-goo");
     svg.setAttribute("aria-hidden", "true");
-    svg.innerHTML = `<g><circle class="gk-pull-to-refresh-source"/><line class="gk-pull-to-refresh-neck"/><ellipse class="gk-pull-to-refresh-drop"/><rect class="gk-pull-to-refresh-pill-ink"/></g>`;
+    svg.innerHTML = `<g><circle class="dl-pull-to-refresh-source"/><line class="dl-pull-to-refresh-neck"/><ellipse class="dl-pull-to-refresh-drop"/><rect class="dl-pull-to-refresh-pill-ink"/></g>`;
     return svg;
   })());
   const ink = /** @type {SVGGElement} */ (goo.querySelector("g"));
-  scope.attr(ink, "filter", ensureGooFilter("gk-pull-to-refresh-filter", PULL_GOO));
-  const source = /** @type {SVGCircleElement} */ (ink.querySelector(".gk-pull-to-refresh-source"));
-  const line = /** @type {SVGLineElement} */ (ink.querySelector(".gk-pull-to-refresh-neck"));
-  const drop = /** @type {SVGEllipseElement} */ (ink.querySelector(".gk-pull-to-refresh-drop"));
-  const pillInk = /** @type {SVGRectElement} */ (ink.querySelector(".gk-pull-to-refresh-pill-ink"));
+  scope.attr(ink, "filter", ensureGooFilter("dl-pull-to-refresh-filter", PULL_GOO));
+  const source = /** @type {SVGCircleElement} */ (ink.querySelector(".dl-pull-to-refresh-source"));
+  const line = /** @type {SVGLineElement} */ (ink.querySelector(".dl-pull-to-refresh-neck"));
+  const drop = /** @type {SVGEllipseElement} */ (ink.querySelector(".dl-pull-to-refresh-drop"));
+  const pillInk = /** @type {SVGRectElement} */ (ink.querySelector(".dl-pull-to-refresh-pill-ink"));
 
   let state = /** @type {"idle" | "pulling" | "refreshing" | "settling"} */ ("idle");
   let side = 1, sided = false, swallowClick = false;  // which side of the drop its word sits on, chosen once a pull

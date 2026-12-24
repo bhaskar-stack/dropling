@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ToggleGroup } from "@/goo/components/toggle-group/toggle-group";
+import { ToggleGroup } from "@/dropling/components/toggle-group/toggle-group";
 
 export function RepeatDays() {
   const [days, setDays] = useState<string[]>(["mon", "tue"]);

@@ -137,7 +137,10 @@ function copy(to, px, from = px, x = 0, y = 0) {
   to.save();
   to.setTransform(1, 0, 0, 1, 0, 0);
   to.clearRect(0, 0, px, px);
-  to.drawImage(sheet, x, sheet.height - y - from, from, from, 0, 0, px, px);
+  /* Stretched up to size, the outermost pixels are blended with whatever lies next to them, and next to them on the sheet is
+     someone else: a hairline of another goo down the side. So a stretched one is taken from the middle of its edge pixels. */
+  const in_ = from === px ? 0 : 0.5, wide = from - in_ * 2;
+  to.drawImage(sheet, x + in_, sheet.height - y - from + in_, wide, wide, 0, 0, px, px);
   to.restore();
 }
 

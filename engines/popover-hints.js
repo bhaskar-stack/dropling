@@ -37,18 +37,18 @@ const clamp01 = (v) => Math.max(0, Math.min(1, v));
 const smooth = (t) => t * t * (3 - 2 * t);
 
 /**
- * @param {HTMLElement} root  the row (.gk-popover-hints): its buttons, and .gk-popover-hints-bubble
+ * @param {HTMLElement} root  the row (.dl-popover-hints): its buttons, and .dl-popover-hints-bubble
  * @param {import("../core/mount.js").Scope} scope
  * @param {{ side?: "top" | "bottom", buttons?: string }} opts
  */
 export function popoverHints(root, scope, { side = "bottom", buttons = ":scope > button, :scope > * > button" } = {}) {
-  const bubble = /** @type {HTMLElement} */ (root.querySelector(".gk-popover-hints-bubble"));
+  const bubble = /** @type {HTMLElement} */ (root.querySelector(".dl-popover-hints-bubble"));
   const svg = document.createElementNS(NS, "svg");
-  svg.setAttribute("class", "gk-popover-hints-goo");
+  svg.setAttribute("class", "dl-popover-hints-goo");
   svg.setAttribute("aria-hidden", "true");
   svg.innerHTML = `<g><line/><rect/></g>`;
   const g = /** @type {SVGGElement} */ (svg.firstElementChild);
-  g.setAttribute("filter", ensureGooFilter("gk-popover-hints-filter", HINT_GOO));
+  g.setAttribute("filter", ensureGooFilter("dl-popover-hints-filter", HINT_GOO));
   const [line, body] = /** @type {[SVGLineElement, SVGRectElement]} */ (/** @type {unknown} */ ([...g.children]));
   line.setAttribute("stroke-linecap", "round");
   scope.append(root, svg, root.firstChild);

@@ -30,8 +30,8 @@ const STATES: [MascotState, string][] = [
   ["idle", "Idle"], ["listening", "Listening"], ["thinking", "Thinking"], ["speaking", "Speaking"], ["done", "Done"], ["error", "Error"], ["sleeping", "Sleeping"],
 ];
 
-/** Every state with a dot in the colour the character wears for it. who: whose colours (--gk-mascot-idle, --gk-persona-idle). */
+/** Every state with a dot in the colour the character wears for it. who: whose colours (--dl-mascot-idle, --dl-persona-idle). */
 export function StatePicker({ who, value, onChange }: { who: "mascot" | "persona"; value: MascotState; onChange: (v: MascotState) => void }) {
   return <CornerPicker label="State" value={value} onChange={onChange} options={STATES.map(([state, name]) => [state, name,
-    <span key={state} aria-hidden="true" className="size-2 shrink-0 rounded-full" style={{ background: `var(--gk-${who}-${state})` }} />])} />;
+    <span key={state} aria-hidden="true" className="size-2 shrink-0 rounded-full" style={{ background: `var(--dl-${who}-${state})` }} />])} />;
 }

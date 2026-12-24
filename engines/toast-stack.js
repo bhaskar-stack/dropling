@@ -52,35 +52,35 @@ const SQUASH = { stiffness: 520, damping: 14 };
 const STACK_GOO = { blur: 3, alpha: 20, bias: -8, crisp: false, region: [20, 60] };
 
 /**
- * @param {HTMLElement} root  the shell's root; its .gk-toast-stack-list holds a [data-group] per kind
+ * @param {HTMLElement} root  the shell's root; its .dl-toast-stack-list holds a [data-group] per kind
  * @param {import("../core/mount.js").Scope} scope
  * @param {{ onRemove?: (id: string) => void, onPause?: (paused: boolean) => void, hotkey?: string | null }} opts
  */
 export function toastStack(root, scope, { onRemove, onPause, hotkey = "alt+KeyT" } = {}) {
-  const list = /** @type {HTMLElement} */ (root.querySelector(".gk-toast-stack-list"));
+  const list = /** @type {HTMLElement} */ (root.querySelector(".dl-toast-stack-list"));
   /* the goo in layers, back to front: a merged kind's older cards sit in the layers behind its newest, so each
      shows as a card of its own (its rim, a shade back) rather than melting into one shape. Each layer is a rim
      pass and a card pass through the same goo, so the rim follows every merge and neck. */
-  const goo = root.querySelector(":scope > .gk-toast-stack-goo") || scope.append(root, (() => {
+  const goo = root.querySelector(":scope > .dl-toast-stack-goo") || scope.append(root, (() => {
     const svg = document.createElementNS(NS, "svg");
-    svg.setAttribute("class", "gk-toast-stack-goo");
+    svg.setAttribute("class", "dl-toast-stack-goo");
     svg.setAttribute("aria-hidden", "true");
     for (let d = PEEK_DEPTH; d >= 0; d--) {
       for (const part of ["rim", "card"]) {
         const g = document.createElementNS(NS, "g");
-        g.setAttribute("class", `gk-toast-stack-${part}`);
+        g.setAttribute("class", `dl-toast-stack-${part}`);
         g.setAttribute("data-depth", String(d));
         svg.appendChild(g);
       }
     }
     return svg;
   })(), root.firstChild);
-  const filter = ensureGooFilter("gk-toast-stack-filter", STACK_GOO);
+  const filter = ensureGooFilter("dl-toast-stack-filter", STACK_GOO);
   /** @type {{ rim: SVGGElement, card: SVGGElement }[]} */
   const layers = [];
   for (let d = 0; d <= PEEK_DEPTH; d++) {
-    const rim = /** @type {SVGGElement} */ (goo.querySelector(`.gk-toast-stack-rim[data-depth="${d}"]`));
-    const card = /** @type {SVGGElement} */ (goo.querySelector(`.gk-toast-stack-card[data-depth="${d}"]`));
+    const rim = /** @type {SVGGElement} */ (goo.querySelector(`.dl-toast-stack-rim[data-depth="${d}"]`));
+    const card = /** @type {SVGGElement} */ (goo.querySelector(`.dl-toast-stack-card[data-depth="${d}"]`));
     scope.attr(rim, "filter", filter);
     scope.attr(card, "filter", filter);
     layers.push({ rim, card });

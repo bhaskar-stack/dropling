@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { RangeSlider } from "@/goo/components/range-slider/range-slider";
+import { RangeSlider } from "@/dropling/components/range-slider/range-slider";
 
 export function PriceFilter({ onFilter }: { onFilter: (range: [number, number]) => void }) {
   const [price, setPrice] = useState<[number, number]>([40, 180]);

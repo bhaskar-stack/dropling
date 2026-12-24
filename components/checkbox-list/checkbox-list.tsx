@@ -41,7 +41,7 @@ export interface CheckboxListProps {
   "aria-describedby"?: string;
 }
 
-const PREFIX = "gk-checkbox-list";
+const PREFIX = "dl-checkbox-list";
 
 const Tick = () => (
   <svg className={`${PREFIX}-mark`} viewBox="0 0 18 18" aria-hidden="true">

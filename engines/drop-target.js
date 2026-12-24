@@ -76,7 +76,7 @@ function offsetIn(el, root) {
  * @param {HTMLElement} root  @param {import("../core/mount.js").Scope} scope
  * @param {{ onDrop?: (item: string, target: string) => void, prefix?: string }} [options]
  */
-export function dropTarget(root, scope, { onDrop, prefix = "gk-drop-target" } = {}) {
+export function dropTarget(root, scope, { onDrop, prefix = "dl-drop-target" } = {}) {
   const goo = scope.append(root, (() => {
     const svg = document.createElementNS(NS, "svg");
     svg.setAttribute("class", `${prefix}-goo`);
@@ -142,9 +142,9 @@ export function dropTarget(root, scope, { onDrop, prefix = "gk-drop-target" } = 
       // an item with colours of its own (a photo) crumbles into those, one or two across it; anything else into the accent
       const probe = it.crumbs[0].el, own = (n) => it.el.style.getPropertyValue(n).trim();
       const read = (v) => { probe.style.fill = v; const c = rgbOf(getComputedStyle(probe).fill); probe.style.fill = ""; return c; };
-      const from = rgbOf(getComputedStyle(ink).fill), accent = "var(--gk-drop-target-carry, var(--gk-color-accent))";
-      it.own = !!own("--gk-drop-target-carry");
-      const to = read(own("--gk-drop-target-carry") || accent), to2 = own("--gk-drop-target-carry-2") ? read(own("--gk-drop-target-carry-2")) : to;
+      const from = rgbOf(getComputedStyle(ink).fill), accent = "var(--dl-drop-target-carry, var(--dl-color-accent))";
+      it.own = !!own("--dl-drop-target-carry");
+      const to = read(own("--dl-drop-target-carry") || accent), to2 = own("--dl-drop-target-carry-2") ? read(own("--dl-drop-target-carry-2")) : to;
       it.mix = (t, f = 0) => (from && to && to2
         ? `rgb(${from.map((v, j) => Math.round(v + (to[j] + (to2[j] - to[j]) * f - v) * t)).join(",")})`
         : t < 0.5 ? "" : accent);

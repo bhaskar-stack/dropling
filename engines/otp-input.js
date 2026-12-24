@@ -102,7 +102,7 @@ const INK_GOO = { blur: 2.6, alpha: 20, bias: -8, crisp: false, region: [10, 60]
  * @param {{ length: number, value?: number, zipped?: boolean, prefix?: string }} options
  *   value: how many digits are in; zipped: a whole code that's already accepted
  */
-export function otpInput(svg, scope, { length, value = 0, zipped: startZipped = false, prefix = "gk-otp-input" }) {
+export function otpInput(svg, scope, { length, value = 0, zipped: startZipped = false, prefix = "dl-otp-input" }) {
   let g = svg.querySelector(`g.${prefix}-goo`) ?? svg.querySelector("g");
   if (!g || g.querySelectorAll(`.${prefix}-ink`).length !== length) {
     g = document.createElementNS(NS, "g");

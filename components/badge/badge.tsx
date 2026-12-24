@@ -45,9 +45,9 @@ export function Badge({ count = 0, dot = false, max = 99, placement = "top-end",
   useEffect(() => { api.current?.sync(); }, [shown]);
 
   return (
-    <span ref={root} className={`gk-badge ${className}`.trim()} style={style} data-count={shown} data-placement={placement}>
+    <span ref={root} className={`dl-badge ${className}`.trim()} style={style} data-count={shown} data-placement={placement}>
       {children}
-      <span className="gk-badge-mark" aria-hidden="true">{text}</span>
+      <span className="dl-badge-mark" aria-hidden="true">{text}</span>
     </span>
   );
 }

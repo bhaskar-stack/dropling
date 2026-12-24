@@ -33,7 +33,7 @@ export interface PaginationDotsProps {
   "aria-labelledby"?: string;
 }
 
-const PREFIX = "gk-pagination-dots";
+const PREFIX = "dl-pagination-dots";
 
 export function PaginationDots({
   count, value, defaultValue = 0, onValueChange, getLabel = (p, n) => `Page ${p + 1} of ${n}`, getControlsId,

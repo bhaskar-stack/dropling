@@ -140,21 +140,21 @@ export function DeleteItems({ ref, onUndo, undoIn, undoFor = 5000, className = "
   // what went, and the way back, said once as it appears; it waits while you're on it, by pointer or keyboard,
   // so there's time to read it and reach it. It goes where you put it (undoIn): by what you deleted with.
   const bar = (
-    <div className="gk-delete-items-said" role="status" data-said={said ? "" : undefined}
+    <div className="dl-delete-items-said" role="status" data-said={said ? "" : undefined}
       onPointerEnter={() => clearTimeout(timer.current)} onPointerLeave={() => { if (said) later(); }}
       onFocus={() => clearTimeout(timer.current)} onBlur={(e) => { if (said && !e.currentTarget.contains(e.relatedTarget)) later(); }}>
-      {said && <><span>{said}</span>{onUndo && <button ref={undoBtn} type="button" className="gk-delete-items-undo" onClick={() => { clearTimeout(timer.current); setSaid(""); undo.current?.(); }}>Undo</button>}</>}
+      {said && <><span>{said}</span>{onUndo && <button ref={undoBtn} type="button" className="dl-delete-items-undo" onClick={() => { clearTimeout(timer.current); setSaid(""); undo.current?.(); }}>Undo</button>}</>}
     </div>
   );
   return (
     <>
     {onUndo && undoIn ? createPortal(bar, undoIn) : null}
-    <div ref={root} className={`gk-delete-items ${className}`.trim()} style={style}>
+    <div ref={root} className={`dl-delete-items ${className}`.trim()} style={style}>
       {onUndo && !undoIn && bar}
-      <span className="gk-delete-items-icon" aria-hidden="true">
+      <span className="dl-delete-items-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
           <path d={CAN} /><path d={RIBS} />
-          <g className="gk-delete-items-lid"><path d={LID} /></g>
+          <g className="dl-delete-items-lid"><path d={LID} /></g>
         </svg>
       </span>
     </div>

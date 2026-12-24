@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { SwipeToConfirm } from "@/goo/components/swipe-to-confirm/swipe-to-confirm";
+import { SwipeToConfirm } from "@/dropling/components/swipe-to-confirm/swipe-to-confirm";
 
 export function PlaceOrder({ onOrder }: { onOrder: () => void }) {
   const [placed, setPlaced] = useState(false);

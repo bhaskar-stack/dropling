@@ -49,7 +49,7 @@ function AddOns() {
       {["Gift wrap · €4", "Spare laces · €6", "Care kit · €12"].map((n) => (
         <div key={n} className="flex items-center justify-between">
           <span className="text-sm">{n}</span>
-          <AddToCart cart={cart} onAdd={() => setCount((c) => c + 1)} addedLabel={`${n.split(" ·")[0]} added`} className="h-9! rounded-[var(--gk-radius-small)]! px-3.5! text-sm!">Add</AddToCart>
+          <AddToCart cart={cart} onAdd={() => setCount((c) => c + 1)} addedLabel={`${n.split(" ·")[0]} added`} className="h-9! rounded-[var(--dl-radius-small)]! px-3.5! text-sm!">Add</AddToCart>
         </div>
       ))}
       <button ref={cart} type="button" aria-label={`Basket, ${count} items`} className="cta mt-2 self-end" data-small data-quiet>

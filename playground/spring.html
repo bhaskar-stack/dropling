@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Spring · Goo Kit playground</title>
+  <title>Spring · Dropling playground</title>
   <link rel="stylesheet" href="playground.css" />
   <style>
     .curve { position: absolute; left: 24px; right: 24px; top: 24px; height: 52%; }
-    .lane { position: absolute; left: 24px; right: 24px; bottom: 70px; height: 2px; background: var(--gk-color-line); border-radius: 1px; }
-    .dot { position: absolute; left: 0; top: -11px; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; background: var(--gk-color-accent); }
+    .lane { position: absolute; left: 24px; right: 24px; bottom: 70px; height: 2px; background: var(--dl-color-line); border-radius: 1px; }
+    .dot { position: absolute; left: 0; top: -11px; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; background: var(--dl-color-accent); }
   </style>
 </head>
 <body>
@@ -50,9 +50,9 @@
       const css = getComputedStyle(document.documentElement);
       const { pts, peak, settleAt } = simulate(), top = Math.max(1.05, peak + 0.05);
       const y = (v) => h - 8 - (v / top) * (h - 16), x = (i) => (i / (pts.length - 1)) * w;
-      g.strokeStyle = css.getPropertyValue("--gk-color-line"); g.lineWidth = 1;
+      g.strokeStyle = css.getPropertyValue("--dl-color-line"); g.lineWidth = 1;
       g.beginPath(); g.moveTo(0, y(1)); g.lineTo(w, y(1)); g.moveTo(0, y(0)); g.lineTo(w, y(0)); g.stroke();
-      g.strokeStyle = css.getPropertyValue("--gk-color-accent"); g.lineWidth = 2;
+      g.strokeStyle = css.getPropertyValue("--dl-color-accent"); g.lineWidth = 2;
       g.beginPath(); pts.forEach((v, i) => (i ? g.lineTo(x(i), y(v)) : g.moveTo(x(i), y(v)))); g.stroke();
       readout.textContent = `overshoot  ${Math.max(0, (peak - 1) * 100).toFixed(1)}%\nsettles in ${settleAt === null ? "> 1500" : Math.round(settleAt * 1000)} ms\n(1.5 s shown)`;
     }

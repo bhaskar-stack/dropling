@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Stepper } from "@/goo/components/stepper/stepper";
+import { Stepper } from "@/dropling/components/stepper/stepper";
 
 export function Guests() {
   const [guests, setGuests] = useState(2);

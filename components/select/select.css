@@ -2,26 +2,26 @@
   Select. The trigger's surface and the menu's are one goo layer drawn under
   the real text (engines/select.js), so the menu can drip out of the trigger
   and go back into it. The options come in one after another as it opens
-  (the engine sets --gk-select-open on the list, 0 to 1, and turns the
+  (the engine sets --dl-select-open on the list, 0 to 1, and turns the
   chevron on the same spring), and a tinted ink sits under the one you're on.
 */
 
-.gk-select {
-  --gk-select-surface: light-dark(#ffffff, #1c1c1c);
-  --gk-select-edge: var(--gk-color-edge-soft);
-  --gk-select-ink: color-mix(in srgb, var(--gk-color-accent) 14%, var(--gk-select-surface));
+.dl-select {
+  --dl-select-surface: light-dark(#ffffff, #1c1c1c);
+  --dl-select-edge: var(--dl-color-edge-soft);
+  --dl-select-ink: color-mix(in srgb, var(--dl-color-accent) 14%, var(--dl-select-surface));
 
   position: relative;
   display: inline-block;
-  --gk-focus-bead-place: side;       /* the focus bead keeps to one end: under the field it would hang over the open list */
+  --dl-focus-bead-place: side;       /* the focus bead keeps to one end: under the field it would hang over the open list */
   width: 100%;                       /* it fills what it's put in, like a field; size it with its container */
   min-width: 0;
   vertical-align: middle;
 }
-.gk-select[data-open],
-.gk-select[data-shown] { z-index: 20; }
+.dl-select[data-open],
+.dl-select[data-shown] { z-index: 20; }
 
-.gk-select-trigger {
+.dl-select-trigger {
   position: relative;
   z-index: 3;
   display: flex;
@@ -32,10 +32,10 @@
   height: 44px;
   padding: 0 12px 0 16px;
   border: 0;
-  border-radius: var(--gk-radius-field);
-  corner-shape: var(--gk-corner);
+  border-radius: var(--dl-radius-field);
+  corner-shape: var(--dl-corner);
   background: transparent;
-  color: var(--gk-color-fg);
+  color: var(--dl-color-fg);
   font: inherit;
   font-size: 15px;
   text-align: left;
@@ -44,23 +44,23 @@
   -webkit-tap-highlight-color: transparent;
 }
 /* keyboard focus: a tint over the field, never a ring */
-.gk-select-trigger:focus-visible { background: color-mix(in srgb, var(--gk-color-accent) 10%, transparent); }
-.gk-select-trigger:disabled { cursor: not-allowed; }
-.gk-select[data-disabled] { opacity: .45; }
+.dl-select-trigger:focus-visible { background: color-mix(in srgb, var(--dl-color-accent) 10%, transparent); }
+.dl-select-trigger:disabled { cursor: not-allowed; }
+.dl-select[data-disabled] { opacity: .45; }
 /* before the engine runs, the trigger paints its own surface */
-.gk-select:not([data-mounted]) .gk-select-trigger { background: var(--gk-select-surface); box-shadow: inset 0 0 0 1px var(--gk-select-edge); }
+.dl-select:not([data-mounted]) .dl-select-trigger { background: var(--dl-select-surface); box-shadow: inset 0 0 0 1px var(--dl-select-edge); }
 
 /* the value, and the old one over it while it melts into the new one (engines/select.js) */
-.gk-select-text { display: grid; flex: 1; min-width: 0; }
-.gk-select-text > * { grid-area: 1 / 1; }
-.gk-select-value { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.gk-select-ghost { visibility: hidden; pointer-events: none; }
-.gk-select-value[data-placeholder] { color: var(--gk-color-muted); }
-.gk-select-chevron { flex: none; color: var(--gk-color-muted); }
+.dl-select-text { display: grid; flex: 1; min-width: 0; }
+.dl-select-text > * { grid-area: 1 / 1; }
+.dl-select-value { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.dl-select-ghost { visibility: hidden; pointer-events: none; }
+.dl-select-value[data-placeholder] { color: var(--dl-color-muted); }
+.dl-select-chevron { flex: none; color: var(--dl-color-muted); }
 /* before the engine runs, the chevron just flips */
-.gk-select:not([data-mounted])[data-open] .gk-select-chevron { rotate: 180deg; }
+.dl-select:not([data-mounted])[data-open] .dl-select-chevron { rotate: 180deg; }
 
-.gk-select-list {
+.dl-select-list {
   position: absolute;
   z-index: 1;
   top: calc(100% + 10px);
@@ -74,15 +74,15 @@
   scroll-padding-block: 6px;          /* the keys scroll to an option with the list's padding still showing */
   outline: none;
 }
-.gk-select-list[hidden] { display: none; }
-.gk-select:not([data-open]) .gk-select-list { pointer-events: none; }
+.dl-select-list[hidden] { display: none; }
+.dl-select:not([data-open]) .dl-select-list { pointer-events: none; }
 
 /* each option comes in a beat after the one above it, counting from the first one in view
-   (the engine sets --gk-select-first) and only the first eight apart, so every option ends
+   (the engine sets --dl-select-first) and only the first eight apart, so every option ends
    fully in however long the list is */
-.gk-select-option {
-  --gk-select-in: clamp(0, calc(var(--gk-select-open, 0) * 2.2 - .6 - clamp(0, var(--i, 0) - var(--gk-select-first, 0), 7) * .08), 1);
-  --gk-focus-bead-gap: 9px;           /* the usual 3, and the list's padding: the bead runs down beside the list, in line with the field's */
+.dl-select-option {
+  --dl-select-in: clamp(0, calc(var(--dl-select-open, 0) * 2.2 - .6 - clamp(0, var(--i, 0) - var(--dl-select-first, 0), 7) * .08), 1);
+  --dl-focus-bead-gap: 9px;           /* the usual 3, and the list's padding: the bead runs down beside the list, in line with the field's */
   position: relative;
   z-index: 1;
   display: flex;
@@ -92,20 +92,20 @@
   height: 36px;
   padding: 0 10px;
   border-radius: 8px;
-  color: var(--gk-color-fg);
+  color: var(--dl-color-fg);
   font-size: 14px;
   cursor: pointer;
-  opacity: var(--gk-select-in);
-  transform: translateY(calc((1 - var(--gk-select-in)) * -5px));
+  opacity: var(--dl-select-in);
+  transform: translateY(calc((1 - var(--dl-select-in)) * -5px));
 }
-.gk-select-option[aria-selected="true"] { color: var(--gk-color-accent-text); font-weight: 500; }
-.gk-select-option[aria-disabled="true"] { color: var(--gk-color-muted); cursor: not-allowed; }
-.gk-select-label { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.gk-select-tick { flex: none; }
+.dl-select-option[aria-selected="true"] { color: var(--dl-color-accent-text); font-weight: 500; }
+.dl-select-option[aria-disabled="true"] { color: var(--dl-color-muted); cursor: not-allowed; }
+.dl-select-label { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.dl-select-tick { flex: none; }
 
 /* the goo layers: surfaces under the text, the ink under the options, the pick over them */
-.gk-select-panel,
-.gk-select-lift {
+.dl-select-panel,
+.dl-select-lift {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -113,16 +113,16 @@
   overflow: visible;
   pointer-events: none;
 }
-.gk-select-panel {
+.dl-select-panel {
   z-index: 0;
   /* two shadows, not three: an edge and a lift (the filter runs every frame the menu moves) */
-  filter: drop-shadow(0 0 var(--gk-edge-blur) var(--gk-select-edge)) drop-shadow(0 0 var(--gk-edge-blur) var(--gk-select-edge));
+  filter: drop-shadow(0 0 var(--dl-edge-blur) var(--dl-select-edge)) drop-shadow(0 0 var(--dl-edge-blur) var(--dl-select-edge));
 }
-.gk-select-panel g { fill: var(--gk-select-surface); stroke: var(--gk-select-surface); }
-.gk-select-lift { z-index: 2; }
-.gk-select-glow { position: absolute; top: 0; left: 0; width: 100%; overflow: visible; pointer-events: none; z-index: 0; }
-.gk-select-lift g,
-.gk-select-glow g { fill: var(--gk-select-ink); stroke: var(--gk-select-ink); }
-.gk-select-panel rect,
-.gk-select-lift rect,
-.gk-select-glow rect { stroke: none; }
+.dl-select-panel g { fill: var(--dl-select-surface); stroke: var(--dl-select-surface); }
+.dl-select-lift { z-index: 2; }
+.dl-select-glow { position: absolute; top: 0; left: 0; width: 100%; overflow: visible; pointer-events: none; z-index: 0; }
+.dl-select-lift g,
+.dl-select-glow g { fill: var(--dl-select-ink); stroke: var(--dl-select-ink); }
+.dl-select-panel rect,
+.dl-select-lift rect,
+.dl-select-glow rect { stroke: none; }

@@ -22,7 +22,7 @@ import { popoverHints } from "../../engines/popover-hints.js";
 import "./action-button.css";
 import "../popover/hints.css";
 
-const PREFIX = "gk-action-button";
+const PREFIX = "dl-action-button";
 /* in a row, the first hint comes out once the actions are nearly out */
 const HINT_AFTER_MS = 280;
 
@@ -230,7 +230,7 @@ export function ActionButton({
         ))}
       </div>
       {/* the hint's words; the item's own label still names it to a screen reader */}
-      {hints && <div className="gk-popover-hints-bubble" aria-hidden="true" hidden>{hintAt >= 0 ? actions[hintAt].label : null}</div>}
+      {hints && <div className="dl-popover-hints-bubble" aria-hidden="true" hidden>{hintAt >= 0 ? actions[hintAt].label : null}</div>}
     </div>
   );
 }

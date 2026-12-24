@@ -1,28 +1,28 @@
 /* Badge. The goo is the accent; the number on it the accent's contrast, so it
    reads past 4.5:1 in both themes. The goo layer reaches past the child on
    every side so the badge can sit over its corner. */
-.gk-badge {
-  --gk-badge-color: var(--gk-color-accent);
-  --gk-badge-text: var(--gk-color-accent-contrast);
+.dl-badge {
+  --dl-badge-color: var(--dl-color-accent);
+  --dl-badge-text: var(--dl-color-accent-contrast);
   position: relative;
   display: inline-grid;
   place-items: center;
   isolation: isolate;
 }
-.gk-badge-goo {
+.dl-badge-goo {
   position: absolute;
   inset: -12px;
   width: calc(100% + 24px);
   height: calc(100% + 24px);
   overflow: visible;
   pointer-events: none;
-  fill: var(--gk-badge-color);
-  stroke: var(--gk-badge-color);
+  fill: var(--dl-badge-color);
+  stroke: var(--dl-badge-color);
   z-index: 1;
 }
-.gk-badge-goo .gk-badge-neck { stroke-linecap: round; }
-.gk-badge-goo rect, .gk-badge-goo circle { stroke: none; }
-.gk-badge-mark {
+.dl-badge-goo .dl-badge-neck { stroke-linecap: round; }
+.dl-badge-goo rect, .dl-badge-goo circle { stroke: none; }
+.dl-badge-mark {
   position: absolute;
   left: 0;
   top: 0;
@@ -38,18 +38,18 @@
   font-weight: 600;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  color: var(--gk-badge-text);
+  color: var(--dl-badge-text);
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
 }
-.gk-badge-mark:empty { display: none; }
+.dl-badge-mark:empty { display: none; }
 
 /* before the engine mounts (or with no script): a plain badge, already in place */
-.gk-badge:not([data-mounted])[data-count]:not([data-count=""]) .gk-badge-mark {
+.dl-badge:not([data-mounted])[data-count]:not([data-count=""]) .dl-badge-mark {
   opacity: 1;
   border-radius: 9px;
-  background: var(--gk-badge-color);
+  background: var(--dl-badge-color);
   inset: 3px 3px auto auto;
   left: auto;
   transform: translate(50%, -50%);
