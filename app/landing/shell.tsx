@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, type ReactNode } from "react";
-import { Mark } from "../docs/_shell/docs-bar";
+import { Mark } from "../docs/_shell/mark";
 import { REPO } from "../../registry/address";
 import { MotionSwitch, ThemeSwitch } from "../docs/_shell/preferences";
 import { Field } from "./field";
