@@ -116,6 +116,7 @@ const settle = () => {
 function arrive(to: string) {
   const was = path;
   path = to;
+  if (was && was !== to) document.documentElement.setAttribute("data-been", "");     // the landing only makes an entrance once (landing.css)
   const asked = arrived;
   arrived = null;
   if (DOCS.test(to) && was === "/") {

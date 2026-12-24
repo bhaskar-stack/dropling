@@ -35,7 +35,7 @@
 .land[data-moving] { pointer-events: none; }
 .land-foot-github { display: none; }
 /* a phone keeps the mark and three pages; the name is still there to be read out, and GitHub goes to the footer */
-@media (max-width: 560px) {
+@media (max-width: 639px) {
   .land-bar { grid-template-columns: auto 1fr auto; gap: 8px; } .land-nav { justify-self: center; } .land-nav .gk-segmented-control-item { padding-inline: 9px; font-size: 13px; }
   .land-bar > :first-child a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .land-docs { display: none; } .land-swap { height: 30px; margin-right: -8px; } .land-swap-next { right: 8px; } .land-github { display: none; }   /* nothing there takes no room, not even a gap */ .land-foot-github { display: inline; }
@@ -45,7 +45,7 @@
 .land h1 { font-weight: 450; text-wrap: balance; } .land :is(h1, h2) i { font-style: normal; color: var(--site-color-muted); }
 .land h1 { font-size: clamp(46px, 8vw, 116px); line-height: 1; letter-spacing: -.05em; }
 /* the two that go together are the two in ink, and there's a line under each (goes-with.tsx) */
-.land .land-goes { position: relative; font-size: clamp(28px, 8.8vw, 42px); line-height: 1.2; letter-spacing: -.03em; font-weight: 500; } .land-goes b { font-weight: inherit; } .land-goes span { display: block; white-space: nowrap; }
+.land .land-goes { position: relative; font-size: clamp(28px, 8.8vw, 42px); line-height: 1.2; letter-spacing: -.03em; font-weight: 500; } .land-goes b { font-weight: inherit; } .land-goes .land-row { display: block; white-space: nowrap; }
 .land-goes svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: var(--ink); pointer-events: none; }
 .land :is(.land-text, .land-last) h2 { text-wrap: balance; font-size: clamp(30px, 3vw, 36px); line-height: 1.15; letter-spacing: -.03em; font-weight: 500; }
 .land main > section > p, .land-text p { font-size: 16px; line-height: 1.5; color: var(--site-color-muted); max-width: 40ch; text-wrap: pretty; }
@@ -59,10 +59,27 @@
 .land-chip svg { margin: 0 -7px; fill: var(--card); }
 .land-ways { display: flex; gap: 8px; margin-top: 24px; }
 .land main > .land-kit { max-width: none; height: min(883px, calc(100svh - 57px)); padding: 24px; margin-block: -24px 72px; }   /* its own edge isn't added to the space above it */
+/* On a first visit the first screen comes into focus from the top down: the chip, the headline a word at a time, a line
+   drawn under the two that go together, the sentence, the buttons, and then the Blobs come up (play.tsx waits for the
+   buttons). It's all there inside a second, and it's css alone, so the words never wait for a script. Coming back from
+   another page it's simply there (rise.tsx marks that), and if you're already leaving it stops at once. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-been]) .land:not([data-moving]) :is(.land-chip, .land-word, .land-goes + p) { animation: land-focus .46s cubic-bezier(.2, .7, .2, 1) calc(var(--at, 0) * 50ms + var(--from, 80ms)) backwards; }
+  html:not([data-been]) .land:not([data-moving]) .land-chip { --from: 0ms; }
+  html:not([data-been]) .land:not([data-moving]) .land-goes + p { --from: 380ms; }
+  html:not([data-been]) .land:not([data-moving]) .land-goes svg { animation: land-line .5s cubic-bezier(.5, 0, .2, 1) .4s backwards; }
+  html:not([data-been]) .land:not([data-moving]) .land-first > .land-ways { animation: land-up .44s cubic-bezier(.2, .7, .2, 1) .48s backwards; }
+}
+.land-word { display: inline-block; }
+@keyframes land-focus { from { opacity: 0; filter: blur(8px); translate: 0 8px; } }
+@keyframes land-up { from { opacity: 0; translate: 0 8px; } }
+@keyframes land-line { from { clip-path: inset(-20px 100% -20px 0); } to { clip-path: inset(-20px); } }
 /* the dots (field.tsx), behind everything: the ground the window stands on, and again at the very end, on the footer */
 .land-field { position: absolute; z-index: -1; top: calc(38svh - 57px); left: calc(50% - 50vw); width: 100vw; height: 62svh; pointer-events: none; }
 .land-foot > .land-field { top: auto; bottom: 100%; left: 0; width: 100%; height: min(38svh, 320px); }
 .land:not(:has(.land-last)) .land-foot > .land-field { display: none; }
+/* the Blobs (play.tsx), stood on the window's top edge. Its three colours are only ever read: the outline and the caret aren't drawn */
+.land-play { --blob: 40px; position: absolute; z-index: 1; bottom: -6px; left: calc(50% - 50vw + 24px); width: calc(100vw - 48px); height: 124px; pointer-events: none; color: var(--ink); outline: 0 none var(--gk-color-ink-contrast); caret-color: var(--site-color-muted); }
 /* one wide card: the words, and beside them the thing itself */
 .land main > .land-take { width: calc(100% - 48px); padding-inline: 0; }   /* the card is the section's full width, and only keeps off the screen's edges */
 .land-take > div { display: grid; grid-template-columns: 1fr 1.1fr; gap: 72px; padding: 40px; background: var(--card); border: .5px solid var(--site-color-line); border-radius: 16px; }
@@ -93,7 +110,7 @@
   .land main > section { padding: 44px 20px; } .land main > .land-take { width: calc(100% - 24px); padding-inline: 0; }
 }
 @media (max-width: 760px) {
-  .land main > .land-first { padding: 36px 20px 40px; } .land main > .land-kit { padding: 12px; margin-block: 0 32px; }
+  .land main > .land-first { padding: 36px 20px 80px; } .land-play { --blob: 30px; bottom: -18px; left: calc(50% - 50vw + 12px); width: calc(100vw - 24px); height: 92px; } .land main > .land-kit { padding: 12px; margin-block: 0 32px; }
   .land-ways { width: 100%; max-width: 288px; flex-direction: column; } .land-go { height: 44px; min-width: 200px; border-radius: var(--gk-radius-field); font-size: 15px; }
 }
 @media (max-width: 1100px) { .land-take > div { gap: 40px; } }
