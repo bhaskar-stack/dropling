@@ -59,7 +59,7 @@ function CalendarView() {
 
 function Delivery() {
   return (
-    <SegmentedControl aria-label="Delivery" name="delivery" defaultValue="standard" className="max-sm:[&_.gk-segmented-control-item]:px-2.5!"
+    <SegmentedControl aria-label="Delivery" name="delivery" defaultValue="standard" className="max-sm:[&_.dl-segmented-control-item]:px-2.5!"
       options={[
         { value: "standard", label: "Standard" },
         { value: "express", label: "Express" },

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { DeleteItems, flip, type DeleteItemsHandle } from "@/goo/components/delete-items/delete-items";
+import { DeleteItems, flip, type DeleteItemsHandle } from "@/dropling/components/delete-items/delete-items";
 
 const MEMOS = [{ id: "m1", name: "Standup" }, { id: "m2", name: "Song idea" }, { id: "m3", name: "Groceries" }];
 

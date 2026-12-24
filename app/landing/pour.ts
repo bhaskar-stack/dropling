@@ -13,7 +13,7 @@ const over = (t: number, from: number, to: number) => { const k = Math.max(0, Ma
 export function pour(cell: HTMLElement) {
   const button = cell.querySelector<HTMLElement>(".land-github")!, next = cell.querySelector<HTMLElement>(".land-swap-next")!, pane = cell.querySelector<HTMLElement>(".land-swap-pane")!;
   const svg = cell.querySelector<SVGSVGElement>("svg.land-swap-ink")!, g = svg.querySelector("g")!, [body, tail, head] = svg.querySelectorAll("rect");
-  const control = next.firstElementChild as HTMLElement, knob = control.querySelector<SVGElement>(".gk-switch-knob")!;
+  const control = next.firstElementChild as HTMLElement, knob = control.querySelector<SVGElement>(".dl-switch-knob")!;
   const o = cell.getBoundingClientRect(), c = control.getBoundingClientRect(), k = knob.getBoundingClientRect(), tall = button.offsetHeight, wide = button.offsetWidth;
   const here = wide > 0;                                       // a phone keeps GitHub in the footer, so there's nothing to pour
   const to = { x: c.left - o.left, w: c.width }, drop = { x: k.left - o.left, y: k.top - o.top + k.height / 2, d: k.width };

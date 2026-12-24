@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { DatePicker } from "@/goo/components/date-picker/date-picker";
+import { DatePicker } from "@/dropling/components/date-picker/date-picker";
 
 export function Appointment() {
   const [day, setDay] = useState<Date | null>(null);

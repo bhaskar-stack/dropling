@@ -15,7 +15,7 @@
   update() plays the change. Toggle Group runs this same engine along a row.
   A select-all row is an option like the others, marked data-all.
 
-    const { api } = mount(list, checkboxList, { box: ".gk-checkbox-list-box" });
+    const { api } = mount(list, checkboxList, { box: ".dl-checkbox-list-box" });
     api.update();
 
   The goo layer can already be in the list (server-rendered by the React
@@ -51,7 +51,7 @@ const LIST_GOO = { blur: 1.8, alpha: 20, bias: -8, crisp: false, region: [20, 10
  * @param {{ box?: string, item?: string, prefix?: string, band?: number, state?: string }} [options]
  */
 export function checkboxList(root, scope, {
-  box = ".gk-checkbox-list-box", item = '[role="checkbox"]', prefix = "gk-checkbox-list", band = BAND_PX, state = "aria-checked",
+  box = ".dl-checkbox-list-box", item = '[role="checkbox"]', prefix = "dl-checkbox-list", band = BAND_PX, state = "aria-checked",
 } = {}) {
   const goo = root.querySelector(`:scope > .${prefix}-goo`) || scope.append(root, (() => {
     const svg = document.createElementNS(NS, "svg");

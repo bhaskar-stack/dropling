@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { GroupSelect } from "@/goo/components/group-select/group-select";
+import { GroupSelect } from "@/dropling/components/group-select/group-select";
 
 /* null leaves a gap, such as an aisle */
 const ROWS = ["A", "B", "C"].map((row) => [1, 2, null, 3, 4].map((n) => (n ? { id: `${row}${n}`, label: `${row}${n}`, disabled: row === "A" && n === 1 } : null)));

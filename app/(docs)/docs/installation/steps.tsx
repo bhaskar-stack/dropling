@@ -20,7 +20,7 @@ export function Steps({ picks }: { picks: Pick[] }) {
       </Section>
       <Section id="tokens" title="2. Bring in the colours, once">
         <p className="text-sm text-muted text-pretty">Every colour comes from this one file. Import it where your app starts: <Code>app/layout.tsx</Code> in Next.js, <Code>src/main.tsx</Code> in Vite.</p>
-        <CodeBlock label="Where your app starts" code={'import "@/goo/theme/tokens.css";'} />
+        <CodeBlock label="Where your app starts" code={'import "@/dropling/theme/tokens.css";'} />
       </Section>
       <Section id="use" title="3. Use it">
         <p className="text-sm text-muted text-pretty">Save this as a file of its own, and put <Code>{`<${code.match(/export function (\w+)/)![1]} />`}</Code> on a page.</p>

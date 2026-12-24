@@ -57,7 +57,7 @@ export interface PopoverProps {
   style?: CSSProperties;
 }
 
-const PREFIX = "gk-popover";
+const PREFIX = "dl-popover";
 const HINT_DELAY_MS = 350;
 const SUB_OPEN_MS = 90;         // a submenu comes out a beat after the pointer reaches its item
 const SUB_MOVE_MS = 140;        // and with one out, waits a little longer before moving: a pointer cutting across
@@ -349,14 +349,14 @@ export function PopoverHints({ hints, children, side = "bottom", role, className
   };
 
   return (
-    <div ref={root} role={role} className={`gk-popover-hints ${className}`.trim()} style={style} data-side={side} {...aria}
+    <div ref={root} role={role} className={`dl-popover-hints ${className}`.trim()} style={style} data-side={side} {...aria}
       onPointerOver={(e) => { if (e.pointerType !== "mouse") return; const i = indexOf(e.target); if (i >= 0) go(i, false); else clearTimeout(timer.current); }}
       onPointerLeave={() => away(HINTS_LEAVE_MS)}
       onFocus={(e) => { const i = indexOf(e.target); if (i >= 0 && (e.target as Element).matches(":focus-visible")) go(i, true); }}
       onBlur={(e) => { if (!root.current?.contains(e.relatedTarget as Node)) away(0); }}
       onKeyDown={(e) => { if (e.key === "Escape" && at >= 0) { e.preventDefault(); away(0); } }}>
       {children}
-      <div id={tipId} role="tooltip" className="gk-popover-hints-bubble" hidden>{at >= 0 ? hints[at] : null}</div>
+      <div id={tipId} role="tooltip" className="dl-popover-hints-bubble" hidden>{at >= 0 ? hints[at] : null}</div>
     </div>
   );
 }

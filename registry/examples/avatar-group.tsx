@@ -1,4 +1,4 @@
-import { AvatarGroup } from "@/goo/components/avatar-group/avatar-group";
+import { AvatarGroup } from "@/dropling/components/avatar-group/avatar-group";
 
 export function Attendees() {
   return (

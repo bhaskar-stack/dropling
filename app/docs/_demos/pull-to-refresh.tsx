@@ -23,7 +23,7 @@ function Rows({ rows }: { rows: Row[] }) {
   return (
     <ul className="flex flex-col">
       {rows.map((m) => (
-        <PullToRefreshItem key={m.id} className="flex flex-col gap-0.5 border-b border-[color:var(--gk-color-line)] px-4 py-2.5 last:border-0">
+        <PullToRefreshItem key={m.id} className="flex flex-col gap-0.5 border-b border-[color:var(--dl-color-line)] px-4 py-2.5 last:border-0">
           <span className="text-sm font-medium">{m.who}</span>
           <span className="text-[13px] text-muted">{m.text}</span>
         </PullToRefreshItem>

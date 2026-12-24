@@ -63,7 +63,7 @@ function Flock() {
 }
 
 function Volume() {
-  return <div className="w-full max-w-72" style={{ "--gk-slider-width": "100%" } as CSSProperties}>
+  return <div className="w-full max-w-72" style={{ "--dl-slider-width": "100%" } as CSSProperties}>
     <Slider aria-label="Volume" defaultValue={40} formatValue={(v) => `${v}%`} />
   </div>;
 }

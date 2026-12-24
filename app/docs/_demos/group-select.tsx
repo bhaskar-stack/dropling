@@ -19,7 +19,7 @@ const SEATS = SEAT_ROWS.map((r) => Array.from({ length: 11 }, (_, i): Seat | nul
 }));
 
 /* ten seats and an aisle only fit a phone a little smaller */
-const FITS = "max-sm:[--gk-group-select-seat:24px]! max-sm:[&_.gk-group-select-row]:gap-[3px]!";
+const FITS = "max-sm:[--dl-group-select-seat:24px]! max-sm:[&_.dl-group-select-row]:gap-[3px]!";
 
 function Cinema() {
   const [size, setSize] = useState(3);
@@ -43,7 +43,7 @@ function Meeting() {
   const [size, setSize] = useState(2);
   return (
     <div className="flex flex-col items-start gap-4">
-      <GroupSelect aria-label="Meeting time" rows={SLOTS} rowLabels={["AM", "PM"]} size={size} defaultValue="11:00" className="[--gk-group-select-seat:44px]" />
+      <GroupSelect aria-label="Meeting time" rows={SLOTS} rowLabels={["AM", "PM"]} size={size} defaultValue="11:00" className="[--dl-group-select-seat:44px]" />
       <div className="flex items-center gap-3">
         <Stepper aria-label="Half hours" value={size} onValueChange={setSize} min={1} max={4} />
         <span className="text-xs text-muted">{size * 30} minutes</span>

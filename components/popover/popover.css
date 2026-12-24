@@ -2,20 +2,20 @@
   Popover. The button's surface and the popover's are one goo layer drawn
   under the real content (engines/select.js, shared with Select), so the
   popover drips out of its button on a neck and goes back into it. A menu's
-  items come in one after another (the engine sets --gk-popover-open on the
+  items come in one after another (the engine sets --dl-popover-open on the
   list, 0 to 1) and a tinted ink sits under the one you're on.
 */
-.gk-popover {
-  --gk-popover-surface: light-dark(#ffffff, #1c1c1c);
-  --gk-popover-ink: color-mix(in srgb, var(--gk-color-accent) 14%, var(--gk-popover-surface));
+.dl-popover {
+  --dl-popover-surface: light-dark(#ffffff, #1c1c1c);
+  --dl-popover-ink: color-mix(in srgb, var(--dl-color-accent) 14%, var(--dl-popover-surface));
   position: relative;
   display: inline-block;
   vertical-align: middle;
-  --gk-focus-bead: none;              /* the button's tint and the ink under an item show focus; a bead would sit on the popover's neck */
+  --dl-focus-bead: none;              /* the button's tint and the ink under an item show focus; a bead would sit on the popover's neck */
 }
-.gk-popover[data-open],
-.gk-popover[data-shown] { z-index: 20; }
-.gk-popover-trigger {
+.dl-popover[data-open],
+.dl-popover[data-shown] { z-index: 20; }
+.dl-popover-trigger {
   position: relative;
   z-index: 3;
   display: inline-flex;
@@ -26,10 +26,10 @@
   height: 36px;
   padding: 0 14px 0 12px;
   border: 0;
-  border-radius: var(--gk-radius-small);
-  corner-shape: var(--gk-corner);
+  border-radius: var(--dl-radius-small);
+  corner-shape: var(--dl-corner);
   background: transparent;
-  color: var(--gk-color-fg);
+  color: var(--dl-color-fg);
   font: inherit;
   font-size: 14px;
   font-weight: 500;
@@ -38,15 +38,15 @@
   -webkit-tap-highlight-color: transparent;
 }
 /* an icon on its own (named by label): square. (Not :only-child: a word beside the icon is a text node it ignores) */
-.gk-popover-trigger[data-icon-only] { padding: 0; }
+.dl-popover-trigger[data-icon-only] { padding: 0; }
 /* keyboard focus and hover: a tint over the button, never a ring */
-.gk-popover-trigger:hover,
-.gk-popover-trigger:focus-visible { background: color-mix(in srgb, var(--gk-color-fg) 8%, transparent); }
+.dl-popover-trigger:hover,
+.dl-popover-trigger:focus-visible { background: color-mix(in srgb, var(--dl-color-fg) 8%, transparent); }
 /* open, the goo fills the button: that's its state, so no tint on top of it */
-.gk-popover-trigger[aria-expanded="true"] { background: transparent; }
-.gk-popover:not([data-mounted]) .gk-popover-trigger { background: var(--gk-popover-surface); }
+.dl-popover-trigger[aria-expanded="true"] { background: transparent; }
+.dl-popover:not([data-mounted]) .dl-popover-trigger { background: var(--dl-popover-surface); }
 
-.gk-popover-list {
+.dl-popover-list {
   position: absolute;
   z-index: 1;
   top: calc(100% + 10px);
@@ -58,24 +58,24 @@
   outline: none;
   text-align: left;
 }
-.gk-popover[data-align="end"] .gk-popover-list { left: auto; right: 0; }
+.dl-popover[data-align="end"] .dl-popover-list { left: auto; right: 0; }
 /* centred: the shell lines it up in px as it opens, so the engine's measures match what's drawn */
-.gk-popover-list[hidden] { display: none; }
-.gk-popover:not([data-open]) .gk-popover-list { pointer-events: none; }
+.dl-popover-list[hidden] { display: none; }
+.dl-popover:not([data-open]) .dl-popover-list { pointer-events: none; }
 /* a hint fits its words */
 /* no room below: it opens above its trigger, and drips up out of it (engines/select.js mirrors the drop) */
-.gk-popover[data-up] .gk-popover-list { top: auto; bottom: calc(100% + 10px); }
-.gk-popover[data-kind="hint"] .gk-popover-list { width: max-content; max-width: 240px; padding: 7px 10px; top: calc(100% + 8px); }
+.dl-popover[data-up] .dl-popover-list { top: auto; bottom: calc(100% + 10px); }
+.dl-popover[data-kind="hint"] .dl-popover-list { width: max-content; max-width: 240px; padding: 7px 10px; top: calc(100% + 8px); }
 
 /* everything inside comes in a beat after the one above it as the popover opens */
-.gk-popover-item,
-.gk-popover-hint,
-.gk-popover-body {
-  --gk-popover-in: clamp(0, calc(var(--gk-popover-open, 0) * 2.2 - .6 - clamp(0, var(--i, 0) - var(--gk-popover-first, 0), 7) * .08), 1);
-  opacity: var(--gk-popover-in);
-  transform: translateY(calc((1 - var(--gk-popover-in)) * -5px));
+.dl-popover-item,
+.dl-popover-hint,
+.dl-popover-body {
+  --dl-popover-in: clamp(0, calc(var(--dl-popover-open, 0) * 2.2 - .6 - clamp(0, var(--i, 0) - var(--dl-popover-first, 0), 7) * .08), 1);
+  opacity: var(--dl-popover-in);
+  transform: translateY(calc((1 - var(--dl-popover-in)) * -5px));
 }
-.gk-popover-item {
+.dl-popover-item {
   position: relative;
   z-index: 1;
   display: flex;
@@ -84,18 +84,18 @@
   height: 36px;
   padding: 0 10px;
   border-radius: 8px;
-  color: var(--gk-color-fg);
+  color: var(--dl-color-fg);
   font-size: 14px;
   cursor: pointer;
   white-space: nowrap;
 }
-.gk-popover-item[data-tone="danger"] { color: var(--gk-color-danger); }
-.gk-popover-item[aria-disabled="true"] { color: var(--gk-color-muted); cursor: not-allowed; }
-.gk-popover-more { margin-left: auto; color: var(--gk-color-muted); }
+.dl-popover-item[data-tone="danger"] { color: var(--dl-color-danger); }
+.dl-popover-item[aria-disabled="true"] { color: var(--dl-color-muted); cursor: not-allowed; }
+.dl-popover-more { margin-left: auto; color: var(--dl-color-muted); }
 /* the chosen one of a set: a tick at its end */
-.gk-popover-tick { margin-left: auto; }
+.dl-popover-tick { margin-left: auto; }
 /* a submenu: placed by the engine (it slides out from behind the menu, so it's transformed from the top left) */
-.gk-popover-sub {
+.dl-popover-sub {
   position: absolute;
   z-index: 1;
   left: 0;
@@ -105,16 +105,16 @@
   box-sizing: border-box;
   outline: none;
   transform-origin: 0 0;
-  --gk-popover-open: var(--gk-popover-sub-open, 0);
+  --dl-popover-open: var(--dl-popover-sub-open, 0);
 }
-.gk-popover-sub[hidden] { display: none; }
-.gk-popover-sub .gk-popover-item[data-active] { background: var(--gk-popover-ink); }
-.gk-popover-hint { font-size: 13px; line-height: 1.35; color: var(--gk-color-fg); }
-.gk-popover-body { padding: 8px; font-size: 14px; color: var(--gk-color-fg); }
+.dl-popover-sub[hidden] { display: none; }
+.dl-popover-sub .dl-popover-item[data-active] { background: var(--dl-popover-ink); }
+.dl-popover-hint { font-size: 13px; line-height: 1.35; color: var(--dl-color-fg); }
+.dl-popover-body { padding: 8px; font-size: 14px; color: var(--dl-color-fg); }
 
 /* the goo layers: surfaces under the content, the ink under the items, the pick over them */
-.gk-popover-panel,
-.gk-popover-lift {
+.dl-popover-panel,
+.dl-popover-lift {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -122,18 +122,18 @@
   overflow: visible;
   pointer-events: none;
 }
-.gk-popover-panel {
+.dl-popover-panel {
   z-index: 0;
-  filter: drop-shadow(0 0 max(.7px, var(--gk-edge-least)) light-dark(rgb(0 0 0 / .26), rgb(255 255 255 / .24)));
+  filter: drop-shadow(0 0 max(.7px, var(--dl-edge-least)) light-dark(rgb(0 0 0 / .26), rgb(255 255 255 / .24)));
 }
-.gk-popover-panel g { fill: var(--gk-popover-surface); stroke: var(--gk-popover-surface); }
-.gk-popover-lift { z-index: 2; }
-.gk-popover-glow { position: absolute; top: 0; left: 0; width: 100%; overflow: visible; pointer-events: none; z-index: 0; }
-.gk-popover-lift g,
-.gk-popover-glow g { fill: var(--gk-popover-ink); stroke: var(--gk-popover-ink); }
-.gk-popover-panel rect,
-.gk-popover-lift rect,
-.gk-popover-glow rect { stroke: none; }
+.dl-popover-panel g { fill: var(--dl-popover-surface); stroke: var(--dl-popover-surface); }
+.dl-popover-lift { z-index: 2; }
+.dl-popover-glow { position: absolute; top: 0; left: 0; width: 100%; overflow: visible; pointer-events: none; z-index: 0; }
+.dl-popover-lift g,
+.dl-popover-glow g { fill: var(--dl-popover-ink); stroke: var(--dl-popover-ink); }
+.dl-popover-panel rect,
+.dl-popover-lift rect,
+.dl-popover-glow rect { stroke: none; }
 /* a hint's button that's on (a toolbar's Bold): the accent's text colour */
-.gk-popover-trigger[aria-pressed="true"] { color: var(--gk-color-accent-text); }
+.dl-popover-trigger[aria-pressed="true"] { color: var(--dl-color-accent-text); }
 

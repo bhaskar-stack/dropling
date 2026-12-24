@@ -69,7 +69,7 @@ const smooth = (v) => v * v * (3 - 2 * v);
 const ease = (p) => (1 - Math.cos(Math.PI * p)) / 2;
 
 /** @param {HTMLElement} root  @param {import("../core/mount.js").Scope} scope */
-export function actionButton(root, scope, { prefix = "gk-action-button" } = {}) {
+export function actionButton(root, scope, { prefix = "dl-action-button" } = {}) {
   const trigger = /** @type {HTMLElement} */ (root.querySelector(`.${prefix}-trigger`));
   const menu = /** @type {HTMLElement} */ (root.querySelector(`.${prefix}-menu`));
   const items = /** @type {HTMLElement[]} */ ([...menu.querySelectorAll(`.${prefix}-item`)]);

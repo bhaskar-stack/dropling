@@ -23,7 +23,7 @@ const orbPage = ({ slug, title, relationships, summary, whenToUse, does, reduced
   slug, title, item: "orb", category: SOLID.includes(slug) ? "Goo orbs" : "Dot orbs", relationships, summary, clip,
   whenToUse: [...whenToUse, "All ten orbs take the same props, so one can stand in for another."],
   notFor: "An agent with a face and moods beside a chat (use Mascot), or one that's the whole page (Persona).",
-  states: STATES.map((name) => ({ name, color: "var(--gk-color-goo)", does: does[name] })),
+  states: STATES.map((name) => ({ name, color: "var(--dl-color-goo)", does: does[name] })),
   props: [
     { name: "material", type: "\"swarm\" | \"taffy\" | \"spike\" | \"urchin\" | \"shell\" | \"bead\" | \"lava\" | \"huddle\" | \"glaze\" | \"knot\"", default: "\"swarm\"", description: `Which orb it is: "${slug}" for this one. Installing one brings all ten. Change it and the orb becomes that one${SOLID.includes(slug) ? ": one goo orb melts into another" : ": between dot orbs, the same grains fly from one to the other"}.` },
     { name: "state", type: "\"thinking\" | \"searching\" | \"listening\" | \"speaking\" | \"done\" | \"error\"", default: "\"listening\"", description: "What the agent is doing. Done is also how it rests between jobs." },

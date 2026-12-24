@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { TagInput } from "@/goo/components/tag-input/tag-input";
+import { TagInput } from "@/dropling/components/tag-input/tag-input";
 
 export function Skills() {
   const [tags, setTags] = useState(["Prototyping"]);

@@ -43,7 +43,7 @@
   A full ring winds: turning past the top doesn't jump to the other end, it
   strains against the end, the way a timer's knob stops at its last minute.
 
-  The marker's angle is also --gk-dial-turn on the root, every frame, so a
+  The marker's angle is also --dl-dial-turn on the root, every frame, so a
   knob drawn on the face can turn with it.
 */
 
@@ -102,7 +102,7 @@ export function stopAngle(i, count, sweep = 270, start = -sweep / 2) {
 
 /** @param {HTMLElement} root  @param {import("../core/mount.js").Scope} scope  @param {DialOptions} [options] */
 export function dial(root, scope, {
-  prefix = "gk-dial", count = () => 2, index = () => 0, sweep = 270, start = -sweep / 2, disabled = () => false,
+  prefix = "dl-dial", count = () => 2, index = () => 0, sweep = 270, start = -sweep / 2, disabled = () => false,
   onPick = () => {}, onCommit = () => {}, focus = null, fill = false, fillFrom = 0,
   firm = () => false, position = () => null, ghost = () => null,
 } = {}) {
@@ -156,7 +156,7 @@ export function dial(root, scope, {
   function paint() {
     const dot = DOT * size, neckPx = 2 * dot * NECK;
     arc(fillPath, angleOf(fillFrom), turn.x, fill ? 2 * dot * FILL : 0);
-    root.style.setProperty("--gk-dial-turn", `${turn.x.toFixed(2)}deg`);
+    root.style.setProperty("--dl-dial-turn", `${turn.x.toFixed(2)}deg`);
     const m = point(turn.x), s = squash.x;
     paintAttr(marker, "cx", m.x.toFixed(2));
     paintAttr(marker, "cy", m.y.toFixed(2));
@@ -221,7 +221,7 @@ export function dial(root, scope, {
   }
   scope.frame(paint);
   scope.attr(root, "data-mounted", "");
-  scope.defer(() => root.style.removeProperty("--gk-dial-turn"));
+  scope.defer(() => root.style.removeProperty("--dl-dial-turn"));
 
   /** Snap to the current stop, no motion (first paint, a resize). */
   function place() {

@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: { default: "Goo Kit", template: "%s · Goo Kit" },
+  title: { default: "Dropling", template: "%s · Dropling" },
   description: "React components that show people where they are, what they picked and where it went.",
 };
 
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
    one and the theme switch is drawn on the right side. A saved demo colour is
    applied the same way. Keep the keys in step with THEME_KEY and ACCENT_KEY
    in app/docs/_shell/preferences.tsx. */
-const THEME_SCRIPT = `try{var d=document.documentElement,t=localStorage.getItem("gk-theme");if(t!=="light"&&t!=="dark")t="dark";d.setAttribute("data-gk-theme",t);var a=JSON.parse(localStorage.getItem("gk-accent")||"null");if(a&&a.vars){for(var k in a.vars)if(k.indexOf("--gk-color-")===0)d.style.setProperty(k,a.vars[k]);d.setAttribute("data-site-accent",String(a.name))}}catch(e){}`;
+const THEME_SCRIPT = `try{var d=document.documentElement,t=localStorage.getItem("dl-theme");if(t!=="light"&&t!=="dark")t="dark";d.setAttribute("data-dl-theme",t);var a=JSON.parse(localStorage.getItem("dl-accent")||"null");if(a&&a.vars){for(var k in a.vars)if(k.indexOf("--dl-color-")===0)d.style.setProperty(k,a.vars[k]);d.setAttribute("data-site-accent",String(a.name))}}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

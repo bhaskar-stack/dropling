@@ -7,20 +7,20 @@
   on the bar, a number hanging off its end, a ring on its own.
 */
 
-.gk-progress-steps {
-  --gk-progress-steps-ink: var(--gk-color-ink);
-  --gk-progress-steps-on-ink: var(--gk-color-ink-contrast);
-  --gk-progress-steps-ring: var(--gk-color-edge);
-  --gk-progress-steps-text: var(--gk-color-fg);
-  --gk-progress-steps-muted: var(--gk-color-muted);
-  --gk-progress-steps-hover: var(--gk-color-accent-text);
+.dl-progress-steps {
+  --dl-progress-steps-ink: var(--dl-color-ink);
+  --dl-progress-steps-on-ink: var(--dl-color-ink-contrast);
+  --dl-progress-steps-ring: var(--dl-color-edge);
+  --dl-progress-steps-text: var(--dl-color-fg);
+  --dl-progress-steps-muted: var(--dl-color-muted);
+  --dl-progress-steps-hover: var(--dl-color-accent-text);
 
   position: relative;
   isolation: isolate;
-  color: var(--gk-progress-steps-text);
+  color: var(--dl-progress-steps-text);
 }
 
-.gk-progress-steps-list {
+.dl-progress-steps-list {
   position: relative;
   z-index: 1;
   display: grid;
@@ -30,12 +30,12 @@
   padding: 0;
   list-style: none;
 }
-.gk-progress-steps[data-orientation="vertical"] .gk-progress-steps-list { grid-auto-flow: row; grid-auto-columns: auto; row-gap: 20px; }
+.dl-progress-steps[data-orientation="vertical"] .dl-progress-steps-list { grid-auto-flow: row; grid-auto-columns: auto; row-gap: 20px; }
 
-.gk-progress-steps-step { display: flex; min-width: 0; justify-content: center; }
-.gk-progress-steps[data-orientation="vertical"] .gk-progress-steps-step { justify-content: flex-start; }
+.dl-progress-steps-step { display: flex; min-width: 0; justify-content: center; }
+.dl-progress-steps[data-orientation="vertical"] .dl-progress-steps-step { justify-content: flex-start; }
 
-.gk-progress-steps-hit {
+.dl-progress-steps-hit {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -51,10 +51,10 @@
   outline: none;
   -webkit-tap-highlight-color: transparent;
 }
-.gk-progress-steps[data-orientation="vertical"] .gk-progress-steps-hit { flex-direction: row; align-items: flex-start; gap: 12px; padding: 0; text-align: left; }
-button.gk-progress-steps-hit { cursor: pointer; border-radius: 12px; }
+.dl-progress-steps[data-orientation="vertical"] .dl-progress-steps-hit { flex-direction: row; align-items: flex-start; gap: 12px; padding: 0; text-align: left; }
+button.dl-progress-steps-hit { cursor: pointer; border-radius: 12px; }
 
-.gk-progress-steps-node {
+.dl-progress-steps-node {
   position: relative;
   display: grid;
   flex: none;
@@ -62,44 +62,44 @@ button.gk-progress-steps-hit { cursor: pointer; border-radius: 12px; }
   width: 24px;
   height: 24px;
   box-sizing: border-box;
-  border: 2px solid var(--gk-progress-steps-ring);
+  border: 2px solid var(--dl-progress-steps-ring);
   border-radius: 50%;
   font-size: 12px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   line-height: 1;
-  color: var(--gk-progress-steps-muted);
+  color: var(--dl-progress-steps-muted);
   transition: border-color .18s ease, color .2s ease;
 }
-.gk-progress-steps-number, .gk-progress-steps-tick { grid-area: 1 / 1; transition: opacity .2s ease, scale .25s cubic-bezier(.34, 1.5, .5, 1); }
-.gk-progress-steps-tick { opacity: 0; scale: .5; }
+.dl-progress-steps-number, .dl-progress-steps-tick { grid-area: 1 / 1; transition: opacity .2s ease, scale .25s cubic-bezier(.34, 1.5, .5, 1); }
+.dl-progress-steps-tick { opacity: 0; scale: .5; }
 
 /* on the bar: the goo draws the node, so the ring goes and the number turns to sit on the ink once it has budded in */
-.gk-progress-steps-step:not([data-state="upcoming"]) .gk-progress-steps-node { border-color: transparent; color: var(--gk-progress-steps-on-ink); transition-delay: 0s, .12s; }
-.gk-progress-steps-step[data-state="done"] .gk-progress-steps-number { opacity: 0; scale: .5; }
+.dl-progress-steps-step:not([data-state="upcoming"]) .dl-progress-steps-node { border-color: transparent; color: var(--dl-progress-steps-on-ink); transition-delay: 0s, .12s; }
+.dl-progress-steps-step[data-state="done"] .dl-progress-steps-number { opacity: 0; scale: .5; }
 /* the bar is drawing back over this one: its ring and number come in once it's past */
-.gk-progress-steps-step[data-covered] .gk-progress-steps-node { border-color: transparent; transition: none; }
-.gk-progress-steps-step[data-covered] .gk-progress-steps-number { opacity: 0; transition: none; }
-.gk-progress-steps-step[data-state="done"] .gk-progress-steps-tick { opacity: 1; scale: 1; transition-delay: .18s; }
+.dl-progress-steps-step[data-covered] .dl-progress-steps-node { border-color: transparent; transition: none; }
+.dl-progress-steps-step[data-covered] .dl-progress-steps-number { opacity: 0; transition: none; }
+.dl-progress-steps-step[data-state="done"] .dl-progress-steps-tick { opacity: 1; scale: 1; transition-delay: .18s; }
 
 /* before the engine runs, the nodes on the bar fill themselves, so the first paint is right */
-.gk-progress-steps:not([data-mounted]) .gk-progress-steps-step:not([data-state="upcoming"]) .gk-progress-steps-node { background: var(--gk-progress-steps-ink); }
+.dl-progress-steps:not([data-mounted]) .dl-progress-steps-step:not([data-state="upcoming"]) .dl-progress-steps-node { background: var(--dl-progress-steps-ink); }
 
-.gk-progress-steps-text { display: flex; min-width: 0; flex-direction: column; gap: 2px; }
-.gk-progress-steps[data-orientation="vertical"] .gk-progress-steps-text { padding-top: 2px; }
-.gk-progress-steps-label { font-size: 13px; font-weight: 500; line-height: 18px; transition: color .18s ease; }
-.gk-progress-steps-step[data-state="current"] .gk-progress-steps-label { font-weight: 600; }
-.gk-progress-steps-step[data-state="upcoming"] .gk-progress-steps-label { color: var(--gk-progress-steps-muted); }
-.gk-progress-steps-description { font-size: 12px; line-height: 16px; color: var(--gk-progress-steps-muted); }
-button.gk-progress-steps-hit:hover .gk-progress-steps-label,
-button.gk-progress-steps-hit:focus-visible .gk-progress-steps-label { color: var(--gk-progress-steps-hover); }
-.gk-progress-steps-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.dl-progress-steps-text { display: flex; min-width: 0; flex-direction: column; gap: 2px; }
+.dl-progress-steps[data-orientation="vertical"] .dl-progress-steps-text { padding-top: 2px; }
+.dl-progress-steps-label { font-size: 13px; font-weight: 500; line-height: 18px; transition: color .18s ease; }
+.dl-progress-steps-step[data-state="current"] .dl-progress-steps-label { font-weight: 600; }
+.dl-progress-steps-step[data-state="upcoming"] .dl-progress-steps-label { color: var(--dl-progress-steps-muted); }
+.dl-progress-steps-description { font-size: 12px; line-height: 16px; color: var(--dl-progress-steps-muted); }
+button.dl-progress-steps-hit:hover .dl-progress-steps-label,
+button.dl-progress-steps-hit:focus-visible .dl-progress-steps-label { color: var(--dl-progress-steps-hover); }
+.dl-progress-steps-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* the goo layer covers the list, behind it */
-.gk-progress-steps-goo { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.gk-progress-steps-goo g { fill: var(--gk-progress-steps-ink); stroke: var(--gk-progress-steps-ink); }
-.gk-progress-steps-bar, .gk-progress-steps-neck { fill: none; stroke-linecap: round; }
+.dl-progress-steps-goo { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.dl-progress-steps-goo g { fill: var(--dl-progress-steps-ink); stroke: var(--dl-progress-steps-ink); }
+.dl-progress-steps-bar, .dl-progress-steps-neck { fill: none; stroke-linecap: round; }
 
 @media (prefers-reduced-motion: reduce) {
-  .gk-progress-steps-node, .gk-progress-steps-number, .gk-progress-steps-tick, .gk-progress-steps-label { transition: none; }
+  .dl-progress-steps-node, .dl-progress-steps-number, .dl-progress-steps-tick, .dl-progress-steps-label { transition: none; }
 }

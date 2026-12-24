@@ -58,7 +58,7 @@ const LIFT = { stiffness: 260, damping: 18 };
 const PLATE_GOO = { blur: 3, alpha: 20, bias: -8, crisp: false, region: [20, 60] };
 
 /** @param {HTMLElement} root  @param {import("../core/mount.js").Scope} scope  @param {{ prefix?: string }} [options] */
-export function avatarGroup(root, scope, { prefix = "gk-avatar-group" } = {}) {
+export function avatarGroup(root, scope, { prefix = "dl-avatar-group" } = {}) {
   const goo = scope.append(root, (() => {
     const svg = document.createElementNS(NS, "svg");
     svg.setAttribute("class", `${prefix}-goo`);

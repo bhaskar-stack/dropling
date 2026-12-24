@@ -19,11 +19,11 @@
   so the neck pulls out of the blob and the blob out of the slot; once it's
   landed and still the goo comes off and the panel is a plain rounded rect.
 
-  Markup (the shell renders it): the root holds the cards, each [data-gk-card]
-  (its index), and a stage (.gk-expandable-card-stage) over the root's box,
-  holding the panel (.gk-expandable-card-panel), whose box is where a card
+  Markup (the shell renders it): the root holds the cards, each [data-dl-card]
+  (its index), and a stage (.dl-expandable-card-stage) over the root's box,
+  holding the panel (.dl-expandable-card-panel), whose box is where a card
   opens to and which holds its detail. The engine adds the flight layer under
-  the panel, and drives the panel's reveal (--gk-expandable-card-reveal) and
+  the panel, and drives the panel's reveal (--dl-expandable-card-reveal) and
   its clip, so the detail only shows inside the goo.
 
   Options:
@@ -96,10 +96,10 @@ const respring = (old, feel, to) => {
  * @param {{ index: () => number | null }} opts
  */
 export function expandableCard(root, scope, { index }) {
-  const stage = /** @type {HTMLElement} */ (root.querySelector(".gk-expandable-card-stage"));
-  const panel = /** @type {HTMLElement} */ (root.querySelector(".gk-expandable-card-panel"));
-  const svg = scope.append(stage, el("svg", { class: "gk-expandable-card-flight", "aria-hidden": "true" }), panel);
-  const goo = ensureGooFilter("gk-expandable-card-pour", POUR_GOO);
+  const stage = /** @type {HTMLElement} */ (root.querySelector(".dl-expandable-card-stage"));
+  const panel = /** @type {HTMLElement} */ (root.querySelector(".dl-expandable-card-panel"));
+  const svg = scope.append(stage, el("svg", { class: "dl-expandable-card-flight", "aria-hidden": "true" }), panel);
+  const goo = ensureGooFilter("dl-expandable-card-pour", POUR_GOO);
 
   /** @type {Map<number, any>} */
   const panes = new Map();
@@ -108,7 +108,7 @@ export function expandableCard(root, scope, { index }) {
     const s = stage.getBoundingClientRect(), r = n.getBoundingClientRect();
     return { x: r.left - s.left, y: r.top - s.top, w: r.width, h: r.height };
   };
-  const card = (i) => /** @type {HTMLElement | null} */ (root.querySelector(`[data-gk-card="${i}"]`));
+  const card = (i) => /** @type {HTMLElement | null} */ (root.querySelector(`[data-dl-card="${i}"]`));
   const corners = (n) => parseFloat(getComputedStyle(n).borderTopLeftRadius) || 0;
   const slot = (i) => {
     const c = card(i);
@@ -119,7 +119,7 @@ export function expandableCard(root, scope, { index }) {
   /* a card can have a surface of its own (set on it, or its list item), which the pour leaves from and comes home to */
   const surfaceOf = (i) => {
     const c = card(i);
-    return (c && getComputedStyle(c).getPropertyValue("--gk-expandable-card-surface").trim()) || "var(--gk-expandable-card-surface)";
+    return (c && getComputedStyle(c).getPropertyValue("--dl-expandable-card-surface").trim()) || "var(--dl-expandable-card-surface)";
   };
   const blobOf = (o) => Math.max(BLOB[0], Math.min(BLOB[1], Math.min(o.w, o.h) * BLOB[2]));
 
@@ -128,8 +128,8 @@ export function expandableCard(root, scope, { index }) {
     const g = svg.appendChild(el("g", { filter: goo }));
     return {
       g,
-      neck: g.appendChild(el("path", { class: "gk-expandable-card-ink" })),
-      drop: g.appendChild(el("circle", { class: "gk-expandable-card-ink", r: "0" })),
+      neck: g.appendChild(el("path", { class: "dl-expandable-card-ink" })),
+      drop: g.appendChild(el("circle", { class: "dl-expandable-card-ink", r: "0" })),
       shape: g.appendChild(el("rect")),
       tongues: Array.from({ length: TONGUES }, (_, k) => ({
         a: (k / TONGUES) * Math.PI * 2 + (Math.random() - 0.5) * 0.5,
@@ -200,8 +200,8 @@ export function expandableCard(root, scope, { index }) {
       // as it fills its slot), so the panel spreads as a surface, never a wash of half ink
       const ink = reduced() ? 0 : ease(ramp(pane.p.x, 0, 0.32)) * (1 - ease(ramp(fx, PALE[0], PALE[1])));
       // what it pales to: the card's own surface near its slot (a tinted event, say), the panel's once it's out
-      const base = pane.p.x > 0.5 ? "var(--gk-expandable-card-surface)" : pane.home;
-      n.g.style.fill = `color-mix(in srgb, var(--gk-expandable-card-ink) ${(ink * 100).toFixed(1)}%, ${base})`;
+      const base = pane.p.x > 0.5 ? "var(--dl-expandable-card-surface)" : pane.home;
+      n.g.style.fill = `color-mix(in srgb, var(--dl-expandable-card-ink) ${(ink * 100).toFixed(1)}%, ${base})`;
       n.g.style.stroke = n.g.style.fill;
 
       const flooding = pane.f.x > 0.001 && pane.f.x < 0.999;
@@ -250,7 +250,7 @@ export function expandableCard(root, scope, { index }) {
     const fx = lead ? clamp(lead.f.x) : 0;
     const reveal = !lead ? 0 : reduced() ? (lead.way === "out" ? 1 : 0)
       : lead.way === "out" ? ease(ramp(fx, REVEAL_OUT[0], REVEAL_OUT[1])) : ease(ramp(fx, REVEAL_BACK[0], REVEAL_BACK[1]));
-    panel.style.setProperty("--gk-expandable-card-reveal", reveal.toFixed(3));
+    panel.style.setProperty("--dl-expandable-card-reveal", reveal.toFixed(3));
     // the detail shows only inside the goo, never past its edge
     if (lead?.r && reveal < 1) {
       const r = lead.r, inset = (v) => `${Math.max(0, v).toFixed(1)}px`;
@@ -259,7 +259,7 @@ export function expandableCard(root, scope, { index }) {
 
     let dim = 0;
     for (const q of panes.values()) dim = Math.max(dim, q.way === "out" ? Math.max(q.f.x, q.p.x * 0.5) : q.f.x);
-    stage.style.setProperty("--gk-expandable-card-scrim", clamp(dim).toFixed(3));
+    stage.style.setProperty("--dl-expandable-card-scrim", clamp(dim).toFixed(3));
     if (lead && lead.way === "out" && fx > 0.92) stage.setAttribute("data-landed", ""); else stage.removeAttribute("data-landed");
     if (!panes.size) stage.removeAttribute("data-busy"); else stage.setAttribute("data-busy", "");
     if (scope.alive() && [...panes.values()].some((q) => q.way === "out" && q.p.target !== 1)) requestAnimationFrame(paint);

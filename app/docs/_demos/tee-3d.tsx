@@ -263,8 +263,8 @@ export function useTee3D(from: string, label: string) {
       };
       const ro = new ResizeObserver(() => { size(); wake(); });
       ro.observe(wrap);
-      wrap.addEventListener("gk-colour-swatches-land", onLand);
-      wrap.addEventListener("gk-colour-swatches-fill", onFill);
+      wrap.addEventListener("dl-colour-swatches-land", onLand);
+      wrap.addEventListener("dl-colour-swatches-fill", onFill);
       wrap.addEventListener("pointerdown", onDown);
       wrap.addEventListener("pointermove", onMove);
       wrap.addEventListener("pointerup", onUp);
@@ -273,8 +273,8 @@ export function useTee3D(from: string, label: string) {
       cleanup = () => {
         cancelAnimationFrame(raf);
         ro.disconnect();
-        wrap.removeEventListener("gk-colour-swatches-land", onLand);
-        wrap.removeEventListener("gk-colour-swatches-fill", onFill);
+        wrap.removeEventListener("dl-colour-swatches-land", onLand);
+        wrap.removeEventListener("dl-colour-swatches-fill", onFill);
         wrap.removeEventListener("pointerdown", onDown);
         wrap.removeEventListener("pointermove", onMove);
         wrap.removeEventListener("pointerup", onUp);

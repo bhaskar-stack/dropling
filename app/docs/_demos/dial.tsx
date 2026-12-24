@@ -48,7 +48,7 @@ function Oven() {
   );
 }
 /* the knob on the face: its grip turns with the marker, the light on the steel stays put */
-const knob = () => <span className="oven-grip gk-dial-knob" aria-hidden="true"><span /></span>;
+const knob = () => <span className="oven-grip dl-dial-knob" aria-hidden="true"><span /></span>;
 
 /* the reading under a dial, as on a kitchen timer: a pill */
 function Readout({ children }: { children: ReactNode }) {
@@ -175,7 +175,7 @@ function Thermostat() {
       <Dial aria-labelledby={heading} value={set} onValueChange={setSet} ghost={room - 16}
         stops={Array.from({ length: 13 }, (_, i) => ({ value: String(16 + i), label: `${16 + i}°` }))}
         showLabels={(_, i) => i === 0 || i === 6 || i === 12} getValueText={(s) => `${s.value} degrees, room at ${room.toFixed(1)}`}
-        style={{ "--gk-dial-ink": ink } as CSSProperties} />
+        style={{ "--dl-dial-ink": ink } as CSSProperties} />
       <Readout><span className="font-semibold">{set}°</span><span className="text-muted">{state === "Holding" ? "Holding" : `${state} · ${room.toFixed(1)}° now`}</span></Readout>
     </div>
   );

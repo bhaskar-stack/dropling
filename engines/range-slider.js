@@ -57,35 +57,35 @@ export function rangeSlider(root, scope, opts) {
 
   /* the parts, adopted if they're already there */
   const own = (cls, make) => root.querySelector(`:scope > .${cls}`) || scope.append(root, make());
-  const goo = own("gk-range-slider-goo", () => {
+  const goo = own("dl-range-slider-goo", () => {
     const svg = document.createElementNS(NS, "svg");
-    svg.setAttribute("class", "gk-range-slider-goo");
+    svg.setAttribute("class", "dl-range-slider-goo");
     svg.setAttribute("aria-hidden", "true");
-    svg.innerHTML = `<g><line class="gk-range-slider-bond"/><line class="gk-range-slider-neck"/><rect class="gk-range-slider-bubble"/>`
-      + `<circle class="gk-range-slider-dot" r="${THUMB_R}"/><circle class="gk-range-slider-dot" r="${THUMB_R}"/></g>`;
+    svg.innerHTML = `<g><line class="dl-range-slider-bond"/><line class="dl-range-slider-neck"/><rect class="dl-range-slider-bubble"/>`
+      + `<circle class="dl-range-slider-dot" r="${THUMB_R}"/><circle class="dl-range-slider-dot" r="${THUMB_R}"/></g>`;
     return svg;
   });
   const ink = goo.querySelector("g");
-  scope.attr(ink, "filter", ensureGooFilter("gk-range-slider-filter", GOO.slider));
-  const bondLine = ink.querySelector(".gk-range-slider-bond");
-  const neck = ink.querySelector(".gk-range-slider-neck");
-  const bub = ink.querySelector(".gk-range-slider-bubble");
-  const dots = [...ink.querySelectorAll(".gk-range-slider-dot")];
-  const track = own("gk-range-slider-track", () => {
-    const t = el("div", "gk-range-slider-track");
-    t.append(el("span", "gk-range-slider-fill"));
+  scope.attr(ink, "filter", ensureGooFilter("dl-range-slider-filter", GOO.slider));
+  const bondLine = ink.querySelector(".dl-range-slider-bond");
+  const neck = ink.querySelector(".dl-range-slider-neck");
+  const bub = ink.querySelector(".dl-range-slider-bubble");
+  const dots = [...ink.querySelectorAll(".dl-range-slider-dot")];
+  const track = own("dl-range-slider-track", () => {
+    const t = el("div", "dl-range-slider-track");
+    t.append(el("span", "dl-range-slider-fill"));
     return t;
   });
-  const fill = track.querySelector(".gk-range-slider-fill");
-  const label = own("gk-range-slider-label", () => el("div", "gk-range-slider-label"));
-  const handles = [0, 1].map((i) => root.querySelector(`:scope > .gk-range-slider-thumb[data-thumb="${i}"]`) || scope.append(root, (() => {
-    const h = el("span", "gk-range-slider-thumb");
+  const fill = track.querySelector(".dl-range-slider-fill");
+  const label = own("dl-range-slider-label", () => el("div", "dl-range-slider-label"));
+  const handles = [0, 1].map((i) => root.querySelector(`:scope > .dl-range-slider-thumb[data-thumb="${i}"]`) || scope.append(root, (() => {
+    const h = el("span", "dl-range-slider-thumb");
     h.dataset.thumb = String(i);
     h.setAttribute("role", "slider");
     h.tabIndex = 0;
     return h;
   })()));
-  const ticks = [...root.querySelectorAll(":scope > .gk-range-slider-ruler > .gk-range-slider-tick")];
+  const ticks = [...root.querySelectorAll(":scope > .dl-range-slider-ruler > .dl-range-slider-tick")];
 
   let values = [...o.values], active = 0, pressed = false, disabled = !!o.disabled, W = 0, joined = false, first = true;
   const tx = values.map((v) => spring(frac(v), SPRINGS.thumb));

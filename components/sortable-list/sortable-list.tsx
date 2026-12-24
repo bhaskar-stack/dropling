@@ -41,7 +41,7 @@ export interface SortableListProps {
   "aria-labelledby"?: string;
 }
 
-const PREFIX = "gk-sortable-list";
+const PREFIX = "dl-sortable-list";
 const moved = <T,>(list: T[], from: number, to: number) => {
   const out = [...list];
   out.splice(to, 0, out.splice(from, 1)[0]);

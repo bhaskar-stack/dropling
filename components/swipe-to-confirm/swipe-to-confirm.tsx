@@ -35,7 +35,7 @@ export interface SwipeToConfirmProps {
   "aria-describedby"?: string;
 }
 
-const PREFIX = "gk-swipe";
+const PREFIX = "dl-swipe";
 const HINT = "Drag to the end, press and hold, or press Enter.";
 
 export function SwipeToConfirm({

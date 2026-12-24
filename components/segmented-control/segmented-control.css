@@ -4,11 +4,11 @@
   can stretch, pinch and land as the choice moves (engines/segmented-control.js).
 */
 
-.gk-segmented-control {
-  --gk-segmented-control-track: color-mix(in srgb, var(--gk-color-fg) 7%, var(--gk-color-ground, transparent));
-  --gk-segmented-control-ink: var(--gk-color-ink);
-  --gk-segmented-control-on-ink: var(--gk-color-ink-contrast);
-  --gk-segmented-control-text: color-mix(in srgb, var(--gk-color-fg) 60%, transparent);
+.dl-segmented-control {
+  --dl-segmented-control-track: color-mix(in srgb, var(--dl-color-fg) 7%, var(--dl-color-ground, transparent));
+  --dl-segmented-control-ink: var(--dl-color-ink);
+  --dl-segmented-control-on-ink: var(--dl-color-ink-contrast);
+  --dl-segmented-control-text: color-mix(in srgb, var(--dl-color-fg) 60%, transparent);
 
   position: relative;
   isolation: isolate;
@@ -16,17 +16,17 @@
   max-width: 100%;
   padding: 3px;
   border-radius: 16px;
-  background: var(--gk-segmented-control-track);
+  background: var(--dl-segmented-control-track);
   vertical-align: middle;
 }
 /* stacked: the ink travels up and down instead (the engine reads the layout). The track is a tall panel here, not a pill,
    so the ink takes the panel's corners, less the padding, and the two curves run parallel */
-.gk-segmented-control[data-orientation="vertical"] { flex-direction: column; padding: 4px; border-radius: 12px; }
-.gk-segmented-control[data-orientation="vertical"] .gk-segmented-control-item { border-radius: 8px; }
+.dl-segmented-control[data-orientation="vertical"] { flex-direction: column; padding: 4px; border-radius: 12px; }
+.dl-segmented-control[data-orientation="vertical"] .dl-segmented-control-item { border-radius: 8px; }
 /* stacked, the focus bead sits at the end of an option nearer the pointer, not under it */
-.gk-segmented-control[data-orientation="vertical"] .gk-segmented-control-item { --gk-focus-bead-place: side; }
+.dl-segmented-control[data-orientation="vertical"] .dl-segmented-control-item { --dl-focus-bead-place: side; }
 
-.gk-segmented-control-goo {
+.dl-segmented-control-goo {
   position: absolute;
   inset: 0;
   z-index: 0;
@@ -35,10 +35,10 @@
   overflow: visible;
   pointer-events: none;
 }
-.gk-segmented-control-goo g { fill: var(--gk-segmented-control-ink); stroke: var(--gk-segmented-control-ink); }
-.gk-segmented-control-neck { fill: none; stroke-linecap: round; }
+.dl-segmented-control-goo g { fill: var(--dl-segmented-control-ink); stroke: var(--dl-segmented-control-ink); }
+.dl-segmented-control-neck { fill: none; stroke-linecap: round; }
 
-.gk-segmented-control-item {
+.dl-segmented-control-item {
   position: relative;
   z-index: 1;
   flex: 1 1 auto;
@@ -46,7 +46,7 @@
   border: 0;
   border-radius: 13px;
   background: transparent;
-  color: var(--gk-segmented-control-text);
+  color: var(--dl-segmented-control-text);
   font: inherit;
   font-size: 14px;
   font-weight: 500;
@@ -60,14 +60,14 @@
   /* the label turns a beat after the capsule leaves, so it changes as the ink arrives */
   transition: color .2s ease .06s;
 }
-.gk-segmented-control-item:not(:disabled):hover { color: var(--gk-color-fg); }
-.gk-segmented-control-item[aria-checked="true"],
-.gk-segmented-control-item[aria-checked="true"]:not(:disabled):hover { color: var(--gk-segmented-control-on-ink); }
-.gk-segmented-control-item:disabled { opacity: .4; cursor: not-allowed; }
+.dl-segmented-control-item:not(:disabled):hover { color: var(--dl-color-fg); }
+.dl-segmented-control-item[aria-checked="true"],
+.dl-segmented-control-item[aria-checked="true"]:not(:disabled):hover { color: var(--dl-segmented-control-on-ink); }
+.dl-segmented-control-item:disabled { opacity: .4; cursor: not-allowed; }
 
 /* before the engine starts: the chosen option paints its own capsule */
-.gk-segmented-control:not([data-mounted]) .gk-segmented-control-item[aria-checked="true"] { background: var(--gk-segmented-control-ink); }
+.dl-segmented-control:not([data-mounted]) .dl-segmented-control-item[aria-checked="true"] { background: var(--dl-segmented-control-ink); }
 
 @media (prefers-reduced-motion: reduce) {
-  .gk-segmented-control-item { transition: none; }
+  .dl-segmented-control-item { transition: none; }
 }

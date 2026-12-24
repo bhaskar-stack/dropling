@@ -3,11 +3,11 @@
 @import "tailwindcss";
 @import "./controls.css";
 /* "dark:" means the site's own theme, which has a switch, and not the computer's */
-@custom-variant dark (&:where([data-gk-theme="dark"], [data-gk-theme="dark"] *));
+@custom-variant dark (&:where([data-dl-theme="dark"], [data-dl-theme="dark"] *));
 
 /* The site around the components is black and white, in both themes, so the
    only colour on a page is the components' own: the rose belongs to the goo.
-   These follow data-gk-theme through color-scheme, like the library's tokens,
+   These follow data-dl-theme through color-scheme, like the library's tokens,
    but they're the site's and never reach a component. */
 :root {
   --site-color-bg: light-dark(#ffffff, #0a0a0a);
@@ -27,8 +27,8 @@
   --color-muted: var(--site-color-muted);
   --color-line: var(--site-color-line);
   /* quiet fills, solid so nothing behind them shows through */
-  --color-tint: color-mix(in srgb, var(--site-color-fg) 5%, var(--gk-color-ground, var(--site-color-surface)));
-  --color-tint-strong: color-mix(in srgb, var(--site-color-fg) 10%, var(--gk-color-ground, var(--site-color-surface)));
+  --color-tint: color-mix(in srgb, var(--site-color-fg) 5%, var(--dl-color-ground, var(--site-color-surface)));
+  --color-tint-strong: color-mix(in srgb, var(--site-color-fg) 10%, var(--dl-color-ground, var(--site-color-surface)));
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -60,31 +60,31 @@ html::-webkit-scrollbar, .no-scrollbar::-webkit-scrollbar { display: none; }
   --stage-tool-tile: #ffffff;
   --stage-tool-lift: drop-shadow(0 1px 1.5px rgb(0 0 0 / .14)) drop-shadow(0 2px 5px rgb(0 0 0 / .07));
 }
-:root[data-gk-theme="dark"] {
+:root[data-dl-theme="dark"] {
   --stage-tool-pane: color-mix(in srgb, var(--site-color-fg) 6%, var(--site-color-surface));
   --stage-tool-edge: color-mix(in srgb, var(--site-color-fg) 10%, transparent);
   --stage-tool-shine: rgb(255 255 255 / .08);
   --stage-tool-tile: color-mix(in srgb, var(--site-color-fg) 16%, var(--site-color-surface));
   --stage-tool-lift: drop-shadow(0 1px 1.5px rgb(0 0 0 / .5)) drop-shadow(0 3px 8px rgb(0 0 0 / .3));
 }
-.gk-segmented-control.accent-picker {
-  --gk-color-accent: var(--site-color-fg);
+.dl-segmented-control.accent-picker {
+  --dl-color-accent: var(--site-color-fg);
   box-shadow: inset 0 0 0 1px var(--stage-tool-edge), inset 0 1px 0 var(--stage-tool-shine);
 }
 
-.gk-segmented-control.accent-picker {
-  --gk-segmented-control-track: var(--stage-tool-pane);
-  --gk-segmented-control-ink: var(--stage-tool-tile);
+.dl-segmented-control.accent-picker {
+  --dl-segmented-control-track: var(--stage-tool-pane);
+  --dl-segmented-control-ink: var(--stage-tool-tile);
   gap: 2px;
 }
 /* a column down the stage's right edge, from where there's room beside the demos */
 @media (min-width: 40rem) {
-  .gk-segmented-control.accent-picker { flex-direction: column; }
+  .dl-segmented-control.accent-picker { flex-direction: column; }
   /* a column: the focus bead sits beside the swatch it marks, at the end nearer the pointer, not under the column */
-  .gk-segmented-control.accent-picker .gk-segmented-control-item { --gk-focus-bead-place: side; }
+  .dl-segmented-control.accent-picker .dl-segmented-control-item { --dl-focus-bead-place: side; }
 }
-.accent-picker .gk-segmented-control-goo { filter: var(--stage-tool-lift); }
-.gk-segmented-control.accent-picker .gk-segmented-control-item { display: grid; place-items: center; padding: 7px; }
+.accent-picker .dl-segmented-control-goo { filter: var(--stage-tool-lift); }
+.dl-segmented-control.accent-picker .dl-segmented-control-item { display: grid; place-items: center; padding: 7px; }
 /* the bead: the colour, a highlight up and to the left, a touch of shade underneath */
 .accent-picker-bead {
   display: block;
@@ -96,16 +96,16 @@ html::-webkit-scrollbar, .no-scrollbar::-webkit-scrollbar { display: none; }
   transition: transform .25s cubic-bezier(.3, 1.6, .5, 1);
 }
 .accent-picker-bead[data-accent-option="default"] { --swatch: linear-gradient(135deg, var(--site-color-fg) 50%, var(--site-color-bg) 50%); }
-.accent-picker .gk-segmented-control-item:hover .accent-picker-bead { transform: scale(1.12); }
+.accent-picker .dl-segmented-control-item:hover .accent-picker-bead { transform: scale(1.12); }
 /* Before the page hydrates the saved colour isn't known to React, so a
    static copy stands in, its tile placed by the attribute the head script
    sets. It's swapped for the live control with the tile already in place. */
-html:not([data-site-accent]) .accent-picker[data-static] [data-accent-option="default"].gk-segmented-control-item,
-html[data-site-accent="rose"] .accent-picker[data-static] [data-accent-option="rose"].gk-segmented-control-item,
-html[data-site-accent="blue"] .accent-picker[data-static] [data-accent-option="blue"].gk-segmented-control-item,
-html[data-site-accent="violet"] .accent-picker[data-static] [data-accent-option="violet"].gk-segmented-control-item,
-html[data-site-accent="orange"] .accent-picker[data-static] [data-accent-option="orange"].gk-segmented-control-item,
-html[data-site-accent="green"] .accent-picker[data-static] [data-accent-option="green"].gk-segmented-control-item {
+html:not([data-site-accent]) .accent-picker[data-static] [data-accent-option="default"].dl-segmented-control-item,
+html[data-site-accent="rose"] .accent-picker[data-static] [data-accent-option="rose"].dl-segmented-control-item,
+html[data-site-accent="blue"] .accent-picker[data-static] [data-accent-option="blue"].dl-segmented-control-item,
+html[data-site-accent="violet"] .accent-picker[data-static] [data-accent-option="violet"].dl-segmented-control-item,
+html[data-site-accent="orange"] .accent-picker[data-static] [data-accent-option="orange"].dl-segmented-control-item,
+html[data-site-accent="green"] .accent-picker[data-static] [data-accent-option="green"].dl-segmented-control-item {
   background: var(--stage-tool-tile);
   filter: var(--stage-tool-lift);
 }
@@ -115,7 +115,7 @@ html[data-site-accent="green"] .accent-picker[data-static] [data-accent-option="
    this and little room up there, so it isn't shown on one, nor is the line
    on each page that points to it. */
 .motion-switch {
-  --gk-color-accent: var(--site-color-fg);
+  --dl-color-accent: var(--site-color-fg);
   flex: none;
   display: inline-flex;
   align-items: center;
@@ -132,36 +132,36 @@ html[data-site-accent="green"] .accent-picker[data-static] [data-accent-option="
 .motion-switch label { cursor: pointer; white-space: nowrap; transition: color .15s ease; }
 .motion-switch:hover label { color: var(--site-color-fg); }
 .motion-switch:has(:disabled) label { cursor: default; }
-.motion-switch .gk-switch { --gk-switch-track-on: var(--site-color-fg); }
-.motion-switch .gk-switch { --gk-switch-knob-on: var(--site-color-bg); }
-.motion-switch .gk-switch-goo g { transition: fill .2s ease, stroke .2s ease; }
-@media (prefers-reduced-motion: reduce) { .accent-picker-bead, .motion-switch label, .motion-switch .gk-switch-goo g { transition: none; } }
+.motion-switch .dl-switch { --dl-switch-track-on: var(--site-color-fg); }
+.motion-switch .dl-switch { --dl-switch-knob-on: var(--site-color-bg); }
+.motion-switch .dl-switch-goo g { transition: fill .2s ease, stroke .2s ease; }
+@media (prefers-reduced-motion: reduce) { .accent-picker-bead, .motion-switch label, .motion-switch .dl-switch-goo g { transition: none; } }
 
 /* the demo stage: plain, so the component is the only thing on it to look at */
 .demo-stage {
   background: var(--site-color-surface);
-  --gk-color-ground: var(--site-color-surface);        /* the controls on it are solid, tinted from this */
+  --dl-color-ground: var(--site-color-surface);        /* the controls on it are solid, tinted from this */
   user-select: none;                                 /* it's for playing with: two quick clicks shouldn't pick up a label nearby */
   -webkit-user-select: none;
 }
 .demo-stage :is(input, textarea, [contenteditable]) { user-select: text; -webkit-user-select: text; }
 /* its scene switcher is the site's, not a demo: black and white whatever colour the demos are in */
 .demo-stage .demo-stage-scenes {
-  --gk-segmented-control-ink: var(--site-color-fg);
-  --gk-segmented-control-on-ink: var(--site-color-bg);
-  --gk-segmented-control-track: color-mix(in srgb, var(--site-color-fg) 7%, var(--site-color-surface));
-  --gk-color-accent: var(--site-color-fg);
+  --dl-segmented-control-ink: var(--site-color-fg);
+  --dl-segmented-control-on-ink: var(--site-color-bg);
+  --dl-segmented-control-track: color-mix(in srgb, var(--site-color-fg) 7%, var(--site-color-surface));
+  --dl-color-accent: var(--site-color-fg);
 }
 /* and small: it picks the scene, it isn't the thing to look at */
 @media (max-width: 639px) { .demo-stage .demo-stage-scenes { max-width: none; } }
-.demo-stage .demo-stage-scenes .gk-segmented-control-item { padding: 4px 11px; font-size: 13px; }
+.demo-stage .demo-stage-scenes .dl-segmented-control-item { padding: 4px 11px; font-size: 13px; }
 /* closer together on a phone, so five scenes fit across the stage */
-@media (max-width: 480px) { .demo-stage .demo-stage-scenes .gk-segmented-control-item { padding-inline: 8px; } }
+@media (max-width: 480px) { .demo-stage .demo-stage-scenes .dl-segmented-control-item { padding-inline: 8px; } }
 
 /* the characters' picker (a state, a shape), stacked in the stage's corner: compact rows, dots and names on one left edge.
    Lying in a row on a phone, its track runs the whole way under the states, past the edge it scrolls at */
-.demo-states .gk-segmented-control { max-width: none; }
-.demo-states .gk-segmented-control-item { padding: 6px 14px 6px 10px; font-size: 13px; line-height: 16px; text-align: left; }
+.demo-states .dl-segmented-control { max-width: none; }
+.demo-states .dl-segmented-control-item { padding: 6px 14px 6px 10px; font-size: 13px; line-height: 16px; text-align: left; }
 
 /* the demo total's bump as a let-go tip arrives */
 .demo-bump { animation: demo-bump .42s cubic-bezier(.3, 1.6, .5, 1); }
@@ -170,7 +170,7 @@ html[data-site-accent="green"] .accent-picker[data-static] [data-accent-option="
 
 /* The docs theme switch: one track, a thumb that slides to the lit side with
    a slight overshoot, and leans toward the other side on hover, as if it
-   wants to go. Everything keys off data-gk-theme on <html>, which the head
+   wants to go. Everything keys off data-dl-theme on <html>, which the head
    script sets before the first paint, so it's never drawn on the wrong side. */
 :root {
   --theme-toggle-track: #eeeeee;
@@ -179,7 +179,7 @@ html[data-site-accent="green"] .accent-picker[data-static] [data-accent-option="
   --theme-toggle-icon: #999999;
   --theme-toggle-icon-on: #1a1a1a;
 }
-:root[data-gk-theme="dark"] {
+:root[data-dl-theme="dark"] {
   --theme-toggle-track: #232323;
   --theme-toggle-line: rgba(255, 255, 255, .10);
   --theme-toggle-thumb: #454545;
@@ -213,9 +213,9 @@ html[data-site-accent="green"] .accent-picker[data-static] [data-accent-option="
   transform: translateX(0);
   transition: transform .34s cubic-bezier(.34, 1.56, .64, 1), width .16s ease;
 }
-:root[data-gk-theme="dark"] .theme-toggle-thumb { transform: translateX(28px); }
-:root[data-gk-theme="light"] .theme-toggle:hover .theme-toggle-thumb { width: 29px; }
-:root[data-gk-theme="dark"] .theme-toggle:hover .theme-toggle-thumb { width: 29px; transform: translateX(25px); }
+:root[data-dl-theme="dark"] .theme-toggle-thumb { transform: translateX(28px); }
+:root[data-dl-theme="light"] .theme-toggle:hover .theme-toggle-thumb { width: 29px; }
+:root[data-dl-theme="dark"] .theme-toggle:hover .theme-toggle-thumb { width: 29px; transform: translateX(25px); }
 
 /* the goo thumb: drawn by the engine once it starts, in place of the plain one */
 .theme-toggle-goo {
@@ -244,8 +244,8 @@ html[data-site-accent="green"] .accent-picker[data-static] [data-accent-option="
   transition: color .15s ease;
 }
 .theme-toggle-icon svg { width: 15px; height: 15px; }
-:root[data-gk-theme="light"] .theme-toggle-icon[data-mode="light"],
-:root[data-gk-theme="dark"] .theme-toggle-icon[data-mode="dark"] { color: var(--theme-toggle-icon-on); }
+:root[data-dl-theme="light"] .theme-toggle-icon[data-mode="light"],
+:root[data-dl-theme="dark"] .theme-toggle-icon[data-mode="dark"] { color: var(--theme-toggle-icon-on); }
 .theme-toggle:focus-visible { outline: 2px solid var(--theme-toggle-icon-on); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
   .theme-toggle-thumb, .theme-toggle-icon { transition: none; }
@@ -259,11 +259,11 @@ html[data-site-accent="green"] .accent-picker[data-static] [data-accent-option="
 /* the colour picker's first choice, and the site's own default: black and white. The kit's tokens say rose; on the
    site nothing is coloured until a colour is picked, so the accent is the text colour and what sits on it the page's */
 :root:not([data-site-accent]) {
-  --gk-color-accent: var(--gk-color-fg);
-  --gk-color-accent-text: var(--gk-color-fg);
-  --gk-color-accent-contrast: var(--gk-color-bg);
-  --gk-color-ink: var(--gk-color-fg);
-  --gk-color-ink-contrast: var(--gk-color-bg);
+  --dl-color-accent: var(--dl-color-fg);
+  --dl-color-accent-text: var(--dl-color-fg);
+  --dl-color-accent-contrast: var(--dl-color-bg);
+  --dl-color-ink: var(--dl-color-fg);
+  --dl-color-ink-contrast: var(--dl-color-bg);
 }
 
 /* The theme's reveal (app/docs/_shell/preferences.tsx): the new page grows out of the switch as goo over the old
@@ -272,8 +272,8 @@ html[data-site-accent="green"] .accent-picker[data-static] [data-accent-option="
 /* the landing's window has just become the page, or is about to be a window again (landing/rise.tsx) */
 html[data-land-change]::view-transition-old(root),
 html[data-land-change]::view-transition-new(root) { animation-duration: .16s; }
-html[data-gk-theme-switching]::view-transition-old(root),
-html[data-gk-theme-switching]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-html[data-gk-theme-switching] :not(.theme-toggle, .theme-toggle *),
-html[data-gk-theme-switching] :not(.theme-toggle, .theme-toggle *)::before,
-html[data-gk-theme-switching] :not(.theme-toggle, .theme-toggle *)::after { transition: none !important; }
+html[data-dl-theme-switching]::view-transition-old(root),
+html[data-dl-theme-switching]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html[data-dl-theme-switching] :not(.theme-toggle, .theme-toggle *),
+html[data-dl-theme-switching] :not(.theme-toggle, .theme-toggle *)::before,
+html[data-dl-theme-switching] :not(.theme-toggle, .theme-toggle *)::after { transition: none !important; }

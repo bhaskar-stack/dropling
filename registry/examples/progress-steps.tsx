@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ProgressSteps } from "@/goo/components/progress-steps/progress-steps";
+import { ProgressSteps } from "@/dropling/components/progress-steps/progress-steps";
 
 const STEPS = [{ label: "Bag" }, { label: "Delivery" }, { label: "Payment" }];
 

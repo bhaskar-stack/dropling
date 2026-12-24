@@ -2,8 +2,8 @@
    The one thing said here is that the ink is the site's black or white, whatever colour the demos are in. */
 .land {
   --card: color-mix(in srgb, var(--site-color-fg) 6%, var(--site-color-bg)); --ink: var(--site-color-fg); --groove: color-mix(in srgb, var(--site-color-fg) 14%, var(--card));
-  --gk-color-ground: var(--card); --gk-color-ink: var(--ink); --gk-color-ink-contrast: var(--site-color-bg);
-  --gk-color-accent: var(--ink); --gk-color-accent-contrast: var(--site-color-bg); --gk-color-accent-text: var(--ink); --gk-color-goo: var(--ink);
+  --dl-color-ground: var(--card); --dl-color-ink: var(--ink); --dl-color-ink-contrast: var(--site-color-bg);
+  --dl-color-accent: var(--ink); --dl-color-accent-contrast: var(--site-color-bg); --dl-color-accent-text: var(--ink); --dl-color-goo: var(--ink);
   position: relative; isolation: isolate; flex: 1; background: var(--site-color-bg); color: var(--ink); font-family: var(--font-geist-sans); overflow-x: clip;
 }
 /* solid, a touch softer than the ink so it isn't the brightest thing on a dark page */
@@ -16,15 +16,15 @@
 .land-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; }
 /* the pages, as our Segmented Control with nothing behind it: only the one you're on has a fill, the same wash and corners
    as the page you're on in the docs' sidebar (side-nav.css). */
-.land-nav.gk-segmented-control {   /* both names, so these win over the component's own whichever sheet was loaded last */
-  --gk-segmented-control-track: none; --gk-segmented-control-ink: color-mix(in srgb, var(--site-color-fg) 6%, var(--site-color-bg));
-  --gk-segmented-control-text: color-mix(in srgb, var(--site-color-fg) 75%, transparent);
+.land-nav.dl-segmented-control {   /* both names, so these win over the component's own whichever sheet was loaded last */
+  --dl-segmented-control-track: none; --dl-segmented-control-ink: color-mix(in srgb, var(--site-color-fg) 6%, var(--site-color-bg));
+  --dl-segmented-control-text: color-mix(in srgb, var(--site-color-fg) 75%, transparent);
 }
-.land-nav.gk-segmented-control { padding: 0; }
-.land-nav .gk-segmented-control-item { padding: 6px 13px; border-radius: 8px; }
+.land-nav.dl-segmented-control { padding: 0; }
+.land-nav .dl-segmented-control-item { padding: 6px 13px; border-radius: 8px; }
 .land-nav rect { rx: 8px; }
-.land-nav .gk-segmented-control-item[data-at] { color: var(--ink); }
-.land-nav:not([data-mounted]) .gk-segmented-control-item[data-at] { background: var(--gk-segmented-control-ink); }
+.land-nav .dl-segmented-control-item[data-at] { color: var(--ink); }
+.land-nav:not([data-mounted]) .dl-segmented-control-item[data-at] { background: var(--dl-segmented-control-ink); }
 /* what's only there while the window is moving (rise.tsx): held ready in its place, unseen */
 .land-docs { visibility: hidden; opacity: 0; }
 .land-swap { position: relative; }
@@ -36,12 +36,12 @@
 .land-foot-github { display: none; }
 /* a phone keeps the mark and three pages; the name is still there to be read out, and GitHub goes to the footer */
 @media (max-width: 639px) {
-  .land-bar { grid-template-columns: auto 1fr auto; gap: 8px; } .land-nav { justify-self: center; } .land-nav .gk-segmented-control-item { padding-inline: 9px; font-size: 13px; }
+  .land-bar { grid-template-columns: auto 1fr auto; gap: 8px; } .land-nav { justify-self: center; } .land-nav .dl-segmented-control-item { padding-inline: 9px; font-size: 13px; }
   .land-bar > :first-child a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .land-docs { display: none; } .land-swap { height: 30px; margin-right: -8px; } .land-swap-next { right: 8px; } .land-github { display: none; }   /* nothing there takes no room, not even a gap */ .land-foot-github { display: inline; }
   .land-foot nav a:nth-child(-n + 2) { display: none; }   /* the bar has these two */
 }
-@media (max-width: 350px) { .land-nav .gk-segmented-control-item { padding-inline: 5px; font-size: 12px; } }
+@media (max-width: 350px) { .land-nav .dl-segmented-control-item { padding-inline: 5px; font-size: 12px; } }
 .land h1 { font-weight: 450; text-wrap: balance; } .land :is(h1, h2) i { font-style: normal; color: var(--site-color-muted); }
 .land h1 { font-size: clamp(46px, 8vw, 116px); line-height: 1; letter-spacing: -.05em; }
 /* the two that go together are the two in ink, and there's a line under each (goes-with.tsx) */
@@ -79,13 +79,13 @@
 .land-foot > .land-field { top: auto; bottom: 100%; left: 0; width: 100%; height: min(38svh, 320px); }
 .land:not(:has(.land-last)) .land-foot > .land-field { display: none; }
 /* the Blobs (play.tsx), stood on the window's top edge. Its three colours are only ever read: the outline and the caret aren't drawn */
-.land-play { --blob: 40px; position: absolute; z-index: 1; bottom: -6px; left: calc(50% - 50vw + 24px); width: calc(100vw - 48px); height: 124px; pointer-events: none; color: var(--ink); outline: 0 none var(--gk-color-ink-contrast); caret-color: var(--site-color-muted); }
+.land-play { --blob: 40px; position: absolute; z-index: 1; bottom: -6px; left: calc(50% - 50vw + 24px); width: calc(100vw - 48px); height: 124px; pointer-events: none; color: var(--ink); outline: 0 none var(--dl-color-ink-contrast); caret-color: var(--site-color-muted); }
 /* one wide card: the words, and beside them the thing itself */
 .land main > .land-take { width: calc(100% - 48px); padding-inline: 0; }   /* the card is the section's full width, and only keeps off the screen's edges */
 .land-take > div { display: grid; grid-template-columns: 1fr 1.1fr; gap: 72px; padding: 40px; background: var(--card); border: .5px solid var(--site-color-line); border-radius: 16px; }
 .land-text { display: flex; flex-direction: column; gap: 14px; }
 .land main > .land-last { min-height: min(760px, 88svh); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; text-align: center; } .land-last .land-ways { margin-top: 0; }
-.land-go { display: grid; place-items: center; height: 36px; padding: 0 16px; border-radius: var(--gk-radius-small); corner-shape: var(--gk-corner); background: var(--ink); color: var(--gk-color-ink-contrast); font-size: 14px; font-weight: 500; white-space: nowrap; transition: background .15s; }
+.land-go { display: grid; place-items: center; height: 36px; padding: 0 16px; border-radius: var(--dl-radius-small); corner-shape: var(--dl-corner); background: var(--ink); color: var(--dl-color-ink-contrast); font-size: 14px; font-weight: 500; white-space: nowrap; transition: background .15s; }
 .land-go:hover { background: color-mix(in srgb, var(--ink) 84%, var(--site-color-bg)); }
 .land-go[data-quiet] { background: var(--card); color: var(--ink); } .land-go[data-quiet]:hover { background: var(--groove); }
 .land-foot { position: absolute; inset: auto 0 0; border-top: 1px solid var(--site-color-line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 20px 24px; font-size: 13px; color: var(--site-color-muted); }
@@ -111,7 +111,7 @@
 }
 @media (max-width: 760px) {
   .land main > .land-first { padding: 36px 20px 80px; } .land-play { --blob: 30px; bottom: -18px; left: calc(50% - 50vw + 12px); width: calc(100vw - 24px); height: 92px; } .land main > .land-kit { padding: 12px; margin-block: 0 32px; }
-  .land-ways { width: 100%; max-width: 288px; flex-direction: column; } .land-go { height: 44px; min-width: 200px; border-radius: var(--gk-radius-field); font-size: 15px; }
+  .land-ways { width: 100%; max-width: 288px; flex-direction: column; } .land-go { height: 44px; min-width: 200px; border-radius: var(--dl-radius-field); font-size: 15px; }
 }
 @media (max-width: 1100px) { .land-take > div { gap: 40px; } }
 @media (max-width: 860px) { .land-take > div { grid-template-columns: minmax(0, 1fr); } }

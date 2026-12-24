@@ -26,10 +26,10 @@
   given a colour with no pour. A target without the class paints itself from
   those: a 3D model, say, that splashes the colour onto its own surface.
 
-  The class .gk-colour-swatches-target (in the component's CSS) paints the
+  The class .dl-colour-swatches-target (in the component's CSS) paints the
   colour that's there and keeps the flood layer under the target's content.
 
-    const { api } = mount(root, colourSwatches, { prefix: "gk-colour-swatches" });
+    const { api } = mount(root, colourSwatches, { prefix: "dl-colour-swatches" });
     api.fill(target, "#3b82f6");                     // say what it is now, with no pour
     api.pour(swatch, target, "#f43f5e", [0.5, 0.4]); // pour a pick into it, landing 40% down
 */
@@ -74,7 +74,7 @@ function along(a, b, u) {
  * @param {HTMLElement} root  @param {import("../core/mount.js").Scope} scope
  * @param {{ prefix?: string }} [options]
  */
-export function colourSwatches(root, scope, { prefix = "gk-colour-swatches" } = {}) {
+export function colourSwatches(root, scope, { prefix = "dl-colour-swatches" } = {}) {
   /** @type {SVGSVGElement | null} */
   let layer = null;
   /** @type {SVGGElement | null} */

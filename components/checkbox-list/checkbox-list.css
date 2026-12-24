@@ -4,22 +4,22 @@
   (engines/checkbox-list.js). The ink sits under the boxes, the ticks on top.
 */
 
-.gk-checkbox-list {
-  --gk-checkbox-list-edge: var(--gk-color-edge);
-  --gk-checkbox-list-edge-hover: var(--gk-color-edge-hover);
-  --gk-checkbox-list-ink: var(--gk-color-accent);
-  --gk-checkbox-list-mark: var(--gk-color-accent-contrast);
-  --gk-checkbox-list-text: var(--gk-color-fg);
-  --gk-checkbox-list-muted: var(--gk-color-muted);
+.dl-checkbox-list {
+  --dl-checkbox-list-edge: var(--dl-color-edge);
+  --dl-checkbox-list-edge-hover: var(--dl-color-edge-hover);
+  --dl-checkbox-list-ink: var(--dl-color-accent);
+  --dl-checkbox-list-mark: var(--dl-color-accent-contrast);
+  --dl-checkbox-list-text: var(--dl-color-fg);
+  --dl-checkbox-list-muted: var(--dl-color-muted);
 
   position: relative;
   display: flex;
   flex-direction: column;
 }
-.gk-checkbox-list-options { display: flex; flex-direction: column; }
+.dl-checkbox-list-options { display: flex; flex-direction: column; }
 
-.gk-checkbox-list-item {
-  --gk-focus-bead-place: side;   /* a row in a column: the focus bead sits at the end nearer the pointer */
+.dl-checkbox-list-item {
+  --dl-focus-bead-place: side;   /* a row in a column: the focus bead sits at the end nearer the pointer */
   position: relative;
   z-index: 1;   /* over the ink, so the ticks stay crisp on it */
   display: flex;
@@ -28,19 +28,19 @@
   padding: 6px 0;
   border: 0;
   background: none;
-  color: var(--gk-checkbox-list-text);
+  color: var(--dl-checkbox-list-text);
   font: inherit;
   text-align: start;
   cursor: pointer;
   outline: none;
   -webkit-tap-highlight-color: transparent;
 }
-.gk-checkbox-list-item:disabled { cursor: not-allowed; }
-.gk-checkbox-list-item:disabled .gk-checkbox-list-text { opacity: .45; }
+.dl-checkbox-list-item:disabled { cursor: not-allowed; }
+.dl-checkbox-list-item:disabled .dl-checkbox-list-text { opacity: .45; }
 
 /* the box: 18px, lined up with the first line of the label. Ticked, its edge
    goes the ink's colour and the ink underneath fills it */
-.gk-checkbox-list-box {
+.dl-checkbox-list-box {
   position: relative;
   flex: none;
   display: grid;
@@ -49,47 +49,47 @@
   height: 18px;
   margin-top: 1px;
   box-sizing: border-box;
-  border: 1.5px solid var(--gk-checkbox-list-edge);
+  border: 1.5px solid var(--dl-checkbox-list-edge);
   border-radius: 5px;
   transition: border-color .18s ease;
 }
-.gk-checkbox-list-item:hover:not(:disabled) .gk-checkbox-list-box { border-color: var(--gk-checkbox-list-edge-hover); }
-.gk-checkbox-list-item[aria-checked="true"] .gk-checkbox-list-box,
-.gk-checkbox-list-item[aria-checked="mixed"] .gk-checkbox-list-box { border-color: var(--gk-checkbox-list-ink); }
+.dl-checkbox-list-item:hover:not(:disabled) .dl-checkbox-list-box { border-color: var(--dl-checkbox-list-edge-hover); }
+.dl-checkbox-list-item[aria-checked="true"] .dl-checkbox-list-box,
+.dl-checkbox-list-item[aria-checked="mixed"] .dl-checkbox-list-box { border-color: var(--dl-checkbox-list-ink); }
 /* before the engine runs, a ticked box paints its own ink, so the first paint is right */
-.gk-checkbox-list:not([data-mounted]) .gk-checkbox-list-item[aria-checked="true"] .gk-checkbox-list-box { background: var(--gk-checkbox-list-ink); }
+.dl-checkbox-list:not([data-mounted]) .dl-checkbox-list-item[aria-checked="true"] .dl-checkbox-list-box { background: var(--dl-checkbox-list-ink); }
 
 /* the tick: in once the ink has popped in under it, out as it starts to go (each a beat later in a ripple) */
-.gk-checkbox-list-mark {
+.dl-checkbox-list-mark {
   position: absolute;
   inset: -1.5px;
   width: 18px;
   height: 18px;
-  color: var(--gk-checkbox-list-mark);
+  color: var(--dl-checkbox-list-mark);
   opacity: 0;
   transform: scale(.6);
   /* out on its own box's turn too, so clearing a list empties it row by row, ticks and ink together */
-  transition: opacity .08s ease var(--gk-checkbox-list-wait, 0ms), transform .08s ease var(--gk-checkbox-list-wait, 0ms);
+  transition: opacity .08s ease var(--dl-checkbox-list-wait, 0ms), transform .08s ease var(--dl-checkbox-list-wait, 0ms);
 }
-.gk-checkbox-list-item[aria-checked="true"] .gk-checkbox-list-mark {
+.dl-checkbox-list-item[aria-checked="true"] .dl-checkbox-list-mark {
   opacity: 1;
   transform: none;
-  transition: opacity .16s ease calc(var(--gk-checkbox-list-wait, 0ms) + 70ms),
-    transform .24s cubic-bezier(.3, 1.6, .5, 1) calc(var(--gk-checkbox-list-wait, 0ms) + 70ms);
+  transition: opacity .16s ease calc(var(--dl-checkbox-list-wait, 0ms) + 70ms),
+    transform .24s cubic-bezier(.3, 1.6, .5, 1) calc(var(--dl-checkbox-list-wait, 0ms) + 70ms);
 }
 /* mixed: a dash in the ink's colour on the empty box, since some but not all are ticked */
-.gk-checkbox-list-item[aria-checked="mixed"] .gk-checkbox-list-mark { opacity: 1; transform: none; color: var(--gk-checkbox-list-ink); }
+.dl-checkbox-list-item[aria-checked="mixed"] .dl-checkbox-list-mark { opacity: 1; transform: none; color: var(--dl-checkbox-list-ink); }
 
-.gk-checkbox-list-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.gk-checkbox-list-label { font-size: 14px; font-weight: 500; line-height: 20px; }
-.gk-checkbox-list-description { font-size: 13px; line-height: 18px; color: var(--gk-checkbox-list-muted); }
+.dl-checkbox-list-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.dl-checkbox-list-label { font-size: 14px; font-weight: 500; line-height: 20px; }
+.dl-checkbox-list-description { font-size: 13px; line-height: 18px; color: var(--dl-checkbox-list-muted); }
 
 /* the ink layer covers the list, under the items */
-.gk-checkbox-list-goo { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.gk-checkbox-list-goo g { fill: var(--gk-checkbox-list-ink); stroke: var(--gk-checkbox-list-ink); }
-.gk-checkbox-list-band { fill: none; stroke-linecap: round; }
+.dl-checkbox-list-goo { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.dl-checkbox-list-goo g { fill: var(--dl-checkbox-list-ink); stroke: var(--dl-checkbox-list-ink); }
+.dl-checkbox-list-band { fill: none; stroke-linecap: round; }
 
 @media (prefers-reduced-motion: reduce) {
-  .gk-checkbox-list-box, .gk-checkbox-list-mark, .gk-checkbox-list-item[aria-checked="true"] .gk-checkbox-list-mark { transition: none; }
+  .dl-checkbox-list-box, .dl-checkbox-list-mark, .dl-checkbox-list-item[aria-checked="true"] .dl-checkbox-list-mark { transition: none; }
 }
-.gk-checkbox-list-blob { stroke: none; }
+.dl-checkbox-list-blob { stroke: none; }

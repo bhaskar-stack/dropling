@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { SortableList, type SortableItem } from "@/goo/components/sortable-list/sortable-list";
+import { SortableList, type SortableItem } from "@/dropling/components/sortable-list/sortable-list";
 
 /* name is what's read out; content is what's shown, if it's more than the name */
 export function Stops() {

@@ -37,7 +37,7 @@ function TipSlider() {
 
 /* on the stage, each slider fills the scene's width, so it lines up with the heading and total above it */
 function Fill({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`w-full max-w-md ${className}`} style={{ "--gk-slider-width": "100%" } as CSSProperties}>{children}</div>;
+  return <div className={`w-full max-w-md ${className}`} style={{ "--dl-slider-width": "100%" } as CSSProperties}>{children}</div>;
 }
 
 function Volume() {

@@ -5,26 +5,26 @@
   target (engines/colour-swatches.js), drawn over the page while it runs.
 */
 
-.gk-colour-swatches {
-  --gk-colour-swatches-tile: color-mix(in srgb, var(--gk-color-fg) 14%, var(--gk-color-bg));
-  --gk-colour-swatches-edge: color-mix(in srgb, var(--gk-color-fg) 14%, transparent);
-  --gk-colour-swatches-size: 28px;
-  --gk-colour-swatches-pad: 6px;   /* the tile round the colour */
+.dl-colour-swatches {
+  --dl-colour-swatches-tile: color-mix(in srgb, var(--dl-color-fg) 14%, var(--dl-color-bg));
+  --dl-colour-swatches-edge: color-mix(in srgb, var(--dl-color-fg) 14%, transparent);
+  --dl-colour-swatches-size: 28px;
+  --dl-colour-swatches-pad: 6px;   /* the tile round the colour */
 
   position: relative;
   display: flex;
   gap: 4px;
 }
-.gk-colour-swatches[data-size="sm"] { --gk-colour-swatches-size: 20px; --gk-colour-swatches-pad: 4px; gap: 2px; }
-.gk-colour-swatches[data-disabled] { opacity: .45; }
+.dl-colour-swatches[data-size="sm"] { --dl-colour-swatches-size: 20px; --dl-colour-swatches-pad: 4px; gap: 2px; }
+.dl-colour-swatches[data-disabled] { opacity: .45; }
 
-.gk-colour-swatches-swatch {
+.dl-colour-swatches-swatch {
   position: relative;
   z-index: 1;   /* over the tile */
   display: grid;
   place-items: center;
   flex: none;
-  padding: var(--gk-colour-swatches-pad);
+  padding: var(--dl-colour-swatches-pad);
   border: 0;
   border-radius: 50%;
   background: none;
@@ -32,42 +32,42 @@
   outline: none;
   -webkit-tap-highlight-color: transparent;
 }
-.gk-colour-swatches-colour {
+.dl-colour-swatches-colour {
   display: block;
-  width: var(--gk-colour-swatches-size);
-  height: var(--gk-colour-swatches-size);
+  width: var(--dl-colour-swatches-size);
+  height: var(--dl-colour-swatches-size);
   border-radius: 50%;
   /* a hairline inside, so white and pale swatches still have an edge */
-  box-shadow: inset 0 0 0 1px var(--gk-colour-swatches-edge);
+  box-shadow: inset 0 0 0 1px var(--dl-colour-swatches-edge);
   transition: scale .25s cubic-bezier(.3, 1.6, .5, 1);
 }
 /* keyboard focus swells the colour, as hover does, never a ring */
-.gk-colour-swatches-swatch:hover:not(:disabled) .gk-colour-swatches-colour,
-.gk-colour-swatches-swatch:focus-visible .gk-colour-swatches-colour { scale: 1.08; }
-.gk-colour-swatches-swatch:active:not(:disabled) .gk-colour-swatches-colour { scale: .94; }
+.dl-colour-swatches-swatch:hover:not(:disabled) .dl-colour-swatches-colour,
+.dl-colour-swatches-swatch:focus-visible .dl-colour-swatches-colour { scale: 1.08; }
+.dl-colour-swatches-swatch:active:not(:disabled) .dl-colour-swatches-colour { scale: .94; }
 /* an unavailable colour: struck through, and it can't be picked */
-.gk-colour-swatches-swatch:disabled { cursor: not-allowed; }
-.gk-colour-swatches-swatch:disabled .gk-colour-swatches-colour { opacity: .5; }
-.gk-colour-swatches-swatch:disabled::after {
+.dl-colour-swatches-swatch:disabled { cursor: not-allowed; }
+.dl-colour-swatches-swatch:disabled .dl-colour-swatches-colour { opacity: .5; }
+.dl-colour-swatches-swatch:disabled::after {
   content: ""; position: absolute; inset: 47% 4px; border-radius: 1px; rotate: -45deg;
-  background: var(--gk-color-fg); box-shadow: 0 0 0 1.5px var(--gk-color-bg);
+  background: var(--dl-color-fg); box-shadow: 0 0 0 1.5px var(--dl-color-bg);
 }
 
 /* the tile's goo layer, under the swatches; before the engine runs, the picked swatch paints its own tile */
-.gk-colour-swatches-goo { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.gk-colour-swatches-goo g { fill: var(--gk-colour-swatches-tile); stroke: var(--gk-colour-swatches-tile); }
-.gk-colour-swatches-neck { fill: none; stroke-linecap: round; }
-.gk-colour-swatches:not([data-mounted]) .gk-colour-swatches-swatch[aria-checked="true"] { background: var(--gk-colour-swatches-tile); }
+.dl-colour-swatches-goo { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.dl-colour-swatches-goo g { fill: var(--dl-colour-swatches-tile); stroke: var(--dl-colour-swatches-tile); }
+.dl-colour-swatches-neck { fill: none; stroke-linecap: round; }
+.dl-colour-swatches:not([data-mounted]) .dl-colour-swatches-swatch[aria-checked="true"] { background: var(--dl-colour-swatches-tile); }
 
 /*
-  The flood, for a target to use: put .gk-colour-swatches-target on it and it
+  The flood, for a target to use: put .dl-colour-swatches-target on it and it
   paints the colour that's there, with the new one flooding over it, as goo,
   from where the pour lands. Its children sit above the colour.
 */
-.gk-colour-swatches-target {
+.dl-colour-swatches-target {
   position: relative;
   isolation: isolate;
-  background: var(--gk-colour-swatches-from, transparent);
+  background: var(--dl-colour-swatches-from, transparent);
 }
 
-@media (prefers-reduced-motion: reduce) { .gk-colour-swatches-colour { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .dl-colour-swatches-colour { transition: none; } }

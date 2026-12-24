@@ -2,15 +2,15 @@
   Swipe to Confirm. The track is the button; the thumb, the end and the arm
   between them are a goo layer inside it (engines/swipe-to-confirm.js), with
   the arrow and the tick drawn sharp on top. The label fades as the thumb
-  travels (the engine sets --gk-swipe-progress), and the confirmed label
+  travels (the engine sets --dl-swipe-progress), and the confirmed label
   comes in once the end has swallowed the thumb.
 */
 
-.gk-swipe {
-  --gk-swipe-track: color-mix(in srgb, var(--gk-color-fg) 7%, var(--gk-color-ground, transparent));
-  --gk-swipe-track-done: color-mix(in srgb, var(--gk-swipe-ink) 12%, var(--gk-color-ground, transparent));
-  --gk-swipe-ink: var(--gk-color-accent);
-  --gk-swipe-icon: var(--gk-color-accent-contrast);
+.dl-swipe {
+  --dl-swipe-track: color-mix(in srgb, var(--dl-color-fg) 7%, var(--dl-color-ground, transparent));
+  --dl-swipe-track-done: color-mix(in srgb, var(--dl-swipe-ink) 12%, var(--dl-color-ground, transparent));
+  --dl-swipe-ink: var(--dl-color-accent);
+  --dl-swipe-icon: var(--dl-color-accent-contrast);
 
   position: relative;
   display: block;
@@ -18,7 +18,7 @@
   min-width: 220px;
 }
 
-.gk-swipe-track {
+.dl-swipe-track {
   position: relative;
   display: block;
   width: 100%;
@@ -26,7 +26,7 @@
   padding: 0;
   border: 0;
   border-radius: 16px;
-  background: var(--gk-swipe-track);
+  background: var(--dl-swipe-track);
   font: inherit;
   cursor: grab;
   touch-action: pan-y;            /* a sideways drag is the swipe, not a scroll */
@@ -36,15 +36,15 @@
   -webkit-tap-highlight-color: transparent;
   transition: background-color .3s ease .2s;
 }
-.gk-swipe-track[data-dragging] { cursor: grabbing; }
-.gk-swipe[data-state="confirmed"] .gk-swipe-track { background: var(--gk-swipe-track-done); cursor: default; }
+.dl-swipe-track[data-dragging] { cursor: grabbing; }
+.dl-swipe[data-state="confirmed"] .dl-swipe-track { background: var(--dl-swipe-track-done); cursor: default; }
 /* keyboard focus: the track takes a tint of the ink, never a ring */
-.gk-swipe-track:focus-visible { background: color-mix(in srgb, var(--gk-swipe-ink) 14%, var(--gk-swipe-track)); }
-.gk-swipe-track:disabled { opacity: .45; cursor: not-allowed; }
+.dl-swipe-track:focus-visible { background: color-mix(in srgb, var(--dl-swipe-ink) 14%, var(--dl-swipe-track)); }
+.dl-swipe-track:disabled { opacity: .45; cursor: not-allowed; }
 
 /* the two labels share the middle, clear of the thumb and the end */
-.gk-swipe-label,
-.gk-swipe-done {
+.dl-swipe-label,
+.dl-swipe-done {
   position: absolute;
   inset: 0 60px;
   display: flex;
@@ -56,19 +56,19 @@
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-.gk-swipe-label { color: color-mix(in srgb, var(--gk-color-fg) 70%, transparent);   /* 4.5:1 or more on the track */ opacity: calc(1 - var(--gk-swipe-progress, 0) * 1.8); }
-.gk-swipe-done {
-  color: var(--gk-color-accent-text);
+.dl-swipe-label { color: color-mix(in srgb, var(--dl-color-fg) 70%, transparent);   /* 4.5:1 or more on the track */ opacity: calc(1 - var(--dl-swipe-progress, 0) * 1.8); }
+.dl-swipe-done {
+  color: var(--dl-color-accent-text);
   font-weight: 600;
   opacity: 0;
   transform: translateY(3px);
   transition: opacity .2s ease, transform .2s ease;
 }
-.gk-swipe[data-state="confirmed"] .gk-swipe-label { opacity: 0; }
-.gk-swipe[data-state="confirmed"] .gk-swipe-done { opacity: 1; transform: none; transition-delay: .35s; }
+.dl-swipe[data-state="confirmed"] .dl-swipe-label { opacity: 0; }
+.dl-swipe[data-state="confirmed"] .dl-swipe-done { opacity: 1; transform: none; transition-delay: .35s; }
 
 /* the goo layer, and the icons over it */
-.gk-swipe-goo {
+.dl-swipe-goo {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -76,12 +76,12 @@
   overflow: visible;
   pointer-events: none;
 }
-.gk-swipe-ink { fill: var(--gk-swipe-ink); }
-.gk-swipe-arm { stroke: var(--gk-swipe-ink); stroke-linecap: round; }
-.gk-swipe-icons path { fill: none; stroke: var(--gk-swipe-icon); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.dl-swipe-ink { fill: var(--dl-swipe-ink); }
+.dl-swipe-arm { stroke: var(--dl-swipe-ink); stroke-linecap: round; }
+.dl-swipe-icons path { fill: none; stroke: var(--dl-swipe-icon); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* before the engine runs: the thumb in place, at the start or (confirmed) at the end */
-.gk-swipe-track:not([data-mounted])::before {
+.dl-swipe-track:not([data-mounted])::before {
   content: "";
   position: absolute;
   top: 4px;
@@ -89,11 +89,11 @@
   width: 48px;
   height: 48px;
   border-radius: 12px;                 /* THUMB_CORNER in the engine */
-  background: var(--gk-swipe-ink);
+  background: var(--dl-swipe-ink);
 }
-.gk-swipe[data-state="confirmed"] .gk-swipe-track:not([data-mounted])::before { left: auto; right: 4px; }
+.dl-swipe[data-state="confirmed"] .dl-swipe-track:not([data-mounted])::before { left: auto; right: 4px; }
 
-.gk-swipe-sr {
+.dl-swipe-sr {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -103,6 +103,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gk-swipe-track, .gk-swipe-done { transition: none; }
-  .gk-swipe[data-state="confirmed"] .gk-swipe-done { transition-delay: 0s; }
+  .dl-swipe-track, .dl-swipe-done { transition: none; }
+  .dl-swipe[data-state="confirmed"] .dl-swipe-done { transition-delay: 0s; }
 }

@@ -10,30 +10,30 @@
   With colors on (data-colors), each state has a colour of its own instead,
   eased from one to the next as the state changes. They're set here on the
   root, so the rest of a page (a dot beside a state's name, a status badge)
-  can use the same ones: var(--gk-persona-thinking).
+  can use the same ones: var(--dl-persona-thinking).
 */
 
 :root {
-  --gk-persona-idle: light-dark(#3b82f6, #7aa7ff);
-  --gk-persona-listening: light-dark(#0d9f8a, #5ed6c0);
-  --gk-persona-thinking: light-dark(#7c5cf0, #a78bfa);
-  --gk-persona-speaking: light-dark(#d98a0b, #f5b94a);
-  --gk-persona-done: light-dark(#1f9d55, #5fd28a);
-  --gk-persona-error: var(--gk-color-danger);
-  --gk-persona-sleeping: light-dark(#6b7393, #9aa1c2);
+  --dl-persona-idle: light-dark(#3b82f6, #7aa7ff);
+  --dl-persona-listening: light-dark(#0d9f8a, #5ed6c0);
+  --dl-persona-thinking: light-dark(#7c5cf0, #a78bfa);
+  --dl-persona-speaking: light-dark(#d98a0b, #f5b94a);
+  --dl-persona-done: light-dark(#1f9d55, #5fd28a);
+  --dl-persona-error: var(--dl-color-danger);
+  --dl-persona-sleeping: light-dark(#6b7393, #9aa1c2);
 }
 
-.gk-persona {
-  --gk-persona-hue: var(--gk-color-accent);
-  --gk-persona-eye: var(--gk-color-accent-contrast);
-  --gk-persona-tile: color-mix(in srgb, var(--gk-color-fg) 9%, var(--gk-color-ground, var(--gk-color-bg)));
-  --gk-persona-radius: 16px;
+.dl-persona {
+  --dl-persona-hue: var(--dl-color-accent);
+  --dl-persona-eye: var(--dl-color-accent-contrast);
+  --dl-persona-tile: color-mix(in srgb, var(--dl-color-fg) 9%, var(--dl-color-ground, var(--dl-color-bg)));
+  --dl-persona-radius: 16px;
 
   position: relative;
   display: inline-block;
   flex-shrink: 0;
   overflow: hidden;
-  border-radius: var(--gk-persona-radius);
+  border-radius: var(--dl-persona-radius);
   user-select: none;                          /* poked twice, it doesn't pick up the text beside it */
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;   /* a poke squashes it; no grey flash on top */
@@ -41,31 +41,31 @@
   line-height: 0;
 }
 /* the tile, behind it */
-.gk-persona::before { content: ""; position: absolute; inset: 0; background: var(--gk-persona-tile); opacity: 0; transition: opacity .9s; }
-.gk-persona[data-figure="portrait"]::before { opacity: 1; }
+.dl-persona::before { content: ""; position: absolute; inset: 0; background: var(--dl-persona-tile); opacity: 0; transition: opacity .9s; }
+.dl-persona[data-figure="portrait"]::before { opacity: 1; }
 
 /* colors on: the state's own colour, and eyes that sit on all of them (white in light, near black in dark, as the colours are lighter there) */
-.gk-persona[data-colors] { --gk-persona-eye: light-dark(#fff, #111114); }
-.gk-persona[data-colors][data-state="idle"] { --gk-persona-hue: var(--gk-persona-idle); }
-.gk-persona[data-colors][data-state="listening"] { --gk-persona-hue: var(--gk-persona-listening); }
-.gk-persona[data-colors][data-state="thinking"] { --gk-persona-hue: var(--gk-persona-thinking); }
-.gk-persona[data-colors][data-state="speaking"] { --gk-persona-hue: var(--gk-persona-speaking); }
-.gk-persona[data-colors][data-state="done"] { --gk-persona-hue: var(--gk-persona-done); }
-.gk-persona[data-colors][data-state="error"] { --gk-persona-hue: var(--gk-persona-error); }
-.gk-persona[data-colors][data-state="sleeping"] { --gk-persona-hue: var(--gk-persona-sleeping); }
+.dl-persona[data-colors] { --dl-persona-eye: light-dark(#fff, #111114); }
+.dl-persona[data-colors][data-state="idle"] { --dl-persona-hue: var(--dl-persona-idle); }
+.dl-persona[data-colors][data-state="listening"] { --dl-persona-hue: var(--dl-persona-listening); }
+.dl-persona[data-colors][data-state="thinking"] { --dl-persona-hue: var(--dl-persona-thinking); }
+.dl-persona[data-colors][data-state="speaking"] { --dl-persona-hue: var(--dl-persona-speaking); }
+.dl-persona[data-colors][data-state="done"] { --dl-persona-hue: var(--dl-persona-done); }
+.dl-persona[data-colors][data-state="error"] { --dl-persona-hue: var(--dl-persona-error); }
+.dl-persona[data-colors][data-state="sleeping"] { --dl-persona-hue: var(--dl-persona-sleeping); }
 
-.gk-persona :is(canvas, svg) { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.dl-persona :is(canvas, svg) { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 /* neither the outline nor the caret is ever drawn: they're how the engine learns the colours of the eyes and of its shadow */
-.gk-persona canvas { color: var(--gk-persona-hue); outline: 0 none var(--gk-persona-eye); caret-color: light-dark(rgb(0 0 0 / .1), rgb(0 0 0 / .34)); transition: color .5s, outline-color .5s; }
+.dl-persona canvas { color: var(--dl-persona-hue); outline: 0 none var(--dl-persona-eye); caret-color: light-dark(rgb(0 0 0 / .1), rgb(0 0 0 / .34)); transition: color .5s, outline-color .5s; }
 
 /* the still: flat, until the first frame is on the canvas, and for good where there's no card to draw one.
    Its shade goes the way the goo's does: darker, or a step lighter when it's near black, so there's a form to see */
-.gk-persona-body { fill: var(--gk-persona-hue); }
-.gk-persona-shade { fill: color-mix(in srgb, var(--gk-persona-hue), oklch(from var(--gk-persona-hue) clamp(0, (0.32 - l) * 999, 1) 0 0) 38%); }
-.gk-persona-face { fill: var(--gk-persona-eye); }
-.gk-persona[data-live] svg { visibility: hidden; }
+.dl-persona-body { fill: var(--dl-persona-hue); }
+.dl-persona-shade { fill: color-mix(in srgb, var(--dl-persona-hue), oklch(from var(--dl-persona-hue) clamp(0, (0.32 - l) * 999, 1) 0 0) 38%); }
+.dl-persona-face { fill: var(--dl-persona-eye); }
+.dl-persona[data-live] svg { visibility: hidden; }
 
-.gk-persona-sr {
+.dl-persona-sr {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -75,4 +75,4 @@
   white-space: nowrap;
 }
 
-@media (prefers-reduced-motion: reduce) { .gk-persona canvas, .gk-persona::before { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .dl-persona canvas, .dl-persona::before { transition: none; } }

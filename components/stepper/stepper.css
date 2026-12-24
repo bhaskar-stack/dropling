@@ -4,31 +4,31 @@
   are the accent.
 */
 
-.gk-stepper {
-  --gk-stepper-track: color-mix(in srgb, var(--gk-color-fg) 7%, var(--gk-color-ground, transparent));
-  --gk-stepper-button-hover: color-mix(in srgb, var(--gk-color-fg) 8%, transparent);
-  --gk-stepper-text: var(--gk-color-fg);
-  --gk-stepper-muted: var(--gk-color-muted);
-  --gk-stepper-unit: var(--gk-color-accent);
-  --gk-stepper-icon: var(--gk-color-accent-contrast);
+.dl-stepper {
+  --dl-stepper-track: color-mix(in srgb, var(--dl-color-fg) 7%, var(--dl-color-ground, transparent));
+  --dl-stepper-button-hover: color-mix(in srgb, var(--dl-color-fg) 8%, transparent);
+  --dl-stepper-text: var(--dl-color-fg);
+  --dl-stepper-muted: var(--dl-color-muted);
+  --dl-stepper-unit: var(--dl-color-accent);
+  --dl-stepper-icon: var(--dl-color-accent-contrast);
 
   display: inline-flex;
   align-items: center;
   gap: 14px;
   vertical-align: middle;
 }
-.gk-stepper[data-disabled] { opacity: .45; }
+.dl-stepper[data-disabled] { opacity: .45; }
 
-.gk-stepper-control {
+.dl-stepper-control {
   display: inline-flex;
   align-items: center;
   height: 36px;
   padding: 2px;
   border-radius: 16px;
-  background: var(--gk-stepper-track);
+  background: var(--dl-stepper-track);
 }
 
-.gk-stepper-button {
+.dl-stepper-button {
   display: grid;
   place-items: center;
   width: 32px;
@@ -37,18 +37,18 @@
   border: 0;
   border-radius: 14px;               /* the track's 16px less the 2px it sits in */
   background: none;
-  color: var(--gk-stepper-text);
+  color: var(--dl-stepper-text);
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   transition: background-color .15s ease, color .15s ease;
 }
-.gk-stepper-button:hover:not(:disabled) { background: var(--gk-stepper-button-hover); }
-.gk-stepper-button[data-at-end] { color: var(--gk-stepper-muted); }
-.gk-stepper-button:disabled { cursor: not-allowed; }
+.dl-stepper-button:hover:not(:disabled) { background: var(--dl-stepper-button-hover); }
+.dl-stepper-button[data-at-end] { color: var(--dl-stepper-muted); }
+.dl-stepper-button:disabled { cursor: not-allowed; }
 
 /* the number: the spin button, holding focus */
-.gk-stepper-value {
+.dl-stepper-value {
   min-width: 3ch;
   padding: 0 4px;
   border-radius: 6px;
@@ -56,20 +56,20 @@
   font-weight: 600;
   font-size: 15px;
   font-variant-numeric: tabular-nums;
-  color: var(--gk-stepper-text);
+  color: var(--dl-stepper-text);
   outline: none;
   cursor: default;
 }
 /* keyboard focus: a tint behind the number, never a ring */
-.gk-stepper-value:focus-visible { background: color-mix(in srgb, var(--gk-stepper-text) 12%, transparent); }
+.dl-stepper-value:focus-visible { background: color-mix(in srgb, var(--dl-stepper-text) 12%, transparent); }
 
 /* the strip of units; it may grow past its box a little as units bud and bump */
-.gk-stepper-units { flex: none; overflow: visible; }
-.gk-stepper-unit { fill: var(--gk-stepper-unit); }
+.dl-stepper-units { flex: none; overflow: visible; }
+.dl-stepper-unit { fill: var(--dl-stepper-unit); }
 /* the table and the empty places: faint, so the units are what you see */
-.gk-stepper-table, .gk-stepper-slot { fill: var(--gk-stepper-track); }
+.dl-stepper-table, .dl-stepper-slot { fill: var(--dl-stepper-track); }
 /* a unit's picture: gone at once when it leaves, and in only once it has budded into place */
-.gk-stepper-icon { color: var(--gk-stepper-icon); opacity: 0; transition: opacity .12s ease; pointer-events: none; }
-.gk-stepper-icon[data-on] { opacity: 1; transition: opacity .22s ease .18s; }
+.dl-stepper-icon { color: var(--dl-stepper-icon); opacity: 0; transition: opacity .12s ease; pointer-events: none; }
+.dl-stepper-icon[data-on] { opacity: 1; transition: opacity .22s ease .18s; }
 
-@media (prefers-reduced-motion: reduce) { .gk-stepper-button, .gk-stepper-icon { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .dl-stepper-button, .dl-stepper-icon { transition: none; } }

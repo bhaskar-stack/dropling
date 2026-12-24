@@ -42,10 +42,10 @@ const MUSCLE_EASY = 0.58, MUSCLE_HARD = 0.86, MUSCLE_STILL = 0.74;
 const MUSCLE_FEEL = { stiffness: 260, damping: 16 };   // swells with a little give, like a squeeze
 
 /* the tints, nearer is stronger, all mixed into the colour of the card it's on so they stay flat */
-const tint = (share: number) => `color-mix(in srgb, var(--gk-color-accent) ${share}%, var(--gk-color-ground, var(--site-color-surface)))`;
+const tint = (share: number) => `color-mix(in srgb, var(--dl-color-accent) ${share}%, var(--dl-color-ground, var(--site-color-surface)))`;
 const INKS = {
-  far: tint(18), trunk: tint(34), arm: tint(52), muscle: "var(--gk-color-accent)",
-  weight: "color-mix(in srgb, var(--gk-color-fg) 72%, var(--gk-color-ground, var(--site-color-surface)))",   // a prop, so a neutral ink, not the body's
+  far: tint(18), trunk: tint(34), arm: tint(52), muscle: "var(--dl-color-accent)",
+  weight: "color-mix(in srgb, var(--dl-color-fg) 72%, var(--dl-color-ground, var(--site-color-surface)))",   // a prop, so a neutral ink, not the body's
 };
 
 export function WorkoutFigure({ move, className = "" }: { move: MoveName; className?: string }) {
