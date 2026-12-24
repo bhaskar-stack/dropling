@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { RadioGroup } from "@/goo/components/radio-group/radio-group";
 

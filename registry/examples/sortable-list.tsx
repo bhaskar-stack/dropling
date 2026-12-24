@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { SortableList, type SortableItem } from "@/goo/components/sortable-list/sortable-list";
 

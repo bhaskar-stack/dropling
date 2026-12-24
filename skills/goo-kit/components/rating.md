@@ -9,6 +9,8 @@ npx shadcn@latest add bhaskar-stack/goo-kit/rating
 ## Example
 
 ```tsx
+"use client";
+
 import { useState } from "react";
 import { Rating } from "@/goo/components/rating/rating";
 

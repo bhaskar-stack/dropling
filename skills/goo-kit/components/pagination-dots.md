@@ -9,6 +9,8 @@ npx shadcn@latest add bhaskar-stack/goo-kit/pagination-dots
 ## Example
 
 ```tsx
+"use client";
+
 import { useState } from "react";
 import { PaginationDots } from "@/goo/components/pagination-dots/pagination-dots";
 

@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { DatePicker } from "@/goo/components/date-picker/date-picker";
 

@@ -9,6 +9,8 @@ npx shadcn@latest add bhaskar-stack/goo-kit/radio-group
 ## Example
 
 ```tsx
+"use client";
+
 import { useState } from "react";
 import { RadioGroup } from "@/goo/components/radio-group/radio-group";
 

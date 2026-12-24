@@ -9,6 +9,8 @@ npx shadcn@latest add bhaskar-stack/goo-kit/slider
 ## Example
 
 ```tsx
+"use client";
+
 import { useState } from "react";
 import { Slider } from "@/goo/components/slider/slider";
 

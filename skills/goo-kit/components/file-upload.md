@@ -9,6 +9,8 @@ npx shadcn@latest add bhaskar-stack/goo-kit/file-upload
 ## Example
 
 ```tsx
+"use client";
+
 import { useState } from "react";
 import { FileUpload, type FileUploadItem } from "@/goo/components/file-upload/file-upload";
 

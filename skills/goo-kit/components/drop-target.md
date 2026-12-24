@@ -9,6 +9,8 @@ npx shadcn@latest add bhaskar-stack/goo-kit/drop-target
 ## Example
 
 ```tsx
+"use client";
+
 import { useState } from "react";
 import { DropTarget } from "@/goo/components/drop-target/drop-target";
 

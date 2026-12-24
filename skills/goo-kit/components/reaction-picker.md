@@ -9,6 +9,8 @@ npx shadcn@latest add bhaskar-stack/goo-kit/reaction-picker
 ## Example
 
 ```tsx
+"use client";
+
 import { useState } from "react";
 import { ReactionPicker } from "@/goo/components/reaction-picker/reaction-picker";
 

@@ -26,7 +26,7 @@ If the repository is private, the person needs access to it and the GitHub CLI s
 
 Once per project:
 
-- **Tokens.** Import `goo/theme/tokens.css` in the root stylesheet or entry file. Without it the components have no colour.
+- **Tokens.** Add `import "@/goo/theme/tokens.css";` where the app starts: `app/layout.tsx` in Next.js, `src/main.tsx` in Vite. Without it the components have no colour.
 - **TypeScript.** Set `"allowJs": true` in the tsconfig that covers `goo/`. The engines are plain JS with their types in comments, and a strict project reports errors without it. Next.js already has it on. Vite's template doesn't: there it goes in `tsconfig.app.json`.
 - **Page colours.** The tokens don't paint the page. If it has no background of its own, give `body` `background: var(--gk-color-bg)` and `color: var(--gk-color-fg)`. They do set `color-scheme: light dark` on `:root`.
 - **Tailwind.** Import the tokens before it, so utility classes still win.
@@ -37,7 +37,7 @@ Once per project:
 Copy the example from the component's page and change it. It's checked against the real props.
 
 - Imports are `@/goo/components/<name>/<name>`. Without an `@/` alias, use a relative path.
-- In Next.js's App Router, a file that holds state or passes a function to a component needs `"use client"`.
+- In Next.js's App Router, a file that holds state or passes a function to a component needs `"use client"`. The examples that need it have it; keep the line when you copy one.
 - `onValueChange` gives you the new value, not an event. Pass `value` with it to control the component, or `defaultValue` to let it keep its own.
 - Give every control a name: `aria-label`, or `aria-labelledby` where the words are already on the page.
 - Every component takes `className` and `style` for its place in the layout: width, margin, grid position.

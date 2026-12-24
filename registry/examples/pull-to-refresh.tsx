@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { PullToRefresh, PullToRefreshItem } from "@/goo/components/pull-to-refresh/pull-to-refresh";
 

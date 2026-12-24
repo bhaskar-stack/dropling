@@ -9,6 +9,8 @@ npx shadcn@latest add bhaskar-stack/goo-kit/select
 ## Example
 
 ```tsx
+"use client";
+
 import { useState } from "react";
 import { Select } from "@/goo/components/select/select";
 
