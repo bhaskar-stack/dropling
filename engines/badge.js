@@ -22,6 +22,7 @@
 import { spring, reduced, requestPaint } from "../core/spring.js";
 import { ensureGooFilter } from "../core/filter.js";
 import { neck } from "../core/neck.js";
+import { paintAttr } from "../core/paint.js";
 
 const NS = "http://www.w3.org/2000/svg";
 
@@ -97,22 +98,22 @@ export function badge(root, scope, { inset = 3, placement = "top-end" } = {}) {
     const ox = 12, oy = 12;
     // the jelly: a gulp widens and flattens the badge, and it rebounds tall before it settles
     const s = sq.x, bw = Math.max(0, w.x * (1 + s * 0.26)), bh = Math.max(0, h.x * (1 - s * 0.2));
-    body.setAttribute("x", (ox + x.x - bw / 2).toFixed(2));
-    body.setAttribute("y", (oy + y.x - bh / 2).toFixed(2));
-    body.setAttribute("width", bw.toFixed(2));
-    body.setAttribute("height", bh.toFixed(2));
-    body.setAttribute("rx", (Math.min(bw, bh) / 2).toFixed(2));
+    paintAttr(body, "x", (ox + x.x - bw / 2).toFixed(2));
+    paintAttr(body, "y", (oy + y.x - bh / 2).toFixed(2));
+    paintAttr(body, "width", bw.toFixed(2));
+    paintAttr(body, "height", bh.toFixed(2));
+    paintAttr(body, "rx", (Math.min(bw, bh) / 2).toFixed(2));
     const p = inside(), r = SOURCE_R * Math.max(0, src.x);
-    source.setAttribute("cx", (ox + p.x).toFixed(2));
-    source.setAttribute("cy", (oy + p.y).toFixed(2));
-    source.setAttribute("r", r.toFixed(2));
+    paintAttr(source, "cx", (ox + p.x).toFixed(2));
+    paintAttr(source, "cy", (oy + p.y).toFixed(2));
+    paintAttr(source, "r", r.toFixed(2));
     // a drop on its way is tied to the badge by its own neck; otherwise the neck is the budding one
     const feeding = fr.x > 0.6;
     const from = feeding ? { x: ox + fx.x, y: oy + fy.x } : { x: ox + p.x, y: oy + p.y };
     neck(line, from, { x: ox + x.x, y: oy + y.x }, feeding ? Math.min(NECK_W, fr.x * 0.8) : src.x > 0.05 && bh > 1 ? NECK_W * Math.min(1, src.x) : 0);
-    feed.setAttribute("cx", (ox + fx.x).toFixed(2));
-    feed.setAttribute("cy", (oy + fy.x).toFixed(2));
-    feed.setAttribute("r", Math.max(0, fr.x).toFixed(2));
+    paintAttr(feed, "cx", (ox + fx.x).toFixed(2));
+    paintAttr(feed, "cy", (oy + fy.x).toFixed(2));
+    paintAttr(feed, "r", Math.max(0, fr.x).toFixed(2));
     const k = Math.max(0, Math.min(1, txt.x));
     mark.style.transform = `translate(${(x.x - mark.offsetWidth / 2).toFixed(2)}px, ${(y.x - mark.offsetHeight / 2).toFixed(2)}px) scale(${(1 + s * 0.1).toFixed(3)})`;
     mark.style.opacity = k.toFixed(3);

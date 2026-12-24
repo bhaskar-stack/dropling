@@ -29,6 +29,7 @@ import { spring, reduced } from "../core/spring.js";
 import { ensureGooFilter } from "../core/filter.js";
 import { neck } from "../core/neck.js";
 import { LIFE } from "../core/lifecycle.js";
+import { paintAttr } from "../core/paint.js";
 
 const FIELD_R = 12;           // the field's corner radius, and the button's, shared with search-field.css
 const EDGE_PX = 2;            // how far inside its box the shape is drawn: the goo swells a pixel past it, and the edge line takes the other
@@ -94,9 +95,9 @@ export function searchField(root, scope, { prefix = "gk-search-field" } = {}) {
 
   const rect = (el, x, y, w, h, r) => {
     w = Math.max(0, w); h = Math.max(0, h);
-    el.setAttribute("x", x.toFixed(2)); el.setAttribute("y", y.toFixed(2));
-    el.setAttribute("width", w.toFixed(2)); el.setAttribute("height", h.toFixed(2));
-    el.setAttribute("rx", Math.min(r, w / 2, h / 2).toFixed(2));
+    paintAttr(el, "x", x.toFixed(2)); paintAttr(el, "y", y.toFixed(2));
+    paintAttr(el, "width", w.toFixed(2)); paintAttr(el, "height", h.toFixed(2));
+    paintAttr(el, "rx", Math.min(r, w / 2, h / 2).toFixed(2));
   };
   // the button: a drop while it buds (its corners can't be rounder than it), a rounded square once it's out
   const dot = (cx, cy, r) => { r = Math.max(0, r); rect(buttonDot, cx - r, cy - r, r * 2, r * 2, FIELD_R - EDGE_PX); };

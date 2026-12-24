@@ -124,7 +124,7 @@
 }
 .gk-popover-panel {
   z-index: 0;
-  filter: drop-shadow(0 0 .7px light-dark(rgb(0 0 0 / .26), rgb(255 255 255 / .24)));
+  filter: drop-shadow(0 0 max(.7px, var(--gk-edge-least)) light-dark(rgb(0 0 0 / .26), rgb(255 255 255 / .24)));
 }
 .gk-popover-panel g { fill: var(--gk-popover-surface); stroke: var(--gk-popover-surface); }
 .gk-popover-lift { z-index: 2; }

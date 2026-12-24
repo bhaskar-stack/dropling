@@ -32,6 +32,7 @@
 
 import { spring, reduced } from "../core/spring.js";
 import { ensureGooFilter } from "../core/filter.js";
+import { paintAttr } from "../core/paint.js";
 
 const SVG = "http://www.w3.org/2000/svg";
 const DROP_PX = 6;            // the drop left in the slot
@@ -76,11 +77,11 @@ const el = (tag, attrs = {}) => {
   return n;
 };
 const put = (n, r) => {
-  n.setAttribute("x", r.x.toFixed(1));
-  n.setAttribute("y", r.y.toFixed(1));
-  n.setAttribute("width", Math.max(0, r.w).toFixed(1));
-  n.setAttribute("height", Math.max(0, r.h).toFixed(1));
-  n.setAttribute("rx", Math.max(0, Math.min(r.r, r.w / 2, r.h / 2)).toFixed(1));
+  paintAttr(n, "x", r.x.toFixed(1));
+  paintAttr(n, "y", r.y.toFixed(1));
+  paintAttr(n, "width", Math.max(0, r.w).toFixed(1));
+  paintAttr(n, "height", Math.max(0, r.h).toFixed(1));
+  paintAttr(n, "rx", Math.max(0, Math.min(r.r, r.w / 2, r.h / 2)).toFixed(1));
 };
 const respring = (old, feel, to) => {
   const s = spring(old.x, feel);
@@ -212,14 +213,14 @@ export function expandableCard(root, scope, { index }) {
         const edge = Math.min(r.w / 2 / Math.max(1e-3, Math.abs(dx)), r.h / 2 / Math.max(1e-3, Math.abs(dy)));
         const tip = { x: c.x + dx * (edge + t.lead * reach - head * 0.4), y: c.y + dy * (edge + t.lead * reach - head * 0.4) };
         const on = reach > 0.5;
-        t.head.setAttribute("cx", tip.x.toFixed(1));
-        t.head.setAttribute("cy", tip.y.toFixed(1));
-        t.head.setAttribute("r", on ? head.toFixed(1) : "0");
-        t.neck.setAttribute("x1", (c.x + dx * edge * 0.6).toFixed(1));
-        t.neck.setAttribute("y1", (c.y + dy * edge * 0.6).toFixed(1));
-        t.neck.setAttribute("x2", tip.x.toFixed(1));
-        t.neck.setAttribute("y2", tip.y.toFixed(1));
-        t.neck.setAttribute("stroke-width", on ? (head * 1.1).toFixed(1) : "0");
+        paintAttr(t.head, "cx", tip.x.toFixed(1));
+        paintAttr(t.head, "cy", tip.y.toFixed(1));
+        paintAttr(t.head, "r", on ? head.toFixed(1) : "0");
+        paintAttr(t.neck, "x1", (c.x + dx * edge * 0.6).toFixed(1));
+        paintAttr(t.neck, "y1", (c.y + dy * edge * 0.6).toFixed(1));
+        paintAttr(t.neck, "x2", tip.x.toFixed(1));
+        paintAttr(t.neck, "y2", tip.y.toFixed(1));
+        paintAttr(t.neck, "stroke-width", on ? (head * 1.1).toFixed(1) : "0");
       }
       put(n.shape, r);
       // landed and still: a plain rounded rect, so the panel's edge is exact; at home before the hand-over, the card's
@@ -234,11 +235,11 @@ export function expandableCard(root, scope, { index }) {
       if (share > 0.01 && len > 1) {
         const nx = -(c.y - c0.y) / len, ny = (c.x - c0.x) / len;
         const pt = (q, w, s) => `${(q.x + nx * w * s).toFixed(1)},${(q.y + ny * w * s).toFixed(1)}`;
-        n.neck.setAttribute("d", `M${pt(c0, narrow / 2, 1)}L${pt(c, wide / 2, 1)}L${pt(c, wide / 2, -1)}L${pt(c0, narrow / 2, -1)}Z`);
-      } else n.neck.setAttribute("d", "");
-      n.drop.setAttribute("cx", c0.x.toFixed(1));
-      n.drop.setAttribute("cy", c0.y.toFixed(1));
-      n.drop.setAttribute("r", Math.max(0, d.x).toFixed(2));
+        paintAttr(n.neck, "d", `M${pt(c0, narrow / 2, 1)}L${pt(c, wide / 2, 1)}L${pt(c, wide / 2, -1)}L${pt(c0, narrow / 2, -1)}Z`);
+      } else paintAttr(n.neck, "d", "");
+      paintAttr(n.drop, "cx", c0.x.toFixed(1));
+      paintAttr(n.drop, "cy", c0.y.toFixed(1));
+      paintAttr(n.drop, "r", Math.max(0, d.x).toFixed(2));
       pane.r = r;
     }
 

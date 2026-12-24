@@ -19,7 +19,7 @@ function Playground() {
   return (
     <div className="flex h-full max-w-full flex-col items-center">
       <StatePicker who="mascot" value={state} onChange={setState} />
-      <div className="flex flex-1 items-center"><Mascot state={state} size={260} toward="right" colors /></div>
+      <div className="flex flex-1 items-center max-sm:pt-5"><Mascot state={state} size={260} toward="right" colors /></div>
     </div>
   );
 }

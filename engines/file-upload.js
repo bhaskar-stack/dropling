@@ -54,6 +54,7 @@ import { ensureGooFilter } from "../core/filter.js";
 import { neck } from "../core/neck.js";
 import { reach, fadeLife } from "../core/reach.js";
 import { LIFE } from "../core/lifecycle.js";
+import { paintAttr } from "../core/paint.js";
 
 const NS = "http://www.w3.org/2000/svg";
 
@@ -287,12 +288,12 @@ export function fileUpload(root, scope, { prefix = "gk-file-upload" } = {}) {
 
   const rect = (el, x, y, w, h, r) => {
     w = Math.max(0, w); h = Math.max(0, h);
-    el.setAttribute("x", x.toFixed(2)); el.setAttribute("y", y.toFixed(2));
-    el.setAttribute("width", w.toFixed(2)); el.setAttribute("height", h.toFixed(2));
-    el.setAttribute("rx", Math.max(0, Math.min(r, w / 2, h / 2)).toFixed(2));
+    paintAttr(el, "x", x.toFixed(2)); paintAttr(el, "y", y.toFixed(2));
+    paintAttr(el, "width", w.toFixed(2)); paintAttr(el, "height", h.toFixed(2));
+    paintAttr(el, "rx", Math.max(0, Math.min(r, w / 2, h / 2)).toFixed(2));
   };
   const circle = (el, cx, cy, r) => {
-    el.setAttribute("cx", cx.toFixed(2)); el.setAttribute("cy", cy.toFixed(2)); el.setAttribute("r", Math.max(0, r).toFixed(2));
+    paintAttr(el, "cx", cx.toFixed(2)); paintAttr(el, "cy", cy.toFixed(2)); paintAttr(el, "r", Math.max(0, r).toFixed(2));
   };
 
   function paint(now = performance.now()) {

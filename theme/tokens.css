@@ -36,6 +36,8 @@
   --gk-color-edge-soft: light-dark(color-mix(in srgb, var(--gk-color-fg) 90%, transparent), color-mix(in srgb, var(--gk-color-fg) 70%, transparent));
   /* how far it fades. Drawn twice, so the line itself stays clear */
   --gk-edge-blur: .45px;
+  /* and the least any edge may fade, for the ones with a softness of their own (Safari, below) */
+  --gk-edge-least: 0px;
 
   /* the corners of a field (44px) and of a small button (36px). Goo has no hard start to its corners, they ease in from
      the straight, so whatever sits beside it is given the same corner; without corner-shape, a round one close to it */
@@ -101,3 +103,11 @@
 }
 /* with fewer pixels to draw it in, a fade that small breaks up at the corners, so it's given a little more room */
 @media (max-resolution: 1.9dppx) { :root { --gk-edge-blur: .8px; } }
+/* Safari (this font is only there) rounds a shadow's fade down to a whole pixel, so anything finer isn't drawn at all and a
+   field would lose its edge. It gets the whole pixel, in a lighter ink so the line looks no heavier than it does elsewhere */
+@supports (font: -apple-system-body) {
+  :root {
+    --gk-edge-blur: 1px; --gk-edge-least: 1px;
+    --gk-color-edge-soft: light-dark(color-mix(in srgb, var(--gk-color-fg) 70%, transparent), color-mix(in srgb, var(--gk-color-fg) 58%, transparent));
+  }
+}

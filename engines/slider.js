@@ -28,6 +28,7 @@
 
 import { spring, SPRINGS, reduced } from "../core/spring.js";
 import { ensureGooFilter, GOO } from "../core/filter.js";
+import { paintAttr } from "../core/paint.js";
 
 const NS = "http://www.w3.org/2000/svg";
 const THUMB_Y = 60;         // the thumb's centre in the goo layer
@@ -37,6 +38,8 @@ const AWAY_PX = 30;         // how much further a let-go bubble drifts up as it 
 const NECK_PX = 5.5;
 const SQUASH_KICK = 9;
 const KEY_LINGER_MS = 900;  // the bubble stays up this long after the last key
+const TOUCH_WAIT_MS = 140;  // a finger held this long means the slider, not a scroll
+const TOUCH_SLOP_PX = 4;    // and so does one that's gone this far sideways
 const LABEL_PAD_PX = 20;
 
 /** @param {HTMLElement} root  @param {import("../core/mount.js").Scope} scope */
@@ -89,23 +92,23 @@ export function slider(root, scope, opts) {
       s.style.setProperty("--f", Math.max(0, Math.min(1, (at - a) / (b - a))).toFixed(4));
     });
     ticks.forEach((t) => t.toggleAttribute("data-on", +t.dataset.v <= at + 1e-6));
-    thumb.setAttribute("cx", x.toFixed(2));
-    thumb.setAttribute("cy", THUMB_Y);
+    paintAttr(thumb, "cx", x.toFixed(2));
+    paintAttr(thumb, "cy", THUMB_Y);
     if (o.detach && away.x > 0.97 && !pressed) { away.jump(0); rise.jump(0); o.onDetach?.(); }
     if (r < 0.02) {
-      bub.setAttribute("width", 0); neck.setAttribute("stroke-width", 0); label.style.opacity = 0;
+      paintAttr(bub, "width", 0); paintAttr(neck, "stroke-width", 0); label.style.opacity = 0;
       return;
     }
     const a = Math.max(0, Math.min(1, away.x));
     const k = (0.35 + 0.65 * Math.min(1, r)) * (1 - 0.45 * a), q = sq.x;
     const w = bw.x * k * (1 + 0.08 * q), h = BH * k * (1 - 0.12 * q);
     const cx = bx.x * W, cy = THUMB_Y - RISE_PX * r - (BH - 26) / 2 * r - AWAY_PX * a;
-    bub.setAttribute("x", (cx - w / 2).toFixed(2)); bub.setAttribute("y", (cy - h / 2).toFixed(2));
-    bub.setAttribute("width", w.toFixed(2)); bub.setAttribute("height", h.toFixed(2));
-    bub.setAttribute("rx", (Math.min(h, w) / 2).toFixed(2));
-    neck.setAttribute("x1", x.toFixed(2)); neck.setAttribute("y1", THUMB_Y);
-    neck.setAttribute("x2", cx.toFixed(2)); neck.setAttribute("y2", (cy + h / 2 - 3).toFixed(2));
-    neck.setAttribute("stroke-width", (NECK_PX * Math.min(1, r * 1.6) * Math.max(0, 1 - a * 3)).toFixed(2));   // a let-go bubble pinches off first
+    paintAttr(bub, "x", (cx - w / 2).toFixed(2)); paintAttr(bub, "y", (cy - h / 2).toFixed(2));
+    paintAttr(bub, "width", w.toFixed(2)); paintAttr(bub, "height", h.toFixed(2));
+    paintAttr(bub, "rx", (Math.min(h, w) / 2).toFixed(2));
+    paintAttr(neck, "x1", x.toFixed(2)); paintAttr(neck, "y1", THUMB_Y);
+    paintAttr(neck, "x2", cx.toFixed(2)); paintAttr(neck, "y2", (cy + h / 2 - 3).toFixed(2));
+    paintAttr(neck, "stroke-width", (NECK_PX * Math.min(1, r * 1.6) * Math.max(0, 1 - a * 3)).toFixed(2));   // a let-go bubble pinches off first
     bub.style.opacity = (1 - a).toFixed(3);
     label.style.opacity = (Math.max(0, (r - 0.35) / 0.65) * (1 - a)).toFixed(3);
     label.style.transform = `translate(${cx.toFixed(2)}px, ${cy.toFixed(2)}px) translate(-50%, -50%) scale(${(0.7 + 0.3 * Math.min(1, r)).toFixed(3)})`;
@@ -152,16 +155,43 @@ export function slider(root, scope, opts) {
   scope.defer(() => pointerFocus(false));
   scope.on(root, "blur", () => pointerFocus(false));
 
-  scope.on(root, "pointerdown", (e) => {
-    if (e.button || disabled) return;
-    root.setPointerCapture(e.pointerId);
+  /* A finger landing here may only be scrolling past, so the thumb waits to be sure: it comes once the finger goes
+     sideways, stays put a moment, or lifts (a tap). If the page takes the finger after all, the value goes back. */
+  /** @type {{ x: number, y: number, timer: any } | null} */
+  let waiting = null;
+  let before = 0;
+  const stopWaiting = () => { clearTimeout(waiting?.timer); waiting = null; };
+  const begin = (/** @type {number} */ x) => {
+    stopWaiting();
+    if (disabled) return;
     pointerFocus(true);
     root.focus({ preventScroll: true });
     press(true);
-    set(o.round(fromX(e.clientX)));
+    set(o.round(fromX(x)));
+  };
+  scope.on(root, "pointerdown", (e) => {
+    if (e.button || disabled) return;
+    root.setPointerCapture(e.pointerId);
+    before = value;
+    const x = e.clientX;
+    if (e.pointerType === "touch") waiting = { x, y: e.clientY, timer: scope.timeout(() => begin(x), TOUCH_WAIT_MS) };
+    else begin(x);
   });
-  scope.on(root, "pointermove", (e) => { if (pressed) set(o.round(fromX(e.clientX))); });
-  const up = () => { if (pressed) press(false); };
+  scope.on(root, "pointermove", (e) => {
+    if (waiting) {
+      const dx = Math.abs(e.clientX - waiting.x);
+      if (dx < TOUCH_SLOP_PX || dx < Math.abs(e.clientY - waiting.y)) return;
+      begin(e.clientX);
+    }
+    if (pressed) set(o.round(fromX(e.clientX)));
+  });
+  const up = (e) => {
+    if (waiting && e.type === "pointerup") begin(waiting.x);
+    stopWaiting();
+    if (!pressed) return;
+    if (e.type === "pointercancel") set(before);
+    press(false);
+  };
   for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) scope.on(root, type, up);
 
   /* keys step, and the bubble stays up while they're being pressed */

@@ -64,6 +64,11 @@
           "target": "goo/core/neck.js"
         },
         {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "goo/core/paint.js"
+        },
+        {
           "path": "core/spring.js",
           "type": "registry:file",
           "target": "goo/core/spring.js"
@@ -126,6 +131,11 @@
           "path": "core/neck.js",
           "type": "registry:file",
           "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "goo/core/paint.js"
         },
         {
           "path": "core/spring.js",
@@ -242,6 +252,11 @@
           "target": "goo/core/neck.js"
         },
         {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "goo/core/paint.js"
+        },
+        {
           "path": "core/spring.js",
           "type": "registry:file",
           "target": "goo/core/spring.js"
@@ -304,6 +319,11 @@
           "path": "core/neck.js",
           "type": "registry:file",
           "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "goo/core/paint.js"
         },
         {
           "path": "core/spring.js",
@@ -405,6 +425,11 @@
           "target": "goo/core/neck.js"
         },
         {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "goo/core/paint.js"
+        },
+        {
           "path": "core/spring.js",
           "type": "registry:file",
           "target": "goo/core/spring.js"
@@ -469,6 +494,11 @@
           "target": "goo/core/neck.js"
         },
         {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "goo/core/paint.js"
+        },
+        {
           "path": "core/spring.js",
           "type": "registry:file",
           "target": "goo/core/spring.js"
@@ -531,6 +561,11 @@
           "path": "core/neck.js",
           "type": "registry:file",
           "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "goo/core/paint.js"
         },
         {
           "path": "core/roving.js",
@@ -605,6 +640,11 @@
           "path": "core/neck.js",
           "type": "registry:file",
           "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "goo/core/paint.js"
         },
         {
           "path": "core/roving.js",
@@ -720,6 +760,11 @@
           "target": "goo/core/neck.js"
         },
         {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "goo/core/paint.js"
+        },
+        {
           "path": "core/spring.js",
           "type": "registry:file",
           "target": "goo/core/spring.js"
@@ -782,6 +827,11 @@
           "path": "core/neck.js",
           "type": "registry:file",
           "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "goo/core/paint.js"
         },
         {
           "path": "core/spring.js",
@@ -848,6 +898,11 @@
           "target": "goo/core/neck.js"
         },
         {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "goo/core/paint.js"
+        },
+        {
           "path": "core/spring.js",
           "type": "registry:file",
           "target": "goo/core/spring.js"
@@ -912,6 +967,11 @@
           "target": "goo/core/neck.js"
         },
         {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "goo/core/paint.js"
+        },
+        {
           "path": "core/spring.js",
           "type": "registry:file",
           "target": "goo/core/spring.js"
@@ -974,6 +1034,11 @@
           "path": "core/neck.js",
           "type": "registry:file",
           "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "goo/core/paint.js"
         },
         {
           "path": "core/reach.js",
@@ -1054,6 +1119,11 @@
           "target": "goo/core/neck.js"
         },
         {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "goo/core/paint.js"
+        },
+        {
           "path": "core/spring.js",
           "type": "registry:file",
           "target": "goo/core/spring.js"
@@ -1116,6 +1186,11 @@
           "path": "core/neck.js",
           "type": "registry:file",
           "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "goo/core/paint.js"
         },
         {
           "path": "core/reach.js",
@@ -1185,6 +1260,11 @@
           "path": "core/neck.js",
           "type": "registry:file",
           "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "goo/core/paint.js"
         },
         {
           "path": "core/spring.js",
@@ -1289,6 +1369,11 @@
           "path": "core/neck.js",
           "type": "registry:file",
           "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "goo/core/paint.js"
         },
         {
           "path": "core/spring.js",
@@ -1430,6 +1515,11 @@
           "target": "goo/core/neck.js"
         },
         {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "goo/core/paint.js"
+        },
+        {
           "path": "core/spring.js",
           "type": "registry:file",
           "target": "goo/core/spring.js"
@@ -1492,6 +1582,11 @@
           "path": "core/neck.js",
           "type": "registry:file",
           "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "goo/core/paint.js"
         },
         {
           "path": "core/spring.js",
@@ -1563,6 +1658,11 @@
           "target": "goo/core/neck.js"
         },
         {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "goo/core/paint.js"
+        },
+        {
           "path": "core/roving.js",
           "type": "registry:file",
           "target": "goo/core/roving.js"
@@ -1630,6 +1730,11 @@
           "path": "core/neck.js",
           "type": "registry:file",
           "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "goo/core/paint.js"
         },
         {
           "path": "core/spring.js",
@@ -1741,6 +1846,11 @@
           "target": "goo/core/neck.js"
         },
         {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "goo/core/paint.js"
+        },
+        {
           "path": "core/spring.js",
           "type": "registry:file",
           "target": "goo/core/spring.js"
@@ -1762,7 +1872,7 @@
       "name": "photo-viewer",
       "type": "registry:item",
       "title": "Photo Viewer",
-      "description": "Open a photo full size out of its thumbnail, and close it back into its place in the grid. Use for: Photos that are small where they live, in a grid, a message or a listing, and worth seeing whole. Where it matters which one you opened: the slot keeps a drop while it's out, and it drips back into the same place. Anything flat and tall or wide that's read, not just looked at, such as receipts, scans or screenshots. It opens in its own shape. Not for: Paging through photos that are already big (use Pagination Dots), or content that isn't a picture (use Expandable Card).",
+      "description": "Open a photo full size out of its thumbnail, and close it back into its place in the grid. Use for: Photos that are small where they live, in a grid, a message or a listing, and worth seeing whole. On a phone: swipe sideways for the next photo, or pull it down to put it back. A mouse can drag it the same way. Where it matters which one you opened: the slot keeps a drop while it's out, and it drips back into the same place. Anything flat and tall or wide that's read, not just looked at, such as receipts, scans or screenshots. It opens in its own shape. Not for: Paging through photos that are already big (use Pagination Dots), or content that isn't a picture (use Expandable Card).",
       "dependencies": [
         "@hugeicons/core-free-icons@^4.5.0",
         "@hugeicons/react@^1.1.11"
@@ -1807,6 +1917,11 @@
           "path": "core/neck.js",
           "type": "registry:file",
           "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "goo/core/paint.js"
         },
         {
           "path": "core/spring.js",
@@ -1887,6 +2002,11 @@
           "target": "goo/core/neck.js"
         },
         {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "goo/core/paint.js"
+        },
+        {
           "path": "core/spring.js",
           "type": "registry:file",
           "target": "goo/core/spring.js"
@@ -1955,6 +2075,11 @@
           "target": "goo/core/neck.js"
         },
         {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "goo/core/paint.js"
+        },
+        {
           "path": "core/spring.js",
           "type": "registry:file",
           "target": "goo/core/spring.js"
@@ -2019,6 +2144,11 @@
           "target": "goo/core/neck.js"
         },
         {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "goo/core/paint.js"
+        },
+        {
           "path": "core/spring.js",
           "type": "registry:file",
           "target": "goo/core/spring.js"
@@ -2081,6 +2211,11 @@
           "path": "core/neck.js",
           "type": "registry:file",
           "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "goo/core/paint.js"
         },
         {
           "path": "core/roving.js",
@@ -2157,6 +2292,11 @@
           "target": "goo/core/neck.js"
         },
         {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "goo/core/paint.js"
+        },
+        {
           "path": "core/spring.js",
           "type": "registry:file",
           "target": "goo/core/spring.js"
@@ -2221,6 +2361,11 @@
           "target": "goo/core/neck.js"
         },
         {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "goo/core/paint.js"
+        },
+        {
           "path": "core/spring.js",
           "type": "registry:file",
           "target": "goo/core/spring.js"
@@ -2283,6 +2428,11 @@
           "path": "core/neck.js",
           "type": "registry:file",
           "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "goo/core/paint.js"
         },
         {
           "path": "core/roving.js",
@@ -2354,6 +2504,11 @@
           "target": "goo/core/neck.js"
         },
         {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "goo/core/paint.js"
+        },
+        {
           "path": "core/spring.js",
           "type": "registry:file",
           "target": "goo/core/spring.js"
@@ -2418,6 +2573,11 @@
           "target": "goo/core/neck.js"
         },
         {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "goo/core/paint.js"
+        },
+        {
           "path": "core/spring.js",
           "type": "registry:file",
           "target": "goo/core/spring.js"
@@ -2480,6 +2640,11 @@
           "path": "core/neck.js",
           "type": "registry:file",
           "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "goo/core/paint.js"
         },
         {
           "path": "core/roving.js",
@@ -2551,6 +2716,11 @@
           "target": "goo/core/neck.js"
         },
         {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "goo/core/paint.js"
+        },
+        {
           "path": "core/spring.js",
           "type": "registry:file",
           "target": "goo/core/spring.js"
@@ -2615,6 +2785,11 @@
           "target": "goo/core/neck.js"
         },
         {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "goo/core/paint.js"
+        },
+        {
           "path": "core/spring.js",
           "type": "registry:file",
           "target": "goo/core/spring.js"
@@ -2677,6 +2852,11 @@
           "path": "core/neck.js",
           "type": "registry:file",
           "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "goo/core/paint.js"
         },
         {
           "path": "core/reach.js",
@@ -2753,6 +2933,11 @@
           "target": "goo/core/neck.js"
         },
         {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "goo/core/paint.js"
+        },
+        {
           "path": "core/spring.js",
           "type": "registry:file",
           "target": "goo/core/spring.js"
@@ -2815,6 +3000,11 @@
           "path": "core/neck.js",
           "type": "registry:file",
           "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "goo/core/paint.js"
         },
         {
           "path": "core/spring.js",
@@ -2881,6 +3071,11 @@
           "target": "goo/core/neck.js"
         },
         {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "goo/core/paint.js"
+        },
+        {
           "path": "core/spring.js",
           "type": "registry:file",
           "target": "goo/core/spring.js"
@@ -2943,6 +3138,11 @@
           "path": "core/neck.js",
           "type": "registry:file",
           "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "goo/core/paint.js"
         },
         {
           "path": "core/roving.js",
@@ -3014,6 +3214,11 @@
           "target": "goo/core/neck.js"
         },
         {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "goo/core/paint.js"
+        },
+        {
           "path": "core/spring.js",
           "type": "registry:file",
           "target": "goo/core/spring.js"
@@ -3082,6 +3287,11 @@
           "target": "goo/core/neck.js"
         },
         {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "goo/core/paint.js"
+        },
+        {
           "path": "core/spring.js",
           "type": "registry:file",
           "target": "goo/core/spring.js"
@@ -3144,6 +3354,11 @@
           "path": "core/neck.js",
           "type": "registry:file",
           "target": "goo/core/neck.js"
+        },
+        {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "goo/core/paint.js"
         },
         {
           "path": "core/roving.js",

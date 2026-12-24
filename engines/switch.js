@@ -22,6 +22,7 @@ import { spring } from "../core/spring.js";
 import { ensureGooFilter } from "../core/filter.js";
 import { neck } from "../core/neck.js";
 import { letGoShare } from "../core/lifecycle.js";
+import { paintAttr } from "../core/paint.js";
 
 const NS = "http://www.w3.org/2000/svg";
 
@@ -64,13 +65,13 @@ export function gooSwitch(root, scope) {
 
   function paint() {
     const r = SWITCH.KNOB_R, s = squash.x, tr = r * letGoShare(tailR.x / r); // the old side, gone as the knob lands
-    knob.setAttribute("cx", x.x.toFixed(2));
-    knob.setAttribute("cy", String(CY));
-    knob.setAttribute("rx", (r * (1 + s)).toFixed(2));
-    knob.setAttribute("ry", (r * (1 - s * .6)).toFixed(2));
-    tail.setAttribute("cx", tailX.toFixed(2));
-    tail.setAttribute("cy", String(CY));
-    tail.setAttribute("r", tr.toFixed(2));
+    paintAttr(knob, "cx", x.x.toFixed(2));
+    paintAttr(knob, "cy", String(CY));
+    paintAttr(knob, "rx", (r * (1 + s)).toFixed(2));
+    paintAttr(knob, "ry", (r * (1 - s * .6)).toFixed(2));
+    paintAttr(tail, "cx", tailX.toFixed(2));
+    paintAttr(tail, "cy", String(CY));
+    paintAttr(tail, "r", tr.toFixed(2));
     neck(line, { x: tailX, y: CY }, { x: x.x, y: CY }, tr > .5 ? NECK_PX * Math.min(1, tr / r) : 0);
   }
   scope.frame(paint);

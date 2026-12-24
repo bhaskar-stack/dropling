@@ -36,6 +36,7 @@ import { spring, reduced } from "../core/spring.js";
 import { ensureGooFilter } from "../core/filter.js";
 import { neck } from "../core/neck.js";
 import { LIFE } from "../core/lifecycle.js";
+import { paintAttr } from "../core/paint.js";
 
 const DROP_CORNER = 10;      // a reaction's drop's corners: rounded squares, inside the tray's 16px
 const SURFACE_R_MAX = 16;    // the tray and the trigger's corners; the drops in it stay round
@@ -136,16 +137,16 @@ export function reactionPicker(root, scope, { prefix = "gk-reaction-picker" } = 
 
   const rect = (el, x, y, w, h) => {
     w = Math.max(0, w); h = Math.max(0, h);
-    el.setAttribute("x", x.toFixed(2)); el.setAttribute("y", y.toFixed(2));
-    el.setAttribute("width", w.toFixed(2)); el.setAttribute("height", h.toFixed(2));
-    el.setAttribute("rx", Math.min(SURFACE_R_MAX, Math.min(w, h) / 2).toFixed(2));   // round-ended, to the kit's 16px at most
+    paintAttr(el, "x", x.toFixed(2)); paintAttr(el, "y", y.toFixed(2));
+    paintAttr(el, "width", w.toFixed(2)); paintAttr(el, "height", h.toFixed(2));
+    paintAttr(el, "rx", Math.min(SURFACE_R_MAX, Math.min(w, h) / 2).toFixed(2));   // round-ended, to the kit's 16px at most
   };
   // a reaction's drop: a rounded square like the tray it sits in, and a plain drop while it's small
   const circle = (el, x, y, r) => {
     r = Math.max(0, r);
-    el.setAttribute("x", (x - r).toFixed(2)); el.setAttribute("y", (y - r).toFixed(2));
-    el.setAttribute("width", (r * 2).toFixed(2)); el.setAttribute("height", (r * 2).toFixed(2));
-    el.setAttribute("rx", Math.min(DROP_CORNER, r).toFixed(2));
+    paintAttr(el, "x", (x - r).toFixed(2)); paintAttr(el, "y", (y - r).toFixed(2));
+    paintAttr(el, "width", (r * 2).toFixed(2)); paintAttr(el, "height", (r * 2).toFixed(2));
+    paintAttr(el, "rx", Math.min(DROP_CORNER, r).toFixed(2));
   };
 
   function paint() {

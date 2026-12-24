@@ -32,6 +32,7 @@ import { spring, reduced } from "../core/spring.js";
 import { ensureGooFilter } from "../core/filter.js";
 import { reach, fadeLife } from "../core/reach.js";
 import { neck } from "../core/neck.js";
+import { paintAttr } from "../core/paint.js";
 
 const NS = "http://www.w3.org/2000/svg";
 
@@ -104,10 +105,10 @@ export function dropTarget(root, scope, { onDrop, prefix = "gk-drop-target" } = 
   let paints = 0;
   /** A rounded box as a path, with its own radius at the top and at the bottom. */
   const box = (el, x, y, w, h, rt, rb) => {
-    if (w <= 0.5 || h <= 0.5) { el.setAttribute("d", ""); return; }
+    if (w <= 0.5 || h <= 0.5) { paintAttr(el, "d", ""); return; }
     rt = Math.min(rt, w / 2, h / 2); rb = Math.min(rb, w / 2, h / 2);
     const f = (v) => v.toFixed(2);
-    el.setAttribute("d", `M${f(x + rt)},${f(y)}H${f(x + w - rt)}A${f(rt)},${f(rt)} 0 0 1 ${f(x + w)},${f(y + rt)}V${f(y + h - rb)}`
+    paintAttr(el, "d", `M${f(x + rt)},${f(y)}H${f(x + w - rt)}A${f(rt)},${f(rt)} 0 0 1 ${f(x + w)},${f(y + rt)}V${f(y + h - rb)}`
       + `A${f(rb)},${f(rb)} 0 0 1 ${f(x + w - rb)},${f(y + h)}H${f(x + rb)}A${f(rb)},${f(rb)} 0 0 1 ${f(x)},${f(y + h - rb)}V${f(y + rt)}`
       + `A${f(rt)},${f(rt)} 0 0 1 ${f(x + rt)},${f(y)}Z`);
   };
@@ -222,9 +223,9 @@ export function dropTarget(root, scope, { onDrop, prefix = "gk-drop-target" } = 
 
   const rect = (el, cx, cy, w, h, r) => {
     w = Math.max(0, w); h = Math.max(0, h);
-    el.setAttribute("x", (cx - w / 2).toFixed(2)); el.setAttribute("y", (cy - h / 2).toFixed(2));
-    el.setAttribute("width", w.toFixed(2)); el.setAttribute("height", h.toFixed(2));
-    el.setAttribute("rx", Math.min(r, w / 2, h / 2).toFixed(2));
+    paintAttr(el, "x", (cx - w / 2).toFixed(2)); paintAttr(el, "y", (cy - h / 2).toFixed(2));
+    paintAttr(el, "width", w.toFixed(2)); paintAttr(el, "height", h.toFixed(2));
+    paintAttr(el, "rx", Math.min(r, w / 2, h / 2).toFixed(2));
   };
 
   /** What's being carried, by the pointer or the keys, and which targets may reach for it. */
@@ -266,11 +267,11 @@ export function dropTarget(root, scope, { onDrop, prefix = "gk-drop-target" } = 
       // the crumbs: bits of the card left behind where it was, each pulled after the body on its own lag, melting into
       // it as they arrive; a row's are the list's ink, a photo's its colour at that spot
       it.crumbs.forEach((b) => {
-        if (c <= 0.001) { b.el.setAttribute("r", "0"); return; }
+        if (c <= 0.001) { paintAttr(b.el, "r", "0"); return; }
         b.x.set(it.bx); b.y.set(it.by);
         const far = clamp01((Math.hypot(b.x.x - it.bx, b.y.x - it.by) - DROP_R * 0.4) / 28);
-        b.el.setAttribute("cx", b.x.x.toFixed(2)); b.el.setAttribute("cy", b.y.x.toFixed(2));
-        b.el.setAttribute("r", (b.r * far * Math.min(1, c * 3) * live).toFixed(2));
+        paintAttr(b.el, "cx", b.x.x.toFixed(2)); paintAttr(b.el, "cy", b.y.x.toFixed(2));
+        paintAttr(b.el, "r", (b.r * far * Math.min(1, c * 3) * live).toFixed(2));
         b.el.style.fill = it.own ? it.mix(t, b.at) : "";
       });
       it.el.toggleAttribute("data-carried", c > 0.001 || it.gone);
@@ -302,7 +303,7 @@ export function dropTarget(root, scope, { onDrop, prefix = "gk-drop-target" } = 
       for (const t of targets.values()) {
         const want = c && (!c.aimed || c.aimed === t.key) && !c.item.gone ? 1 : 0;
         t.life = fadeLife(t.life, want, dt);
-        if (t.life < 0.02 && !want) { t.life = 0; t.near = 0; t.arm.forEach((a) => a.setAttribute("r", "0")); t.el.removeAttribute("data-near"); continue; }
+        if (t.life < 0.02 && !want) { t.life = 0; t.near = 0; t.arm.forEach((a) => paintAttr(a, "r", "0")); t.el.removeAttribute("data-near"); continue; }
         busy = true;
         const to = c ? c.at : { x: t.hx, y: t.hy };
         // the one it will go into (under the pointer, or aimed by the keys) reaches all the way; the rest only feel

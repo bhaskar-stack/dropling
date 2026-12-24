@@ -33,6 +33,7 @@
 import { spring, requestPaint, reduced } from "../core/spring.js";
 import { ensureGooFilter } from "../core/filter.js";
 import { neck } from "../core/neck.js";
+import { paintAttr } from "../core/paint.js";
 
 const NS = "http://www.w3.org/2000/svg";
 
@@ -111,9 +112,9 @@ export function progressSteps(root, scope) {
   function paint() {
     if (!centres.length) return;
     dots.forEach((d, i) => {
-      d.c.setAttribute("cx", centres[i].x.toFixed(2));
-      d.c.setAttribute("cy", centres[i].y.toFixed(2));
-      d.c.setAttribute("r", (NODE_R * Math.max(0, d.r.x)).toFixed(2));
+      paintAttr(d.c, "cx", centres[i].x.toFixed(2));
+      paintAttr(d.c, "cy", centres[i].y.toFixed(2));
+      paintAttr(d.c, "r", (NODE_R * Math.max(0, d.r.x)).toFixed(2));
     });
     const e = Math.max(0, Math.min(centres.length - 1, end.x));
     const tip = pointAt(centres, e);

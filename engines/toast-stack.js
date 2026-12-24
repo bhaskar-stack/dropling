@@ -26,6 +26,7 @@
 
 import { spring, reduced, requestPaint } from "../core/spring.js";
 import { ensureGooFilter } from "../core/filter.js";
+import { paintAttr } from "../core/paint.js";
 
 const NS = "http://www.w3.org/2000/svg";
 
@@ -214,16 +215,16 @@ export function toastStack(root, scope, { onRemove, onPause, hotkey = "alt+KeyT"
       const h = Math.max(0, t.h.x * (1 + s * 0.05)), w = Math.max(0, W * wide * (1 - s * 0.03));
       const y = t.top.x - (h - t.h.x) / 2;
       const x = x0 + (W - w) / 2, rx = Math.min(RADIUS, h / 2, w / 2), seen = h > 0.5 && w > 0.5 ? RIM : 0;
-      t.rect.setAttribute("x", x.toFixed(2));
-      t.rect.setAttribute("y", (y0 + y).toFixed(2));
-      t.rect.setAttribute("width", w.toFixed(2));
-      t.rect.setAttribute("height", h.toFixed(2));
-      t.rect.setAttribute("rx", rx.toFixed(2));
-      t.rim.setAttribute("x", (x - seen).toFixed(2));
-      t.rim.setAttribute("y", (y0 + y - seen).toFixed(2));
-      t.rim.setAttribute("width", (w + seen * 2).toFixed(2));
-      t.rim.setAttribute("height", (h + seen * 2).toFixed(2));
-      t.rim.setAttribute("rx", (rx + seen).toFixed(2));
+      paintAttr(t.rect, "x", x.toFixed(2));
+      paintAttr(t.rect, "y", (y0 + y).toFixed(2));
+      paintAttr(t.rect, "width", w.toFixed(2));
+      paintAttr(t.rect, "height", h.toFixed(2));
+      paintAttr(t.rect, "rx", rx.toFixed(2));
+      paintAttr(t.rim, "x", (x - seen).toFixed(2));
+      paintAttr(t.rim, "y", (y0 + y - seen).toFixed(2));
+      paintAttr(t.rim, "width", (w + seen * 2).toFixed(2));
+      paintAttr(t.rim, "height", (h + seen * 2).toFixed(2));
+      paintAttr(t.rim, "rx", (rx + seen).toFixed(2));
       t.el.style.transform = `translateY(${t.top.x.toFixed(2)}px)`;
       // one that has gone behind a newer toast loses its words at once, so they never show through or beside it
       t.el.style.opacity = Math.max(0, Math.min(1, t.depth ? t.o.x * 4 - 3 : t.o.x)).toFixed(3);
