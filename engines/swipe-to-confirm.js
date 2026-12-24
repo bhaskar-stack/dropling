@@ -68,7 +68,7 @@ const TICK = "M7.5 12.4l3.1 3.1 6-6.4";
  * @param {import("../core/mount.js").Scope} scope
  * @param {{ confirmed?: boolean, onCommit?: () => void, prefix?: string }} [options]
  */
-export function swipeToConfirm(root, scope, { confirmed: startConfirmed = false, onCommit = () => {}, prefix = "gk-swipe" } = {}) {
+export function swipeToConfirm(root, scope, { confirmed: startConfirmed = false, onCommit = () => {}, prefix = "dl-swipe" } = {}) {
   /* the layer: the goo (thumb, end, arm) under the sharp icons */
   const svg = document.createElementNS(NS, "svg");
   svg.setAttribute("class", `${prefix}-goo`);

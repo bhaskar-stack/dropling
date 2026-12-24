@@ -52,7 +52,7 @@ export function gooFilterMarkup(id, { blur = 4.4, alpha = 20, bias = -8.6, crisp
 
 /**
  * Put the filter on the page once (the first call for an id wins) and return
- * the url() to set on a goo layer: <g filter={ensureGooFilter("gk-goo")}>.
+ * the url() to set on a goo layer: <g filter={ensureGooFilter("dl-goo")}>.
  * Safe to call on the server: it only returns the url there.
  * @param {string} id
  * @param {GooOptions} [options]
@@ -63,7 +63,7 @@ export function ensureGooFilter(id, options) {
     sheet.setAttribute("width", "0");
     sheet.setAttribute("height", "0");
     sheet.setAttribute("aria-hidden", "true");
-    sheet.setAttribute("data-gk-filters", "");
+    sheet.setAttribute("data-dl-filters", "");
     sheet.style.position = "absolute";
     sheet.innerHTML = gooFilterMarkup(id, options);
     document.body.prepend(sheet);

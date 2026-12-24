@@ -27,7 +27,7 @@ export const rangeSlider: DocsEntry = {
     { name: "disabled", type: "boolean", default: "false", description: "Takes both thumbs out of the tab order and ignores the pointer." },
     { name: "name", type: "string", description: "Submits both values with a form, as two fields of this name." },
     { name: "aria-label / aria-labelledby", type: "string", description: "Names the range." },
-    { name: "--gk-range-slider-width", type: "CSS length", default: "300px", description: "Its width; 100% fills the container. The thumb hangs half its own width past each end." },
+    { name: "--dl-range-slider-width", type: "CSS length", default: "300px", description: "Its width; 100% fills the container. The thumb hangs half its own width past each end." },
   ],
   keyboard: [
     { keys: "Tab", action: "Move focus to the low thumb, then the high one." },

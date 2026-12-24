@@ -1,4 +1,4 @@
-# Goo Kit: start here
+# Dropling: start here
 
 A component library where things that belong together stick together. It grows out of the gooey screens in AI-masti (Tip Slider, Scrub Slider, Window Seat, Table for N, Best Seat, Tip the Rider).
 
@@ -16,6 +16,6 @@ Paste this as the first message (adjust the path if the repo lives elsewhere):
 
 > We're starting a new component library that grows out of the gooey interactions in my AI-masti repo. Read `docs/README.md`, `CONTEXT.md`, `PLAN.md` and `REFERENCE.md` (in `/Users/bhaskar/Desktop/code/goo-project`) before anything else. Follow the standing rules in CONTEXT.md: in particular, don't commit or push until I say so.
 >
-> Phase 0 is done apart from the name: the accent is rose `#CC385A`, the repo is set up, and the name stays the placeholder Goo Kit for now. Move to Phase 1: extract the core primitives from REFERENCE.md and build a tuning playground. The first done-check is rebuilding Tip Slider and Window Seat's group on the new core, side by side with the originals.
+> Phase 0 is done: the accent is rose `#CC385A`, the repo is set up, and the name is Dropling. Move to Phase 1: extract the core primitives from REFERENCE.md and build a tuning playground. The first done-check is rebuilding Tip Slider and Window Seat's group on the new core, side by side with the originals.
 >
 > Before you start, tell me in a few lines what you understood, and ask anything that's genuinely mine to decide.

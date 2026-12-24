@@ -77,7 +77,7 @@ export function Field() {
       was = 0; there = -1;
     };
     const tint = () => {
-      const dark = document.documentElement.getAttribute("data-gk-theme") === "dark";
+      const dark = document.documentElement.getAttribute("data-dl-theme") === "dark";
       gl.uniform1f(ink, dark ? 1 : 0); gl.uniform1f(most, dark ? .15 : .12); was = 0;
     };
     const draw = (now: number) => {
@@ -113,7 +113,7 @@ export function Field() {
     fit(); tint();
     const ro = new ResizeObserver(fit), mo = new MutationObserver(tint);
     const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && !raf) { was = 0; raf = requestAnimationFrame(draw); } });   // not drawn while it can't be seen
-    ro.observe(canvas); io.observe(canvas); mo.observe(document.documentElement, { attributeFilter: ["data-gk-theme"] });
+    ro.observe(canvas); io.observe(canvas); mo.observe(document.documentElement, { attributeFilter: ["data-dl-theme"] });
     addEventListener("pointermove", onMove, { passive: true }); document.documentElement.addEventListener("pointerleave", onLeave);
     return () => {
       cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); mo.disconnect();

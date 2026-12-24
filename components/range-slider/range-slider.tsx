@@ -119,26 +119,26 @@ export function RangeSlider({
       role="group"
       aria-disabled={disabled || undefined}
       data-disabled={disabled ? "" : undefined}
-      className={["gk-range-slider", className].filter(Boolean).join(" ")}
+      className={["dl-range-slider", className].filter(Boolean).join(" ")}
       style={style}
       {...aria}
     >
-      <svg className="gk-range-slider-goo" aria-hidden="true">
+      <svg className="dl-range-slider-goo" aria-hidden="true">
         <g>
-          <line className="gk-range-slider-bond" />
-          <line className="gk-range-slider-neck" />
-          <rect className="gk-range-slider-bubble" />
-          <circle className="gk-range-slider-dot" r={8} />
-          <circle className="gk-range-slider-dot" r={8} />
+          <line className="dl-range-slider-bond" />
+          <line className="dl-range-slider-neck" />
+          <rect className="dl-range-slider-bubble" />
+          <circle className="dl-range-slider-dot" r={8} />
+          <circle className="dl-range-slider-dot" r={8} />
         </g>
       </svg>
-      <div className="gk-range-slider-track">
-        <span className="gk-range-slider-fill" style={{ "--a": frac(first[0]), "--b": frac(first[1]) } as CSSProperties} />
+      <div className="dl-range-slider-track">
+        <span className="dl-range-slider-fill" style={{ "--a": frac(first[0]), "--b": frac(first[1]) } as CSSProperties} />
       </div>
       {([0, 1] as const).map((i) => (
         <span
           key={i}
-          className="gk-range-slider-thumb"
+          className="dl-range-slider-thumb"
           data-thumb={i}
           role="slider"
           tabIndex={disabled ? -1 : 0}
@@ -152,10 +152,10 @@ export function RangeSlider({
           style={{ "--p": frac(first[i]) } as CSSProperties}
         />
       ))}
-      <div className="gk-range-slider-label" aria-hidden="true">{formatValue ? formatValue(shown[active], active) : shown[active]}</div>
-      <div className="gk-range-slider-ruler" aria-hidden="true">
+      <div className="dl-range-slider-label" aria-hidden="true">{formatValue ? formatValue(shown[active], active) : shown[active]}</div>
+      <div className="dl-range-slider-ruler" aria-hidden="true">
         {marks?.map((m) => (
-          <span key={m.value} className="gk-range-slider-tick" data-v={m.value}
+          <span key={m.value} className="dl-range-slider-tick" data-v={m.value}
             data-major={m.major ? "" : undefined} data-on={m.value >= first[0] && m.value <= first[1] ? "" : undefined}
             style={{ left: `${(frac(m.value) * 100).toFixed(3)}%` }}>
             {m.label != null && <b>{m.label}</b>}

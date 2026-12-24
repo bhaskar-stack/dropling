@@ -44,7 +44,7 @@ const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
  * @param {HTMLElement} button  @param {import("../core/mount.js").Scope} scope
  * @param {{ cart: () => HTMLElement | null, onLand?: () => void, prefix?: string }} options
  */
-export function addToCart(button, scope, { cart, onLand, prefix = "gk-add-to-cart" }) {
+export function addToCart(button, scope, { cart, onLand, prefix = "dl-add-to-cart" }) {
   const svg = document.createElementNS(NS, "svg");
   svg.setAttribute("class", `${prefix}-flight`);
   svg.setAttribute("aria-hidden", "true");

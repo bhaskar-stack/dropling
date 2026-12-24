@@ -55,7 +55,7 @@ const smooth = (v) => v * v * (3 - 2 * v);
  * @param {import("../core/mount.js").Scope} scope
  * @param {{ prefix?: string, onTrayAway?: () => void, onRemoved?: (id: string) => void }} [options]
  */
-export function composer(root, scope, { prefix = "gk-composer", onTrayAway, onRemoved } = {}) {
+export function composer(root, scope, { prefix = "dl-composer", onTrayAway, onRemoved } = {}) {
   const field = /** @type {HTMLElement} */ (root.querySelector(`.${prefix}-field`));
   const tray = /** @type {HTMLElement} */ (root.querySelector(`.${prefix}-tray`));
 
@@ -76,7 +76,7 @@ export function composer(root, scope, { prefix = "gk-composer", onTrayAway, onRe
     return { x, y, w: el.offsetWidth, h: el.offsetHeight };
   };
   const button = () => {
-    const b = root.querySelector(`.${prefix}-attach .gk-action-button-trigger`);
+    const b = root.querySelector(`.${prefix}-attach .dl-action-button-trigger`);
     return b ? rel(/** @type {HTMLElement} */ (b)) : { x: 0, y: 0, w: 0, h: 0 };
   };
 
@@ -271,7 +271,7 @@ const FIX = { stiffness: 120, damping: 11 };       // each fix: the drop pulls i
  * @param {import("../core/mount.js").Scope} scope
  * @param {{ prefix?: string, onFix?: (metres: number) => void, onFound?: () => void }} [options]
  */
-export function locate(root, scope, { prefix = "gk-composer-locate", onFix, onFound } = {}) {
+export function locate(root, scope, { prefix = "dl-composer-locate", onFix, onFound } = {}) {
   const svg = document.createElementNS(NS, "svg");
   svg.setAttribute("class", `${prefix}-goo`);
   svg.setAttribute("aria-hidden", "true");

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { DropTarget } from "@/goo/components/drop-target/drop-target";
+import { DropTarget } from "@/dropling/components/drop-target/drop-target";
 
 const FILES = [
   { id: "lease", name: "Lease.pdf", label: "Lease.pdf" },

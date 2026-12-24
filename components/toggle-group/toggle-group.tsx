@@ -43,7 +43,7 @@ export interface ToggleGroupProps {
   "aria-labelledby"?: string;
 }
 
-const PREFIX = "gk-toggle-group";
+const PREFIX = "dl-toggle-group";
 
 export function ToggleGroup({ items, value, defaultValue = [], onValueChange, disabled = false, orientation = "horizontal", className = "", style, ...aria }: ToggleGroupProps) {
   const [inner, setInner] = useState(defaultValue);

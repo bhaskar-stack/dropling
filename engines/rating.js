@@ -19,7 +19,7 @@
   the engine reads the score from aria-checked (or opts.chosen) and update()
   plays the change.
 
-    const { api } = mount(group, rating, { outline: ".gk-rating-outline" });
+    const { api } = mount(group, rating, { outline: ".dl-rating-outline" });
     api.update();
 */
 
@@ -45,7 +45,7 @@ const SQUASH = { stiffness: 520, damping: 16 };     // stretched on the way, a w
 const STAR_GOO = { blur: 2, alpha: 20, bias: -8, crisp: false, region: [10, 80] };
 
 /** @param {HTMLElement} root  @param {import("../core/mount.js").Scope} scope */
-export function rating(root, scope, { outline = ".gk-rating-outline", item = '[role="radio"]', prefix = "gk-rating", chosen } = {}) {
+export function rating(root, scope, { outline = ".dl-rating-outline", item = '[role="radio"]', prefix = "dl-rating", chosen } = {}) {
   const count = root.querySelectorAll(outline).length;
 
   /* the layer: goo (cores and the neck) under the sharp stars, the travelling one on top */

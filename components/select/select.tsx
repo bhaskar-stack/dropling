@@ -39,7 +39,7 @@ export interface SelectProps {
   "aria-labelledby"?: string;
 }
 
-const PREFIX = "gk-select";
+const PREFIX = "dl-select";
 const TYPEAHEAD_MS = 500;
 const PAGE = 10;
 

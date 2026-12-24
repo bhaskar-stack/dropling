@@ -67,8 +67,8 @@ const TEAM = [
 ];
 // online is always this green, whatever the accent, so it reads the same on every face (4.2:1 on light, 8:1 on dark);
 // the faces are plain ink, as in Avatar Group, so a dot never melts into an accent-coloured face
-const ONLINE = { "--gk-badge-color": "light-dark(#1f8f4e, #3fb950)" } as CSSProperties;
-const FACE = { "--gk-blob-ink": "var(--gk-color-fg)", "--gk-blob-eye": "var(--gk-color-bg)" } as CSSProperties;
+const ONLINE = { "--dl-badge-color": "light-dark(#1f8f4e, #3fb950)" } as CSSProperties;
+const FACE = { "--dl-blob-ink": "var(--dl-color-fg)", "--dl-blob-eye": "var(--dl-color-bg)" } as CSSProperties;
 const COMINGS: [number, boolean][] = [[1, true], [2, true], [0, false], [1, false], [0, true], [2, false]];
 
 function Presence() {

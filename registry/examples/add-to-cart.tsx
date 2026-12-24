@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { AddToCart, CartCount } from "@/goo/components/add-to-cart/add-to-cart";
+import { AddToCart, CartCount } from "@/dropling/components/add-to-cart/add-to-cart";
 
 export function Product() {
   const cart = useRef<HTMLButtonElement>(null);

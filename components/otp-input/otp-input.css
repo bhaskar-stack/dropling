@@ -5,51 +5,51 @@
   are the same ink. The characters sit on top, out of the goo.
 */
 
-.gk-otp-input {
-  --gk-otp-input-well: color-mix(in srgb, var(--gk-color-fg) 5%, var(--gk-color-bg));   /* solid, so nothing behind the field shows through an empty cell */
-  --gk-otp-input-edge: var(--gk-color-edge-soft);
-  --gk-otp-input-focus: var(--gk-color-accent);
-  --gk-otp-input-ink: var(--gk-color-accent);
-  --gk-otp-input-ink-text: var(--gk-color-accent-contrast);
-  --gk-otp-input-wrong: var(--gk-color-danger);
+.dl-otp-input {
+  --dl-otp-input-well: color-mix(in srgb, var(--dl-color-fg) 5%, var(--dl-color-bg));   /* solid, so nothing behind the field shows through an empty cell */
+  --dl-otp-input-edge: var(--dl-color-edge-soft);
+  --dl-otp-input-focus: var(--dl-color-accent);
+  --dl-otp-input-ink: var(--dl-color-accent);
+  --dl-otp-input-ink-text: var(--dl-color-accent-contrast);
+  --dl-otp-input-wrong: var(--dl-color-danger);
   /* the danger red is light in dark mode, so the characters on it go dark there to stay readable */
-  --gk-otp-input-wrong-text: light-dark(#fff, var(--gk-color-bg));
+  --dl-otp-input-wrong-text: light-dark(#fff, var(--dl-color-bg));
 
   display: inline-block;
   vertical-align: middle;
 }
-.gk-otp-input[data-disabled] { opacity: .45; }
+.dl-otp-input[data-disabled] { opacity: .45; }
 
-.gk-otp-input-row { position: relative; }
+.dl-otp-input-row { position: relative; }
 
 /* an empty cell: a well with a hairline edge. Once its ink arrives the well
    steps back, a moment late, so it never shows round the blob's soft corners */
-.gk-otp-input-cell {
+.dl-otp-input-cell {
   position: absolute;
   top: 0;
   width: 44px;
   height: 52px;
   box-sizing: border-box;
   border: 1px solid transparent;     /* the edge line's own pixel, outside the well */
-  border-radius: var(--gk-radius-field);
-  corner-shape: var(--gk-corner);
-  background: var(--gk-otp-input-well) padding-box;
-  filter: drop-shadow(0 0 var(--gk-edge-blur) var(--gk-otp-input-edge)) drop-shadow(0 0 var(--gk-edge-blur) var(--gk-otp-input-edge));
+  border-radius: var(--dl-radius-field);
+  corner-shape: var(--dl-corner);
+  background: var(--dl-otp-input-well) padding-box;
+  filter: drop-shadow(0 0 var(--dl-edge-blur) var(--dl-otp-input-edge)) drop-shadow(0 0 var(--dl-edge-blur) var(--dl-otp-input-edge));
   transition: opacity .12s ease .14s, filter .15s ease;
 }
-.gk-otp-input-cell[data-filled] { opacity: 0; transition-delay: .14s, 0s, 0s; }
-.gk-otp-input-cell[data-active] { filter: drop-shadow(0 0 var(--gk-edge-blur) var(--gk-otp-input-focus)) drop-shadow(0 0 var(--gk-edge-blur) var(--gk-otp-input-focus)); }
+.dl-otp-input-cell[data-filled] { opacity: 0; transition-delay: .14s, 0s, 0s; }
+.dl-otp-input-cell[data-active] { filter: drop-shadow(0 0 var(--dl-edge-blur) var(--dl-otp-input-focus)) drop-shadow(0 0 var(--dl-edge-blur) var(--dl-otp-input-focus)); }
 
-.gk-otp-input-ink-layer { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
-.gk-otp-input-ink, .gk-otp-input-nub, .gk-otp-input-drop { fill: var(--gk-otp-input-ink); transition: fill .2s ease; }
+.dl-otp-input-ink-layer { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.dl-otp-input-ink, .dl-otp-input-nub, .dl-otp-input-drop { fill: var(--dl-otp-input-ink); transition: fill .2s ease; }
 /* the caret and its neck are lines: a bar of ink with round ends */
-.gk-otp-input-bead, .gk-otp-input-bead-neck { fill: none; stroke: var(--gk-otp-input-ink); stroke-linecap: round; transition: stroke .2s ease; }
-.gk-otp-input[data-invalid] :is(.gk-otp-input-ink, .gk-otp-input-nub, .gk-otp-input-drop) { fill: var(--gk-otp-input-wrong); }
-.gk-otp-input[data-invalid] :is(.gk-otp-input-bead, .gk-otp-input-bead-neck) { stroke: var(--gk-otp-input-wrong); }
-.gk-otp-input[data-invalid] .gk-otp-input-char { color: var(--gk-otp-input-wrong-text); }
+.dl-otp-input-bead, .dl-otp-input-bead-neck { fill: none; stroke: var(--dl-otp-input-ink); stroke-linecap: round; transition: stroke .2s ease; }
+.dl-otp-input[data-invalid] :is(.dl-otp-input-ink, .dl-otp-input-nub, .dl-otp-input-drop) { fill: var(--dl-otp-input-wrong); }
+.dl-otp-input[data-invalid] :is(.dl-otp-input-bead, .dl-otp-input-bead-neck) { stroke: var(--dl-otp-input-wrong); }
+.dl-otp-input[data-invalid] .dl-otp-input-char { color: var(--dl-otp-input-wrong-text); }
 
 /* a character: in once its blob has budded into place, gone at once when it leaves */
-.gk-otp-input-char {
+.dl-otp-input-char {
   position: absolute;
   top: 0;
   display: grid;
@@ -59,35 +59,35 @@
   font-size: 22px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: var(--gk-otp-input-ink-text);
+  color: var(--dl-otp-input-ink-text);
   pointer-events: none;
   opacity: 0;
   transform: scale(.7);
   transition: opacity .1s ease, transform .1s ease;
 }
-.gk-otp-input-char[data-on] { opacity: 1; transform: none; transition: opacity .18s ease .1s, transform .26s cubic-bezier(.3, 1.5, .5, 1) .1s; }
+.dl-otp-input-char[data-on] { opacity: 1; transform: none; transition: opacity .18s ease .1s, transform .26s cubic-bezier(.3, 1.5, .5, 1) .1s; }
 
 /* the character and, for a PIN, the dot it melts into, on top of each other */
-.gk-otp-input-char > * { grid-area: 1 / 1; }
-.gk-otp-input-dot { width: 10px; height: 10px; border-radius: 50%; background: currentColor; opacity: 0; }
-.gk-otp-input-char[data-masked] .gk-otp-input-glyph { opacity: 0; }
-.gk-otp-input-char[data-masked] .gk-otp-input-dot { opacity: 1; }
+.dl-otp-input-char > * { grid-area: 1 / 1; }
+.dl-otp-input-dot { width: 10px; height: 10px; border-radius: 50%; background: currentColor; opacity: 0; }
+.dl-otp-input-char[data-masked] .dl-otp-input-glyph { opacity: 0; }
+.dl-otp-input-char[data-masked] .dl-otp-input-dot { opacity: 1; }
 /* the digit picked to change: faded, as the next key will replace it (the bead hangs under it) */
-.gk-otp-input-char[data-editing] .gk-otp-input-glyph { opacity: .5; }
+.dl-otp-input-char[data-editing] .dl-otp-input-glyph { opacity: .5; }
 
 /* a wrong code's message, written under the line its drops make, once they've landed */
-.gk-otp-input-error {
+.dl-otp-input-error {
   min-height: 20px;
   font-size: 14px;
   line-height: 20px;
   text-align: center;
-  color: var(--gk-otp-input-wrong);
+  color: var(--dl-otp-input-wrong);
 }
-.gk-otp-input[data-invalid] .gk-otp-input-error { animation: gk-otp-input-rise .3s ease var(--gk-otp-input-drip, 0ms) both; }
-@keyframes gk-otp-input-rise { from { opacity: 0; translate: 0 -6px; } }
+.dl-otp-input[data-invalid] .dl-otp-input-error { animation: dl-otp-input-rise .3s ease var(--dl-otp-input-drip, 0ms) both; }
+@keyframes dl-otp-input-rise { from { opacity: 0; translate: 0 -6px; } }
 
 /* the one real field, over the whole row: it takes the focus, the keys, the paste and the autofill, and shows nothing */
-.gk-otp-input-field {
+.dl-otp-input-field {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -102,25 +102,25 @@
   letter-spacing: 40px;
   cursor: text;
 }
-.gk-otp-input-field::selection { background: transparent; }
-.gk-otp-input-field:disabled { cursor: not-allowed; }
+.dl-otp-input-field::selection { background: transparent; }
+.dl-otp-input-field:disabled { cursor: not-allowed; }
 
-.gk-otp-input[data-invalid] .gk-otp-input-cell[data-active] { filter: drop-shadow(0 0 var(--gk-edge-blur) var(--gk-otp-input-wrong)) drop-shadow(0 0 var(--gk-edge-blur) var(--gk-otp-input-wrong)); }
+.dl-otp-input[data-invalid] .dl-otp-input-cell[data-active] { filter: drop-shadow(0 0 var(--dl-edge-blur) var(--dl-otp-input-wrong)) drop-shadow(0 0 var(--dl-edge-blur) var(--dl-otp-input-wrong)); }
 
 @media (prefers-reduced-motion: reduce) {
-  .gk-otp-input-cell, .gk-otp-input-char, .gk-otp-input-char[data-on], .gk-otp-input-ink { transition: none; }
-  .gk-otp-input[data-invalid] .gk-otp-input-error { animation: none; }
-  .gk-otp-input-bead, .gk-otp-input-bead-neck { transition: none; }
+  .dl-otp-input-cell, .dl-otp-input-char, .dl-otp-input-char[data-on], .dl-otp-input-ink { transition: none; }
+  .dl-otp-input[data-invalid] .dl-otp-input-error { animation: none; }
+  .dl-otp-input-bead, .dl-otp-input-bead-neck { transition: none; }
 }
 
 /* the characters and the message share one layer, so the goo can melt one into the other */
-.gk-otp-input-words, .gk-otp-input-chars { position: absolute; inset: 0; pointer-events: none; }
-.gk-otp-input[data-said] .gk-otp-input-chars { opacity: 0; }
-.gk-otp-input-chars { transition: opacity .2s ease; }
-.gk-otp-input[data-said] .gk-otp-input-chars { transition: none; }
+.dl-otp-input-words, .dl-otp-input-chars { position: absolute; inset: 0; pointer-events: none; }
+.dl-otp-input[data-said] .dl-otp-input-chars { opacity: 0; }
+.dl-otp-input-chars { transition: opacity .2s ease; }
+.dl-otp-input[data-said] .dl-otp-input-chars { transition: none; }
 
 /* what the pill says once the code is in: a tick, then the words */
-.gk-otp-input-message {
+.dl-otp-input-message {
   position: absolute;
   inset: 0;
   display: flex;
@@ -130,6 +130,6 @@
   font-size: 17px;
   font-weight: 600;
   white-space: nowrap;
-  color: var(--gk-otp-input-ink-text);
+  color: var(--dl-otp-input-ink-text);
 }
-.gk-otp-input-message svg { flex: none; }
+.dl-otp-input-message svg { flex: none; }

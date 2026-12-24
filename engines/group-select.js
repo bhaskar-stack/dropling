@@ -34,7 +34,7 @@ const GLIDE = { stiffness: 300, damping: 24 };
 const SEAT_GOO = { blur: 2.4, alpha: 20, bias: -8, crisp: false, region: [10, 30] };
 
 /** @param {HTMLElement} root  @param {import("../core/mount.js").Scope} scope  @param {{ prefix?: string }} [options] */
-export function groupSelect(root, scope, { prefix = "gk-group-select" } = {}) {
+export function groupSelect(root, scope, { prefix = "dl-group-select" } = {}) {
   const goo = scope.append(root, (() => {
     const svg = document.createElementNS(NS, "svg");
     svg.setAttribute("class", `${prefix}-goo`);

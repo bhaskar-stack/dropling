@@ -42,28 +42,28 @@
 .oven-caption { font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--steel-ink); }
 
 /* the dial on the panel: a dark channel round the knob, lit by the marker */
-.oven .gk-dial {
-  --gk-dial-size: 172px;
-  --gk-dial-ink: #ff7a1a;
-  --gk-dial-groove: #2b2e33;
-  --gk-dial-pip: #6c727b;
-  --gk-dial-face-inset: 27%;
-  --gk-dial-label-at: .395;
+.oven .dl-dial {
+  --dl-dial-size: 172px;
+  --dl-dial-ink: #ff7a1a;
+  --dl-dial-groove: #2b2e33;
+  --dl-dial-pip: #6c727b;
+  --dl-dial-face-inset: 27%;
+  --dl-dial-label-at: .395;
   color: var(--steel-ink);
 }
-.oven .gk-dial-goo { filter: drop-shadow(0 0 3px rgb(255 122 26 / .75)); }
-.oven .gk-dial-label { color: color-mix(in srgb, var(--steel-ink) 70%, transparent); font-size: 11px; font-weight: 500; }
-.oven .gk-dial-label[data-active] { color: #1d2024; }
+.oven .dl-dial-goo { filter: drop-shadow(0 0 3px rgb(255 122 26 / .75)); }
+.oven .dl-dial-label { color: color-mix(in srgb, var(--steel-ink) 70%, transparent); font-size: 11px; font-weight: 500; }
+.oven .dl-dial-label[data-active] { color: #1d2024; }
 
 /* the knob: turned steel, the light on it fixed while the grip turns */
-.oven .gk-dial-face {
+.oven .dl-dial-face {
   --knob-shadow: inset 0 1px 0 rgb(255 255 255 / .9), inset 0 -2px 4px rgb(0 0 0 / .18), 0 2px 3px rgb(0 0 0 / .28), 0 8px 14px -4px rgb(0 0 0 / .4);
   background:
     radial-gradient(circle at 50% 50%, transparent 58%, rgb(0 0 0 / .06) 59%, transparent 62%),
     conic-gradient(from 10deg, #dfe2e5, #f7f8f9 10%, #b7bbc0 24%, #eef0f2 37%, #c6cace 50%, #f8f9fa 61%, #b3b8bd 75%, #e8eaec 88%, #dfe2e5);
   box-shadow: var(--knob-shadow);
 }
-.oven .gk-dial:not([data-pointer]) .gk-dial-face:focus-visible { box-shadow: var(--knob-shadow); filter: brightness(1.12); }
+.oven .dl-dial:not([data-pointer]) .dl-dial-face:focus-visible { box-shadow: var(--knob-shadow); filter: brightness(1.12); }
 .oven-grip { position: absolute; inset: 0; display: grid; place-items: center; }
 /* the grip: a raised bar across the knob, its pointer at the top end */
 .oven-grip > span {
@@ -88,28 +88,28 @@
 }
 
 .mixer { display: flex; gap: 12px; }
-.mixer .gk-dial { --gk-dial-size: 140px; }
-.mixer .gk-dial-centre { font-size: 17px; }
+.mixer .dl-dial { --dl-dial-size: 140px; }
+.mixer .dl-dial-centre { font-size: 17px; }
 
 @media (prefers-reduced-motion: reduce) { .oven-heat { transition: none; } }
 
 /* the oven keeps its own steel knob: no well round it */
-.oven .gk-dial-face::before { display: none; }
+.oven .dl-dial-face::before { display: none; }
 
 /* the timer's flip cards: flat, a card's tone, a seam of the page across the middle */
 .flaps { display: flex; align-items: center; gap: 4px; --w: 30px; --h: 42px; --fs: 27px; --r: 7px;
-  --card: color-mix(in srgb, var(--gk-color-fg) 6%, var(--gk-color-bg)); --shade: rgb(0 0 0 / .22); }
+  --card: color-mix(in srgb, var(--dl-color-fg) 6%, var(--dl-color-bg)); --shade: rgb(0 0 0 / .22); }
 .flaps-colon { display: flex; flex-direction: column; gap: calc(var(--h) * .2); margin: 0 3px; }
-.flaps-colon i { width: 4px; height: 4px; border-radius: 50%; background: var(--gk-color-muted); }
+.flaps-colon i { width: 4px; height: 4px; border-radius: 50%; background: var(--dl-color-muted); }
 .flap { position: relative; flex: none; width: var(--w); height: var(--h); perspective: calc(var(--h) * 5);
-  font-size: var(--fs); font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; color: var(--gk-color-fg); }
+  font-size: var(--fs); font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; color: var(--dl-color-fg); }
 .flap-half { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; background: var(--card); backface-visibility: hidden; }
 .flap-half b { position: absolute; left: 0; right: 0; height: var(--h); display: grid; place-items: center; font-weight: inherit; }
 .flap-top { top: 0; border-radius: var(--r) var(--r) 0 0; transform-origin: 50% 100%; }
 .flap-top b { top: 0; }
 .flap-bottom { bottom: 0; border-radius: 0 0 var(--r) var(--r); transform-origin: 50% 0; }
 .flap-bottom b { top: -100%; }
-.flap::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; margin-top: -.5px; background: var(--gk-color-bg); z-index: 5; }
+.flap::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; margin-top: -.5px; background: var(--dl-color-bg); z-index: 5; }
 /* the falling halves, and the shade that crosses them as they tip past you */
 .flap-fall { z-index: 3; }
 .flap-land { z-index: 4; transform: rotateX(90deg); }
@@ -129,8 +129,8 @@
 
 /* on a phone the oven keeps both knobs side by side, a size down, and the mixer all three */
 @media (max-width: 479px) {
-  .oven .gk-dial { --gk-dial-size: 118px; }
+  .oven .dl-dial { --dl-dial-size: 118px; }
   .mixer { gap: 6px; }
-  .mixer .gk-dial { --gk-dial-size: 96px; }
-  .mixer .gk-dial-centre { font-size: 14px; }
+  .mixer .dl-dial { --dl-dial-size: 96px; }
+  .mixer .dl-dial-centre { font-size: 14px; }
 }

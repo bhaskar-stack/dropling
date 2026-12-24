@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { FileUpload, type FileUploadItem } from "@/goo/components/file-upload/file-upload";
+import { FileUpload, type FileUploadItem } from "@/dropling/components/file-upload/file-upload";
 
 /* it shows the files and their progress; the uploading is yours. Set progress (0 to 1) as each one goes, or error if it fails */
 export function Receipts({ upload }: { upload: (file: File, onProgress: (p: number) => void) => Promise<void> }) {

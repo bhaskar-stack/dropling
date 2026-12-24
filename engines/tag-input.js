@@ -16,7 +16,7 @@
   keys and the ARIA; after it renders a change, sync() measures where
   everything now sits and plays the way there.
 
-    const { api } = mount(root, tagInput, { tag: ".gk-tag-input-tag", field: ".gk-tag-input-input" });
+    const { api } = mount(root, tagInput, { tag: ".dl-tag-input-tag", field: ".dl-tag-input-input" });
     api.sync();             // after every render that adds, removes or moves a tag
     api.pop(el);            // a tag that was added again
 
@@ -43,7 +43,7 @@ const TAG_GOO = { blur: 2.2, alpha: 20, bias: -8, crisp: false, region: [10, 30]
  * @param {HTMLElement} root  @param {import("../core/mount.js").Scope} scope
  * @param {{ tag?: string, field?: string, prefix?: string }} [options]
  */
-export function tagInput(root, scope, { tag = ".gk-tag-input-tag", field = ".gk-tag-input-input", prefix = "gk-tag-input" } = {}) {
+export function tagInput(root, scope, { tag = ".dl-tag-input-tag", field = ".dl-tag-input-input", prefix = "dl-tag-input" } = {}) {
   const goo = root.querySelector(`:scope > .${prefix}-goo`) || scope.append(root, (() => {
     const svg = document.createElementNS(NS, "svg");
     svg.setAttribute("class", `${prefix}-goo`);

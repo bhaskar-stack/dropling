@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { SegmentedControl } from "@/goo/components/segmented-control/segmented-control";
+import { SegmentedControl } from "@/dropling/components/segmented-control/segmented-control";
 
 export function ViewPicker() {
   const [view, setView] = useState("week");

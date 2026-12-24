@@ -8,40 +8,40 @@
   goes only on its parts: the icon, the action, the count.
 */
 
-.gk-toast-stack {
-  --gk-toast-stack-card: light-dark(#ffffff, #2a2a2a);
-  --gk-toast-stack-rim: light-dark(#dcdcdc, #3d3d3d);
+.dl-toast-stack {
+  --dl-toast-stack-card: light-dark(#ffffff, #2a2a2a);
+  --dl-toast-stack-rim: light-dark(#dcdcdc, #3d3d3d);
   /* the layers behind a merged kind: a shade back each, so they read as cards under the front one */
-  --gk-toast-stack-card-back: light-dark(#f6f6f6, #242424);
-  --gk-toast-stack-card-back-2: light-dark(#ededed, #1f1f1f);
-  --gk-toast-stack-width: 360px;
+  --dl-toast-stack-card-back: light-dark(#f6f6f6, #242424);
+  --dl-toast-stack-card-back-2: light-dark(#ededed, #1f1f1f);
+  --dl-toast-stack-width: 360px;
 
   position: fixed;
   inset: 0;
   z-index: 50;
   pointer-events: none;
-  color: var(--gk-color-fg);
+  color: var(--dl-color-fg);
 }
 /* over a panel instead: fills the nearest positioned parent */
-.gk-toast-stack[data-placement="panel"] { position: absolute; z-index: 1; }
+.dl-toast-stack[data-placement="panel"] { position: absolute; z-index: 1; }
 
-.gk-toast-stack-goo { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.gk-toast-stack-rim { fill: var(--gk-toast-stack-rim); }
-.gk-toast-stack-card { fill: var(--gk-toast-stack-card); }
-.gk-toast-stack-card[data-depth="1"] { fill: var(--gk-toast-stack-card-back); }
-.gk-toast-stack-card[data-depth="2"] { fill: var(--gk-toast-stack-card-back-2); }
+.dl-toast-stack-goo { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.dl-toast-stack-rim { fill: var(--dl-toast-stack-rim); }
+.dl-toast-stack-card { fill: var(--dl-toast-stack-card); }
+.dl-toast-stack-card[data-depth="1"] { fill: var(--dl-toast-stack-card-back); }
+.dl-toast-stack-card[data-depth="2"] { fill: var(--dl-toast-stack-card-back-2); }
 
-.gk-toast-stack-list {
+.dl-toast-stack-list {
   position: absolute;
   inset: 0 12px 12px;
-  max-width: var(--gk-toast-stack-width);
+  max-width: var(--dl-toast-stack-width);
   margin: 0 auto;
   padding: 0;
   list-style: none;
 }
-.gk-toast-stack-group { display: contents; }
+.dl-toast-stack-group { display: contents; }
 
-.gk-toast-stack-toast {
+.dl-toast-stack-toast {
   position: absolute;
   top: 0;
   left: 0;
@@ -53,35 +53,35 @@
   pointer-events: auto;
 }
 /* not mounted: a plain card, stacked in order */
-.gk-toast-stack:not([data-mounted]) .gk-toast-stack-toast { position: relative; margin-top: 8px; border: 1px solid var(--gk-toast-stack-rim); border-radius: 12px; background: var(--gk-toast-stack-card); }
-.gk-toast-stack:not([data-mounted]) .gk-toast-stack-list { display: flex; flex-direction: column; justify-content: flex-end; }
+.dl-toast-stack:not([data-mounted]) .dl-toast-stack-toast { position: relative; margin-top: 8px; border: 1px solid var(--dl-toast-stack-rim); border-radius: 12px; background: var(--dl-toast-stack-card); }
+.dl-toast-stack:not([data-mounted]) .dl-toast-stack-list { display: flex; flex-direction: column; justify-content: flex-end; }
 
 /* the accent's parts: the icon, the action, the count; a failure's icon is the danger colour, never the accent */
-.gk-toast-stack-icon { flex: none; margin-top: 1px; color: var(--gk-color-accent-text); }
-.gk-toast-stack-toast[data-tone="danger"] .gk-toast-stack-icon { color: var(--gk-color-danger); }
-.gk-toast-stack-text { flex: 1; min-width: 0; }
-.gk-toast-stack-title { margin: 0; font-size: 13px; font-weight: 600; line-height: 20px; }
-.gk-toast-stack-body { margin: 0; font-size: 12px; line-height: 17px; color: var(--gk-color-muted); }
-.gk-toast-stack-actions { flex: none; display: flex; align-items: center; gap: 12px; height: 20px; }
-.gk-toast-stack-action {
+.dl-toast-stack-icon { flex: none; margin-top: 1px; color: var(--dl-color-accent-text); }
+.dl-toast-stack-toast[data-tone="danger"] .dl-toast-stack-icon { color: var(--dl-color-danger); }
+.dl-toast-stack-text { flex: 1; min-width: 0; }
+.dl-toast-stack-title { margin: 0; font-size: 13px; font-weight: 600; line-height: 20px; }
+.dl-toast-stack-body { margin: 0; font-size: 12px; line-height: 17px; color: var(--dl-color-muted); }
+.dl-toast-stack-actions { flex: none; display: flex; align-items: center; gap: 12px; height: 20px; }
+.dl-toast-stack-action {
   margin: -3px -4px;   /* 24px tall to press, and no bigger to look at */
   padding: 3px 4px;
   border: 0;
   background: none;
-  color: var(--gk-color-accent-text);
+  color: var(--dl-color-accent-text);
   font: inherit;
   font-size: 12px;
   font-weight: 600;
   line-height: 18px;
   cursor: pointer;
 }
-.gk-toast-stack-action:hover,
-.gk-toast-stack-action:focus-visible { outline: none; text-decoration: underline; text-underline-offset: 3px; }
+.dl-toast-stack-action:hover,
+.dl-toast-stack-action:focus-visible { outline: none; text-decoration: underline; text-underline-offset: 3px; }
 
 /* merged into one: the newest says the kind's summary and shows the count; its own words and action wait until
    it's pulled apart, where each toast speaks for itself */
-.gk-toast-stack-summary { display: none; }
-.gk-toast-stack-count {
+.dl-toast-stack-summary { display: none; }
+.dl-toast-stack-count {
   display: none;
   flex: none;
   min-width: 20px;
@@ -89,26 +89,26 @@
   margin-top: 0;
   padding: 0 6px;
   border-radius: 10px;
-  background: var(--gk-color-accent);
-  color: var(--gk-color-accent-contrast);
+  background: var(--dl-color-accent);
+  color: var(--dl-color-accent-contrast);
   font-size: 11px;
   font-weight: 700;
   line-height: 20px;
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
-.gk-toast-stack-group[data-many]:not([data-open]) .gk-toast-stack-count { display: block; }
-.gk-toast-stack-group[data-many]:not([data-open]) .gk-toast-stack-toast:has(.gk-toast-stack-summary) :is(.gk-toast-stack-one, .gk-toast-stack-body, .gk-toast-stack-actions) { display: none; }
-.gk-toast-stack-group[data-many]:not([data-open]) .gk-toast-stack-summary { display: inline; }
+.dl-toast-stack-group[data-many]:not([data-open]) .dl-toast-stack-count { display: block; }
+.dl-toast-stack-group[data-many]:not([data-open]) .dl-toast-stack-toast:has(.dl-toast-stack-summary) :is(.dl-toast-stack-one, .dl-toast-stack-body, .dl-toast-stack-actions) { display: none; }
+.dl-toast-stack-group[data-many]:not([data-open]) .dl-toast-stack-summary { display: inline; }
 
 /* pulled apart: a line each, the title then the words cut short, so a kind of many still fits; the one being
    read (under the pointer, or holding the focus) opens up in full */
-.gk-toast-stack-group[data-open][data-many] .gk-toast-stack-toast:not([data-active]) { padding-top: 8px; padding-bottom: 8px; }
-.gk-toast-stack-group[data-open][data-many] .gk-toast-stack-toast:not([data-active]) .gk-toast-stack-text { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; }
-.gk-toast-stack-group[data-open][data-many] .gk-toast-stack-toast:not([data-active]) .gk-toast-stack-title { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.gk-toast-stack-group[data-open][data-many] .gk-toast-stack-toast:not([data-active]) .gk-toast-stack-body { flex: 1 1 0; min-width: 48px; overflow: hidden; text-overflow: ellipsis; }
+.dl-toast-stack-group[data-open][data-many] .dl-toast-stack-toast:not([data-active]) { padding-top: 8px; padding-bottom: 8px; }
+.dl-toast-stack-group[data-open][data-many] .dl-toast-stack-toast:not([data-active]) .dl-toast-stack-text { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+.dl-toast-stack-group[data-open][data-many] .dl-toast-stack-toast:not([data-active]) .dl-toast-stack-title { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.dl-toast-stack-group[data-open][data-many] .dl-toast-stack-toast:not([data-active]) .dl-toast-stack-body { flex: 1 1 0; min-width: 48px; overflow: hidden; text-overflow: ellipsis; }
 
-.gk-toast-stack-close {
+.dl-toast-stack-close {
   flex: none;
   display: grid;
   place-items: center;
@@ -119,10 +119,10 @@
   border: 0;
   border-radius: 6px;
   background: none;
-  color: var(--gk-color-muted);
+  color: var(--dl-color-muted);
   cursor: pointer;
 }
-.gk-toast-stack-close:hover,
-.gk-toast-stack-close:focus-visible { outline: none; color: var(--gk-color-fg); background: color-mix(in srgb, var(--gk-color-fg) 8%, transparent); }
+.dl-toast-stack-close:hover,
+.dl-toast-stack-close:focus-visible { outline: none; color: var(--dl-color-fg); background: color-mix(in srgb, var(--dl-color-fg) 8%, transparent); }
 
-.gk-toast-stack-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.dl-toast-stack-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

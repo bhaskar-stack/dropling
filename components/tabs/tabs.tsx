@@ -39,7 +39,7 @@ export interface TabsProps {
   "aria-labelledby"?: string;
 }
 
-const PREFIX = "gk-tabs";
+const PREFIX = "dl-tabs";
 
 export function Tabs({ items, value, defaultValue, onValueChange, className = "", style, ...aria }: TabsProps) {
   const [inner, setInner] = useState(() => defaultValue ?? items.find((t) => !t.disabled)?.value);

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CheckboxList } from "@/goo/components/checkbox-list/checkbox-list";
+import { CheckboxList } from "@/dropling/components/checkbox-list/checkbox-list";
 
 export function Packing() {
   const [packed, setPacked] = useState<string[]>(["passport"]);

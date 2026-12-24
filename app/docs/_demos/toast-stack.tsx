@@ -38,11 +38,11 @@ function Check({ checked, onChange, label }: { checked: boolean; onChange: () =>
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
         {checked ? (
           <>
-            <path d={SQUARE} fill="var(--gk-color-accent)" stroke="var(--gk-color-accent)" strokeWidth="1.5" />
-            <path d={TICK} stroke="var(--gk-color-accent-contrast)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            <path d={SQUARE} fill="var(--dl-color-accent)" stroke="var(--dl-color-accent)" strokeWidth="1.5" />
+            <path d={TICK} stroke="var(--dl-color-accent-contrast)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
           </>
         ) : (
-          <path d={SQUARE} stroke="var(--gk-color-edge)" strokeWidth="1.5" />
+          <path d={SQUARE} stroke="var(--dl-color-edge)" strokeWidth="1.5" />
         )}
       </svg>
     </button>
@@ -80,7 +80,7 @@ function Settings() {
           </thead>
           <tbody>
             {TOPICS.map((t) => (
-              <tr key={t} className="border-t border-[color:var(--gk-color-line)]">
+              <tr key={t} className="border-t border-[color:var(--dl-color-line)]">
                 <td className="py-1.5">{t}</td>
                 {CHANNELS.map((c) => (
                   <td key={c.name} className="text-center">
@@ -123,7 +123,7 @@ function Shop() {
       <Surface toasts={toasts}>
         <div className="grid grid-cols-2 gap-2">
           {ITEMS.map((it) => (
-            <div key={it.name} className="flex items-center gap-2 rounded-lg border border-[color:var(--gk-color-line)] p-2">
+            <div key={it.name} className="flex items-center gap-2 rounded-lg border border-[color:var(--dl-color-line)] p-2">
               <span className="size-9 flex-none rounded-md" style={{ background: it.tint }} aria-hidden="true" />
               <span className="flex min-w-0 flex-1 flex-col">
                 <span className="truncate text-[13px] font-medium">{it.name}</span>

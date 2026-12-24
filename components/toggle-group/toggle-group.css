@@ -5,36 +5,36 @@
   focus is the kit's focus bead, never a ring.
 */
 
-.gk-toggle-group {
-  --gk-toggle-group-ink: var(--gk-color-accent);
-  --gk-toggle-group-idle: light-dark(rgb(0 0 0 / .05), rgb(255 255 255 / .07));
-  --gk-toggle-group-focus: light-dark(rgb(0 0 0 / .11), rgb(255 255 255 / .14));
-  --gk-toggle-group-size: 38px;
-  --gk-toggle-group-radius: calc(var(--gk-toggle-group-size) / 2);   /* round by default; square it off for a toolbar */
+.dl-toggle-group {
+  --dl-toggle-group-ink: var(--dl-color-accent);
+  --dl-toggle-group-idle: light-dark(rgb(0 0 0 / .05), rgb(255 255 255 / .07));
+  --dl-toggle-group-focus: light-dark(rgb(0 0 0 / .11), rgb(255 255 255 / .14));
+  --dl-toggle-group-size: 38px;
+  --dl-toggle-group-radius: calc(var(--dl-toggle-group-size) / 2);   /* round by default; square it off for a toolbar */
 
   position: relative;
   display: inline-flex;
   gap: 6px;
 }
-.gk-toggle-group[data-disabled] { opacity: .45; }
+.dl-toggle-group[data-disabled] { opacity: .45; }
 /* a column: full-width rows, the band running down between them */
-.gk-toggle-group[data-orientation="vertical"] { display: flex; flex-direction: column; }
-.gk-toggle-group[data-orientation="vertical"] .gk-toggle-group-item { justify-items: start; padding: 0 16px; --gk-focus-bead-place: side; }
+.dl-toggle-group[data-orientation="vertical"] { display: flex; flex-direction: column; }
+.dl-toggle-group[data-orientation="vertical"] .dl-toggle-group-item { justify-items: start; padding: 0 16px; --dl-focus-bead-place: side; }
 /* a band as wide as the rows: square ends, so it fills the space between two rows and no further */
-.gk-toggle-group[data-orientation="vertical"] .gk-toggle-group-band { stroke-linecap: butt; }
+.dl-toggle-group[data-orientation="vertical"] .dl-toggle-group-band { stroke-linecap: butt; }
 
-.gk-toggle-group-item {
+.dl-toggle-group-item {
   position: relative;
   z-index: 1;
   display: grid;
   place-items: center;
-  min-width: var(--gk-toggle-group-size);
-  height: var(--gk-toggle-group-size);
+  min-width: var(--dl-toggle-group-size);
+  height: var(--dl-toggle-group-size);
   padding: 0 12px;
   border: 0;
-  border-radius: var(--gk-toggle-group-radius);
-  background: var(--gk-toggle-group-idle);
-  color: var(--gk-color-fg);
+  border-radius: var(--dl-toggle-group-radius);
+  background: var(--dl-toggle-group-idle);
+  color: var(--dl-color-fg);
   font: inherit;
   font-size: 14px;
   font-weight: 500;
@@ -43,17 +43,17 @@
   transition: background-color .18s, color .18s;
   -webkit-tap-highlight-color: transparent;
 }
-.gk-toggle-group-item:hover:not(:disabled):not([aria-pressed="true"]),
-.gk-toggle-group-item:focus-visible:not([aria-pressed="true"]) { background: var(--gk-toggle-group-focus); }
+.dl-toggle-group-item:hover:not(:disabled):not([aria-pressed="true"]),
+.dl-toggle-group-item:focus-visible:not([aria-pressed="true"]) { background: var(--dl-toggle-group-focus); }
 /* pressed: the ink under it is the engine's; the label sits on it */
-.gk-toggle-group-item[aria-pressed="true"] { background: transparent; color: var(--gk-color-accent-contrast); }
-.gk-toggle-group-item:disabled { cursor: not-allowed; color: var(--gk-color-muted); }
+.dl-toggle-group-item[aria-pressed="true"] { background: transparent; color: var(--dl-color-accent-contrast); }
+.dl-toggle-group-item:disabled { cursor: not-allowed; color: var(--dl-color-muted); }
 /* before the engine runs, a pressed button paints its own ink */
-.gk-toggle-group:not([data-mounted]) .gk-toggle-group-item[aria-pressed="true"] { background: var(--gk-toggle-group-ink); }
+.dl-toggle-group:not([data-mounted]) .dl-toggle-group-item[aria-pressed="true"] { background: var(--dl-toggle-group-ink); }
 
-.gk-toggle-group-goo { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.gk-toggle-group-goo g { fill: var(--gk-toggle-group-ink); stroke: var(--gk-toggle-group-ink); }
-.gk-toggle-group-band { fill: none; stroke-linecap: round; }
-.gk-toggle-group-blob { stroke: none; }
+.dl-toggle-group-goo { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.dl-toggle-group-goo g { fill: var(--dl-toggle-group-ink); stroke: var(--dl-toggle-group-ink); }
+.dl-toggle-group-band { fill: none; stroke-linecap: round; }
+.dl-toggle-group-blob { stroke: none; }
 
-@media (prefers-reduced-motion: reduce) { .gk-toggle-group-item { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .dl-toggle-group-item { transition: none; } }

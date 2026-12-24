@@ -19,7 +19,7 @@ import { DemoStage } from "../_shell/demo-stage";
 import { DemoFrame } from "../_shell/demo-frame";
 
 const muted = "text-[13px] text-muted";
-const accent = { background: "var(--gk-color-accent)", color: "var(--gk-color-accent-contrast)" };
+const accent = { background: "var(--dl-color-accent)", color: "var(--dl-color-accent-contrast)" };
 
 /* ---- a week: tinted blocks placed by their hour, each pouring into a panel down the side ---- */
 
@@ -63,7 +63,7 @@ function Guest({ id, said, organiser }: { id: keyof typeof PEOPLE; said: Answer 
         style={{ background: `oklch(0.86 0.07 ${hue})`, color: `oklch(0.32 0.08 ${hue})` }}>
         {name.split(" ").map((w) => w[0]).join("")}
         {said === "yes" && (
-          <span className="absolute -right-1.5 -bottom-1.5 grid size-4 place-items-center rounded-full" style={{ ...accent, border: "1.5px solid var(--gk-expandable-card-surface)" }}>
+          <span className="absolute -right-1.5 -bottom-1.5 grid size-4 place-items-center rounded-full" style={{ ...accent, border: "1.5px solid var(--dl-expandable-card-surface)" }}>
             <HugeiconsIcon icon={Tick02Icon} size={8} strokeWidth={3} />
           </span>
         )}
@@ -98,7 +98,7 @@ const item = (e: Ev, you: Answer | null, answer: (a: Answer) => void): Expandabl
     ),
     style: {
       gridColumn: e.day + 1, gridRow: `${at(e.from)} / ${at(e.to)}`, padding: "1px 3px",
-      "--gk-expandable-card-surface": t.fill, "--gk-expandable-card-border": `1px solid ${t.edge}`,
+      "--dl-expandable-card-surface": t.fill, "--dl-expandable-card-border": `1px solid ${t.edge}`,
     } as CSSProperties,
     card: (
       <span className="block h-full overflow-hidden text-[11px] leading-[14px]" style={{ color: t.ink }}>
@@ -113,7 +113,7 @@ const item = (e: Ev, you: Answer | null, answer: (a: Answer) => void): Expandabl
           <div className="flex gap-2.5">
             <HugeiconsIcon icon={Video01Icon} size={16} strokeWidth={1.8} className="mt-0.5 flex-none text-muted" />
             <span className="min-w-0">
-              <button type="button" className="-my-[3px] block py-[3px] font-medium" style={{ color: "var(--gk-color-accent-text)" }}>Join call</button>
+              <button type="button" className="-my-[3px] block py-[3px] font-medium" style={{ color: "var(--dl-color-accent-text)" }}>Join call</button>
               <span className="block truncate text-muted">{e.call}</span>
             </span>
           </div>
@@ -155,7 +155,7 @@ const WEEK: Ev[] = [
   { day: 4, from: "12:30", to: "13:30", hue: 155, what: "Team lunch", place: "Tasca do Chico", guests: [["tomas", "yes"], ["ines", "yes"], ["ama", "no"], ["leo", null]], you: "maybe", note: "Table booked under the studio." },
   { day: 4, from: "15:00", to: "16:00", hue: 85, what: "Demo day", call: "meet.studio.co/demo-day", guests: [["leo", "yes"], ["ines", "yes"], ["tomas", null]], you: null, note: "Five minutes each. Show the thing, not the slides." },
 ];
-const LINE = "color-mix(in srgb, var(--gk-color-fg) 10%, transparent)";   // the line token is too close to the panel in dark
+const LINE = "color-mix(in srgb, var(--dl-color-fg) 10%, transparent)";   // the line token is too close to the panel in dark
 function Week() {
   const now = (at(NOW) - 1) * HALF;
   const [answers, setAnswers] = useState(() => WEEK.map((e) => e.you ?? null));
@@ -163,9 +163,9 @@ function Week() {
   return (
     <ExpandableCard items={items} columns={5} placement="side" aria-label="This week's events" className="w-full max-w-[620px] rounded-2xl"
       style={{
-        "--gk-expandable-card-side": "236px",
-        "--gk-expandable-card-row": `${HALF}px`, "--gk-expandable-card-gap": "0",
-        "--gk-expandable-card-padding": "3px 6px", "--gk-expandable-card-radius": "6px",
+        "--dl-expandable-card-side": "236px",
+        "--dl-expandable-card-row": `${HALF}px`, "--dl-expandable-card-gap": "0",
+        "--dl-expandable-card-padding": "3px 6px", "--dl-expandable-card-radius": "6px",
       } as CSSProperties}>
       {(cards) => (
         <DemoFrame heading="Week 51" status="8 events">
@@ -185,7 +185,7 @@ function Week() {
               {[9, 10, 11, 12, 13, 14, 15, 16].map((h) => Math.abs(hours(NOW) - h) > 0.4 && (
                 <span key={h} className="absolute right-2 -translate-y-1/2 whitespace-nowrap" style={{ top: (h - 8.5) * HALF * 2 }}>{clock(`${h}:00`)}</span>
               ))}
-              <span className="absolute right-2 -translate-y-1/2 font-medium whitespace-nowrap" style={{ top: now, color: "var(--gk-color-accent-text)" }}>{clock(NOW)}</span>
+              <span className="absolute right-2 -translate-y-1/2 font-medium whitespace-nowrap" style={{ top: now, color: "var(--dl-color-accent-text)" }}>{clock(NOW)}</span>
             </div>
             <div className="relative" style={{
               height: HALF * ROWS,
@@ -198,8 +198,8 @@ function Week() {
               </div>
               <div className="relative">{cards}</div>
               {/* now: a dotted line across today only, so it never runs through another day's events, with a bead where it starts */}
-              <div aria-hidden="true" className="pointer-events-none absolute" style={{ top: now, left: `${TODAY * 20}%`, width: "20%", borderTop: "1.5px dotted var(--gk-color-accent)" }}>
-                <span className="absolute -top-[4px] -left-[3.5px] size-[6.5px] rounded-full" style={{ background: "var(--gk-color-accent)" }} />
+              <div aria-hidden="true" className="pointer-events-none absolute" style={{ top: now, left: `${TODAY * 20}%`, width: "20%", borderTop: "1.5px dotted var(--dl-color-accent)" }}>
+                <span className="absolute -top-[4px] -left-[3.5px] size-[6.5px] rounded-full" style={{ background: "var(--dl-color-accent)" }} />
               </div>
             </div>
           </div>
@@ -225,7 +225,7 @@ function Settings() {
   const [clear, setClear] = useState(false);
   const face = (icon: typeof BellIcon, name: string, summary: string) => (
     <span className="flex items-center gap-3">
-      <span className="grid size-8 flex-none place-items-center rounded-[10px]" style={{ background: "color-mix(in srgb, var(--gk-color-fg) 6%, transparent)" }}>
+      <span className="grid size-8 flex-none place-items-center rounded-[10px]" style={{ background: "color-mix(in srgb, var(--dl-color-fg) 6%, transparent)" }}>
         <HugeiconsIcon icon={icon} size={17} strokeWidth={1.8} />
       </span>
       <span className="min-w-0"><span className="block text-sm font-medium">{name}</span><span className={`block truncate ${muted}`}>{summary}</span></span>
@@ -254,7 +254,7 @@ function Settings() {
           <SegmentedControl aria-labelledby={`${id}-v`} value={quality} onValueChange={setQuality}
             options={[{ value: "auto", label: "Auto" }, { value: "high", label: "High" }, { value: "saver", label: "Data saver" }]} />
           <div className={`${muted} flex justify-between tabular-nums mt-auto pt-2`}><span id={`${id}-vol`}>Volume</span><span aria-hidden="true">{`${volume}%`}</span></div>
-          <Slider className="[--gk-slider-width:100%]" aria-labelledby={`${id}-vol`} value={volume} onValueChange={setVolume} min={0} max={100} step={5} formatValue={(v) => `${v}%`} />
+          <Slider className="[--dl-slider-width:100%]" aria-labelledby={`${id}-vol`} value={volume} onValueChange={setVolume} min={0} max={100} step={5} formatValue={(v) => `${v}%`} />
         </div>
       ),
     },
@@ -264,7 +264,7 @@ function Settings() {
       detail: (
         <div className="flex min-h-full flex-col">
           <div className={`${muted} flex justify-between tabular-nums`}><span id={`${id}-c`}>Offline cache</span><span aria-hidden="true">{`${cache} GB`}</span></div>
-          <Slider className="[--gk-slider-width:100%]" aria-labelledby={`${id}-c`} value={cache} onValueChange={setCache} min={1} max={10} step={1} formatValue={(v) => `${v} GB`} />
+          <Slider className="[--dl-slider-width:100%]" aria-labelledby={`${id}-c`} value={cache} onValueChange={setCache} min={1} max={10} step={1} formatValue={(v) => `${v} GB`} />
           <div className="mt-auto pt-3"><Line id={`${id}-x`} control={<Switch checked={clear} onCheckedChange={setClear} aria-labelledby={`${id}-x`} />}>Clear it when I close the app</Line></div>
         </div>
       ),
@@ -302,7 +302,7 @@ function Column({ name, tasks, done }: (typeof BOARD)[number]) {
         <span className="text-[13px] leading-snug font-medium">{t.title}</span>
         <span className="flex items-center justify-between gap-2 text-[11px] text-muted">
           <span className="font-mono tabular-nums">{ticked[i].length}/{t.steps.length}</span>
-          <span className="grid size-5 place-items-center rounded-full text-[9px] font-semibold" style={{ background: "color-mix(in srgb, var(--gk-color-fg) 8%, transparent)", color: "var(--gk-color-fg)" }}>{t.who}</span>
+          <span className="grid size-5 place-items-center rounded-full text-[9px] font-semibold" style={{ background: "color-mix(in srgb, var(--dl-color-fg) 8%, transparent)", color: "var(--dl-color-fg)" }}>{t.who}</span>
         </span>
       </span>
     ),
@@ -316,7 +316,7 @@ function Column({ name, tasks, done }: (typeof BOARD)[number]) {
   }));
   return (
     <ExpandableCard items={items} aria-label={name} className="min-h-[268px] rounded-xl p-1.5"
-      style={{ background: "color-mix(in srgb, var(--gk-color-fg) 4%, transparent)", "--gk-expandable-card-gap": "6px", "--gk-expandable-card-padding": "10px", "--gk-expandable-card-radius": "8px", "--gk-expandable-card-panel-radius": "10px", "--gk-expandable-card-inset": "4px" } as CSSProperties}>
+      style={{ background: "color-mix(in srgb, var(--dl-color-fg) 4%, transparent)", "--dl-expandable-card-gap": "6px", "--dl-expandable-card-padding": "10px", "--dl-expandable-card-radius": "8px", "--dl-expandable-card-panel-radius": "10px", "--dl-expandable-card-inset": "4px" } as CSSProperties}>
       {(cards) => (
         <>
           <p className="px-1.5 pt-1 pb-2 text-[12px] font-medium text-muted">{name} · {tasks.length}</p>

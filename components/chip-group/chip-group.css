@@ -1,38 +1,38 @@
 /*
   Chip Group. The chips are real buttons with their labels; the ink under
   them is a goo layer, so a group's chips sit joined as one piece. A group
-  takes its colour from --gk-chip-group-ink. Keyboard focus is the kit's focus
+  takes its colour from --dl-chip-group-ink. Keyboard focus is the kit's focus
   bead, never a ring; a chip picked up rises.
 */
 
-.gk-chip-group {
-  --gk-chip-group-ink: color-mix(in srgb, var(--gk-color-accent) 18%, var(--gk-color-surface, transparent));
-  --gk-chip-group-well: light-dark(color-mix(in srgb, #000 3.5%, var(--gk-color-ground, transparent)), color-mix(in srgb, #fff 4%, var(--gk-color-ground, transparent)));
-  --gk-chip-group-over: light-dark(color-mix(in srgb, #000 7%, var(--gk-color-ground, transparent)), color-mix(in srgb, #fff 8%, var(--gk-color-ground, transparent)));
+.dl-chip-group {
+  --dl-chip-group-ink: color-mix(in srgb, var(--dl-color-accent) 18%, var(--dl-color-surface, transparent));
+  --dl-chip-group-well: light-dark(color-mix(in srgb, #000 3.5%, var(--dl-color-ground, transparent)), color-mix(in srgb, #fff 4%, var(--dl-color-ground, transparent)));
+  --dl-chip-group-over: light-dark(color-mix(in srgb, #000 7%, var(--dl-color-ground, transparent)), color-mix(in srgb, #fff 8%, var(--dl-color-ground, transparent)));
 
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
-.gk-chip-group[data-disabled] { opacity: .45; }
+.dl-chip-group[data-disabled] { opacity: .45; }
 
-.gk-chip-group-set {
+.dl-chip-group-set {
   display: flex;
   flex-direction: column;
   gap: 8px;
   padding: 10px 12px 12px;
   border-radius: 16px;
-  background: var(--gk-chip-group-well);
+  background: var(--dl-chip-group-well);
   transition: background-color .2s;
 }
-.gk-chip-group-set[data-over] { background: var(--gk-chip-group-over); }
-.gk-chip-group-label { font-size: 12px; font-weight: 500; color: var(--gk-color-muted); }
-.gk-chip-group-chips { display: flex; flex-wrap: wrap; gap: 6px; min-height: 32px; }
+.dl-chip-group-set[data-over] { background: var(--dl-chip-group-over); }
+.dl-chip-group-label { font-size: 12px; font-weight: 500; color: var(--dl-color-muted); }
+.dl-chip-group-chips { display: flex; flex-wrap: wrap; gap: 6px; min-height: 32px; }
 
 /* a chip picked up by a click: each group's free space is somewhere to click next */
-.gk-chip-group[data-holding] .gk-chip-group-set { cursor: pointer; }
-.gk-chip-group-chip {
+.dl-chip-group[data-holding] .dl-chip-group-set { cursor: pointer; }
+.dl-chip-group-chip {
   position: relative;
   z-index: 1;
   height: 32px;
@@ -40,7 +40,7 @@
   border: 0;
   border-radius: 10px;               /* CHIP_R in the engine: rounded rects, like the group they sit in */
   background: transparent;
-  color: var(--gk-color-fg);
+  color: var(--dl-color-fg);
   font: inherit;
   font-size: 13px;
   font-weight: 500;
@@ -50,12 +50,12 @@
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
-.gk-chip-group-chip[data-dragging] { z-index: 3; cursor: grabbing; }
-.gk-chip-group-chip[data-lifted] { z-index: 2; }
-.gk-chip-group-chip:disabled { cursor: not-allowed; }
+.dl-chip-group-chip[data-dragging] { z-index: 3; cursor: grabbing; }
+.dl-chip-group-chip[data-lifted] { z-index: 2; }
+.dl-chip-group-chip:disabled { cursor: not-allowed; }
 /* before the engine runs, each chip paints its own ink */
-.gk-chip-group:not([data-mounted]) .gk-chip-group-chip { background: var(--gk-chip-group-ink); }
-.gk-chip-group-empty { align-self: center; font-size: 12px; color: var(--gk-color-muted); }
+.dl-chip-group:not([data-mounted]) .dl-chip-group-chip { background: var(--dl-chip-group-ink); }
+.dl-chip-group-empty { align-self: center; font-size: 12px; color: var(--dl-color-muted); }
 
-.gk-chip-group-goo { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
-.gk-chip-group-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.dl-chip-group-goo { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
+.dl-chip-group-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

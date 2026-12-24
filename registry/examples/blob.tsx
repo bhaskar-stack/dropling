@@ -1,4 +1,4 @@
-import { Blob } from "@/goo/components/blob/blob";
+import { Blob } from "@/dropling/components/blob/blob";
 
 /* the same seed always gives the same character, so use something that stays put, like an id */
 export function Author({ id, name }: { id: string; name: string }) {

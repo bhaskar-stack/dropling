@@ -127,30 +127,30 @@ export function Slider({
       aria-valuetext={getAriaValueText?.(first)}
       aria-disabled={disabled || undefined}
       data-disabled={disabled ? "" : undefined}
-      className={["gk-slider", className].filter(Boolean).join(" ")}
+      className={["dl-slider", className].filter(Boolean).join(" ")}
       style={style}
       {...aria}
     >
-      <svg className="gk-slider-goo" aria-hidden="true">
+      <svg className="dl-slider-goo" aria-hidden="true">
         <g>
-          <line className="gk-slider-neck" />
-          <rect className="gk-slider-bubble" />
-          <circle className="gk-slider-thumb" r={8} />
+          <line className="dl-slider-neck" />
+          <rect className="dl-slider-bubble" />
+          <circle className="dl-slider-thumb" r={8} />
         </g>
       </svg>
-      <span className="gk-slider-thumb-static" style={{ "--p": frac(first) } as CSSProperties} aria-hidden="true" />
-      <div className="gk-slider-track">
+      <span className="dl-slider-thumb-static" style={{ "--p": frac(first) } as CSSProperties} aria-hidden="true" />
+      <div className="dl-slider-track">
         {bounds.slice(1).map((b, i) => (
-          <span key={i} className="gk-slider-segment"
+          <span key={i} className="dl-slider-segment"
             style={{ "--len": b - bounds[i], "--f": Math.max(0, Math.min(1, (first - bounds[i]) / (b - bounds[i]))) } as CSSProperties}>
             <i />
           </span>
         ))}
       </div>
-      <div className="gk-slider-label" aria-hidden="true">{formatValue ? formatValue(shown) : shown}</div>
-      <div className="gk-slider-ruler" aria-hidden="true">
+      <div className="dl-slider-label" aria-hidden="true">{formatValue ? formatValue(shown) : shown}</div>
+      <div className="dl-slider-ruler" aria-hidden="true">
         {marks?.map((m) => (
-          <span key={m.value} className="gk-slider-tick" data-v={m.value}
+          <span key={m.value} className="dl-slider-tick" data-v={m.value}
             data-major={m.major ? "" : undefined} data-on={m.value <= first ? "" : undefined}
             style={{ left: `${(frac(m.value) * 100).toFixed(3)}%` }}>
             {m.label != null && <b>{m.label}</b>}

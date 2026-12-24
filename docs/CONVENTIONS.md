@@ -1,6 +1,6 @@
 # Conventions
 
-How things are named and written in Goo Kit, so the code reads as one hand.
+How things are named and written in Dropling, so the code reads as one hand.
 
 ## Naming
 
@@ -14,26 +14,26 @@ One scheme everywhere; nothing named at random.
 | Engines | camelCase factory named after the component | `slider(el, opts)` in `engines/slider.js` |
 | Core functions | camelCase, a verb or the thing it makes | `spring`, `onFrame`, `ensureGooFilter`, `neck` |
 | Constants (tuned numbers) | SCREAMING_SNAKE_CASE | `NECK_WIDTH`, `BUD_DELAY_MS` |
-| CSS custom properties | `--gk-<category>-<role>[-<variant>]` | `--gk-color-accent`, `--gk-color-accent-text` |
-| CSS classes | `gk-<component>`, then `gk-<component>-<part>` | `gk-slider`, `gk-slider-thumb` |
+| CSS custom properties | `--dl-<category>-<role>[-<variant>]` | `--dl-color-accent`, `--dl-color-accent-text` |
+| CSS classes | `dl-<component>`, then `dl-<component>-<part>` | `dl-slider`, `dl-slider-thumb` |
 | States | data attributes, not classes | `data-state="dragging"`, `data-disabled` |
-| Theme switch | `data-gk-theme` on any element | `data-gk-theme="dark"` |
+| Theme switch | `data-dl-theme` on any element | `data-dl-theme="dark"` |
 | Registry items | kebab-case, same as the component folder | `slider` |
 | Branches | `<type>/<kebab-case>`; type is feature, fix, chore, refactor or docs | `feature/core-springs` |
 
 Units go at the end of a name when it holds one: `_MS`, `_PX`, as in `MELT_MS`.
 
-"Goo Kit", `goo-kit` and the `gk` prefix are placeholders until the name is chosen. Renaming means replacing those three.
+The library is **Dropling**, a little drop, as a duckling is a little duck. `dl` is its prefix in classes, tokens and data attributes, and `dropling/` is the folder people get. In a sentence it is always "Dropling", never "droplings" for the characters.
 
 ## Focus
 
-- No ring, outline or glow round a focused or selected component. Keyboard focus, and the option under the pointer, is shown by the focus bead (`core/focus-bead.js`), which every mounted component gets from `mount()`; a component may add a tint or colour change on top. To show focus some other way, set `--gk-focus-bead: none` on the element; to keep the bead for the keyboard alone, set `--gk-hover-bead: none` on any part of a page; rows in a column set `--gk-focus-bead-place: side`, so the drop sits at the end of the row nearer the pointer.
+- No ring, outline or glow round a focused or selected component. Keyboard focus, and the option under the pointer, is shown by the focus bead (`core/focus-bead.js`), which every mounted component gets from `mount()`; a component may add a tint or colour change on top. To show focus some other way, set `--dl-focus-bead: none` on the element; to keep the bead for the keyboard alone, set `--dl-hover-bead: none` on any part of a page; rows in a column set `--dl-focus-bead-place: side`, so the drop sits at the end of the row nearer the pointer.
 
 ## Surfaces
 
 - Flat: no drop shadows or elevation. A surface is told apart by its fill, or by a 1px hairline edge where the fill alone isn't enough. A text field's edge may turn the accent while it has focus.
 - Corner radii are 16px at most; pick the smallest that reads (12px for a tile, 16px for a card or a tray), and a thing nested inside another runs parallel to it (the outer radius less the gap). Round things that are round by nature, such as dots, knobs, avatars, radios and goo drops, stay circles.
-- Fields and buttons share one outline, the goo's: corners that ease in from the straight (`--gk-radius-field` or `--gk-radius-small`, with `corner-shape: var(--gk-corner)`), and round a field a soft edge line (`--gk-color-edge-soft`, as two small `drop-shadow`s). A field, and the button that goes with it, is 44px tall with 15px text; a smaller button is 36px with 14px. A goo field is drawn 2px inside its box, so its edge line lands where a plain field's does.
+- Fields and buttons share one outline, the goo's: corners that ease in from the straight (`--dl-radius-field` or `--dl-radius-small`, with `corner-shape: var(--dl-corner)`), and round a field a soft edge line (`--dl-color-edge-soft`, as two small `drop-shadow`s). A field, and the button that goes with it, is 44px tall with 15px text; a smaller button is 36px with 14px. A goo field is drawn 2px inside its box, so its edge line lands where a plain field's does.
 - In demos, a plain field is `.text-field`, a button `.cta` (`data-small`, `data-quiet`; `app/controls.css`), and a labelled field `Field` (`app/docs/_shell/form.tsx`). Never style one by hand.
 - Demo scenes that sit in a card use `DemoFrame` (`app/docs/_shell/demo-frame.tsx`): a heading with a short status across from it in mono caps, over one inner panel, the layout Drop Target's list uses. Bare components (a hero, a single control) stay unframed.
 - One shape family per component: never a circle beside or inside a rounded rectangle. A button in a field, a tag or a chip in its box, a day in a calendar, a drop in a tray: each is a rounded rect, its corners the container's less the gap. Whole families that are round (a switch's track and knob, a slider, pagination dots, a dial) stay round. A goo shape that buds or melts is a drop only while it's too small for its corners.

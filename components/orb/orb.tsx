@@ -79,10 +79,10 @@ export function Orb({
   useEffect(() => { api.current?.setState(state); }, [state]);
 
   return (
-    <span className={`gk-orb ${className}`.trim()} data-material={material} style={{ width: size, height: size, ...style }}>
+    <span className={`dl-orb ${className}`.trim()} data-material={material} style={{ width: size, height: size, ...style }}>
       <canvas ref={canvas} role="img" aria-label={`${name}, ${word(state)}`} />
       {/* a live region says what changes in it, not what's there on the first paint */}
-      {announce && <span className="gk-orb-said" role="status">{`${name}, ${word(state)}`}</span>}
+      {announce && <span className="dl-orb-said" role="status">{`${name}, ${word(state)}`}</span>}
     </span>
   );
 }

@@ -1,4 +1,4 @@
-import { Badge } from "@/goo/components/badge/badge";
+import { Badge } from "@/dropling/components/badge/badge";
 
 export function InboxButton({ unread }: { unread: number }) {
   return (

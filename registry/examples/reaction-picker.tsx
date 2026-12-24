@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ReactionPicker } from "@/goo/components/reaction-picker/reaction-picker";
+import { ReactionPicker } from "@/dropling/components/reaction-picker/reaction-picker";
 
 /* count is everyone else's; yours is added to it */
 export function PostReactions({ others }: { others: number }) {

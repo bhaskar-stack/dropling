@@ -29,7 +29,7 @@ export const slider: DocsEntry = {
     { name: "disabled", type: "boolean", default: "false", description: "Not focusable; no bubble." },
     { name: "name", type: "string", description: "Submits the value with a form." },
     { name: "aria-label / aria-labelledby", type: "string", description: "Names the slider." },
-    { name: "--gk-slider-width", type: "CSS length", default: "300px", description: "Its width; 100% fills the container. The thumb hangs half its own width past each end." },
+    { name: "--dl-slider-width", type: "CSS length", default: "300px", description: "Its width; 100% fills the container. The thumb hangs half its own width past each end." },
   ],
   keyboard: [
     { keys: "← ↓ / → ↑", action: "One step down / up. The bubble rises while keys are pressed." },

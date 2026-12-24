@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Select } from "@/goo/components/select/select";
+import { Select } from "@/dropling/components/select/select";
 
 export function Country() {
   const [country, setCountry] = useState<string | null>(null);

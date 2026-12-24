@@ -51,7 +51,7 @@ export interface ColourSwatchesProps {
   "aria-labelledby"?: string;
 }
 
-const PREFIX = "gk-colour-swatches";
+const PREFIX = "dl-colour-swatches";
 
 export function ColourSwatches({
   options, value, defaultValue, onValueChange, pourInto, pourAt = [0.5, 0.5], size = "md", name, disabled = false,

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, type ReactNode } from "react";
 import { Mark } from "../docs/_shell/docs-bar";
+import { REPO } from "../../registry/address";
 import { MotionSwitch, ThemeSwitch } from "../docs/_shell/preferences";
 import { Field } from "./field";
 import { SiteNav } from "./site-nav";
@@ -19,7 +20,7 @@ function GitHubMark() {
   );
 }
 
-const GITHUB = "https://github.com/bhaskar-stack/goo-kit";
+const GITHUB = `https://github.com/${REPO}`;
 
 /* The line under the bar is there to part it from what's passing behind it, so while nothing is, there's no line. It comes
    as the first thing on the page reaches the bar, and goes once that's clear of it again. */
@@ -43,7 +44,7 @@ export function Shell({ children }: { children: ReactNode }) {
           and fixed like it, not sticky, which an iPhone puts back in place a moment late on every frame of a scroll, so it shivers */}
       <header ref={bar} className="land-head fixed inset-x-0 top-0 z-50 border-b bg-bg/85 backdrop-blur">
         <div className="land-bar h-14 px-4 sm:px-6">
-          <div className="flex items-center gap-3 justify-self-start"><Link href="/" className="flex items-center whitespace-nowrap gap-2 rounded-md font-semibold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fg"><Mark /> <span>Goo Kit</span></Link><span aria-hidden className="land-docs rounded-full border border-line px-2 text-xs leading-5 text-muted">Docs</span></div>
+          <div className="flex items-center gap-3 justify-self-start"><Link href="/" className="flex items-center whitespace-nowrap gap-2 rounded-md font-semibold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fg"><Mark /> <span>Dropling</span></Link><span aria-hidden className="land-docs rounded-full border border-line px-2 text-xs leading-5 text-muted">Docs</span></div>
           <SiteNav />
           <div className="land-right flex items-center justify-end gap-2">
             {/* GitHub, and what it turns into on the way to the docs (pour.ts) */}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { PasswordField } from "@/goo/components/password-field/password-field";
+import { PasswordField } from "@/dropling/components/password-field/password-field";
 
 export function NewPassword() {
   const [password, setPassword] = useState("");

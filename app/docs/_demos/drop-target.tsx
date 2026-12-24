@@ -13,7 +13,7 @@ const icon = (i: typeof ArchiveIcon) => <HugeiconsIcon icon={i} size={18} stroke
 const ARCHIVE = icon(ArchiveIcon), LATER = icon(Clock01Icon), TRASH = icon(Delete02Icon);
 
 /* unread mail carries a dot of the accent, in line with the heading above it; read mail, none */
-const Unread = ({ on }: { on: boolean }) => <span className="block w-4"><span className="block size-1.5 rounded-full" style={{ background: on ? "var(--gk-color-accent)" : "transparent" }} /></span>;
+const Unread = ({ on }: { on: boolean }) => <span className="block w-4"><span className="block size-1.5 rounded-full" style={{ background: on ? "var(--dl-color-accent)" : "transparent" }} /></span>;
 const MAIL: DropItem[] = ([
   ["Your order has shipped", "Arrives Thursday", true],
   ["Team lunch on Friday?", "Mira: thinking of the noodle place", true],

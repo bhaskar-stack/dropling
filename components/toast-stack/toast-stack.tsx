@@ -62,7 +62,7 @@ export interface ToastStackProps {
 type Toast = ToastOptions & { id: string };
 type Group = { key: string; toasts: Toast[]; at: number };
 
-const PREFIX = "gk-toast-stack";
+const PREFIX = "dl-toast-stack";
 let made = 0;
 
 export function ToastStack({ ref, placement = "page", label = "Notifications", duration = 5000, hotkey = "alt+KeyT", onPause, className = "", style }: ToastStackProps) {

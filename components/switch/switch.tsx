@@ -59,12 +59,12 @@ export function Switch({
   return (
     <>
       <button ref={root} type="button" role="switch" aria-checked={on} id={id} disabled={disabled} data-size={size} onClick={toggle}
-        className={`gk-switch ${className}`.trim()} style={style} {...aria}>
-        <svg className="gk-switch-goo" aria-hidden viewBox={`0 0 ${SWITCH.WIDTH_PX} ${SWITCH.HEIGHT_PX}`}>
+        className={`dl-switch ${className}`.trim()} style={style} {...aria}>
+        <svg className="dl-switch-goo" aria-hidden viewBox={`0 0 ${SWITCH.WIDTH_PX} ${SWITCH.HEIGHT_PX}`}>
           <g>
-            <line className="gk-switch-neck" />
-            <circle className="gk-switch-tail" r="0" />
-            <ellipse className="gk-switch-knob" cx={knobX(startOn)} cy={SWITCH.HEIGHT_PX / 2} rx={SWITCH.KNOB_R} ry={SWITCH.KNOB_R} />
+            <line className="dl-switch-neck" />
+            <circle className="dl-switch-tail" r="0" />
+            <ellipse className="dl-switch-knob" cx={knobX(startOn)} cy={SWITCH.HEIGHT_PX / 2} rx={SWITCH.KNOB_R} ry={SWITCH.KNOB_R} />
           </g>
         </svg>
       </button>

@@ -19,7 +19,7 @@
 
   Groups are elements marked data-group (in order); chips carry a stable
   data-key. A chip marked data-lifted (picked up by the keys) rises a little.
-  A group's ink is its own --gk-chip-group-ink, so kinds can have colours.
+  A group's ink is its own --dl-chip-group-ink, so kinds can have colours.
 */
 
 import { spring, SPRINGS, reduced } from "../core/spring.js";
@@ -52,7 +52,7 @@ function offsetIn(el, root) {
  * @param {HTMLElement} root  @param {import("../core/mount.js").Scope} scope
  * @param {{ onDrop?: (key: string, group: number, index: number) => void, prefix?: string }} [options]
  */
-export function chipGroup(root, scope, { onDrop, prefix = "gk-chip-group" } = {}) {
+export function chipGroup(root, scope, { onDrop, prefix = "dl-chip-group" } = {}) {
   const goo = scope.append(root, (() => {
     const svg = document.createElementNS(NS, "svg");
     svg.setAttribute("class", `${prefix}-goo`);

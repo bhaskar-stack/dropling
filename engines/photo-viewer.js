@@ -28,8 +28,8 @@
   photo for the neck to join) is a goo layer of its own under it.
 
   Markup (the shell renders it): the root holds the thumbnails, each
-  [data-gk-photo] (its index) with an <img>, and a stage (.gk-photo-viewer-
-  stage) that the photo opens over, holding a frame (.gk-photo-viewer-frame)
+  [data-dl-photo] (its index) with an <img>, and a stage (.dl-photo-viewer-
+  stage) that the photo opens over, holding a frame (.dl-photo-viewer-frame)
   whose box is where a photo may open to. The engine adds the flight layer.
 
   Options:
@@ -118,16 +118,16 @@ let uid = 0;
  * @param {{ index: () => number | null, src: (i: number) => string, aspect?: (i: number) => number | undefined, onStep?: (by: number) => void, onClose?: () => void }} opts
  */
 export function photoViewer(root, scope, { index, src, aspect = () => undefined, onStep, onClose }) {
-  const stage = /** @type {HTMLElement} */ (root.querySelector(".gk-photo-viewer-stage"));
-  const frame = /** @type {HTMLElement} */ (root.querySelector(".gk-photo-viewer-frame"));
-  const id = `gk-pv-${++uid}`;
+  const stage = /** @type {HTMLElement} */ (root.querySelector(".dl-photo-viewer-stage"));
+  const frame = /** @type {HTMLElement} */ (root.querySelector(".dl-photo-viewer-frame"));
+  const id = `dl-pv-${++uid}`;
 
   /* the flight layer, over the scrim: the ink under the photos, the photos through their goo masks over it */
-  const svg = scope.append(stage, el("svg", { class: "gk-photo-viewer-flight", "aria-hidden": "true" }), frame);
+  const svg = scope.append(stage, el("svg", { class: "dl-photo-viewer-flight", "aria-hidden": "true" }), frame);
   const defs = svg.appendChild(el("defs"));
-  const ink = svg.appendChild(el("g", { class: "gk-photo-viewer-goo", filter: ensureGooFilter("gk-photo-viewer-goo", GOO.seats) }));
+  const ink = svg.appendChild(el("g", { class: "dl-photo-viewer-goo", filter: ensureGooFilter("dl-photo-viewer-goo", GOO.seats) }));
   const pics = svg.appendChild(el("g"));
-  const maskGoo = ensureGooFilter("gk-photo-viewer-pour", MASK_GOO);
+  const maskGoo = ensureGooFilter("dl-photo-viewer-pour", MASK_GOO);
 
   /** @type {Map<number, any>} */
   const panes = new Map();
@@ -137,7 +137,7 @@ export function photoViewer(root, scope, { index, src, aspect = () => undefined,
     const s = stage.getBoundingClientRect(), r = n.getBoundingClientRect();
     return { x: r.left - s.left, y: r.top - s.top, w: r.width, h: r.height };
   };
-  const thumb = (i) => /** @type {HTMLElement | null} */ (root.querySelector(`[data-gk-photo="${i}"]`));
+  const thumb = (i) => /** @type {HTMLElement | null} */ (root.querySelector(`[data-dl-photo="${i}"]`));
   const slot = (i) => {
     const t = thumb(i);
     if (!t) return round({ x: stage.clientWidth / 2, y: stage.clientHeight / 2 }, 0);
@@ -170,7 +170,7 @@ export function photoViewer(root, scope, { index, src, aspect = () => undefined,
     const goo = mask.appendChild(el("g", { fill: "#fff", filter: maskGoo }));
     const n = {
       body: ink.appendChild(el("rect")),
-      neck: ink.appendChild(el("path", { class: "gk-photo-viewer-neck" })),
+      neck: ink.appendChild(el("path", { class: "dl-photo-viewer-neck" })),
       drop: ink.appendChild(el("circle", { r: "0" })),
       mask, goo,
       shape: goo.appendChild(el("rect")),
@@ -311,7 +311,7 @@ export function photoViewer(root, scope, { index, src, aspect = () => undefined,
     // the dim over the rest follows the photo: in as the blob flies and floods, out as it gathers, never on its own
     let dim = 0;
     for (const q of panes.values()) dim = Math.max(dim, (q.way === "out" ? Math.max(q.f.x, q.p.x * 0.5) : q.f.x) * (1 - 0.7 * pulled(q, opened(q.i))));
-    stage.style.setProperty("--gk-photo-viewer-scrim", Math.max(0, Math.min(1, dim)).toFixed(3));
+    stage.style.setProperty("--dl-photo-viewer-scrim", Math.max(0, Math.min(1, dim)).toFixed(3));
     const shown = index(), pane = shown != null ? panes.get(shown) : null;
     if (pane && pane.way === "out" && pane.f.x > 0.92 && pane.y.x < 8) stage.setAttribute("data-landed", ""); else stage.removeAttribute("data-landed");
     if (!panes.size) stage.removeAttribute("data-busy"); else stage.setAttribute("data-busy", "");

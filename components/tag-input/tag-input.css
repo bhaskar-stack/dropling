@@ -4,12 +4,12 @@
   tag can bud out of the text and melt back into it; the labels sit on top.
 */
 
-.gk-tag-input {
-  --gk-tag-input-surface: light-dark(#ffffff, #1c1c1c);
-  --gk-tag-input-edge: var(--gk-color-edge-soft);
-  --gk-tag-input-focus: var(--gk-color-accent);
-  --gk-tag-input-ink: color-mix(in srgb, var(--gk-color-accent) 15%, var(--gk-tag-input-surface));
-  --gk-tag-input-text: var(--gk-color-accent-text);
+.dl-tag-input {
+  --dl-tag-input-surface: light-dark(#ffffff, #1c1c1c);
+  --dl-tag-input-edge: var(--dl-color-edge-soft);
+  --dl-tag-input-focus: var(--dl-color-accent);
+  --dl-tag-input-ink: color-mix(in srgb, var(--dl-color-accent) 15%, var(--dl-tag-input-surface));
+  --dl-tag-input-text: var(--dl-color-accent-text);
 
   position: relative;
   display: flex;
@@ -22,22 +22,22 @@
   box-sizing: border-box;
   padding: 5px;
   border: 1px solid transparent;     /* the edge line's own pixel, outside the surface */
-  border-radius: var(--gk-radius-field);
-  corner-shape: var(--gk-corner);
-  background: var(--gk-tag-input-surface) padding-box;
-  filter: drop-shadow(0 0 var(--gk-edge-blur) var(--gk-tag-input-edge)) drop-shadow(0 0 var(--gk-edge-blur) var(--gk-tag-input-edge));
-  color: var(--gk-color-fg);
+  border-radius: var(--dl-radius-field);
+  corner-shape: var(--dl-corner);
+  background: var(--dl-tag-input-surface) padding-box;
+  filter: drop-shadow(0 0 var(--dl-edge-blur) var(--dl-tag-input-edge)) drop-shadow(0 0 var(--dl-edge-blur) var(--dl-tag-input-edge));
+  color: var(--dl-color-fg);
   cursor: text;
   transition: filter .18s ease;
 }
 /* focus: the field's own edge takes the accent, with no halo round it */
-.gk-tag-input:focus-within { filter: drop-shadow(0 0 var(--gk-edge-blur) var(--gk-tag-input-focus)) drop-shadow(0 0 var(--gk-edge-blur) var(--gk-tag-input-focus)); }
-.gk-tag-input[data-disabled] { opacity: .45; cursor: not-allowed; }
+.dl-tag-input:focus-within { filter: drop-shadow(0 0 var(--dl-edge-blur) var(--dl-tag-input-focus)) drop-shadow(0 0 var(--dl-edge-blur) var(--dl-tag-input-focus)); }
+.dl-tag-input[data-disabled] { opacity: .45; cursor: not-allowed; }
 
 /* the list is only for assistive tech: its tags flow in the field's rows with the text */
-.gk-tag-input-tags { display: contents; }
+.dl-tag-input-tags { display: contents; }
 
-.gk-tag-input-tag {
+.dl-tag-input-tag {
   position: relative;
   z-index: 1;   /* over the ink */
   display: inline-flex;
@@ -48,20 +48,20 @@
   box-sizing: border-box;
   padding: 0 4px 0 12px;
   border-radius: 6px;                /* TAG_R in the engine: the field's 12px less the 6px it sits in */
-  color: var(--gk-tag-input-text);
+  color: var(--dl-tag-input-text);
   font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
   cursor: default;
 }
 /* before the engine runs, a tag paints its own ink */
-.gk-tag-input:not([data-mounted]) .gk-tag-input-tag { background: var(--gk-tag-input-ink); }
-.gk-tag-input-label { overflow: hidden; text-overflow: ellipsis; }
+.dl-tag-input:not([data-mounted]) .dl-tag-input-tag { background: var(--dl-tag-input-ink); }
+.dl-tag-input-label { overflow: hidden; text-overflow: ellipsis; }
 /* a new tag's words settle in once its ink has budded under them */
-.gk-tag-input-tag[data-budding] { animation: gk-tag-input-in .2s ease calc(var(--gk-tag-input-wait, 0ms) + 80ms) both; }
-@keyframes gk-tag-input-in { from { opacity: 0; scale: .85; } }
+.dl-tag-input-tag[data-budding] { animation: dl-tag-input-in .2s ease calc(var(--dl-tag-input-wait, 0ms) + 80ms) both; }
+@keyframes dl-tag-input-in { from { opacity: 0; scale: .85; } }
 
-.gk-tag-input-remove {
+.dl-tag-input-remove {
   display: grid;
   place-items: center;
   flex: none;
@@ -77,10 +77,10 @@
   -webkit-tap-highlight-color: transparent;
   transition: background-color .15s ease, opacity .15s ease;
 }
-.gk-tag-input-remove:hover:not(:disabled),
-.gk-tag-input-remove:focus-visible { outline: none; opacity: 1; background: color-mix(in srgb, currentColor 14%, transparent); }
+.dl-tag-input-remove:hover:not(:disabled),
+.dl-tag-input-remove:focus-visible { outline: none; opacity: 1; background: color-mix(in srgb, currentColor 14%, transparent); }
 
-.gk-tag-input-input {
+.dl-tag-input-input {
   position: relative;
   z-index: 1;
   flex: 1 1 80px;
@@ -95,16 +95,16 @@
   font-size: 15px;
   outline: none;
 }
-@media (pointer: coarse) { .gk-tag-input-input { font-size: 16px; } }   /* any smaller, and an iPhone zooms in on it */
-.gk-tag-input-input::placeholder { color: var(--gk-color-muted); opacity: 1; }
+@media (pointer: coarse) { .dl-tag-input-input { font-size: 16px; } }   /* any smaller, and an iPhone zooms in on it */
+.dl-tag-input-input::placeholder { color: var(--dl-color-muted); opacity: 1; }
 
 /* the ink layer covers the field, under the tags */
-.gk-tag-input-goo { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.gk-tag-input-goo g { fill: var(--gk-tag-input-ink); }
+.dl-tag-input-goo { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.dl-tag-input-goo g { fill: var(--dl-tag-input-ink); }
 
-.gk-tag-input-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.dl-tag-input-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 @media (prefers-reduced-motion: reduce) {
-  .gk-tag-input, .gk-tag-input-remove { transition: none; }
-  .gk-tag-input-tag[data-budding] { animation: none; }
+  .dl-tag-input, .dl-tag-input-remove { transition: none; }
+  .dl-tag-input-tag[data-budding] { animation: none; }
 }

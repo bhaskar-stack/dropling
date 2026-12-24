@@ -173,7 +173,7 @@ function Limits() {
           onFilesAdded={(list) => { setNote(""); add(list.map((f) => ({ name: f.name, size: sizeOf(f), type: f.type }))); }}
           onFilesRejected={(list) => turnAway(list.map((f) => f.name))} />
         {/* why a file was turned away, right under the card it was turned away from */}
-        <p className="mt-2 h-4 px-3.5 text-xs text-[var(--gk-color-danger)]" aria-live="polite">{note}</p>
+        <p className="mt-2 h-4 px-3.5 text-xs text-[var(--dl-color-danger)]" aria-live="polite">{note}</p>
       </div>
       <Samples samples={[INVOICE, SCAN, PHOTO]} target={up}
         onPick={(s) => { if (s.type === "application/pdf") { setNote(""); add([s]); } else turnAway([s.name]); }} />

@@ -15,18 +15,18 @@ import { forceReducedMotion, reduced } from "../../../core/spring.js";
 import { mount } from "../../../core/mount.js";
 import { segmentedControl } from "../../../engines/segmented-control.js";
 
-export const THEME_KEY = "gk-theme";
+export const THEME_KEY = "dl-theme";
 type Theme = "light" | "dark";
 
 const themeListeners = new Set<() => void>();
 
 /* the head script has always set it by the time React runs */
-const readTheme = (): Theme => (document.documentElement.getAttribute("data-gk-theme") === "dark" ? "dark" : "light");
+const readTheme = (): Theme => (document.documentElement.getAttribute("data-dl-theme") === "dark" ? "dark" : "light");
 
 function subscribeTheme(fn: () => void) {
   // another tab changed it: follow along
   const onStorage = (e: StorageEvent) => {
-    if (e.key === THEME_KEY && (e.newValue === "light" || e.newValue === "dark")) { document.documentElement.setAttribute("data-gk-theme", e.newValue); fn(); }
+    if (e.key === THEME_KEY && (e.newValue === "light" || e.newValue === "dark")) { document.documentElement.setAttribute("data-dl-theme", e.newValue); fn(); }
   };
   themeListeners.add(fn);
   window.addEventListener("storage", onStorage);
@@ -35,7 +35,7 @@ function subscribeTheme(fn: () => void) {
 
 function applyTheme(t: Theme) {
   try { localStorage.setItem(THEME_KEY, t); } catch {}
-  document.documentElement.setAttribute("data-gk-theme", t);
+  document.documentElement.setAttribute("data-dl-theme", t);
   themeListeners.forEach((fn) => fn());
 }
 
@@ -85,18 +85,18 @@ function setTheme(t: Theme, from?: HTMLElement | null) {
   const html = document.documentElement;
   if (!from || reduced() || typeof document.startViewTransition !== "function") return applyTheme(t);
   const b = from.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height / 2;
-  html.setAttribute("data-gk-theme-switching", "");
+  html.setAttribute("data-dl-theme-switching", "");
   const vt = document.startViewTransition(() => applyTheme(t));
   vt.ready.then(() => {
     html.animate(revealFrames(cx, cy), { duration: REVEAL_MS, easing: "linear", fill: "both", pseudoElement: "::view-transition-new(root)" });
   }, () => {});
-  vt.finished.finally(() => html.removeAttribute("data-gk-theme-switching"));
+  vt.finished.finally(() => html.removeAttribute("data-dl-theme-switching"));
 }
 
 /* One switch, two sides, and the thumb lets go of one to land on the other:
    the same goo as the kit's Switch and Segmented Control (the Segmented
    Control engine, as a pill under the lit icon). Before the engine starts,
-   a plain thumb placed by CSS keyed on data-gk-theme shows the right side
+   a plain thumb placed by CSS keyed on data-dl-theme shows the right side
    from the first paint. The engine reads the side from that attribute too,
    so it starts on the right one rather than sliding there as the page
    hydrates. React only keeps aria-checked honest. Styles are in
@@ -144,10 +144,10 @@ export function ThemeSwitch() {
   so nothing on the site is rose unless rose is picked. Every colour here keeps white text at
   4.5:1 or better on it, and has a lighter version for text in dark mode.
 */
-export const ACCENT_KEY = "gk-accent";
-const ACCENT_VARS = ["--gk-color-accent", "--gk-color-accent-text", "--gk-color-accent-contrast", "--gk-color-ink", "--gk-color-ink-contrast"] as const;
+export const ACCENT_KEY = "dl-accent";
+const ACCENT_VARS = ["--dl-color-accent", "--dl-color-accent-text", "--dl-color-accent-contrast", "--dl-color-ink", "--dl-color-ink-contrast"] as const;
 const tone = (c: string, darkText: string) => ({
-  "--gk-color-accent": c, "--gk-color-accent-text": `light-dark(${c}, ${darkText})`, "--gk-color-accent-contrast": "#ffffff", "--gk-color-ink": c, "--gk-color-ink-contrast": "#ffffff",
+  "--dl-color-accent": c, "--dl-color-accent-text": `light-dark(${c}, ${darkText})`, "--dl-color-accent-contrast": "#ffffff", "--dl-color-ink": c, "--dl-color-ink-contrast": "#ffffff",
 });
 const ACCENTS: { name: string; label: string; swatch?: string; vars?: Record<(typeof ACCENT_VARS)[number], string> }[] = [
   { name: "default", label: "Black and white" },
@@ -193,8 +193,8 @@ export function AccentPicker() {
   const hydrated = useHydrated();
   if (!hydrated) {
     return (
-      <div aria-hidden className="gk-segmented-control accent-picker" data-static="">
-        {ACCENTS.map((a) => <span key={a.name} className="gk-segmented-control-item" data-accent-option={a.name}>{bead(a)}</span>)}
+      <div aria-hidden className="dl-segmented-control accent-picker" data-static="">
+        {ACCENTS.map((a) => <span key={a.name} className="dl-segmented-control-item" data-accent-option={a.name}>{bead(a)}</span>)}
       </div>
     );
   }

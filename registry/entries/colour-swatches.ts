@@ -16,7 +16,7 @@ export const colourSwatchesEntry: DocsEntry = {
     { name: "value", type: "string | null", description: "Controlled value; null for no pick yet. Pair it with onValueChange." },
     { name: "defaultValue", type: "string", description: "Starting value when uncontrolled." },
     { name: "onValueChange", type: "(value: string, swatch) => void", description: "Every new pick, by pointer or key, with the swatch itself." },
-    { name: "pourInto", type: "RefObject<HTMLElement>", description: "What each pick pours into. Give it the class gk-colour-swatches-target and the flood is painted for you; or paint it yourself from the gk-colour-swatches-land event (the colour, and where it landed) and gk-colour-swatches-fill, as the 3D T-shirt does." },
+    { name: "pourInto", type: "RefObject<HTMLElement>", description: "What each pick pours into. Give it the class dl-colour-swatches-target and the flood is painted for you; or paint it yourself from the dl-colour-swatches-land event (the colour, and where it landed) and dl-colour-swatches-fill, as the 3D T-shirt does." },
     { name: "pourAt", type: "[number, number]", default: "[0.5, 0.5]", description: "Where the pour lands on the target, as fractions of its width and height." },
     { name: "size", type: '"md" | "sm"', default: '"md"', description: "28px swatches, or 20px for tight rows." },
     { name: "name", type: "string", description: "Submits the value with a form." },

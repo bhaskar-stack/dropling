@@ -1,4 +1,4 @@
-import { Tabs } from "@/goo/components/tabs/tabs";
+import { Tabs } from "@/dropling/components/tabs/tabs";
 
 export function Listing() {
   return (

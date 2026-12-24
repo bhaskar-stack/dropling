@@ -72,18 +72,18 @@ function along(a, b, u) {
 }
 
 /**
- * @param {HTMLElement} root  the shell's .gk-delete-items: .gk-delete-items-icon with .gk-delete-items-lid inside
+ * @param {HTMLElement} root  the shell's .dl-delete-items: .dl-delete-items-icon with .dl-delete-items-lid inside
  * @param {import("../core/mount.js").Scope} scope
  */
 export function deleteItems(root, scope) {
-  const icon = /** @type {HTMLElement} */ (root.querySelector(".gk-delete-items-icon"));
-  const lidEl = /** @type {SVGGElement} */ (root.querySelector(".gk-delete-items-lid"));
+  const icon = /** @type {HTMLElement} */ (root.querySelector(".dl-delete-items-icon"));
+  const lidEl = /** @type {SVGGElement} */ (root.querySelector(".dl-delete-items-lid"));
   // the goo's layer, over the page: drops can cross anything between a thing and the bin
   const layer = document.createElementNS(NS, "svg");
-  layer.setAttribute("class", "gk-delete-items-goo");
+  layer.setAttribute("class", "dl-delete-items-goo");
   layer.setAttribute("aria-hidden", "true");
   const g = document.createElementNS(NS, "g");
-  g.setAttribute("filter", ensureGooFilter("gk-delete-items-filter", BIN_GOO));
+  g.setAttribute("filter", ensureGooFilter("dl-delete-items-filter", BIN_GOO));
   layer.append(g);
   scope.append(document.body, layer);
 
@@ -201,7 +201,7 @@ export function deleteItems(root, scope) {
     const from = el.getBoundingClientRect(), to = mouth(), far = Math.hypot(to.x - from.left, to.y - from.top - from.height / 2) + ARC_PX;
     const parts = Array.from({ length: Math.min(200, Math.max(BEADS, Math.ceil(far / BEAD_PX))) }, make);
     // it pours in its own colour: what it looks like where it stands, or one it names (a photo, its photo's)
-    const own = getComputedStyle(el).getPropertyValue("--gk-delete-items-color").trim();
+    const own = getComputedStyle(el).getPropertyValue("--dl-delete-items-color").trim();
     const seen = seenAs(el);
     const colour = own || seen.colour;
     parts.forEach((e) => { e.style.fill = colour; });
@@ -260,9 +260,9 @@ export function deleteItems(root, scope) {
     const H = el.clientHeight - px(cs.paddingTop) - px(cs.paddingBottom) + 2 * LIFT_PX;
     if (cs.position === "static") el.style.position = "relative";
     el.style.isolation = "isolate";    // so the lift sits behind its content and still in front of the list
-    el.querySelector(":scope > .gk-delete-items-lift")?.remove();
+    el.querySelector(":scope > .dl-delete-items-lift")?.remove();
     const span = document.createElement("span");
-    span.className = "gk-delete-items-lift";
+    span.className = "dl-delete-items-lift";
     span.setAttribute("aria-hidden", "true");
     Object.assign(span.style, { position: "absolute", left: `${x0 - px(cs.borderLeftWidth)}px`, top: `${y0 - px(cs.borderTopWidth)}px`, width: `${w}px`, height: `${H}px`, borderRadius: `${LIFT_R}px`, background: colour, zIndex: "-1", pointerEvents: "none", opacity: "0" });
     el.append(span);
@@ -271,7 +271,7 @@ export function deleteItems(root, scope) {
   /** What the pour puts on a thing, taken off again. */
   const clear = (/** @type {HTMLElement} */ el) => {
     el.style.opacity = el.style.translate = el.style.clipPath = el.style.position = el.style.isolation = "";
-    el.querySelector(":scope > .gk-delete-items-lift")?.remove();
+    el.querySelector(":scope > .dl-delete-items-lift")?.remove();
   };
   /** When the first of a list goes, the next becomes the first, and usually loses the divider above it; that
       divider fades as the place closes, not all at once after (and comes back the same way on Undo). */

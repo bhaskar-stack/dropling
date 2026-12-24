@@ -83,7 +83,7 @@ const smooth = (t) => t * t * (3 - 2 * t);
 const lerp = (a, b, t) => a + (b - a) * t;
 
 /** @param {HTMLElement} root  @param {import("../core/mount.js").Scope} scope */
-export function datePicker(root, scope, { prefix = "gk-date-picker" } = {}) {
+export function datePicker(root, scope, { prefix = "dl-date-picker" } = {}) {
   const trigger = /** @type {HTMLElement} */ (root.querySelector(`.${prefix}-trigger`));
   const cal = /** @type {HTMLElement} */ (root.querySelector(`.${prefix}-calendar`));
   const view = /** @type {HTMLElement} */ (root.querySelector(`.${prefix}-view`));

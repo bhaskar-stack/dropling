@@ -1,6 +1,6 @@
 /* The components page in its frame (window.tsx): solid, so the dots behind it stop at its edge. */
 .window {
-  --gk-color-ground: var(--site-color-bg);
+  --dl-color-ground: var(--site-color-bg);
   height: 100%; display: flex; flex-direction: column; overflow: hidden; isolation: isolate;
   border: 1px solid var(--site-color-line); border-radius: 12px; background: var(--site-color-bg);
 }

@@ -1,4 +1,4 @@
-import { ExpandableCard } from "@/goo/components/expandable-card/expandable-card";
+import { ExpandableCard } from "@/dropling/components/expandable-card/expandable-card";
 
 export function Trips() {
   return (

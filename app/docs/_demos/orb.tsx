@@ -109,7 +109,7 @@ function Chat() {
   return (
     <DemoFrame heading="Assistant" status={phase === "thinking" ? "Thinking" : phase === "speaking" ? "Writing" : "Online"} className="w-full max-w-[440px]">
       <div className="flex flex-col gap-3">
-        <div className={`${bubble} max-w-[80%] self-end`} style={{ background: "var(--gk-color-accent)", color: "var(--gk-color-accent-contrast)" }}>
+        <div className={`${bubble} max-w-[80%] self-end`} style={{ background: "var(--dl-color-accent)", color: "var(--dl-color-accent-contrast)" }}>
           What&apos;s shipping this week?
         </div>
         <div className="flex items-end gap-2">

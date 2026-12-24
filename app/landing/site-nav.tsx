@@ -11,7 +11,7 @@ import { mount } from "../../core/mount.js";
 import { segmentedControl } from "../../engines/segmented-control.js";
 import "../../components/segmented-control/segmented-control.css";
 
-const PREFIX = "gk-segmented-control";
+const PREFIX = "dl-segmented-control";
 const PAGES = [["/", "Home"], ["/overview", "Components"], ["/docs/installation", "How to use"]] as const;
 
 export function SiteNav() {

@@ -5,26 +5,26 @@
   takes the accent; keyboard focus is the kit's focus bead, never a ring.
 */
 
-.gk-drop-target {
-  --gk-drop-target-ink: light-dark(#ececef, #252525);
-  --gk-drop-target-near: var(--gk-color-accent-text);
-  --gk-drop-target-frame: light-dark(#f6f6f7, #1b1b1b);
-  --gk-drop-target-rule: light-dark(rgba(0, 0, 0, .07), rgba(255, 255, 255, .07));
-  --gk-drop-target-status: var(--gk-color-accent-text);
+.dl-drop-target {
+  --dl-drop-target-ink: light-dark(#ececef, #252525);
+  --dl-drop-target-near: var(--dl-color-accent-text);
+  --dl-drop-target-frame: light-dark(#f6f6f7, #1b1b1b);
+  --dl-drop-target-rule: light-dark(rgba(0, 0, 0, .07), rgba(255, 255, 255, .07));
+  --dl-drop-target-status: var(--dl-color-accent-text);
 
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 18px;
 }
-.gk-drop-target[data-disabled] { opacity: .45; }
+.dl-drop-target[data-disabled] { opacity: .45; }
 
-.gk-drop-target-goo { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
-.gk-drop-target-goo g { fill: var(--gk-drop-target-ink); }
-.gk-drop-target-goo line { fill: none; stroke: var(--gk-drop-target-ink); stroke-linecap: round; }
+.dl-drop-target-goo { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
+.dl-drop-target-goo g { fill: var(--dl-drop-target-ink); }
+.dl-drop-target-goo line { fill: none; stroke: var(--dl-drop-target-ink); stroke-linecap: round; }
 
-.gk-drop-target-targets { display: flex; gap: 10px; }
-.gk-drop-target-target {
+.dl-drop-target-targets { display: flex; gap: 10px; }
+.dl-drop-target-target {
   position: relative;
   z-index: 1;
   flex: 1;
@@ -34,41 +34,41 @@
   gap: 4px;
   padding: 12px 6px 10px;
   border-radius: 16px;
-  color: var(--gk-color-muted);
+  color: var(--dl-color-muted);
   font-size: 12px;
   font-weight: 500;
   transition: color .18s;
 }
-.gk-drop-target-target[data-near],
-.gk-drop-target-target[data-aimed] { color: var(--gk-drop-target-near); }
-.gk-drop-target-icon { display: grid; place-items: center; width: 22px; height: 22px; }
-.gk-drop-target-count {
+.dl-drop-target-target[data-near],
+.dl-drop-target-target[data-aimed] { color: var(--dl-drop-target-near); }
+.dl-drop-target-icon { display: grid; place-items: center; width: 22px; height: 22px; }
+.dl-drop-target-count {
   min-width: 20px;
   padding: 1px 6px;
   border-radius: 10px;
   background: light-dark(rgb(0 0 0 / .06), rgb(255 255 255 / .08));
-  color: var(--gk-color-fg);
+  color: var(--dl-color-fg);
   font-size: 11px;
   font-variant-numeric: tabular-nums;
   text-align: center;
-  animation: gk-drop-target-pop .42s cubic-bezier(.3, 1.8, .5, 1);
+  animation: dl-drop-target-pop .42s cubic-bezier(.3, 1.8, .5, 1);
 }
-@keyframes gk-drop-target-pop { from { transform: scale(.6); } }
+@keyframes dl-drop-target-pop { from { transform: scale(.6); } }
 
 /* the list: a frame with a heading, holding one surface (drawn in the goo layer) with a rule between rows */
-.gk-drop-target-list:has(.gk-drop-target-head) {
-  border: 1px solid var(--gk-drop-target-rule);
+.dl-drop-target-list:has(.dl-drop-target-head) {
+  border: 1px solid var(--dl-drop-target-rule);
   border-radius: 16px;
-  background: var(--gk-drop-target-frame);
+  background: var(--dl-drop-target-frame);
 }
-.gk-drop-target-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 11px 16px 10px; }
-.gk-drop-target-heading { font-size: 13px; font-weight: 500; color: var(--gk-color-muted); }
-.gk-drop-target-status { font-family: var(--gk-font-mono, var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace)); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--gk-drop-target-status); }
-.gk-drop-target-items { display: flex; flex-direction: column; border-radius: 16px; }
+.dl-drop-target-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 11px 16px 10px; }
+.dl-drop-target-heading { font-size: 13px; font-weight: 500; color: var(--dl-color-muted); }
+.dl-drop-target-status { font-family: var(--dl-font-mono, var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace)); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--dl-drop-target-status); }
+.dl-drop-target-items { display: flex; flex-direction: column; border-radius: 16px; }
 /* the surface sits 1px inside the frame's edge, its corners 1px tighter so the two run parallel */
-.gk-drop-target-list:has(.gk-drop-target-head) .gk-drop-target-items { margin: 0 1px 1px; border-radius: 15px; }
-.gk-drop-target-item {
-  --gk-focus-bead-place: side;   /* a row in a column: the focus bead sits at the end nearer the pointer */
+.dl-drop-target-list:has(.dl-drop-target-head) .dl-drop-target-items { margin: 0 1px 1px; border-radius: 15px; }
+.dl-drop-target-item {
+  --dl-focus-bead-place: side;   /* a row in a column: the focus bead sits at the end nearer the pointer */
   position: relative;
   z-index: 1;
   display: flex;
@@ -78,7 +78,7 @@
   border: 0;
   border-radius: 16px;
   background: transparent;
-  color: var(--gk-color-fg);
+  color: var(--dl-color-fg);
   font: inherit;
   text-align: left;
   cursor: grab;
@@ -88,28 +88,28 @@
   -webkit-tap-highlight-color: transparent;
 }
 /* something picked up by a click: the places are what to click next */
-.gk-drop-target[data-holding] .gk-drop-target-target { cursor: pointer; }
-.gk-drop-target-item[data-dragging] { z-index: 3; cursor: grabbing; }
-.gk-drop-target-item[data-lifted] { z-index: 2; }
-.gk-drop-target-item:disabled { cursor: not-allowed; }
+.dl-drop-target[data-holding] .dl-drop-target-target { cursor: pointer; }
+.dl-drop-target-item[data-dragging] { z-index: 3; cursor: grabbing; }
+.dl-drop-target-item[data-lifted] { z-index: 2; }
+.dl-drop-target-item:disabled { cursor: not-allowed; }
 /* a rule between rows, held in from the edges; it goes with the row as the row crumbles */
-.gk-drop-target-item + .gk-drop-target-item::before {
-  content: ""; position: absolute; top: 0; left: 16px; right: 16px; height: 1px; background: var(--gk-drop-target-rule);
+.dl-drop-target-item + .dl-drop-target-item::before {
+  content: ""; position: absolute; top: 0; left: 16px; right: 16px; height: 1px; background: var(--dl-drop-target-rule);
 }
-.gk-drop-target-item[data-carried] + .gk-drop-target-item::before { opacity: 0; }   /* the hole has its own rounded edge */
-.gk-drop-target-mark { display: grid; place-items: center; width: 16px; height: 18px; flex: none; color: var(--gk-color-muted); }
-.gk-drop-target-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.gk-drop-target-label { font-size: 13px; font-weight: 500; line-height: 18px; }
-.gk-drop-target-description { font-size: 12px; line-height: 16px; color: var(--gk-color-muted); }
+.dl-drop-target-item[data-carried] + .dl-drop-target-item::before { opacity: 0; }   /* the hole has its own rounded edge */
+.dl-drop-target-mark { display: grid; place-items: center; width: 16px; height: 18px; flex: none; color: var(--dl-color-muted); }
+.dl-drop-target-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.dl-drop-target-label { font-size: 13px; font-weight: 500; line-height: 18px; }
+.dl-drop-target-description { font-size: 12px; line-height: 16px; color: var(--dl-color-muted); }
 
 /* a grid of tiles (layout="grid"): photos, files; the focus bead hangs below a tile, not beside it */
-.gk-drop-target[data-layout="grid"] .gk-drop-target-items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.gk-drop-target[data-layout="grid"] .gk-drop-target-list:has(.gk-drop-target-head) .gk-drop-target-items { margin: 0; padding: 0 10px 10px; }
-.gk-drop-target[data-layout="grid"] .gk-drop-target-item { --gk-focus-bead-place: below; padding: 5px; aspect-ratio: 1; border-radius: 12px; }
-.gk-drop-target[data-layout="grid"] :is(.gk-drop-target-text, .gk-drop-target-label) { display: block; width: 100%; height: 100%; }
-.gk-drop-target-empty { position: relative; z-index: 1; margin: 0; padding: 14px; font-size: 13px; color: var(--gk-color-muted); text-align: center; }
+.dl-drop-target[data-layout="grid"] .dl-drop-target-items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.dl-drop-target[data-layout="grid"] .dl-drop-target-list:has(.dl-drop-target-head) .dl-drop-target-items { margin: 0; padding: 0 10px 10px; }
+.dl-drop-target[data-layout="grid"] .dl-drop-target-item { --dl-focus-bead-place: below; padding: 5px; aspect-ratio: 1; border-radius: 12px; }
+.dl-drop-target[data-layout="grid"] :is(.dl-drop-target-text, .dl-drop-target-label) { display: block; width: 100%; height: 100%; }
+.dl-drop-target-empty { position: relative; z-index: 1; margin: 0; padding: 14px; font-size: 13px; color: var(--dl-color-muted); text-align: center; }
 /* before the engine runs, each surface paints itself */
-.gk-drop-target:not([data-mounted]) :is([data-panel], .gk-drop-target[data-layout="grid"] .gk-drop-target-item, .gk-drop-target-target) { background: var(--gk-drop-target-ink); }
+.dl-drop-target:not([data-mounted]) :is([data-panel], .dl-drop-target[data-layout="grid"] .dl-drop-target-item, .dl-drop-target-target) { background: var(--dl-drop-target-ink); }
 
-.gk-drop-target-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-@media (prefers-reduced-motion: reduce) { .gk-drop-target-count { animation: none; } }
+.dl-drop-target-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .dl-drop-target-count { animation: none; } }

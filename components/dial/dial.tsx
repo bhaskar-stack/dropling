@@ -44,7 +44,7 @@ export interface DialProps {
   position?: number;
   /** Where things are now, as a place between stops (a room's temperature): a faint second marker, with drops running from it into the marker while they're apart. */
   ghost?: number;
-  /** A knob in the middle: a ridged edge and a pointer that turns with the marker. Turn it off to draw your own (give it the class gk-dial-knob). */
+  /** A knob in the middle: a ridged edge and a pointer that turns with the marker. Turn it off to draw your own (give it the class dl-dial-knob). */
   cap?: boolean;
   /** Fill the groove from the first stop up to the marker: for amounts (a timer, a speed), not modes. */
   fill?: boolean;
@@ -65,7 +65,7 @@ export interface DialProps {
   "aria-labelledby"?: string;
 }
 
-const PREFIX = "gk-dial";
+const PREFIX = "dl-dial";
 /* the track is drawn in a 100-unit box, so it scales with the dial */
 const R = RING * 100, DOT_U = DOT * 100;
 /* the ticks stand just outside the groove, a firm stop's longer */
@@ -127,7 +127,7 @@ export function Dial({
   return (
     <>
       <div ref={root} className={`${PREFIX} ${className}`.trim()} data-disabled={disabled ? "" : undefined}
-        style={{ "--gk-dial-at": `${markerDeg}deg`, ...style } as CSSProperties}>
+        style={{ "--dl-dial-at": `${markerDeg}deg`, ...style } as CSSProperties}>
         <svg className={`${PREFIX}-track`} viewBox="0 0 100 100" aria-hidden="true">
           {ring
             ? <circle className={`${PREFIX}-groove`} strokeWidth={DOT_U * 2 + 2.6} cx="50" cy="50" r={R} />
@@ -149,13 +149,13 @@ export function Dial({
         <div ref={face} className={`${PREFIX}-face`} role="slider" tabIndex={disabled ? -1 : 0}
           aria-valuemin={0} aria-valuemax={n - 1} aria-valuenow={at} aria-valuetext={getValueText(stop)}
           aria-orientation="horizontal" aria-disabled={disabled || undefined} onKeyDown={onKeyDown} {...aria}>
-          {cap && <span className={`${PREFIX}-cap`} aria-hidden="true"><span className={`${PREFIX}-pointer gk-dial-knob`} /></span>}
+          {cap && <span className={`${PREFIX}-cap`} aria-hidden="true"><span className={`${PREFIX}-pointer dl-dial-knob`} /></span>}
           {/* with the knob in the middle, nothing sits on it unless you give it something */}
           {(children !== undefined || !cap) && <div className={`${PREFIX}-centre`}>{typeof children === "function" ? children(stop) : children ?? stop.label}</div>}
         </div>
         {showLabels !== false && stops.map((s, i) => (showLabels === true || showLabels(s, i)) && (
           <span key={s.value} aria-hidden="true" className={`${PREFIX}-label`} data-active={i === at ? "" : undefined}
-            style={{ "--gk-dial-angle": `${stopAngle(i, n, sweep, start)}deg` } as CSSProperties}>{s.icon ?? s.label}</span>
+            style={{ "--dl-dial-angle": `${stopAngle(i, n, sweep, start)}deg` } as CSSProperties}>{s.icon ?? s.label}</span>
         ))}
       </div>
       {name && <input type="hidden" name={name} value={stop.value} />}

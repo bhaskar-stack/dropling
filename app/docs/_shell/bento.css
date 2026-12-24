@@ -13,9 +13,9 @@
   padding: 52px 20px 32px;
   border: .5px solid var(--site-color-line);
   border-radius: 16px;
-  --gk-hover-bead: none;      /* enough goes on here already; it still shows where the keyboard is */
-  --gk-color-ground: color-mix(in srgb, var(--site-color-fg) 6%, var(--site-color-bg));
-  background: var(--gk-color-ground);
+  --dl-hover-bead: none;      /* enough goes on here already; it still shows where the keyboard is */
+  --dl-color-ground: color-mix(in srgb, var(--site-color-fg) 6%, var(--site-color-bg));
+  background: var(--dl-color-ground);
 }
 /* a small one is short, and holds things that are short */
 .bento-card[data-size="small"] { min-height: 264px; gap: 12px; padding: 44px 16px 24px; }

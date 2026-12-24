@@ -5,14 +5,14 @@
   the track fills with the accent and the knob takes what reads on it.
 */
 
-.gk-switch {
-  --gk-switch-track: color-mix(in srgb, var(--gk-color-fg) 12%, var(--gk-color-ground, transparent));
-  --gk-switch-track-hover: color-mix(in srgb, var(--gk-color-fg) 19%, var(--gk-color-ground, transparent));
+.dl-switch {
+  --dl-switch-track: color-mix(in srgb, var(--dl-color-fg) 12%, var(--dl-color-ground, transparent));
+  --dl-switch-track-hover: color-mix(in srgb, var(--dl-color-fg) 19%, var(--dl-color-ground, transparent));
   /* a white accent is taken down a touch, or a list of these is the brightest thing on a dark page; colours are left as they are */
-  --gk-switch-track-on: oklch(from var(--gk-color-accent) min(l, .905) c h);
-  --gk-switch-knob: var(--gk-color-muted);
+  --dl-switch-track-on: oklch(from var(--dl-color-accent) min(l, .905) c h);
+  --dl-switch-knob: var(--dl-color-muted);
   /* on, the knob sits on the accent, so it takes what reads on the accent: white on a colour, dark on a white accent */
-  --gk-switch-knob-on: var(--gk-color-accent-contrast);
+  --dl-switch-knob-on: var(--dl-color-accent-contrast);
 
   position: relative;
   display: inline-block;
@@ -22,7 +22,7 @@
   padding: 0;
   border: 0;
   border-radius: 999px;
-  background: var(--gk-switch-track);
+  background: var(--dl-switch-track);
   cursor: pointer;
   outline: none;
   vertical-align: middle;
@@ -31,17 +31,17 @@
 }
 /* small: the same switch scaled down whole, knob and goo with it (the goo layer
    has a viewBox), keeping the 52 × 30 proportions so nothing is squeezed */
-.gk-switch[data-size="sm"] { width: calc(20px * 52 / 30); height: 20px; }
-.gk-switch:not(:disabled):hover { background: var(--gk-switch-track-hover); }
-.gk-switch[aria-checked="true"],
-.gk-switch[aria-checked="true"]:not(:disabled):hover { background: var(--gk-switch-track-on); }
+.dl-switch[data-size="sm"] { width: calc(20px * 52 / 30); height: 20px; }
+.dl-switch:not(:disabled):hover { background: var(--dl-switch-track-hover); }
+.dl-switch[aria-checked="true"],
+.dl-switch[aria-checked="true"]:not(:disabled):hover { background: var(--dl-switch-track-on); }
 /* keyboard focus: the track deepens, as on hover, never a ring */
-.gk-switch:focus-visible { background: var(--gk-switch-track-hover); }
-.gk-switch[aria-checked="true"]:focus-visible { background: color-mix(in srgb, var(--gk-switch-track-on) 82%, var(--gk-color-fg)); }
-.gk-switch:disabled { opacity: .45; cursor: not-allowed; }
+.dl-switch:focus-visible { background: var(--dl-switch-track-hover); }
+.dl-switch[aria-checked="true"]:focus-visible { background: color-mix(in srgb, var(--dl-switch-track-on) 82%, var(--dl-color-fg)); }
+.dl-switch:disabled { opacity: .45; cursor: not-allowed; }
 
 /* the knob: one ink, with a soft shadow laid over the goo's outline */
-.gk-switch-goo {
+.dl-switch-goo {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -49,10 +49,10 @@
   overflow: visible;
   pointer-events: none;
 }
-.gk-switch-goo g { fill: var(--gk-switch-knob); stroke: var(--gk-switch-knob); transition: fill .22s ease, stroke .22s ease; }
-.gk-switch[aria-checked="true"] .gk-switch-goo g { fill: var(--gk-switch-knob-on); stroke: var(--gk-switch-knob-on); }
-.gk-switch-neck { fill: none; stroke-linecap: round; }
+.dl-switch-goo g { fill: var(--dl-switch-knob); stroke: var(--dl-switch-knob); transition: fill .22s ease, stroke .22s ease; }
+.dl-switch[aria-checked="true"] .dl-switch-goo g { fill: var(--dl-switch-knob-on); stroke: var(--dl-switch-knob-on); }
+.dl-switch-neck { fill: none; stroke-linecap: round; }
 
 @media (prefers-reduced-motion: reduce) {
-  .gk-switch, .gk-switch-goo g { transition: none; }
+  .dl-switch, .dl-switch-goo g { transition: none; }
 }

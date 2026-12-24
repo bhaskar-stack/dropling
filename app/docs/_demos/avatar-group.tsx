@@ -51,8 +51,8 @@ function Waitlist() {
   return (
     <DemoFrame heading="Waitlist" status={`${people.length} joined today`} className="w-[22rem]">
       <form onSubmit={join} className="flex gap-2">
-        <label className="sr-only" htmlFor="gk-demo-waitlist-email">Email</label>
-        <input id="gk-demo-waitlist-email" type="email" autoComplete="email" placeholder="you@example.com" value={email} disabled={joined}
+        <label className="sr-only" htmlFor="dl-demo-waitlist-email">Email</label>
+        <input id="dl-demo-waitlist-email" type="email" autoComplete="email" placeholder="you@example.com" value={email} disabled={joined}
           onChange={(e) => setEmail(e.target.value)}
           className="text-field flex-1" />
         <button type="submit" disabled={joined} className="cta">

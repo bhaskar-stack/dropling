@@ -75,8 +75,8 @@ function Place({ m }: { m: Msg }) {
   return (
     <div ref={el} className="relative aspect-[288/176] w-[200px] self-end overflow-hidden rounded-xl [&_svg]:absolute [&_svg]:inset-0 [&_svg]:size-full">
       {MAP}
-      <span className="absolute top-1/2 left-1/2 -mt-1.5 -ml-1.5 size-3 rounded-full border-2 border-white bg-[color:var(--gk-color-accent)]" />
-      <span className="absolute top-2 left-2 rounded-lg px-2 py-1 text-[12px] leading-none font-semibold text-fg" style={{ background: "var(--gk-color-bg)" }}>{where}</span>
+      <span className="absolute top-1/2 left-1/2 -mt-1.5 -ml-1.5 size-3 rounded-full border-2 border-white bg-[color:var(--dl-color-accent)]" />
+      <span className="absolute top-2 left-2 rounded-lg px-2 py-1 text-[12px] leading-none font-semibold text-fg" style={{ background: "var(--dl-color-bg)" }}>{where}</span>
     </div>
   );
 }
