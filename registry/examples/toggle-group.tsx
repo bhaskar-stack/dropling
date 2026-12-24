@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { ToggleGroup } from "@/goo/components/toggle-group/toggle-group";
 

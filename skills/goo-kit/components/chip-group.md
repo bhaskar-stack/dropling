@@ -9,6 +9,8 @@ npx shadcn@latest add bhaskar-stack/goo-kit/chip-group
 ## Example
 
 ```tsx
+"use client";
+
 import { useState } from "react";
 import { ChipGroup, type ChipSet } from "@/goo/components/chip-group/chip-group";
 

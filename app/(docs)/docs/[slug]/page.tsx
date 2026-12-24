@@ -16,7 +16,7 @@ import { READY, entryBySlug } from "../../../../registry/entries";
 import { DEMOS } from "../../../docs/_demos";
 import { CodeBlock } from "../../../docs/_shell/code-block";
 import { Command, Files } from "../../../docs/_shell/get";
-import { asFile, pick } from "../../../docs/_shell/picks";
+import { pick } from "../../../docs/_shell/picks";
 import { TickToc, type TocItem } from "../../../docs/_shell/tick-toc";
 import { Page, Section } from "../../../docs/_shell/page-parts";
 
@@ -117,7 +117,7 @@ async function Entry({ params }: { params: PageProps<"/docs/[slug]">["params"] }
         </p>
         <Command name={name} />
         <Files name={name} files={files} />
-        <CodeBlock label="Example" code={asFile(code)} />
+        <CodeBlock label="Example" code={code} />
       </Section>
 
       <Section id="props" title="Props">

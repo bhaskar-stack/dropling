@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { ProgressSteps } from "@/goo/components/progress-steps/progress-steps";
 

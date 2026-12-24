@@ -9,6 +9,8 @@ npx shadcn@latest add bhaskar-stack/goo-kit/pull-to-refresh
 ## Example
 
 ```tsx
+"use client";
+
 import { useState } from "react";
 import { PullToRefresh, PullToRefreshItem } from "@/goo/components/pull-to-refresh/pull-to-refresh";
 

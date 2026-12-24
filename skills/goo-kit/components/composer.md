@@ -9,6 +9,8 @@ npx shadcn@latest add bhaskar-stack/goo-kit/composer
 ## Example
 
 ```tsx
+"use client";
+
 import { File01Icon, Image01Icon } from "@hugeicons/core-free-icons";
 import { Composer, ComposerFiles, ComposerPhotos } from "@/goo/components/composer/composer";
 

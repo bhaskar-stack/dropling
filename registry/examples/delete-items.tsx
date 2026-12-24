@@ -1,3 +1,5 @@
+"use client";
+
 import { useRef, useState } from "react";
 import { DeleteItems, flip, type DeleteItemsHandle } from "@/goo/components/delete-items/delete-items";
 

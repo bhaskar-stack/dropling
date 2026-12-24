@@ -9,6 +9,8 @@ npx shadcn@latest add bhaskar-stack/goo-kit/checkbox-list
 ## Example
 
 ```tsx
+"use client";
+
 import { useState } from "react";
 import { CheckboxList } from "@/goo/components/checkbox-list/checkbox-list";
 

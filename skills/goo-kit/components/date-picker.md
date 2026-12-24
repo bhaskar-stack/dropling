@@ -9,6 +9,8 @@ npx shadcn@latest add bhaskar-stack/goo-kit/date-picker
 ## Example
 
 ```tsx
+"use client";
+
 import { useState } from "react";
 import { DatePicker } from "@/goo/components/date-picker/date-picker";
 

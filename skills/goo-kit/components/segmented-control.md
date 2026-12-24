@@ -9,6 +9,8 @@ npx shadcn@latest add bhaskar-stack/goo-kit/segmented-control
 ## Example
 
 ```tsx
+"use client";
+
 import { useState } from "react";
 import { SegmentedControl } from "@/goo/components/segmented-control/segmented-control";
 

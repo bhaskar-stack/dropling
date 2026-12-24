@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { RangeSlider } from "@/goo/components/range-slider/range-slider";
 

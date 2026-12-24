@@ -1,3 +1,5 @@
+"use client";
+
 import { useRef } from "react";
 import { Tick01Icon } from "@hugeicons/core-free-icons";
 import { ToastStack, type ToastStackHandle } from "@/goo/components/toast-stack/toast-stack";

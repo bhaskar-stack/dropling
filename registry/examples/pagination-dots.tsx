@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { PaginationDots } from "@/goo/components/pagination-dots/pagination-dots";
 

@@ -1,3 +1,5 @@
+"use client";
+
 import { useRef, useState } from "react";
 import { AddToCart, CartCount } from "@/goo/components/add-to-cart/add-to-cart";
 

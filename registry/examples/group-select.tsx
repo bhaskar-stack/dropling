@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { GroupSelect } from "@/goo/components/group-select/group-select";
 
