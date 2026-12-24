@@ -18,7 +18,7 @@ export function Command({ name, prompt }: { name: string; prompt?: string }) {
     return { value, label: value, content: <div className="get-command"><code>{code}</code><CopyButton code={code} what="the command" /></div> };
   });
   if (prompt) ways.push({
-    value: "agent", label: "Agent",
+    value: "agent", label: "agent",
     content: <div className="get-command" data-prompt=""><p><code>{prompt.split("\n")[0].replace(/\.$/, "…")}</code><span>The full prompt for your coding agent.</span></p><CopyButton code={prompt} what="the prompt" /></div>,
   });
   return <Tabs aria-label={prompt ? "Ways to add it" : "Package manager"} items={ways} />;
