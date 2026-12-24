@@ -9,6 +9,8 @@
   CSS for the line: stroke: <the layer's ink>; stroke-linecap: round; fill: none.
 */
 
+import { paintAttr } from "./paint.js";
+
 /** Window Seat's neck: reads as 2–4px once the filter has softened it, at rest and on the move. */
 export const NECK_WIDTH = 3;
 
@@ -19,11 +21,11 @@ export const NECK_WIDTH = 3;
  * @param {number} width  px; 0 hides it
  */
 export function neck(line, a, b, width) {
-  line.setAttribute("x1", a.x.toFixed(2));
-  line.setAttribute("y1", a.y.toFixed(2));
-  line.setAttribute("x2", b.x.toFixed(2));
-  line.setAttribute("y2", b.y.toFixed(2));
-  line.setAttribute("stroke-width", Math.max(0, width).toFixed(2));
+  paintAttr(line, "x1", a.x.toFixed(2));
+  paintAttr(line, "y1", a.y.toFixed(2));
+  paintAttr(line, "x2", b.x.toFixed(2));
+  paintAttr(line, "y2", b.y.toFixed(2));
+  paintAttr(line, "stroke-width", Math.max(0, width).toFixed(2));
 }
 
 /**

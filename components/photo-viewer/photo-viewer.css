@@ -53,7 +53,8 @@
   pointer-events: none;
 }
 .gk-photo-viewer-stage:not([data-open]):not([data-busy]) { visibility: hidden; }
-.gk-photo-viewer-stage[data-open] { pointer-events: auto; }
+.gk-photo-viewer-stage[data-open] { pointer-events: auto; user-select: none; -webkit-user-select: none; }
+.gk-photo-viewer-stage[data-dragging], .gk-photo-viewer-stage[data-dragging] * { cursor: grabbing; }
 .gk-photo-viewer-scrim {
   position: absolute;
   inset: 0;
@@ -63,7 +64,8 @@
   cursor: zoom-out;
 }
 .gk-photo-viewer-frame { position: absolute; inset: var(--gk-photo-viewer-frame-inset); pointer-events: none; }
-.gk-photo-viewer-flight { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+/* cut to the viewer's own box, corners and all: a photo swiped aside goes behind its edge, and its ink with it */
+.gk-photo-viewer-flight { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; border-radius: inherit; pointer-events: none; }
 .gk-photo-viewer-goo { fill: var(--gk-photo-viewer-ink); }
 .gk-photo-viewer-neck { stroke: none; }   /* a tapered shape, filled with the ink */
 

@@ -26,6 +26,7 @@
 import { spring, SPRINGS } from "../core/spring.js";
 import { ensureGooFilter } from "../core/filter.js";
 import { neck } from "../core/neck.js";
+import { paintAttr } from "../core/paint.js";
 
 const NS = "http://www.w3.org/2000/svg";
 
@@ -62,7 +63,7 @@ export function rating(root, scope, { outline = ".gk-rating-outline", item = '[r
   const make = (tag, cls) => { const e = document.createElementNS(NS, tag); if (cls) e.setAttribute("class", cls); return e; };
   const line = make("line", `${prefix}-neck`);
   const cores = Array.from({ length: count + 1 }, () => make("circle"));   // one per star, and the travelling one's last
-  const stars = Array.from({ length: count + 1 }, () => { const s = make("path", `${prefix}-star`); s.setAttribute("d", STAR_PATH); return s; });
+  const stars = Array.from({ length: count + 1 }, () => { const s = make("path", `${prefix}-star`); paintAttr(s, "d", STAR_PATH); return s; });
   goo.append(line, ...cores);
   sharp.append(...stars);
   svg.append(goo, sharp);
@@ -101,17 +102,17 @@ export function rating(root, scope, { outline = ".gk-rating-outline", item = '[r
     });
     fills.forEach((f, i) => {
       const k = wants[i] || f.x > 0.06 ? Math.max(0, f.x) : 0;   // a melted star doesn't bounce back as a speck
-      stars[i].setAttribute("transform", `translate(${centres[i].toFixed(2)} ${y.toFixed(2)}) scale(${k.toFixed(3)}) translate(${-STAR_BOX / 2} ${-STAR_BOX / 2})`);
-      cores[i].setAttribute("cx", centres[i].toFixed(2));
-      cores[i].setAttribute("cy", y.toFixed(2));
-      cores[i].setAttribute("r", (CORE_R * k).toFixed(2));
+      paintAttr(stars[i], "transform", `translate(${centres[i].toFixed(2)} ${y.toFixed(2)}) scale(${k.toFixed(3)}) translate(${-STAR_BOX / 2} ${-STAR_BOX / 2})`);
+      paintAttr(cores[i], "cx", centres[i].toFixed(2));
+      paintAttr(cores[i], "cy", y.toFixed(2));
+      paintAttr(cores[i], "r", (CORE_R * k).toFixed(2));
     });
     // the travelling star, stretched along the row by the squash
     const k = Math.max(0, head.size.x), s = squash.x;
-    stars[count].setAttribute("transform", `translate(${hx.toFixed(2)} ${y.toFixed(2)}) scale(${(k * (1 + s)).toFixed(3)} ${(k * (1 - s * 0.6)).toFixed(3)}) translate(${-STAR_BOX / 2} ${-STAR_BOX / 2})`);
-    cores[count].setAttribute("cx", hx.toFixed(2));
-    cores[count].setAttribute("cy", y.toFixed(2));
-    cores[count].setAttribute("r", (CORE_R * k).toFixed(2));
+    paintAttr(stars[count], "transform", `translate(${hx.toFixed(2)} ${y.toFixed(2)}) scale(${(k * (1 + s)).toFixed(3)} ${(k * (1 - s * 0.6)).toFixed(3)}) translate(${-STAR_BOX / 2} ${-STAR_BOX / 2})`);
+    paintAttr(cores[count], "cx", hx.toFixed(2));
+    paintAttr(cores[count], "cy", y.toFixed(2));
+    paintAttr(cores[count], "r", (CORE_R * k).toFixed(2));
     // the neck: to the nearest star behind it that's still there, while it moves; it thins as they part and snaps past a star
     const back = head.x.target >= hx ? -1 : 1;
     let j = -1;

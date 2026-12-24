@@ -33,6 +33,7 @@ import { spring, SPRINGS, reduced } from "../core/spring.js";
 import { ensureGooFilter } from "../core/filter.js";
 import { neck } from "../core/neck.js";
 import { LIFE } from "../core/lifecycle.js";
+import { paintAttr } from "../core/paint.js";
 
 const NS = "http://www.w3.org/2000/svg";
 
@@ -108,11 +109,11 @@ export function checkboxList(root, scope, {
   function paint() {
     blobs.forEach((b) => {
       const k = Math.max(0, b.s.x), w = b.w * k, h = b.h * k;
-      b.rect.setAttribute("x", (b.x - w / 2).toFixed(2));
-      b.rect.setAttribute("y", (b.y - h / 2).toFixed(2));
-      b.rect.setAttribute("width", w.toFixed(2));
-      b.rect.setAttribute("height", h.toFixed(2));
-      b.rect.setAttribute("rx", (b.r * k).toFixed(2));
+      paintAttr(b.rect, "x", (b.x - w / 2).toFixed(2));
+      paintAttr(b.rect, "y", (b.y - h / 2).toFixed(2));
+      paintAttr(b.rect, "width", w.toFixed(2));
+      paintAttr(b.rect, "height", h.toFixed(2));
+      paintAttr(b.rect, "rx", (b.r * k).toFixed(2));
     });
     bands.forEach((n, i) => {
       const a = blobs[i], b = blobs[i + 1];

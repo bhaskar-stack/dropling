@@ -28,6 +28,7 @@ import { spring, animate, SPRINGS, reduced } from "../core/spring.js";
 import { ensureGooFilter } from "../core/filter.js";
 import { neck } from "../core/neck.js";
 import { LIFE } from "../core/lifecycle.js";
+import { paintAttr } from "../core/paint.js";
 
 const NS = "http://www.w3.org/2000/svg";
 
@@ -85,9 +86,9 @@ export function swipeToConfirm(root, scope, { confirmed: startConfirmed = false,
   /** A rounded square (or oblong, stretched) at its centre, by its half sizes. */
   const square = (el, cx, cy, hw, hh) => {
     hw = Math.max(0, hw); hh = Math.max(0, hh);
-    el.setAttribute("x", (cx - hw).toFixed(2)); el.setAttribute("y", (cy - hh).toFixed(2));
-    el.setAttribute("width", (hw * 2).toFixed(2)); el.setAttribute("height", (hh * 2).toFixed(2));
-    el.setAttribute("rx", Math.min(THUMB_CORNER, hw, hh).toFixed(2));
+    paintAttr(el, "x", (cx - hw).toFixed(2)); paintAttr(el, "y", (cy - hh).toFixed(2));
+    paintAttr(el, "width", (hw * 2).toFixed(2)); paintAttr(el, "height", (hh * 2).toFixed(2));
+    paintAttr(el, "rx", Math.min(THUMB_CORNER, hw, hh).toFixed(2));
   };
   const measure = () => {
     W = root.clientWidth;
@@ -139,15 +140,15 @@ export function swipeToConfirm(root, scope, { confirmed: startConfirmed = false,
     square(end, x1, cy, er, er);
     // the arm: out of the end towards the thumb, reaching it as the two join
     const len = Math.max(0, d) * smooth(rc), tipX = x1 - len;
-    tip.setAttribute("cx", tipX.toFixed(2));
-    tip.setAttribute("cy", cy.toFixed(2));
-    tip.setAttribute("r", (rc > 0.06 ? R * (0.22 + 0.35 * rc) : 0).toFixed(2));
+    paintAttr(tip, "cx", tipX.toFixed(2));
+    paintAttr(tip, "cy", cy.toFixed(2));
+    paintAttr(tip, "r", (rc > 0.06 ? R * (0.22 + 0.35 * rc) : 0).toFixed(2));
     neck(arm, { x: x1, y: cy }, { x: tipX, y: cy }, rc > 0.06 ? R * 0.75 * rc : 0);
 
     // the icons: the arrow rides the thumb; the tick grows in the end once it has swallowed
     const at = (el, cx, scale, opacity) => {
-      el.setAttribute("transform", `translate(${cx.toFixed(2)} ${cy.toFixed(2)}) scale(${scale.toFixed(3)}) translate(-12 -12)`);
-      el.setAttribute("opacity", opacity.toFixed(3));
+      paintAttr(el, "transform", `translate(${cx.toFixed(2)} ${cy.toFixed(2)}) scale(${scale.toFixed(3)}) translate(-12 -12)`);
+      paintAttr(el, "opacity", opacity.toFixed(3));
     };
     const iconScale = (R * 2) / 40;
     at(arrow, tx, iconScale * k, clamp01(k * 1.4 - 0.4));

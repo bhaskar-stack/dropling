@@ -65,7 +65,7 @@ export function useTee3D(from: string, label: string) {
   useEffect(() => {
     const wrap = target.current!, cv = canvas.current!;
     let alive = true, cleanup = () => {};
-    (async () => {
+    const build = async () => {
       const T = await import("three");
       const [{ GLTFLoader }, { DRACOLoader }, { RoomEnvironment }] = await Promise.all([
         import("three/addons/loaders/GLTFLoader.js"),
@@ -284,8 +284,12 @@ export function useTee3D(from: string, label: string) {
         meshes.forEach((m) => m.geometry.dispose());
         cloth.dispose(); pmrem.dispose(); draco.dispose(); renderer.dispose();
       };
-    })();
-    return () => { alive = false; cleanup(); };
+    };
+    /* it's made when it's about to be seen, not before: it's a scene to download and shaders to compile, and in Safari that
+       holds up everything else on the page that's being drawn */
+    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); build(); } }, { rootMargin: "200px" });
+    near.observe(wrap);
+    return () => { alive = false; near.disconnect(); cleanup(); };
   }, []);
 
   const art = (

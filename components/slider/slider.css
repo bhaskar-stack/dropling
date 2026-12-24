@@ -17,7 +17,7 @@
   position: relative;
   width: var(--gk-slider-width, 300px);
   padding-top: 58px;                                              /* room for the bubble to rise into */
-  touch-action: none;
+  touch-action: pan-y;            /* a finger going up or down is scrolling the page, not setting the value */
   user-select: none;
   outline: none;
   cursor: pointer;

@@ -28,6 +28,7 @@
 
 import { spring, reduced, requestPaint } from "../core/spring.js";
 import { ensureGooFilter } from "../core/filter.js";
+import { paintAttr } from "../core/paint.js";
 
 const NS = "http://www.w3.org/2000/svg";
 
@@ -161,9 +162,9 @@ export function deleteItems(root, scope) {
       d.parts.forEach((bead, i) => {
         const q = i / (d.parts.length - 1), u = tail + (reach - tail) * q, p = along(a, b, u);
         const rad = !started ? 0 : (HEAD_PX + (rootR - HEAD_PX) * (1 - q) ** 2.8) * grow;
-        bead.setAttribute("cx", p.x.toFixed(2));
-        bead.setAttribute("cy", p.y.toFixed(2));
-        bead.setAttribute("r", Math.max(0, rad).toFixed(2));
+        paintAttr(bead, "cx", p.x.toFixed(2));
+        paintAttr(bead, "cy", p.y.toFixed(2));
+        paintAttr(bead, "r", Math.max(0, rad).toFixed(2));
       });
       // the bin gulps as the last of each goes in (and as each starts to come back out)
       if (d.pull == null && !d.landed && (d.back ? ms < TAIL_AT + TAIL_MS * 0.5 : tail >= 0.85)) { d.landed = true; gulp.kick(GULP_KICK); requestPaint(); }
@@ -194,7 +195,7 @@ export function deleteItems(root, scope) {
 
   /** One pour, starting now: its band, in its own colour, and the thing measured where it stands. */
   function begin(/** @type {HTMLElement} */ el, /** @type {boolean} */ back, /** @type {() => void} */ done) {
-    const make = () => { const e = document.createElementNS(NS, "circle"); e.setAttribute("r", "0"); g.append(e); return e; };
+    const make = () => { const e = document.createElementNS(NS, "circle"); paintAttr(e, "r", "0"); g.append(e); return e; };
     // measured without anything left on it, so the mouth sits on its real left end
     el.style.translate = el.style.clipPath = "";
     const from = el.getBoundingClientRect(), to = mouth(), far = Math.hypot(to.x - from.left, to.y - from.top - from.height / 2) + ARC_PX;

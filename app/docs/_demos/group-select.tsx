@@ -18,14 +18,16 @@ const SEATS = SEAT_ROWS.map((r) => Array.from({ length: 11 }, (_, i): Seat | nul
   return { id, label: String(n), name: `Row ${r}, seat ${n}`, disabled: TAKEN.has(id) };
 }));
 
+/* ten seats and an aisle only fit a phone a little smaller */
+const FITS = "max-sm:[--gk-group-select-seat:24px]! max-sm:[&_.gk-group-select-row]:gap-[3px]!";
+
 function Cinema() {
   const [size, setSize] = useState(3);
   const [picked, setPicked] = useState<string[]>([]);
   return (
     <div className="flex flex-col items-center gap-4">
       <div className="h-1 w-56 rounded-full bg-current opacity-15" aria-hidden="true" />
-      <GroupSelect aria-label="Seats" rows={SEATS} rowLabels={SEAT_ROWS} size={size} defaultValue="E4" onValueChange={(_, s) => setPicked(s)}
-        className="max-sm:[--gk-group-select-seat:24px]! max-sm:[&_.gk-group-select-row]:gap-[3px]!" />
+      <GroupSelect aria-label="Seats" rows={SEATS} rowLabels={SEAT_ROWS} size={size} defaultValue="E4" onValueChange={(_, s) => setPicked(s)} className={FITS} />
       <div className="flex items-center gap-3">
         <Stepper aria-label="Party size" value={size} onValueChange={setSize} min={1} max={6} />
         <span className="text-xs text-muted">{picked.length ? `${picked[0]}–${picked[picked.length - 1].replace(/^\D+/, "")} · €${picked.length * 11}` : "Doesn't fit there"}</span>
@@ -55,7 +57,7 @@ export function Demos() {
     <DemoStage tall scenes={[
       { name: "Cinema", demo: <Cinema /> },
       { name: "Meeting", demo: <Meeting /> },
-      { name: "Disabled", demo: <GroupSelect aria-label="Seats" rows={SEATS.slice(0, 2)} rowLabels={SEAT_ROWS} size={2} defaultValue="D6" disabled /> },
+      { name: "Disabled", demo: <GroupSelect aria-label="Seats" rows={SEATS.slice(0, 2)} rowLabels={SEAT_ROWS} size={2} defaultValue="D6" disabled className={FITS} /> },
     ]} />
   );
 }

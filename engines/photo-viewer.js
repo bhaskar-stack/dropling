@@ -14,6 +14,13 @@
   with one open, the open one gathers and drips home as the next pours out of
   its own slot.
 
+  A photo can be held, too. Swiped sideways it goes with the finger, and past
+  a point (or on a flick) it lets go: it's off home, and the next one pours
+  out. Pulled down it shrinks in the hand and the grid comes back up round it,
+  with the drop there in its slot, so you can see where letting go will send
+  it. Short of that it springs back. With no photo that way it only gives a
+  little, like something tied on. A finger going up is left to the page.
+
   Only the shapes are goo, never the photo: the photo is shown through a mask
   made of goo shapes (the blob, the flood and its tongues), so its edge goes
   liquid while the picture stays sharp, and once it's landed the mask is a
@@ -29,10 +36,13 @@
     index()        the photo open, or null
     src(i)         a photo's full-size source
     aspect(i)      its width over its height, if known (else read from the thumbnail)
+    onStep(by)     swiped to the previous (-1) or the next (1)
+    onClose()      pulled down and let go
 */
 
 import { spring, reduced } from "../core/spring.js";
 import { ensureGooFilter, GOO } from "../core/filter.js";
+import { paintAttr } from "../core/paint.js";
 
 const SVG = "http://www.w3.org/2000/svg";
 const DROP_PX = 6;            // the drop left in the slot: big enough to see over a dimmed grid, small beside a thumbnail
@@ -61,6 +71,13 @@ const FLOOD_FROM = 0.82;      // the flood starts as the blob arrives, not after
 const HOME_FROM = 0.42;       // closing, it heads home once it's gathered most of the way
 const HOME_AT = 0.03;         // and it's home this close: the thumbnail takes over rather than wait out the spring's crawl
 
+/* held: how far (as a share of the photo's own side) or how fast (px per ms) it has to go before it lets go */
+const SWIPE_AT = 0.24, PULL_AT = 0.26, FLICK = 0.4;
+const SLOP_PX = 5;            // it has to move this far before a press is a drag, not a tap: far enough to tell which way it's going
+const GIVE_PX = 44;           // the most a photo gives where there's nowhere to go
+const PULL_SHRINK = 0.34;     // pulled all the way down, it's this much smaller
+const RETURN = { stiffness: 340, damping: 27 };   // let go too soon: back to its place, with a touch of give
+
 /* the goo the mask is made of: soft enough for round tongues on a neck, tight enough that tongues don't join */
 const MASK_GOO = { blur: 7, alpha: 22, bias: -9.5, crisp: false, region: [20, 20] };
 
@@ -72,17 +89,19 @@ const round = (c, r) => ({ x: c.x - r, y: c.y - r, w: r * 2, h: r * 2, r });
 const centre = (r) => ({ x: r.x + r.w / 2, y: r.y + r.h / 2 });
 const grow = (r, by) => ({ x: r.x - by, y: r.y - by, w: r.w + by * 2, h: r.h + by * 2, r: Math.max(0, r.r + by) });
 const scale = (r, k) => grow(r, (Math.min(r.w, r.h) / 2) * (k - 1));
+/* the further it's pulled the less it moves, and never past the most */
+const give = (d) => Math.sign(d) * GIVE_PX * (1 - Math.exp(-Math.abs(d) / (GIVE_PX * 2.5)));
 const el = (tag, attrs = {}) => {
   const n = document.createElementNS(SVG, tag);
   for (const k in attrs) n.setAttribute(k, attrs[k]);
   return n;
 };
 const put = (n, r) => {
-  n.setAttribute("x", r.x.toFixed(1));
-  n.setAttribute("y", r.y.toFixed(1));
-  n.setAttribute("width", Math.max(0, r.w).toFixed(1));
-  n.setAttribute("height", Math.max(0, r.h).toFixed(1));
-  n.setAttribute("rx", Math.max(0, Math.min(r.r, r.w / 2, r.h / 2)).toFixed(1));
+  paintAttr(n, "x", r.x.toFixed(1));
+  paintAttr(n, "y", r.y.toFixed(1));
+  paintAttr(n, "width", Math.max(0, r.w).toFixed(1));
+  paintAttr(n, "height", Math.max(0, r.h).toFixed(1));
+  paintAttr(n, "rx", Math.max(0, Math.min(r.r, r.w / 2, r.h / 2)).toFixed(1));
 };
 /* the same value on a new feel: a spring's feel is fixed when it's made */
 const respring = (old, feel, to) => {
@@ -96,9 +115,9 @@ let uid = 0;
 /**
  * @param {HTMLElement} root
  * @param {import("../core/mount.js").Scope} scope
- * @param {{ index: () => number | null, src: (i: number) => string, aspect?: (i: number) => number | undefined }} opts
+ * @param {{ index: () => number | null, src: (i: number) => string, aspect?: (i: number) => number | undefined, onStep?: (by: number) => void, onClose?: () => void }} opts
  */
-export function photoViewer(root, scope, { index, src, aspect = () => undefined }) {
+export function photoViewer(root, scope, { index, src, aspect = () => undefined, onStep, onClose }) {
   const stage = /** @type {HTMLElement} */ (root.querySelector(".gk-photo-viewer-stage"));
   const frame = /** @type {HTMLElement} */ (root.querySelector(".gk-photo-viewer-frame"));
   const id = `gk-pv-${++uid}`;
@@ -135,6 +154,12 @@ export function photoViewer(root, scope, { index, src, aspect = () => undefined 
     const f = box(frame), a = ratio(i);
     const w = Math.min(f.w, f.h * a), h = w / a;
     return { x: f.x + (f.w - w) / 2, y: f.y + (f.h - h) / 2, w, h, r: RADIUS_PX };
+  };
+  /* how far down it's been pulled, 0 to 1, and where that leaves it: off with the finger, and smaller the lower it goes */
+  const pulled = (pane, o) => ramp(pane.y.x, 0, o.h * 0.9);
+  const held = (pane) => {
+    const o = opened(pane.i), k = 1 - PULL_SHRINK * pulled(pane, o), w = o.w * k, h = o.h * k;
+    return { x: o.x + (o.w - w) / 2 + pane.x.x, y: o.y + (o.h - h) / 2 + pane.y.x, w, h, r: o.r };
   };
   const blobOf = (o) => Math.max(BLOB[0], Math.min(BLOB[1], Math.min(o.w, o.h) * BLOB[2]));
 
@@ -180,11 +205,14 @@ export function photoViewer(root, scope, { index, src, aspect = () => undefined 
       pane = {
         i, way: "out", n: make(i), lift: performance.now() + (reduced() ? 0 : SWELL_MS),
         p: spring(0, FLY), f: spring(0, FLOOD), d: spring(0, DROP), s: spring(0, SWELL),
+        x: spring(0, RETURN), y: spring(0, RETURN),   // how far it's been swiped or pulled out of its place
       };
       panes.set(i, pane);
       pane.s.kick(SWELL_KICK);
     } else {
       pane.lift = 0;                                      // turned round: no swell, it goes straight back out
+      pane.x.set(0);
+      pane.y.set(0);
     }
     pane.way = "out";
     pane.d.set(DROP_PX);
@@ -195,6 +223,9 @@ export function photoViewer(root, scope, { index, src, aspect = () => undefined 
     const pane = panes.get(i);
     if (!pane || pane.way !== "out") return;
     pane.way = "back";
+    // it gathers where it was let go of, rather than going back to the middle first
+    pane.x.jump(pane.x.x);
+    pane.y.jump(pane.y.x);
     pane.f = respring(pane.f, GATHER, 0);
   };
 
@@ -227,7 +258,7 @@ export function photoViewer(root, scope, { index, src, aspect = () => undefined 
       // the drop melts into the blob as it comes home
       if (pane.way === "back" && pane.p.target === 0 && pane.d.target !== 0) pane.d.set(0);
 
-      const S = slot(pane.i), c0 = centre(S), o = opened(pane.i);
+      const S = slot(pane.i), c0 = centre(S), o = held(pane), low = pulled(pane, opened(pane.i));
       const r = shapeOf(pane, o), c = centre(r);
 
       // the flood's tongues: they lead its edge by how fast it's spreading or gathering
@@ -240,21 +271,21 @@ export function photoViewer(root, scope, { index, src, aspect = () => undefined 
         const edge = Math.min(r.w / 2 / Math.max(1e-3, Math.abs(dx)), r.h / 2 / Math.max(1e-3, Math.abs(dy)));
         const tip = { x: c.x + dx * (edge + t.lead * reach - head * 0.4), y: c.y + dy * (edge + t.lead * reach - head * 0.4) };
         const on = reach > 0.5;
-        t.head.setAttribute("cx", tip.x.toFixed(1));
-        t.head.setAttribute("cy", tip.y.toFixed(1));
-        t.head.setAttribute("r", on ? head.toFixed(1) : "0");
-        t.neck.setAttribute("x1", (c.x + dx * edge * 0.6).toFixed(1));
-        t.neck.setAttribute("y1", (c.y + dy * edge * 0.6).toFixed(1));
-        t.neck.setAttribute("x2", tip.x.toFixed(1));
-        t.neck.setAttribute("y2", tip.y.toFixed(1));
-        t.neck.setAttribute("stroke-width", on ? (head * 1.1).toFixed(1) : "0");
+        paintAttr(t.head, "cx", tip.x.toFixed(1));
+        paintAttr(t.head, "cy", tip.y.toFixed(1));
+        paintAttr(t.head, "r", on ? head.toFixed(1) : "0");
+        paintAttr(t.neck, "x1", (c.x + dx * edge * 0.6).toFixed(1));
+        paintAttr(t.neck, "y1", (c.y + dy * edge * 0.6).toFixed(1));
+        paintAttr(t.neck, "x2", tip.x.toFixed(1));
+        paintAttr(t.neck, "y2", tip.y.toFixed(1));
+        paintAttr(t.neck, "stroke-width", on ? (head * 1.1).toFixed(1) : "0");
       }
       put(n.shape, r);
       // landed and still: a plain rounded rect, so the edge is exact; anywhere else the edge is goo
       const still = pane.way === "out" && f.x > 0.999 && f.settled;
       n.goo.setAttribute("filter", still || reduced() ? "none" : maskGoo);
-      n.mask.setAttribute("width", String(stage.clientWidth));
-      n.mask.setAttribute("height", String(stage.clientHeight));
+      paintAttr(n.mask, "width", String(stage.clientWidth));
+      paintAttr(n.mask, "height", String(stage.clientHeight));
       // the picture: the shape grown by room for the tongues, by how far through the flood it is (never by its
       // speed, or the photo would breathe in and out as it gathers), so it grows and shrinks as one piece
       put(n.pic, grow(r, reduced() ? 0 : REACH_PX * Math.sin(Math.PI * Math.max(0, Math.min(1, f.x)))));
@@ -270,25 +301,105 @@ export function photoViewer(root, scope, { index, src, aspect = () => undefined 
       if (share > 0.01 && len > 1) {
         const nx = -(c.y - c0.y) / len, ny = (c.x - c0.x) / len;
         const pt = (q, w, s) => `${(q.x + nx * w * s).toFixed(1)},${(q.y + ny * w * s).toFixed(1)}`;
-        n.neck.setAttribute("d", `M${pt(c0, narrow / 2, 1)}L${pt(c, wide / 2, 1)}L${pt(c, wide / 2, -1)}L${pt(c0, narrow / 2, -1)}Z`);
-      } else n.neck.setAttribute("d", "");
-      n.drop.setAttribute("cx", c0.x.toFixed(1));
-      n.drop.setAttribute("cy", c0.y.toFixed(1));
-      // the scrim hides its slot once the photo's full, so the drop goes with it, and is back as the photo gathers
-      n.drop.setAttribute("r", (Math.max(0, d.x) * (1 - Math.max(0, Math.min(1, f.x)))).toFixed(2));
+        paintAttr(n.neck, "d", `M${pt(c0, narrow / 2, 1)}L${pt(c, wide / 2, 1)}L${pt(c, wide / 2, -1)}L${pt(c0, narrow / 2, -1)}Z`);
+      } else paintAttr(n.neck, "d", "");
+      paintAttr(n.drop, "cx", c0.x.toFixed(1));
+      paintAttr(n.drop, "cy", c0.y.toFixed(1));
+      // the scrim hides its slot once the photo's full, so the drop goes with it, and is back as the photo gathers or is pulled down
+      paintAttr(n.drop, "r", (Math.max(0, d.x) * (1 - Math.max(0, Math.min(1, f.x)) * (1 - Math.min(1, low * 3)))).toFixed(2));
     }
     // the dim over the rest follows the photo: in as the blob flies and floods, out as it gathers, never on its own
     let dim = 0;
-    for (const q of panes.values()) dim = Math.max(dim, q.way === "out" ? Math.max(q.f.x, q.p.x * 0.5) : q.f.x);
+    for (const q of panes.values()) dim = Math.max(dim, (q.way === "out" ? Math.max(q.f.x, q.p.x * 0.5) : q.f.x) * (1 - 0.7 * pulled(q, opened(q.i))));
     stage.style.setProperty("--gk-photo-viewer-scrim", Math.max(0, Math.min(1, dim)).toFixed(3));
     const shown = index(), pane = shown != null ? panes.get(shown) : null;
-    if (pane && pane.way === "out" && pane.f.x > 0.92) stage.setAttribute("data-landed", ""); else stage.removeAttribute("data-landed");
+    if (pane && pane.way === "out" && pane.f.x > 0.92 && pane.y.x < 8) stage.setAttribute("data-landed", ""); else stage.removeAttribute("data-landed");
     if (!panes.size) stage.removeAttribute("data-busy"); else stage.setAttribute("data-busy", "");
     // the swell's wait isn't a spring: keep painting until every blob that's waiting has lifted
     if (scope.alive() && [...panes.values()].some((q) => q.way === "out" && q.p.target !== 1)) requestAnimationFrame(paint);
   };
   scope.frame(paint);
   scope.resize(stage, paint);
+
+  /* ---- held: swiped sideways, or pulled down ---- */
+  /** @type {{ pane: any, sx: number, sy: number, ox: number, oy: number, way: "" | "side" | "down", trail: { t: number, x: number, y: number }[] } | null} */
+  let hold = null;
+  let swallowClick = false;
+  const grab = (x, y) => {
+    const i = index(), pane = i != null ? panes.get(i) : null;
+    swallowClick = false;
+    hold = pane && pane.way === "out" ? { pane, sx: x, sy: y, ox: 0, oy: 0, way: "", trail: [] } : null;
+  };
+  /* follow the finger; true once the photo has it (until then, and for a finger going up, it's the page's) */
+  const follow = (x, y) => {
+    if (!hold) return false;
+    const { pane } = hold, dx = x - hold.sx, dy = y - hold.sy;
+    if (pane.way !== "out") { hold = null; return false; }
+    if (!hold.way) {
+      if (Math.hypot(dx, dy) <= SLOP_PX) return false;
+      swallowClick = true;
+      hold.way = Math.abs(dx) > Math.abs(dy) ? "side" : "down";
+      if (hold.way === "down" && dy < 0) { hold = null; return false; }
+      // from where it is, not where it was pressed: caught on its way back, it doesn't jump
+      Object.assign(hold, { sx: x, sy: y, ox: pane.x.x, oy: pane.y.x });
+      stage.setAttribute("data-dragging", "");
+      return true;
+    }
+    hold.trail.push({ t: performance.now(), x, y });
+    if (hold.trail.length > 12) hold.trail.shift();
+    const mx = hold.ox + x - hold.sx, my = hold.oy + y - hold.sy;
+    if (hold.way === "side") pane.x.jump(thumb(pane.i + (mx < 0 ? 1 : -1)) ? mx : give(mx));
+    else { pane.x.jump(mx); pane.y.jump(my > 0 ? my : give(my)); }
+    return true;
+  };
+  const letGo = (done) => {
+    if (!hold) return;
+    const { pane, way, trail } = hold;
+    hold = null;
+    stage.removeAttribute("data-dragging");
+    if (!way || pane.way !== "out") return;
+    // how fast it was going as it left the hand: over the last moment only, so a pause before letting go counts as still
+    const now = performance.now(), last = trail[trail.length - 1], from = trail.find((q) => now - q.t < 90);
+    const speed = (k) => (from && last.t > from.t ? (last[k] - from[k]) / (last.t - from.t) : 0);
+    const o = opened(pane.i), x = pane.x.x, y = pane.y.x;
+    // far enough, or flicked; but flicked back the other way is a change of mind
+    const goes = (d, v, side, share) => d * v >= 0 ? Math.abs(d) > side * share || (Math.abs(d) > 10 && Math.abs(v) > FLICK) : Math.abs(d) > side * share && Math.abs(v) < FLICK / 2;
+    const by = x < 0 ? 1 : -1;
+    pane.x.set(0);
+    pane.y.set(0);
+    if (!done) return;
+    if (way === "side" && thumb(pane.i + by) && goes(x, speed("x"), o.w, SWIPE_AT)) onStep?.(by);
+    else if (way === "down" && y > 0 && goes(y, speed("y"), o.h, PULL_AT)) onClose?.();
+  };
+
+  // touch: the first few px say whose it is, since once the page has started scrolling it can't be taken back
+  scope.on(stage, "touchstart", /** @type {EventListener} */ ((/** @type {TouchEvent} */ e) => {
+    if (e.touches.length > 1) return letGo(false);   // a second finger is a pinch
+    grab(e.touches[0].clientX, e.touches[0].clientY);
+  }), { passive: true });
+  scope.on(stage, "touchmove", /** @type {EventListener} */ ((/** @type {TouchEvent} */ e) => {
+    if (follow(e.touches[0].clientX, e.touches[0].clientY) && e.cancelable) e.preventDefault();
+  }), { passive: false });
+  scope.on(stage, "touchend", () => letGo(true));
+  scope.on(stage, "touchcancel", () => letGo(false));
+
+  // the mouse (and a pen) can do the same
+  let mouse = -1;
+  scope.on(stage, "pointerdown", /** @type {EventListener} */ ((/** @type {PointerEvent} */ e) => {
+    if (e.pointerType === "touch" || e.button !== 0) return;
+    mouse = e.pointerId;
+    grab(e.clientX, e.clientY);
+  }));
+  scope.on(window, "pointermove", /** @type {EventListener} */ ((/** @type {PointerEvent} */ e) => {
+    if (e.pointerId === mouse) follow(e.clientX, e.clientY);
+  }));
+  for (const type of ["pointerup", "pointercancel"]) scope.on(window, type, /** @type {EventListener} */ ((/** @type {PointerEvent} */ e) => {
+    if (e.pointerId !== mouse) return;
+    mouse = -1;
+    letGo(type === "pointerup");
+  }));
+  // the click that ends a drag isn't a click on whatever's under it
+  scope.on(stage, "click", (e) => { if (swallowClick) { e.stopPropagation(); e.preventDefault(); swallowClick = false; } }, { capture: true });
   scope.defer(() => root.querySelectorAll("[data-out]").forEach((t) => t.removeAttribute("data-out")));
 
   /** Bring the engine in line with the index: send the new one out, draw the rest home. */

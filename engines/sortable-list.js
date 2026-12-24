@@ -22,6 +22,7 @@
 import { spring, SPRINGS, reduced } from "../core/spring.js";
 import { ensureGooFilter } from "../core/filter.js";
 import { bridge } from "../core/reach.js";
+import { paintAttr } from "../core/paint.js";
 
 const NS = "http://www.w3.org/2000/svg";
 
@@ -107,11 +108,11 @@ export function sortableList(root, scope, { onMove, prefix = "gk-sortable-list" 
   function paint() {
     rows.forEach((r) => {
       const k = 1 + LIFT * r.lift.x, w = r.w * k, h = r.h * k, cy = r.y.x + r.lean.x * LEAN_PX;
-      r.rect.setAttribute("x", (r.x + r.w / 2 - w / 2).toFixed(2));
-      r.rect.setAttribute("y", (cy - h / 2).toFixed(2));
-      r.rect.setAttribute("width", w.toFixed(2));
-      r.rect.setAttribute("height", h.toFixed(2));
-      r.rect.setAttribute("rx", Math.min(r.r, h / 2).toFixed(2));
+      paintAttr(r.rect, "x", (r.x + r.w / 2 - w / 2).toFixed(2));
+      paintAttr(r.rect, "y", (cy - h / 2).toFixed(2));
+      paintAttr(r.rect, "width", w.toFixed(2));
+      paintAttr(r.rect, "height", h.toFixed(2));
+      paintAttr(r.rect, "rx", Math.min(r.r, h / 2).toFixed(2));
       const dy = cy - (r.top + r.h / 2);
       r.el.style.transform = Math.abs(dy) > 0.05 || r.lift.x > 0.002 ? `translateY(${dy.toFixed(2)}px) scale(${k.toFixed(4)})` : "";
     });
@@ -119,7 +120,7 @@ export function sortableList(root, scope, { onMove, prefix = "gk-sortable-list" 
     const h = held >= 0 ? rows[held] : null;
     const above = h && rows.find((r) => r.lean.target === 1), below = h && rows.find((r) => r.lean.target === -1);
     for (const [line, r, side] of /** @type {const} */ ([[leanUp, above, 1], [leanDown, below, -1]])) {
-      if (!h || !r || amount.x < 0.02) { line.setAttribute("stroke-width", "0"); continue; }
+      if (!h || !r || amount.x < 0.02) { paintAttr(line, "stroke-width", "0"); continue; }
       const cx = r.x + r.w / 2, from = { x: cx, y: r.y.x + r.lean.x * LEAN_PX + side * r.h / 2 };
       bridge(line, from, { x: cx, y: h.y.x - side * h.h / 2 }, { amount: amount.x });
     }
@@ -153,9 +154,9 @@ export function sortableList(root, scope, { onMove, prefix = "gk-sortable-list" 
     const first = rows[0].top, last = rows[rows.length - 1].top + rows[rows.length - 1].h;
     const y = Math.max(first + drag.row.h / 2, Math.min(last - drag.row.h / 2, drag.oy + dy));
     drag.row.y.jump(y);
-    // where it would land: past the middle of each row it has passed
-    const others = rows.filter((_, i) => i !== drag?.from);
-    let to = others.findIndex((r) => y < r.top + r.h / 2 + (r.top > drag.row.top ? -drag.row.h - gap : 0));
+    // where it would land: a row gives way once the carried one's edge is past its middle, the same going up as down
+    const others = rows.filter((_, i) => i !== drag?.from), half = drag.row.h / 2, start = drag.row.top;
+    let to = others.findIndex((r) => y < r.top + r.h / 2 + (r.top > start ? -half : half));
     if (to < 0) to = others.length;
     if (to !== drag.to) drag.to = to;
     place(drag.from, to);

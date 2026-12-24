@@ -27,6 +27,7 @@
 import { spring, SPRINGS, reduced } from "../core/spring.js";
 import { ensureGooFilter } from "../core/filter.js";
 import { LIFE } from "../core/lifecycle.js";
+import { paintAttr } from "../core/paint.js";
 
 const TAG_R = 6;             // a tag's corners, shared with tag-input.css: rounded rects, like the box they sit in
 const NS = "http://www.w3.org/2000/svg";
@@ -88,11 +89,11 @@ export function tagInput(root, scope, { tag = ".gk-tag-input-tag", field = ".gk-
       // the ink is the tag's box, scaled about its centre: a drop when it buds or melts, the whole tag at rest
       const w = it.w * k, h = it.h * Math.min(1, 0.35 + k * 0.65), cx = it.x.x + it.w / 2, cy = it.y.x + it.h / 2;
       const r = it.rect;
-      r.setAttribute("x", (cx - w / 2).toFixed(2));
-      r.setAttribute("y", (cy - h / 2).toFixed(2));
-      r.setAttribute("width", Math.max(0, w).toFixed(2));
-      r.setAttribute("height", (k < 0.02 ? 0 : h).toFixed(2));
-      r.setAttribute("rx", Math.min(TAG_R, h / 2).toFixed(2));   // a drop while it buds, a rounded tag once it's in
+      paintAttr(r, "x", (cx - w / 2).toFixed(2));
+      paintAttr(r, "y", (cy - h / 2).toFixed(2));
+      paintAttr(r, "width", Math.max(0, w).toFixed(2));
+      paintAttr(r, "height", (k < 0.02 ? 0 : h).toFixed(2));
+      paintAttr(r, "rx", Math.min(TAG_R, h / 2).toFixed(2));   // a drop while it buds, a rounded tag once it's in
       if (it.gone && it.s.x <= 0.02 && it.s.target === 0) { r.remove(); items.delete(key); }
     }
   }

@@ -18,9 +18,15 @@
   room under it, and moving between scenes or pages never makes the page jump. A component that grows a long way down (a file list under
   its drop zone) asks for a taller stage, the same on every scene; its scene
   can fill the box, and anything at its foot sits 24px above the switcher.
+
+  On a phone that room would be most of the screen with nothing in it, so there
+  the stage is as tall as its scene: a menu opens over what's under it, as menus
+  do, and going to another scene the stage glides to its height, so the switcher
+  is seen to move rather than turning up somewhere else.
 */
 
-import { useState, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { reduced } from "../../../core/spring.js";
 import { SegmentedControl } from "../../../components/segmented-control/segmented-control";
 import { AccentPicker } from "./preferences";
 
@@ -36,19 +42,29 @@ export interface Scene {
 export function DemoStage({ scenes, tall = false, roomy = false, foot }: { scenes: Scene[]; tall?: boolean; roomy?: boolean; foot?: ReactNode }) {
   const [name, setName] = useState(scenes[0].name);
   const scene = scenes.find((s) => s.name === name) ?? scenes[0];
+  const box = useRef<HTMLDivElement>(null), was = useRef(0);
+  const pick = (next: string) => { was.current = box.current!.offsetHeight; setName(next); };
+  useLayoutEffect(() => {
+    const from = was.current, to = box.current!.offsetHeight;
+    was.current = 0;
+    if (!from || from === to || reduced()) return;
+    const glide = box.current!.animate([{ height: `${from}px`, overflow: "clip" }, { height: `${to}px`, overflow: "clip" }], { duration: 320, easing: "cubic-bezier(.3, .8, .3, 1)" });
+    return () => glide.cancel();
+  }, [name]);
   return (
     <div className="demo-stage relative flex flex-col rounded-2xl border border-line">
       <div className="flex justify-end p-3 sm:absolute sm:top-0 sm:right-0 sm:z-10">
         <AccentPicker />
       </div>
-      <div key={scene.name} className={`flex ${tall ? (roomy ? "h-136 pb-6" : "h-116 pb-6") : roomy ? "h-113 pb-8" : "h-93 pb-8"} w-full items-start justify-center px-6 pt-8 sm:px-15`}>
+      {/* above the switcher on a phone, where a menu can come down over it */}
+      <div ref={box} key={scene.name} className={`flex max-sm:relative max-sm:z-1 ${tall ? (roomy ? "pb-6 sm:h-136" : "pb-6 sm:h-116") : roomy ? "pb-8 sm:h-113" : "pb-8 sm:h-93"} w-full items-start justify-center px-6 pt-5 sm:px-15 sm:pt-8`}>
         {scene.demo}
       </div>
       <div className="flex flex-col items-center gap-2.5 px-3 pb-5 sm:px-6">
         {scenes.length > 1 && (
           /* more scenes than fit across a phone, and the row scrolls */
           <div className="max-w-full rounded-2xl max-sm:overflow-x-auto">
-            <SegmentedControl aria-label="Demo" className="demo-stage-scenes" value={scene.name} onValueChange={setName}
+            <SegmentedControl aria-label="Demo" className="demo-stage-scenes" value={scene.name} onValueChange={pick}
               options={scenes.map((s) => ({ value: s.name, label: s.name }))} />
           </div>
         )}

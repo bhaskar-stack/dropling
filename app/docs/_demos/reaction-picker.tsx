@@ -2,7 +2,8 @@
 
 /* Live demos for Reaction Picker: reacting to a message, a post you've
    already loved, a team's own set of reactions on a release note, and a
-   disabled one. Each leaves room above for the row to rise into. */
+   disabled one. Each leaves room above for the row to rise into, but on a phone,
+   where it rises over the message. */
 
 import { useState } from "react";
 import { ReactionPicker, type Reaction } from "../../../components/reaction-picker/reaction-picker";
@@ -16,7 +17,7 @@ function Avatar({ initials, tone }: { initials: string; tone: string }) {
 function Message() {
   const [mine, setMine] = useState<string | null>(null);
   return (
-    <div className="flex w-80 flex-col gap-2 pt-24">
+    <div className="flex w-80 flex-col gap-2 sm:pt-24">
       <div className="flex gap-2.5">
         <Avatar initials="MA" tone="bg-[#6a5ae0]" />
         <div className="flex min-w-0 flex-col gap-1">
@@ -56,7 +57,7 @@ const TEAM: Reaction[] = [
 ];
 function Release() {
   return (
-    <div className="flex w-80 flex-col gap-2 pt-24">
+    <div className="flex w-80 flex-col gap-2 sm:pt-24">
       <div className="flex flex-col gap-2 rounded-2xl border border-line bg-surface p-4">
         <span className="text-xs font-medium uppercase tracking-wide text-muted">Release 4.2</span>
         <p className="text-sm text-fg">Offline mode is live for everyone. Drafts now save without a connection.</p>
@@ -72,7 +73,7 @@ export function Demos() {
       { name: "Message", demo: <Message /> },
       { name: "Post", demo: <Post /> },
       { name: "Team set", demo: <Release /> },
-      { name: "Disabled", demo: <div className="pt-6"><ReactionPicker aria-label="React" defaultValue="like" count={12} disabled /></div> },
+      { name: "Disabled", demo: <div className="sm:pt-6"><ReactionPicker aria-label="React" defaultValue="like" count={12} disabled /></div> },
     ]} />
   );
 }

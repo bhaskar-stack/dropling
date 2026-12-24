@@ -18,6 +18,7 @@
 import { spring, reduced } from "../core/spring.js";
 import { ensureGooFilter } from "../core/filter.js";
 import { neck } from "../core/neck.js";
+import { paintAttr } from "../core/paint.js";
 
 const NS = "http://www.w3.org/2000/svg";
 
@@ -66,9 +67,9 @@ export function addToCart(button, scope, { cart, onLand, prefix = "gk-add-to-car
     const to = cb ? { x: cb.left + cb.width / 2, y: cb.top + cb.height / 2 } : from;
     // a copy of the button under the first moment of each flight, so the drop pulls out of the button itself
     const pulling = drops.some((d) => (now - d.at) / FLY_MS < LET_GO_AT);
-    base.setAttribute("x", b.left.toFixed(1)); base.setAttribute("y", b.top.toFixed(1));
-    base.setAttribute("width", pulling ? b.width.toFixed(1) : "0"); base.setAttribute("height", b.height.toFixed(1));
-    base.setAttribute("rx", parseFloat(getComputedStyle(button).borderTopLeftRadius).toString() || "12");
+    paintAttr(base, "x", b.left.toFixed(1)); paintAttr(base, "y", b.top.toFixed(1));
+    paintAttr(base, "width", pulling ? b.width.toFixed(1) : "0"); paintAttr(base, "height", b.height.toFixed(1));
+    paintAttr(base, "rx", parseFloat(getComputedStyle(button).borderTopLeftRadius).toString() || "12");
     for (const d of drops) {
       const t = Math.min(1, (now - d.at) / FLY_MS), e = ease(t);
       const lift = Math.max(ARC_MIN_PX, Math.hypot(to.x - from.x, to.y - from.y) * ARC);
@@ -77,7 +78,7 @@ export function addToCart(button, scope, { cart, onLand, prefix = "gk-add-to-car
       const x = (1 - e) ** 2 * from.x + 2 * (1 - e) * e * mid.x + e * e * to.x;
       const y = (1 - e) ** 2 * from.y + 2 * (1 - e) * e * mid.y + e * e * to.y;
       const r = b.height * DROP + (DROP_END_PX - b.height * DROP) * e;
-      d.dot.setAttribute("cx", x.toFixed(2)); d.dot.setAttribute("cy", y.toFixed(2)); d.dot.setAttribute("r", (t >= 1 ? 0 : r).toFixed(2));
+      paintAttr(d.dot, "cx", x.toFixed(2)); paintAttr(d.dot, "cy", y.toFixed(2)); paintAttr(d.dot, "r", (t >= 1 ? 0 : r).toFixed(2));
       const hold = clamp01(1 - t / LET_GO_AT);
       neck(d.line, from, { x, y }, hold > 0.05 ? r * 1.1 * hold : 0);
       if (t >= 1 && !d.landed) {
@@ -88,8 +89,8 @@ export function addToCart(button, scope, { cart, onLand, prefix = "gk-add-to-car
       }
     }
     drops = drops.filter((d) => { if (d.landed) { d.dot.remove(); d.line.remove(); } return !d.landed; });
-    swellDot.setAttribute("cx", to.x.toFixed(2)); swellDot.setAttribute("cy", to.y.toFixed(2));
-    swellDot.setAttribute("r", Math.max(0, swell.x * 10).toFixed(2));
+    paintAttr(swellDot, "cx", to.x.toFixed(2)); paintAttr(swellDot, "cy", to.y.toFixed(2));
+    paintAttr(swellDot, "r", Math.max(0, swell.x * 10).toFixed(2));
     // the cart gulps: wider and shorter, then wobbling back
     if (c) c.style.transform = Math.abs(gulp.x) > 0.002 ? `scale(${(1 + gulp.x * SQUASH).toFixed(3)}, ${(1 - gulp.x * SQUASH).toFixed(3)})` : "";
   }

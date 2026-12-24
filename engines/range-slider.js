@@ -27,6 +27,7 @@
 import { spring, SPRINGS } from "../core/spring.js";
 import { ensureGooFilter, GOO } from "../core/filter.js";
 import { letGoShare } from "../core/lifecycle.js";
+import { paintAttr } from "../core/paint.js";
 
 const NS = "http://www.w3.org/2000/svg";
 const THUMB_Y = 60;         // the thumbs' centre line in the goo layer
@@ -36,6 +37,8 @@ const NECK_PX = 5.5;        // the bubble's neck
 const LABEL_PAD_PX = 20;
 const BUBBLE_H = 26;
 const KEY_LINGER_MS = 900;  // the bubble stays up this long after the last key
+const TOUCH_WAIT_MS = 140;  // a finger held this long means the slider, not a scroll
+const TOUCH_SLOP_PX = 4;    // and so does one that's gone this far sideways
 
 /* the neck between the two thumbs */
 const BOND_PX = 10;         // its width while the thumbs sit close: a capsule rather than two dots
@@ -113,15 +116,15 @@ export function rangeSlider(root, scope, opts) {
     }
     first = false;
     const bondW = joined ? BOND_PX * Math.max(0, bond.x) * taper(d) : BOND_PX * taper(SNAP_PX) * letGoShare(snapped.x);
-    bondLine.setAttribute("x1", x0.toFixed(2)); bondLine.setAttribute("y1", String(THUMB_Y));
-    bondLine.setAttribute("x2", x1.toFixed(2)); bondLine.setAttribute("y2", String(THUMB_Y));
-    bondLine.setAttribute("stroke-width", bondW.toFixed(2));
+    paintAttr(bondLine, "x1", x0.toFixed(2)); paintAttr(bondLine, "y1", String(THUMB_Y));
+    paintAttr(bondLine, "x2", x1.toFixed(2)); paintAttr(bondLine, "y2", String(THUMB_Y));
+    paintAttr(bondLine, "stroke-width", bondW.toFixed(2));
 
     const r = THUMB_R * (1 + 0.15 * pop.x);
     [x0, x1].forEach((x, i) => {
-      dots[i].setAttribute("cx", x.toFixed(2));
-      dots[i].setAttribute("cy", String(THUMB_Y));
-      dots[i].setAttribute("r", Math.max(0, r).toFixed(2));
+      paintAttr(dots[i], "cx", x.toFixed(2));
+      paintAttr(dots[i], "cy", String(THUMB_Y));
+      paintAttr(dots[i], "r", Math.max(0, r).toFixed(2));
       handles[i].style.setProperty("--p", tx[i].x.toFixed(4));
     });
 
@@ -134,16 +137,16 @@ export function rangeSlider(root, scope, opts) {
 
     /* the bubble, rising out of the active thumb */
     const up = Math.max(0, rise.x), x = active ? x1 : x0;
-    if (up < 0.02) { bub.setAttribute("width", "0"); neck.setAttribute("stroke-width", "0"); label.style.opacity = "0"; return; }
+    if (up < 0.02) { paintAttr(bub, "width", "0"); paintAttr(neck, "stroke-width", "0"); label.style.opacity = "0"; return; }
     const k = 0.35 + 0.65 * Math.min(1, up);
     const w = bw.x * k, h = BUBBLE_H * k;
     const cx = bx.x * W, cy = THUMB_Y - RISE_PX * up;
-    bub.setAttribute("x", (cx - w / 2).toFixed(2)); bub.setAttribute("y", (cy - h / 2).toFixed(2));
-    bub.setAttribute("width", w.toFixed(2)); bub.setAttribute("height", h.toFixed(2));
-    bub.setAttribute("rx", (Math.min(h, w) / 2).toFixed(2));
-    neck.setAttribute("x1", x.toFixed(2)); neck.setAttribute("y1", String(THUMB_Y));
-    neck.setAttribute("x2", cx.toFixed(2)); neck.setAttribute("y2", (cy + h / 2 - 3).toFixed(2));
-    neck.setAttribute("stroke-width", (NECK_PX * Math.min(1, up * 1.6)).toFixed(2));
+    paintAttr(bub, "x", (cx - w / 2).toFixed(2)); paintAttr(bub, "y", (cy - h / 2).toFixed(2));
+    paintAttr(bub, "width", w.toFixed(2)); paintAttr(bub, "height", h.toFixed(2));
+    paintAttr(bub, "rx", (Math.min(h, w) / 2).toFixed(2));
+    paintAttr(neck, "x1", x.toFixed(2)); paintAttr(neck, "y1", String(THUMB_Y));
+    paintAttr(neck, "x2", cx.toFixed(2)); paintAttr(neck, "y2", (cy + h / 2 - 3).toFixed(2));
+    paintAttr(neck, "stroke-width", (NECK_PX * Math.min(1, up * 1.6)).toFixed(2));
     label.style.opacity = Math.max(0, (up - 0.35) / 0.65).toFixed(3);
     label.style.transform = `translate(${cx.toFixed(2)}px, ${cy.toFixed(2)}px) translate(-50%, -50%) scale(${(0.7 + 0.3 * Math.min(1, up)).toFixed(3)})`;
   }
@@ -180,24 +183,43 @@ export function rangeSlider(root, scope, opts) {
   scope.defer(() => pointerFocus(false));
 
   const fromX = (clientX) => o.min + Math.max(0, Math.min(1, (clientX - track.getBoundingClientRect().left) / W)) * span;
+  let before = values.slice();
+  /* A finger landing here may only be scrolling past, so the thumb waits to be sure: it comes once the finger goes
+     sideways, stays put a moment, or lifts (a tap). If the page takes the finger after all, the value goes back. */
+  /** @type {{ x: number, y: number, timer: any } | null} */
+  let waiting = null;
+  const stopWaiting = () => { clearTimeout(waiting?.timer); waiting = null; };
   let tieAt = null;   // pressed where both thumbs sit: which one moves depends on which way the drag goes
-  scope.on(root, "pointerdown", (e) => {
-    if (e.button || disabled) return;
-    e.preventDefault();   // the engine picks the thumb and focuses it; the browser mustn't focus the one under the pointer
-    const v = fromX(e.clientX);
+  const begin = (/** @type {number} */ x) => {
+    stopWaiting();
+    if (disabled) return;
+    const v = fromX(x);
     let i = Math.abs(v - values[0]) <= Math.abs(v - values[1]) ? 0 : 1;
     tieAt = null;
     if (values[0] === values[1]) {
       if (v < values[0]) i = 0; else if (v > values[1]) i = 1; else { tieAt = v; i = active; }
     }
-    root.setPointerCapture(e.pointerId);
     pointerFocus(true);
     activate(i);
     handles[i].focus({ preventScroll: true });
     press(true);
     if (tieAt === null) set(i, v);
+  };
+  scope.on(root, "pointerdown", (e) => {
+    if (e.button || disabled) return;
+    e.preventDefault();   // the engine picks the thumb and focuses it; the browser mustn't focus the one under the pointer
+    root.setPointerCapture(e.pointerId);
+    before = values.slice();
+    const x = e.clientX;
+    if (e.pointerType === "touch") waiting = { x, y: e.clientY, timer: scope.timeout(() => begin(x), TOUCH_WAIT_MS) };
+    else begin(x);
   });
   scope.on(root, "pointermove", (e) => {
+    if (waiting) {
+      const dx = Math.abs(e.clientX - waiting.x);
+      if (dx < TOUCH_SLOP_PX || dx < Math.abs(e.clientY - waiting.y)) return;
+      begin(waiting.x);   // the thumb nearest where the finger landed, not where it's got to
+    }
     if (!pressed) return;
     const v = fromX(e.clientX);
     if (tieAt !== null) {
@@ -209,7 +231,13 @@ export function rangeSlider(root, scope, opts) {
     }
     set(active, v);
   });
-  const up = () => { if (pressed) press(false); };
+  const up = (e) => {
+    if (waiting && e.type === "pointerup") begin(waiting.x);
+    stopWaiting();
+    if (!pressed) return;
+    if (e.type === "pointercancel") set(active, before[active]);
+    press(false);
+  };
   for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) scope.on(root, type, up);
 
   /* keys move the focused thumb, and its bubble stays up while they're being pressed */

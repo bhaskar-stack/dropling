@@ -13,6 +13,7 @@
 
 import { reduced } from "./spring.js";
 import { neck } from "./neck.js";
+import { paintAttr } from "./paint.js";
 
 /** Window Seat's numbers. */
 export const REACH = Object.freeze({
@@ -52,9 +53,9 @@ export function reach(circles, from, to, {
   circles.forEach((c, j) => {
     const f = (j + 1) / n;
     const wob = calm ? 0 : Math.sin(t * 3.2 + seed + j * 0.9) * 3 * (1 - near) * f;
-    c.setAttribute("cx", (from.x + ux * len * f - uy * wob).toFixed(2));
-    c.setAttribute("cy", (from.y + uy * len * f + ux * wob).toFixed(2));
-    c.setAttribute("r", Math.max(0, radius * (1 - 0.5 * f) * thick).toFixed(2));
+    paintAttr(c, "cx", (from.x + ux * len * f - uy * wob).toFixed(2));
+    paintAttr(c, "cy", (from.y + uy * len * f + ux * wob).toFixed(2));
+    paintAttr(c, "r", Math.max(0, radius * (1 - 0.5 * f) * thick).toFixed(2));
   });
   return near;
 }

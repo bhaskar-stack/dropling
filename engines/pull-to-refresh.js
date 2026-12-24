@@ -36,6 +36,7 @@
 import { spring, reduced, requestPaint } from "../core/spring.js";
 import { ensureGooFilter } from "../core/filter.js";
 import { neck } from "../core/neck.js";
+import { paintAttr } from "../core/paint.js";
 
 const NS = "http://www.w3.org/2000/svg";
 
@@ -147,24 +148,24 @@ export function pullToRefresh(root, scope, { onRefresh, onState, threshold = THR
     // (over a pill it hardly shows until it's pulled: any lower and it meets the pill's flat top as a square stub, not a neck)
     const shows = p > k ? PILL_SWELL : 6;
     const sy = -SOURCE_R + Math.max(Math.max(0, nub.x) * NUB_PX, Math.min(SOURCE_R * 0.55, shows + d * 0.35) * Math.min(1, there * 1.5));
-    source.setAttribute("cx", cx.toFixed(2));
-    source.setAttribute("cy", sy.toFixed(2));
-    source.setAttribute("r", (there > 0.01 || nub.x > 0.01 ? SOURCE_R : 0).toFixed(2));
+    paintAttr(source, "cx", cx.toFixed(2));
+    paintAttr(source, "cy", sy.toFixed(2));
+    paintAttr(source, "r", (there > 0.01 || nub.x > 0.01 ? SOURCE_R : 0).toFixed(2));
     const y = holderY();
     // the drop: hangs in the gap, swelling as it's pulled, bobbing while it fetches
     const r = DROP_R * k, s = squash.x, dx = cx + lean.x;
-    drop.setAttribute("cx", dx.toFixed(2));
-    drop.setAttribute("cy", y.toFixed(2));
-    drop.setAttribute("rx", Math.max(0, r * (1 - s * 0.12)).toFixed(2));
-    drop.setAttribute("ry", Math.max(0, r * (1 + s * 0.18)).toFixed(2));
+    paintAttr(drop, "cx", dx.toFixed(2));
+    paintAttr(drop, "cy", y.toFixed(2));
+    paintAttr(drop, "rx", Math.max(0, r * (1 - s * 0.12)).toFixed(2));
+    paintAttr(drop, "ry", Math.max(0, r * (1 + s * 0.18)).toFixed(2));
     // the pill: the ink under the shell's button, the same size, following a pull
     if (pillEl) {
       const pw = pillEl.offsetWidth * p, ph = pillEl.offsetHeight * Math.min(1, p * 1.2);
-      pillInk.setAttribute("x", (cx - pw / 2).toFixed(2));
-      pillInk.setAttribute("y", (y - ph / 2).toFixed(2));
-      pillInk.setAttribute("width", Math.max(0, pw).toFixed(2));
-      pillInk.setAttribute("height", Math.max(0, ph).toFixed(2));
-      pillInk.setAttribute("rx", (ph / 2).toFixed(2));
+      paintAttr(pillInk, "x", (cx - pw / 2).toFixed(2));
+      paintAttr(pillInk, "y", (y - ph / 2).toFixed(2));
+      paintAttr(pillInk, "width", Math.max(0, pw).toFixed(2));
+      paintAttr(pillInk, "height", Math.max(0, ph).toFixed(2));
+      paintAttr(pillInk, "rx", (ph / 2).toFixed(2));
       pillEl.style.transform = `translate(calc(-50% + ${shake.toFixed(2)}px), ${(y - pillEl.offsetHeight / 2).toFixed(2)}px)`;
       pillEl.style.opacity = p > 0.85 ? "1" : "0";
     }
@@ -192,9 +193,9 @@ export function pullToRefresh(root, scope, { onRefresh, onState, threshold = THR
     neck(line, { x: cx, y: sy }, { x: p > 0.02 ? cx : dx, y }, there > 0.05 ? NECK_W * Math.min(1, there) * (1 - stretch * NECK_THIN) : 0);
     // the buds on their way down, and the rows growing out of them
     for (const b of buds) {
-      b.c.setAttribute("cx", b.x.x.toFixed(2));
-      b.c.setAttribute("cy", b.y.x.toFixed(2));
-      b.c.setAttribute("r", Math.max(0, b.r.x).toFixed(2));
+      paintAttr(b.c, "cx", b.x.x.toFixed(2));
+      paintAttr(b.c, "cy", b.y.x.toFixed(2));
+      paintAttr(b.c, "r", Math.max(0, b.r.x).toFixed(2));
     }
     for (const row of rows) {
       // its padding opens with it, or a row with padding couldn't start from nothing
