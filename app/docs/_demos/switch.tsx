@@ -28,7 +28,7 @@ const SETTINGS = [
   { id: "digest", label: "Weekly digest", hint: "A summary every Monday" },
   { id: "library", label: "Shared library", hint: "Comes with the Team plan", locked: true },
 ];
-export function Preferences() {
+export function Preferences({ size }: { size?: "sm" | "md" }) {
   const [on, setOn] = useState(["replies", "digest"]);
   const name = useId();
   return (
@@ -40,7 +40,7 @@ export function Preferences() {
               <span className="text-sm font-medium">{label}</span>
               <span className="text-xs text-muted">{hint}</span>
             </span>
-            <Switch id={name + id} checked={on.includes(id)} disabled={locked} onCheckedChange={(v) => setOn((was) => (v ? [...was, id] : was.filter((x) => x !== id)))} />
+            <Switch id={name + id} size={size} checked={on.includes(id)} disabled={locked} onCheckedChange={(v) => setOn((was) => (v ? [...was, id] : was.filter((x) => x !== id)))} />
           </label>
         ))}
       </div>
