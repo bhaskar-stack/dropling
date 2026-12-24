@@ -287,13 +287,14 @@ export function seen(px, kind, fragment, x, { t, lv, lid, spin, breath, side, tu
 /** The flat shadow, under what's already drawn. @param {CanvasRenderingContext2D} to @param {number} px @param {Seen["floor"]} floor */
 export function ground(to, px, { y, rx, ry, there, colour }) {
   if (there < 0.02) return;
-  const half = px / 2;
+  /* never over the edge: one that came from a figure standing a little lower would be sliced flat along the bottom */
+  const half = px / 2, down = Math.min(half * y, half - half * ry - 1);
   to.save();
   to.globalCompositeOperation = "destination-over";
   to.globalAlpha = there;
   to.fillStyle = colour;
   to.beginPath();
-  to.ellipse(half, half + half * y, half * rx, half * ry, 0, 0, Math.PI * 2);
+  to.ellipse(half, half + down, half * rx, half * ry, 0, 0, Math.PI * 2);
   to.fill();
   to.restore();
 }
