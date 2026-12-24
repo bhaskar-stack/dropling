@@ -2,6 +2,7 @@
 
 /* What the public pages share: the bar and the footer. */
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, type ReactNode } from "react";
@@ -10,6 +11,7 @@ import { REPO } from "../../registry/address";
 import { MotionSwitch, ThemeSwitch } from "../docs/_shell/preferences";
 import { Field } from "./field";
 import { SiteNav } from "./site-nav";
+import bhaskar from "./bhaskar.webp";
 import "./landing.css";
 
 function GitHubMark() {
@@ -20,7 +22,7 @@ function GitHubMark() {
   );
 }
 
-const GITHUB = `https://github.com/${REPO}`;
+const GITHUB = `https://github.com/${REPO}`, X = "https://x.com/bhaskarrbuilds";
 
 /* The line under the bar is there to part it from what's passing behind it, so while nothing is, there's no line. It comes
    as the first thing on the page reaches the bar, and goes once that's clear of it again. */
@@ -62,6 +64,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <footer className="land-foot">
         <Field />
         <p>© 2026 Bhaskar Tiwari. Free to use, not to resell.</p>
+        <a className="land-by" href={X} target="_blank" rel="noopener noreferrer" aria-label="Built by Bhaskar, on X, opens in a new tab"><Image src={bhaskar} alt="" width={28} height={28} unoptimized />Built by Bhaskar</a>
         <nav aria-label="More"><Link href="/overview">Components</Link><Link href="/docs/installation">How to use</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms of Use</Link><a className="land-foot-github" href={GITHUB} target="_blank" rel="noopener noreferrer" aria-label="GitHub, opens in a new tab">GitHub</a></nav>
       </footer>
     </div>

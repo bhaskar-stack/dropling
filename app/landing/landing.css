@@ -1,3 +1,6 @@
+/* What a button is filled with. Each one fades this on hover and not its background, so the page draws every step of the fade
+   itself, in place: with the background faded directly, the quiet buttons were seen to flicker. */
+@property --face { syntax: "<color>"; inherits: false; initial-value: transparent; }
 /* The site's own colours, the same as the components page: its page, its cards, its greys and hairlines, in both modes.
    The one thing said here is that the ink is the site's black or white, whatever colour the demos are in. */
 .land {
@@ -7,8 +10,8 @@
   position: relative; isolation: isolate; flex: 1; background: var(--site-color-bg); color: var(--ink); font-family: var(--font-geist-sans); overflow-x: clip;
 }
 /* solid, a touch softer than the ink so it isn't the brightest thing on a dark page */
-.land-github { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 11px 0 9px; border-radius: 9px; background: light-dark(#171717, #e0e0e0); color: light-dark(#fff, #0a0a0a); font-size: 13px; font-weight: 500; transition: background .15s; }
-.land-github:hover { background: light-dark(#333, #f5f5f5); }
+.land-github { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 11px 0 9px; border-radius: 9px; --face: light-dark(#171717, #e0e0e0); background: var(--face); color: light-dark(#fff, #0a0a0a); font-size: 13px; font-weight: 500; transition: --face .15s; }
+.land-github:hover { --face: light-dark(#333, #f5f5f5); }
 .land-github:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 /* no line until there's something behind it (shell.tsx), or the window has come up to meet it (rise.tsx) */
 .land-head { border-color: transparent; transition: border-color .2s; } .land-head:is([data-over], [data-met]) { border-color: var(--site-color-line); }
@@ -41,7 +44,7 @@
   .land-docs { display: none; } .land-swap { height: 30px; margin-right: -8px; } .land-swap-next { right: 8px; } .land-github { display: none; }   /* nothing there takes no room, not even a gap */ .land-foot-github { display: inline; }
   .land-foot nav a:nth-child(-n + 2) { display: none; }   /* the bar has these two */
 }
-@media (max-width: 350px) { .land-nav .dl-segmented-control-item { padding-inline: 5px; font-size: 12px; } }
+@media (max-width: 350px) { .land-yours .dl-tabs-tab { padding-inline: 6px; } .land-nav .dl-segmented-control-item { padding-inline: 5px; font-size: 12px; } }
 .land h1 { font-weight: 450; text-wrap: balance; } .land :is(h1, h2) i { font-style: normal; color: var(--site-color-muted); }
 .land h1 { font-size: clamp(46px, 8vw, 116px); line-height: 1; letter-spacing: -.05em; }
 /* the two that go together are the two in ink, and there's a line under each (goes-with.tsx) */
@@ -69,6 +72,7 @@
   html:not([data-been]) .land:not([data-moving]) .land-goes + p { --from: 380ms; }
   html:not([data-been]) .land:not([data-moving]) .land-goes svg { animation: land-line .5s cubic-bezier(.5, 0, .2, 1) .4s backwards; }
   html:not([data-been]) .land:not([data-moving]) .land-first > .land-ways { animation: land-up .44s cubic-bezier(.2, .7, .2, 1) .48s backwards; }
+  html:not([data-been]) .land:not([data-moving]) .land-by { animation: land-up .44s cubic-bezier(.2, .7, .2, 1) .7s backwards; }
 }
 .land-word { display: inline-block; }
 @keyframes land-focus { from { opacity: 0; filter: blur(8px); translate: 0 8px; } }
@@ -85,9 +89,7 @@
 .land-take > div { display: grid; grid-template-columns: 1fr 1.1fr; gap: 72px; padding: 40px; background: var(--card); border: .5px solid var(--site-color-line); border-radius: 16px; }
 .land-text { display: flex; flex-direction: column; gap: 14px; }
 .land main > .land-last { min-height: min(760px, 88svh); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; text-align: center; } .land-last .land-ways { margin-top: 0; }
-.land-go { display: grid; place-items: center; height: 36px; padding: 0 16px; border-radius: var(--dl-radius-small); corner-shape: var(--dl-corner); background: var(--ink); color: var(--dl-color-ink-contrast); font-size: 14px; font-weight: 500; white-space: nowrap; transition: background .15s; }
-.land-go:hover { background: color-mix(in srgb, var(--ink) 84%, var(--site-color-bg)); }
-@property --face { syntax: "<color>"; inherits: false; initial-value: transparent; }   /* so the hover fades; a gradient alone would snap */
+.land-go { display: grid; place-items: center; height: 36px; padding: 0 16px; border-radius: var(--dl-radius-small); corner-shape: var(--dl-corner); background: var(--face); color: var(--dl-color-ink-contrast); font-size: 14px; font-weight: 500; white-space: nowrap; transition: --face .15s; }
 /* The one to press stands a little off the page, the only thing on it that does. A line of light round the inside, brightest
    along the top; a soft glow in from the edge; a thin rim in its own colour outside that; and a short shadow under it.
    White can't be lit any whiter, so on a dark page the face is a shade off white, to leave the light somewhere to show. */
@@ -102,10 +104,17 @@
 }
 .land-go:not([data-quiet]):hover { --face: light-dark(#2b2b2b, #f4f4f4); }
 .land-go:not([data-quiet]):active { translate: 0 1px; box-shadow: inset 0 0 6px 2px var(--glow), 0 0 0 1px var(--rim), 0 1px 2px var(--cast); }
-.land-go[data-quiet] { background: var(--card); color: var(--ink); } .land-go[data-quiet]:hover { background: var(--groove); }
+.land-go[data-quiet] { --face: var(--card); color: var(--ink); } .land-go[data-quiet]:hover { --face: var(--groove); }
 .land-foot { position: absolute; inset: auto 0 0; border-top: 1px solid var(--site-color-line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 20px 24px; font-size: 13px; color: var(--site-color-muted); }
 .land-foot nav { display: flex; flex-wrap: wrap; margin: 0 -8px; } .land-foot a { padding: 8px; border-radius: 8px; transition: color .15s; } .land-foot a:hover { color: var(--ink); }
 .land-foot a:focus-visible { color: var(--ink); outline: 2px solid var(--ink); outline-offset: -2px; }
+/* who made it: a tag that stays in the corner while the page goes by. The footer is as tall as the tag and the space under it,
+   and keeps that corner free, so at the very end the tag is simply the last thing in the footer's row. */
+.land-foot { padding-right: 192px; }
+.land-foot .land-by { position: fixed; z-index: 40; right: 20px; bottom: max(20px, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px 0 4px; border: 1px solid var(--groove); border-radius: 12px; corner-shape: var(--dl-corner); --face: var(--card); background: var(--face); transition: color .15s, --face .15s, opacity .2s; } .land-foot .land-by:hover { --face: var(--groove); }
+.land-by img { width: 28px; height: 28px; border-radius: 6px; corner-shape: var(--dl-corner); }   /* the tag's own kind of corner, tighter for sitting inside it */
+.land[data-moving] .land-by { opacity: 0; }   /* the window is becoming the page, and the tag isn't on that one */
+@media (max-width: 860px) { .land-foot { flex-direction: column; justify-content: center; padding: 20px 20px 72px; text-align: center; } .land-foot nav { justify-content: center; } .land-foot .land-by { right: 12px; bottom: max(16px, env(safe-area-inset-bottom)); } }
 .land-reading { max-width: 688px; margin: auto; padding: 96px 24px 200px; display: flex; flex-direction: column; gap: 52px; }
 .land .land-reading h1 { font-size: clamp(40px, 6vw, 64px); }
 .land .land-reading h2 { font-size: 20px; line-height: 1.3; letter-spacing: -.015em; font-weight: 500; }
