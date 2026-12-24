@@ -60,7 +60,7 @@
 .land main > .land-first > .land-chip { display: flex; max-width: none; margin: 0 0 20px; font-size: 13px; line-height: 28px; font-weight: 500; white-space: nowrap; }
 .land-chip span { position: relative; padding: 0 12px; border-radius: 10px; background: var(--card); } .land-chip span:last-child { color: var(--ink); }
 .land-chip svg { margin: 0 -7px; fill: var(--card); }
-.land-ways { display: flex; gap: 8px; margin-top: 24px; }
+.land-ways { display: flex; gap: 16px; margin-top: 24px; }
 .land main > .land-kit { max-width: none; height: min(883px, calc(100svh - 57px)); padding: 24px; margin-block: -24px 72px; }   /* its own edge isn't added to the space above it */
 /* On a first visit the first screen comes into focus from the top down: the chip, the headline a word at a time, a line
    drawn under the two that go together, the sentence, the buttons, and then the Blobs come up (play.tsx waits for the
@@ -89,22 +89,24 @@
 .land-take > div { display: grid; grid-template-columns: 1fr 1.1fr; gap: 72px; padding: 40px; background: var(--card); border: .5px solid var(--site-color-line); border-radius: 16px; }
 .land-text { display: flex; flex-direction: column; gap: 14px; }
 .land main > .land-last { min-height: min(760px, 88svh); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; text-align: center; } .land-last .land-ways { margin-top: 0; }
-.land-go { display: grid; place-items: center; height: 36px; padding: 0 16px; border-radius: var(--dl-radius-small); corner-shape: var(--dl-corner); background: var(--face); color: var(--dl-color-ink-contrast); font-size: 14px; font-weight: 500; white-space: nowrap; transition: --face .15s; }
+.land-go { --tall: 36px; display: grid; place-items: center; height: var(--tall); padding: 0 16px; --round: var(--dl-radius-small); border-radius: var(--round); corner-shape: var(--dl-corner); background: var(--face); color: var(--dl-color-ink-contrast); font-size: 14px; font-weight: 500; white-space: nowrap; transition: --face .15s; }
 /* The one to press stands a little off the page, the only thing on it that does. A line of light round the inside, brightest
    along the top; a soft glow in from the edge; a thin rim in its own colour outside that; and a short shadow under it.
-   White can't be lit any whiter, so on a dark page the face is a shade off white, to leave the light somewhere to show. */
+   White can't be lit any whiter, so on a dark page the face is a shade off white, to leave the light somewhere to show.
+   The rim is drawn outside the button, so the button gives up that pixel all round: rim and all, it's the size of the one beside it. */
 .land-go:not([data-quiet]) {
   --face: light-dark(#141414, #e6e6e6); --rim: light-dark(#0a0a0a, #cfcfcf);
   --lit: light-dark(rgb(255 255 255 / .4), #fff); --lit-low: light-dark(rgb(255 255 255 / .14), rgb(255 255 255 / .5));
   --glow: light-dark(rgb(255 255 255 / .24), rgb(255 255 255 / .9)); --cast: light-dark(rgb(0 0 0 / .2), rgb(0 0 0 / .6));
-  padding-inline: 15px; border: 1px solid transparent;
+  height: calc(var(--tall) - 2px); margin: 1px; padding-inline: 14px; border: 1px solid transparent; border-radius: calc(var(--round) - 1px);
   background: linear-gradient(var(--face), var(--face)) padding-box, linear-gradient(var(--lit), var(--lit-low)) border-box, var(--face) border-box;
   box-shadow: inset 0 0 6px 2px var(--glow), 0 0 0 1px var(--rim), 0 3px 6px var(--cast);
   transition: --face .15s, box-shadow .15s, translate .15s;
 }
 .land-go:not([data-quiet]):hover { --face: light-dark(#2b2b2b, #f4f4f4); }
 .land-go:not([data-quiet]):active { translate: 0 1px; box-shadow: inset 0 0 6px 2px var(--glow), 0 0 0 1px var(--rim), 0 1px 2px var(--cast); }
-.land-go[data-quiet] { --face: var(--card); color: var(--ink); } .land-go[data-quiet]:hover { --face: var(--groove); }
+/* the quiet one stays flat, but it has an edge and enough of a fill to hold its own next to something that's lit */
+.land-go[data-quiet] { --face: color-mix(in srgb, var(--ink) 10%, var(--site-color-bg)); box-shadow: inset 0 0 0 1px var(--groove); color: var(--ink); } .land-go[data-quiet]:hover { --face: var(--groove); }
 .land-foot { position: absolute; inset: auto 0 0; border-top: 1px solid var(--site-color-line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 20px 24px; font-size: 13px; color: var(--site-color-muted); }
 .land-foot nav { display: flex; flex-wrap: wrap; margin: 0 -8px; } .land-foot a { padding: 8px; border-radius: 8px; transition: color .15s; } .land-foot a:hover { color: var(--ink); }
 .land-foot a:focus-visible { color: var(--ink); outline: 2px solid var(--ink); outline-offset: -2px; }
@@ -135,7 +137,7 @@
 }
 @media (max-width: 760px) {
   .land main > .land-first { padding: 36px 20px 80px; } .land-play { --blob: 30px; bottom: -18px; left: calc(50% - 50vw + 12px); width: calc(100vw - 24px); height: 92px; } .land main > .land-kit { padding: 12px; margin-block: 0 32px; }
-  .land-ways { width: 100%; max-width: 288px; flex-direction: column; } .land-go { height: 44px; min-width: 200px; border-radius: var(--dl-radius-field); font-size: 15px; }
+  .land-ways { width: 100%; max-width: 288px; flex-direction: column; } .land-go { --tall: 44px; --round: var(--dl-radius-field); min-width: 200px; font-size: 15px; }
 }
 @media (max-width: 1100px) { .land-take > div { gap: 40px; } }
 @media (max-width: 860px) { .land-take > div { grid-template-columns: minmax(0, 1fr); } }
