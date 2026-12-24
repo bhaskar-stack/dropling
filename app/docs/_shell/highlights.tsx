@@ -111,7 +111,7 @@ const SHOWN: Record<string, ComponentType> = {
   "pagination-dots": framed(Workout),
   "swipe-to-confirm": Swipe,
   "avatar-group": () => <AvatarGroup people={TEAM} size={48} />,
-  switch: framed(Preferences),
+  switch: framed(() => <Preferences size="sm" />),   // small, so in a card this size the words lead and not the switches
 };
 
 export function Highlight({ slug }: { slug: string }) {
