@@ -36,6 +36,8 @@ function program(kind, fragment, vertex = CORNERS, keep = null) {
     return had;
   }
   const id = gl.createProgram();
+  /* drawn beside others on the sheet (drawShaders), a goo still finds its middle from its own corner */
+  fragment = fragment.replace("precision highp float;", "precision highp float;uniform vec2 corner_;").replaceAll("gl_FragCoord.xy", "(gl_FragCoord.xy-corner_)");
   for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]]) {
     const shader = gl.createShader(type);
     gl.shaderSource(shader, source);
@@ -62,10 +64,23 @@ export function drawShader(to, kind, fragment, px, uniforms, fine = px) {
   const p = program(kind, fragment);
   if (p.ready === undefined) return "waiting";
   if (!p.ready) return "none";
-  if (sheet.width < fine) sheet.width = sheet.height = fine;
+  room(fine, fine);
+  shade(p, uniforms, fine, 0, 0);
+  copy(to, px, fine);
+  return "goo";
+}
+
+/** The sheet only ever grows. */
+function room(wide, high) {
+  if (sheet.width < wide) sheet.width = wide;
+  if (sheet.height < high) sheet.height = high;
+}
+
+/* work one out on the sheet, with its corner at x, y (from the bottom left, as the card counts) */
+function shade(p, uniforms, fine, x, y) {
   gl.useProgram(p.id);
-  gl.viewport(0, 0, fine, fine);
-  for (const [name, v] of Object.entries({ ...uniforms, res: [fine, fine] })) {
+  gl.viewport(x, y, fine, fine);
+  for (const [name, v] of Object.entries({ ...uniforms, res: [fine, fine], corner_: [x, y] })) {
     const at = (p.at[name] ??= gl.getUniformLocation(p.id, name));
     if (typeof v === "number") gl.uniform1f(at, v);
     else if (v.length === 2) gl.uniform2f(at, v[0], v[1]);
@@ -73,8 +88,38 @@ export function drawShader(to, kind, fragment, px, uniforms, fine = px) {
     else gl.uniform4fv(at, v);
   }
   gl.drawArrays(gl.TRIANGLES, 0, 3);
-  copy(to, px, fine);
-  return "goo";
+}
+
+const MOST = 2048;                                 // px: as big as the sheet gets for several at once
+
+/**
+ * Several goos in one go: all of them worked out side by side on the sheet, and only then copied out. Safari reads back the
+ * whole sheet the first time it's copied from after a drawing, so a row of small ones drawn and copied one by one costs a
+ * sheet each, every frame, and this way it's one between them.
+ * @param {{ to: CanvasRenderingContext2D, kind: string, fragment: string, px: number, set: Record<string, number | number[] | Float32Array>, fine: number }[]} list  each as drawShader would be given it
+ * @returns {("goo" | "waiting" | "none")[]}  what became of each, in the same order
+ */
+export function drawShaders(list) {
+  if (!context() || gl.isContextLost()) return list.map(() => "none");
+  const got = list.map(({ kind, fragment }) => { const { ready } = program(kind, fragment); return ready === undefined ? "waiting" : ready ? "goo" : "none"; });
+  /* the biggest first, in rows, on a sheet about as wide as it's high */
+  const left = list.filter((_, i) => got[i] === "goo").sort((a, b) => b.fine - a.fine);
+  while (left.length) {
+    const wide = Math.min(MOST, Math.max(left[0].fine, Math.ceil(Math.sqrt(left.reduce((sum, { fine }) => sum + fine * fine, 0)))));
+    const seats = [];
+    let x = 0, y = 0, row = left[0].fine;
+    for (; left.length; left.shift()) {
+      const { fine } = left[0];
+      if (x && x + fine > wide) { x = 0; y += row; row = fine; }
+      if (y && y + fine > MOST) break;                   // no more room: these first, then the rest
+      seats.push({ one: left[0], x, y });
+      x += fine;
+    }
+    room(Math.max(...seats.map((s) => s.x + s.one.fine)), Math.max(...seats.map((s) => s.y + s.one.fine)));
+    for (const { one, x, y } of seats) shade(programs[one.kind], one.set, one.fine, x, y);
+    for (const { one, x, y } of seats) copy(one.to, one.px, one.fine, x, y);
+  }
+  return got;
 }
 
 /**
@@ -88,11 +133,11 @@ export function readied(kind, fragment) {
 }
 
 /* copied over in the same breath: the sheet is wiped once the browser gets to it */
-function copy(to, px, from = px) {
+function copy(to, px, from = px, x = 0, y = 0) {
   to.save();
   to.setTransform(1, 0, 0, 1, 0, 0);
   to.clearRect(0, 0, px, px);
-  to.drawImage(sheet, 0, sheet.height - from, from, from, 0, 0, px, px);
+  to.drawImage(sheet, x, sheet.height - y - from, from, from, 0, 0, px, px);
   to.restore();
 }
 
@@ -147,7 +192,7 @@ export function drawGrains(to, px, grains, n) {
   if (to.takes) { to.list = grains; to.n = n; return "goo"; }
   const p = context() && !gl.isContextLost() ? program("grains", GRAIN_INK, GRAIN) : null;
   if (!p?.ready) { flatGrains(to, px, grains, n); return "flat"; }
-  if (sheet.width < px) sheet.width = sheet.height = px;
+  room(px, px);
   if (!p.list) {
     p.list = gl.createVertexArray(); p.store = gl.createBuffer();
     gl.bindVertexArray(p.list); gl.bindBuffer(gl.ARRAY_BUFFER, p.store);
@@ -228,7 +273,7 @@ export function drawCloth(to, kind, shader, px, places, uniforms) {
   if (p.ready === undefined) return "waiting";
   if (!p.ready) return "none";
   if (to.takes) return take(to, p, px, places, uniforms);
-  if (sheet.width < px) sheet.width = sheet.height = px;
+  room(px, px);
   const list = laid(p, places);
   gl.useProgram(p.id);
   gl.viewport(0, 0, px, px);

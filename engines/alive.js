@@ -19,7 +19,7 @@
 
 import { reduced, spring } from "../core/spring.js";
 import { MELTS, leave, take, turning } from "./character-melt.js";
-import { FEEL, REST, draw, tones } from "./creature.js";
+import { FEEL, REST, draw, drawAll, tones } from "./creature.js";
 import { clamp, ease } from "./orb-math.js";
 import { watchPointer } from "./pointer.js";
 
@@ -38,6 +38,26 @@ export function turnTo(from, to, way = 1) {
   const all = Math.PI * 2, by = ((((to - from) % all) + all * 1.5) % all) - Math.PI;
   return from + (Math.abs(Math.abs(by) - Math.PI) < 1e-6 ? Math.PI * way : by);
 }
+
+/**
+ * Everyone who's moving, on one clock: they all take their step, then they're all drawn, which costs a page full of them
+ * little more than one (orb-gpu.js). Each one's own clocks, its breath and its blinks, are still its own.
+ * @typedef {{ to: CanvasRenderingContext2D, is: import("./creature.js").Seen }} Drawn
+ * @typedef {{ step: (now: number) => Drawn[], drawn: (got: string[]) => void }} Mover
+ *   step: a frame on, and what there is to draw of it now, if anything; drawn: what became of each
+ */
+const crowd = /** @type {Set<Mover>} */ (new Set());
+let ticking = 0;
+function together(now) {
+  ticking = requestAnimationFrame(together);
+  const up = [...crowd].map((one) => ({ one, looks: one.step(now) })), got = drawAll(up.flatMap(({ looks }) => looks));
+  for (const { one, looks } of up) if (looks.length) one.drawn(got.splice(0, looks.length));
+  if (!crowd.size) { cancelAnimationFrame(ticking); ticking = 0; }
+}
+/** Move with the others, until you leave. @param {Mover} one */
+export function join(one) { crowd.add(one); ticking ||= requestAnimationFrame(together); }
+/** @param {Mover} one */
+export function part(one) { crowd.delete(one); }
 
 /** The two drops knocked off its head, a while after a poke: up, out and back in. */
 export function drops(since) {
@@ -91,23 +111,29 @@ export function alive(root, scope, { kin, see, facing = "front", watch, held, wa
 
   const size = () => {
     const wide = Math.max(1, Math.round(canvas.clientWidth * Math.min(2, devicePixelRatio || 1)));
-    if (wide !== px) { px = wide; canvas.width = canvas.height = px; }
+    if (wide === px) return false;
+    px = wide; canvas.width = canvas.height = px;
+    return true;
   };
 
   /* ---- a frame ---- */
 
-  const paint = () => {
+  const asIs = () => {
     const { lv = 0, spin = 0, pace = 2, side = 1 } = more();
     now_ = see(px, at, {
       t, lv, lid, spin, breath: Math.sin(t * pace), side, turn: turn.map((s) => s.x), small: clamp((72 - root.clientWidth) / 36),
       kin: is, pops: at.melt < 0.3 ? drops(poked) : undefined, tones: tone, floor,
     });
     if (melt && (melt.go >= 1 || melt.from.is.kind === now_.kind)) melt = null;       // there; or it was one of its own all along
-    const got = melt ? turning(to, melt, now_, box) : draw(to, now_);
+    return now_;
+  };
+  /* the first of it is on the canvas, so the still can go */
+  const seenAs = (got) => {
     if (got !== "goo" || drawn) return;
     drawn = true;
     root.setAttribute("data-live", "");
   };
+  const paint = () => { const now = asIs(); seenAs(melt ? turning(to, melt, now, box) : draw(to, now)); };
 
   const step = (dt) => {
     if (melt?.ready) melt.go = Math.min(1, melt.go + dt / MELTS);
@@ -128,23 +154,27 @@ export function alive(root, scope, { kin, see, facing = "front", watch, held, wa
     }
   };
 
-  let raf = 0, last = 0, shown = true, checking = false;
-  const loop = (now) => {
-    if (!scope.alive()) return;
-    if (reduced()) { hold(); return; }
+  let last = 0, shown = true, checking = false;
+  /* its turn in the crowd: it hands back how it looks now, or nothing when it has seen to that itself */
+  /** @type {Mover} */
+  const me = { step: (now) => {
+    if (reduced()) { part(me); hold(); return []; }
     const dt = Math.min(0.033, Math.max(0, now - last) / 1000);
     last = now;
     if (fresh-- > 0 || frame % 12 === 0) colours();
     if (frame++ % 12 === 0) box = canvas.getBoundingClientRect();
-    step(dt); size(); paint();
-    raf = requestAnimationFrame(loop);
-  };
+    step(dt); size();
+    const is = asIs();
+    if (!melt) return [{ to, is }];
+    seenAs(turning(to, melt, is, box));                                              // melting out of another, it's drawn by itself
+    return [];
+  }, drawn: ([got]) => seenAs(got) };
   const run = () => {
-    cancelAnimationFrame(raf);
+    part(me);
     if (!shown || !scope.alive()) return;
     if (reduced()) { hold(); return; }
     last = performance.now();
-    raf = requestAnimationFrame(loop);
+    join(me);
   };
 
   /* reduced motion: one still pose. It looks in now and then for motion coming back (a playground's switch, say),
@@ -193,11 +223,11 @@ export function alive(root, scope, { kin, see, facing = "front", watch, held, wa
   scope.on(root, "pointerdown", () => { if (reduced()) return; speed.sy -= 5.5; speed.tx += 2.4; blink = 0.14; poked = 0; });
 
   colours(); size();
-  scope.resize(canvas, () => { size(); if (!reduced()) paint(); });
+  scope.resize(canvas, () => { if (size() && !reduced()) paint(); });     // a new size wipes it; otherwise it's drawn with the others
   scope.observe(new IntersectionObserver(([entry]) => { shown = entry.isIntersecting; run(); })).observe(canvas);
   scope.defer(() => {
     if (drawn && now_ && !reduced()) leave(melt && melt.go < 0.4 ? melt.from : { is: now_, box });
-    cancelAnimationFrame(raf); root.removeAttribute("data-live");
+    part(me); root.removeAttribute("data-live");
   });
   if (melt) paint();                                                // and on the page at once, so there's never a gap
   run();

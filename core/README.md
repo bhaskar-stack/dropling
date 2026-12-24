@@ -5,6 +5,7 @@ Plain JS, no framework: the pieces every component shares. The numbers are the o
 | File | What it gives you |
 |---|---|
 | `spring.js` | `spring()`, the one frame loop that sleeps when nothing moves (`onFrame`, `animate`, `requestPaint`), reduced motion (`reduced`, `forceReducedMotion`) and the tuned feels in `SPRINGS` |
+| `paint.js` | `paintAttr()` sets an attribute only when it has changed. Use it for everything written each frame: Safari redraws the goo for any write, even one that changes nothing |
 | `filter.js` | The goo filter: `ensureGooFilter(id, GOO.seats)` puts it on the page once; `gooFilterMarkup` renders it on the server |
 | `neck.js` | `neck()` joins two shapes into one group; `fitNecks()` keeps one line per neighbouring pair |
 | `reach.js` | `reach()`, the chain a target stretches toward what you carry; `bridge()`, the single neck that snaps; `fadeLife()` |

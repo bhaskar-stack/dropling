@@ -36,6 +36,7 @@ import { spring, reduced } from "../core/spring.js";
 import { ensureGooFilter } from "../core/filter.js";
 import { neck } from "../core/neck.js";
 import { LIFE } from "../core/lifecycle.js";
+import { paintAttr } from "../core/paint.js";
 
 const NS = "http://www.w3.org/2000/svg";
 const R_MAX = 16;                 // the kit's largest corner
@@ -127,9 +128,9 @@ export function actionButton(root, scope, { prefix = "gk-action-button" } = {}) 
 
   const box = (el, x, y, w, h, corner = R_MAX) => {
     w = Math.max(0, w); h = Math.max(0, h);
-    el.setAttribute("x", (x - w / 2).toFixed(2)); el.setAttribute("y", (y - h / 2).toFixed(2));
-    el.setAttribute("width", w.toFixed(2)); el.setAttribute("height", h.toFixed(2));
-    el.setAttribute("rx", Math.min(corner, w / 2, h / 2).toFixed(2));
+    paintAttr(el, "x", (x - w / 2).toFixed(2)); paintAttr(el, "y", (y - h / 2).toFixed(2));
+    paintAttr(el, "width", w.toFixed(2)); paintAttr(el, "height", h.toFixed(2));
+    paintAttr(el, "rx", Math.min(corner, w / 2, h / 2).toFixed(2));
   };
   const hide = (el) => box(el, 0, 0, 0, 0);
 

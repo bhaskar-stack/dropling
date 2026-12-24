@@ -27,6 +27,7 @@ import { spring, SPRINGS, onFrame, animate, requestPaint, reduced } from "./spri
 import { ensureGooFilter } from "./filter.js";
 import { neck } from "./neck.js";
 import { LIFE } from "./lifecycle.js";
+import { paintAttr } from "./paint.js";
 
 const NS = "http://www.w3.org/2000/svg";
 
@@ -71,10 +72,10 @@ function paint() {
   const { bead, tail, line } = layer;
   const k = Math.max(0, size.x), s = Math.max(0, Math.min(1, share.x));
   const bx = x.x - scrollX, by = y.x - scrollY, tx = tailX - scrollX, ty = tailY - scrollY;
-  bead.setAttribute("cx", bx.toFixed(2)); bead.setAttribute("cy", by.toFixed(2));
-  bead.setAttribute("r", (BEAD_R * k).toFixed(2));
-  tail.setAttribute("cx", tx.toFixed(2)); tail.setAttribute("cy", ty.toFixed(2));
-  tail.setAttribute("r", (BEAD_R * s * k).toFixed(2));
+  paintAttr(bead, "cx", bx.toFixed(2)); paintAttr(bead, "cy", by.toFixed(2));
+  paintAttr(bead, "r", (BEAD_R * k).toFixed(2));
+  paintAttr(tail, "cx", tx.toFixed(2)); paintAttr(tail, "cy", ty.toFixed(2));
+  paintAttr(tail, "r", (BEAD_R * s * k).toFixed(2));
   neck(line, { x: tx, y: ty }, { x: bx, y: by }, s > 0.15 ? BEAD_R * 1.3 * s * k : 0);
 }
 

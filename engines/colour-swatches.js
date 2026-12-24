@@ -36,6 +36,7 @@
 
 import { reduced } from "../core/spring.js";
 import { ensureGooFilter } from "../core/filter.js";
+import { paintAttr } from "../core/paint.js";
 
 const NS = "http://www.w3.org/2000/svg";
 
@@ -153,22 +154,22 @@ export function colourSwatches(root, scope, { prefix = "gk-colour-swatches" } = 
       const k = i / (BEADS - 1);
       const q = along(a, b, tail + (head - tail) * k);
       const r = (TAIL_PX + (HEAD_PX - TAIL_PX) * k ** 1.4) * Math.min(1, 0.4 + ms / 120) * drain;
-      bead.setAttribute("cx", q.x.toFixed(2));
-      bead.setAttribute("cy", q.y.toFixed(2));
-      bead.setAttribute("r", Math.max(0, r).toFixed(2));
+      paintAttr(bead, "cx", q.x.toFixed(2));
+      paintAttr(bead, "cy", q.y.toFixed(2));
+      paintAttr(bead, "r", Math.max(0, r).toFixed(2));
     });
     /* a clear box round the swatch and the target, so the goo's area holds still while the stream stretches
        (an area that follows a fast-changing shape can drop a frame) */
     const x0 = Math.min(a.x - a.r, box.left), y0 = Math.min(a.y - a.r, box.top);
-    p.span.setAttribute("x", (x0 - 24).toFixed(1));
-    p.span.setAttribute("y", (y0 - 24).toFixed(1));
-    p.span.setAttribute("width", (Math.max(a.x + a.r, box.right) - x0 + 48).toFixed(1));
-    p.span.setAttribute("height", (Math.max(a.y + a.r, box.bottom) - y0 + 48).toFixed(1));
+    paintAttr(p.span, "x", (x0 - 24).toFixed(1));
+    paintAttr(p.span, "y", (y0 - 24).toFixed(1));
+    paintAttr(p.span, "width", (Math.max(a.x + a.r, box.right) - x0 + 48).toFixed(1));
+    paintAttr(p.span, "height", (Math.max(a.y + a.r, box.bottom) - y0 + 48).toFixed(1));
 
     /* the swatch's own drop, under the stream's root, so the stream necks out of the colour and lets go of it */
-    p.base.setAttribute("cx", a.x.toFixed(2));
-    p.base.setAttribute("cy", a.y.toFixed(2));
-    p.base.setAttribute("r", Math.max(0, a.r - 0.5).toFixed(2));
+    paintAttr(p.base, "cx", a.x.toFixed(2));
+    paintAttr(p.base, "cy", a.y.toFixed(2));
+    paintAttr(p.base, "r", Math.max(0, a.r - 0.5).toFixed(2));
 
     /* the flood: from the landing, out past the farthest corner */
     if (ms >= TRAVEL_MS) {
@@ -186,18 +187,18 @@ export function colourSwatches(root, scope, { prefix = "gk-colour-swatches" } = 
       p.flood.forEach((c, i) => {
         const th = (i / p.flood.length) * Math.PI * 2 + g * 1.4;
         const d = i === 0 ? 0 : R * (0.22 + 0.1 * ((i * 0.618) % 1));   // uneven, so the edge isn't a circle
-        c.setAttribute("cx", (x + Math.cos(th) * d).toFixed(1));
-        c.setAttribute("cy", (y + Math.sin(th) * d).toFixed(1));
-        c.setAttribute("r", (i === 0 ? R * 0.84 : R * (0.66 + 0.1 * ((i * 0.381) % 1))).toFixed(1));
+        paintAttr(c, "cx", (x + Math.cos(th) * d).toFixed(1));
+        paintAttr(c, "cy", (y + Math.sin(th) * d).toFixed(1));
+        paintAttr(c, "r", (i === 0 ? R * 0.84 : R * (0.66 + 0.1 * ((i * 0.381) % 1))).toFixed(1));
       });
       /* the splash: drops thrown out ahead as the head lands, then swallowed as the flood catches up */
       const throwOut = out(clamp01(g * 3));   // the drops fly fast, then the flood takes its time catching them
       p.splash.forEach((c, i) => {
         const th = i * 2.39996 + 0.6;                    // the golden angle, so they fall unevenly, like a real splash
         const reach = far * (0.42 + 0.4 * ((i * 0.618) % 1)) * throwOut;
-        c.setAttribute("cx", (x + Math.cos(th) * reach).toFixed(1));
-        c.setAttribute("cy", (y + Math.sin(th) * reach).toFixed(1));
-        c.setAttribute("r", ((5 + 7 * ((i * 0.381) % 1)) * Math.min(1, g * 8) * (1 + 1.5 * f)).toFixed(1));
+        paintAttr(c, "cx", (x + Math.cos(th) * reach).toFixed(1));
+        paintAttr(c, "cy", (y + Math.sin(th) * reach).toFixed(1));
+        paintAttr(c, "r", ((5 + 7 * ((i * 0.381) % 1)) * Math.min(1, g * 8) * (1 + 1.5 * f)).toFixed(1));
       });
     }
     if (ms >= TRAVEL_MS + Math.max(FLOOD_MS, SPLAT_MS)) { finish(); return false; }
@@ -227,14 +228,14 @@ export function colourSwatches(root, scope, { prefix = "gk-colour-swatches" } = 
       const make = (into = ink) => {
         const c = document.createElementNS(NS, "circle");
         c.style.fill = colour;
-        c.setAttribute("r", "0");
+        paintAttr(c, "r", "0");
         into.append(c);
         return c;
       };
       /* the flood is drawn here only for a target that asks for it; any other paints its own */
       const pool = target.classList.contains(`${prefix}-target`) ? floodLayer(target) : null;
       const span = document.createElementNS(NS, "rect");
-      span.setAttribute("fill", "none");
+      paintAttr(span, "fill", "none");
       ink.append(span);
       pour = {
         swatch, target, colour, at, t0: null, base: make(), beads: Array.from({ length: BEADS }, () => make()), span, landed: false,

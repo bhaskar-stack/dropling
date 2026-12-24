@@ -4,7 +4,8 @@
 
    The thumbnail swells and a blob of the photo lifts out of it on a neck of ink, which snaps half way and
    leaves a drop in the slot to show where it goes back to; the blob floods out into the full photo. Closing,
-   it gathers back into a blob, drips home along the neck and settles back into its thumbnail. It opens over the
+   it gathers back into a blob, drips home along the neck and settles back into its thumbnail. Swipe it for the
+   next one, or pull it down to put it back. It opens over the
    component's own box: put the thumbnails anywhere inside it with children (in a chat message, say) and
    it opens over the whole thread.
 
@@ -62,8 +63,9 @@ export function PhotoViewer({
   const open = at != null && at >= 0 && at < photos.length ? at : null;
   const set = (i: number | null) => { if (index === undefined) setOwn(i); onIndexChange?.(i); };
   const api = useRef<ReturnType<typeof photoViewer> | null>(null);
-  const live = useRef({ open, photos });
-  useEffect(() => { live.current = { open, photos }; });
+  const step = (by: number) => { if (open != null) set(Math.max(0, Math.min(photos.length - 1, open + by))); };
+  const live = useRef({ open, photos, step, set });
+  useEffect(() => { live.current = { open, photos, step, set }; });
   const captionId = useId();
 
   useEffect(() => {
@@ -71,6 +73,8 @@ export function PhotoViewer({
       index: () => live.current.open,
       src: (i: number) => live.current.photos[i]?.src ?? "",
       aspect: (i: number) => { const p = live.current.photos[i]; return p?.width && p.height ? p.width / p.height : undefined; },
+      onStep: (by: number) => live.current.step(by),
+      onClose: () => live.current.set(null),
     });
     api.current = engine;
     return () => { unmount(); api.current = null; };
@@ -90,7 +94,6 @@ export function PhotoViewer({
   }, [open]);
 
   const n = photos.length;
-  const step = (by: number) => { if (open != null) set(Math.max(0, Math.min(n - 1, open + by))); };
   const keys = (e: KeyboardEvent) => {
     const go = { ArrowLeft: -1, ArrowRight: 1, Home: -n, End: n }[e.key];
     if (e.key === "Escape") set(null);

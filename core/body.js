@@ -28,6 +28,7 @@
 */
 
 import { spring, animate, reduced, SPRINGS } from "./spring.js";
+import { paintAttr } from "./paint.js";
 
 const SVG = "http://www.w3.org/2000/svg";
 
@@ -162,27 +163,27 @@ export function body(spec, { joins = [], move = BODY.move, size = BODY.size } = 
       if (!pool) pools.set(layer, (pool = { circles: [], necks: [] }));
       const { circles: circlePool, necks: neckPool } = pool;
       fit(neckPool, necks.length, layer, "line", (el) => {
-        el.setAttribute("stroke", "currentColor");
+        paintAttr(el, "stroke", "currentColor");
         el.setAttribute("stroke-linecap", "round");
-        el.setAttribute("fill", "none");
+        paintAttr(el, "fill", "none");
       });
       fit(circlePool, circles.length, layer, "circle", (el) => {
-        el.setAttribute("fill", "currentColor");
-        el.setAttribute("stroke", "none");
+        paintAttr(el, "fill", "currentColor");
+        paintAttr(el, "stroke", "none");
       });
       necks.forEach((k, i) => {
         const el = neckPool[i];
-        el.setAttribute("x1", k.x1.toFixed(2));
-        el.setAttribute("y1", k.y1.toFixed(2));
-        el.setAttribute("x2", k.x2.toFixed(2));
-        el.setAttribute("y2", k.y2.toFixed(2));
-        el.setAttribute("stroke-width", Math.max(0, k.w).toFixed(2));
+        paintAttr(el, "x1", k.x1.toFixed(2));
+        paintAttr(el, "y1", k.y1.toFixed(2));
+        paintAttr(el, "x2", k.x2.toFixed(2));
+        paintAttr(el, "y2", k.y2.toFixed(2));
+        paintAttr(el, "stroke-width", Math.max(0, k.w).toFixed(2));
       });
       circles.forEach((c, i) => {
         const el = circlePool[i];
-        el.setAttribute("cx", c.x.toFixed(2));
-        el.setAttribute("cy", c.y.toFixed(2));
-        el.setAttribute("r", Math.max(0, c.r).toFixed(2));
+        paintAttr(el, "cx", c.x.toFixed(2));
+        paintAttr(el, "cy", c.y.toFixed(2));
+        paintAttr(el, "r", Math.max(0, c.r).toFixed(2));
       });
     },
     /** Take the drawn elements off the page. */

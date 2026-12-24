@@ -14,7 +14,7 @@
 */
 
 import { clamp, mix } from "./orb-math.js";
-import { drawShader } from "./orb-gpu.js";
+import { drawShader, drawShaders } from "./orb-gpu.js";
 
 /** Its canvas is this much bigger than its box, for the arms, the ear and the hop. */
 export const ROOM = 1.4;
@@ -302,6 +302,13 @@ export function ground(to, px, { y, rx, ry, there, colour }) {
 export function draw(to, is) {
   const got = drawShader(to, is.kind, is.fragment, is.px, is.set, is.fine);
   if (got === "goo") ground(to, is.px, is.floor);
+  return got;
+}
+
+/** Draw everyone at once, each over its own shadow: a row of them costs about what one does. @param {{ to: CanvasRenderingContext2D, is: Seen }[]} all */
+export function drawAll(all) {
+  const got = drawShaders(all.map(({ to, is }) => ({ to, ...is })));
+  got.forEach((how, i) => { if (how === "goo") ground(all[i].to, all[i].is.px, all[i].is.floor); });
   return got;
 }
 

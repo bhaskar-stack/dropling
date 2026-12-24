@@ -27,6 +27,7 @@
 import { spring, reduced } from "../core/spring.js";
 import { ensureGooFilter } from "../core/filter.js";
 import { neck } from "../core/neck.js";
+import { paintAttr } from "../core/paint.js";
 
 const NS = "http://www.w3.org/2000/svg";
 const R_MAX = 16;                 // the kit's largest corner
@@ -81,9 +82,9 @@ export function composer(root, scope, { prefix = "gk-composer", onTrayAway, onRe
 
   const box = (el, x, y, w, h, corner = R_MAX) => {
     w = Math.max(0, w); h = Math.max(0, h);
-    el.setAttribute("x", x.toFixed(2)); el.setAttribute("y", y.toFixed(2));
-    el.setAttribute("width", w.toFixed(2)); el.setAttribute("height", h.toFixed(2));
-    el.setAttribute("rx", Math.min(corner, w / 2, h / 2).toFixed(2));
+    paintAttr(el, "x", x.toFixed(2)); paintAttr(el, "y", y.toFixed(2));
+    paintAttr(el, "width", w.toFixed(2)); paintAttr(el, "height", h.toFixed(2));
+    paintAttr(el, "rx", Math.min(corner, w / 2, h / 2).toFixed(2));
   };
   const hide = (el) => box(el, 0, 0, 0, 0);
 
@@ -283,7 +284,7 @@ export function locate(root, scope, { prefix = "gk-composer-locate", onFix, onFo
 
   const r = spring(0, FIX), found = spring(0, { stiffness: 300, damping: 16 });
   let ms = 0, running = false, next = 0;
-  const circle = (el, x, y, rad) => { el.setAttribute("cx", x.toFixed(2)); el.setAttribute("cy", y.toFixed(2)); el.setAttribute("r", Math.max(0, rad).toFixed(2)); };
+  const circle = (el, x, y, rad) => { paintAttr(el, "cx", x.toFixed(2)); paintAttr(el, "cy", y.toFixed(2)); paintAttr(el, "r", Math.max(0, rad).toFixed(2)); };
 
   function paint() {
     const w = root.offsetWidth, h = root.offsetHeight, cx = w / 2, cy = h / 2, span = Math.min(w, h) / 2;

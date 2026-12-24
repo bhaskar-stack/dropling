@@ -39,6 +39,7 @@ import { spring, SPRINGS, reduced } from "../core/spring.js";
 import { ensureGooFilter } from "../core/filter.js";
 import { neck } from "../core/neck.js";
 import { LIFE } from "../core/lifecycle.js";
+import { paintAttr } from "../core/paint.js";
 
 const NS = "http://www.w3.org/2000/svg";
 
@@ -157,22 +158,22 @@ export function otpInput(svg, scope, { length, value = 0, zipped: startZipped = 
       const reach = Math.max(0, b.reach.x) * REACH_PX * k;
       const left = i > 0 ? reach : 0, right = i < length - 1 ? reach : 0;
       const r = rects[i];
-      r.setAttribute("x", (b.x.x - w / 2 - left).toFixed(2));
-      r.setAttribute("y", (MID - h / 2).toFixed(2));
-      r.setAttribute("width", (w + left + right).toFixed(2));
-      r.setAttribute("height", (h + b.sag * SAG_PX).toFixed(2));
-      r.setAttribute("rx", (CELL.RADIUS_PX * k).toFixed(2));
+      paintAttr(r, "x", (b.x.x - w / 2 - left).toFixed(2));
+      paintAttr(r, "y", (MID - h / 2).toFixed(2));
+      paintAttr(r, "width", (w + left + right).toFixed(2));
+      paintAttr(r, "height", (h + b.sag * SAG_PX).toFixed(2));
+      paintAttr(r, "rx", (CELL.RADIUS_PX * k).toFixed(2));
       /* its drop, falling, and the puddle it makes */
       const d = dropEls[i], p = puddleEls[i];
       if (b.drop && !b.drop.landed) {
-        d.setAttribute("cx", b.x.x.toFixed(2));
-        d.setAttribute("cy", b.drop.y.toFixed(2));
-        d.setAttribute("r", (DROP_R * Math.min(1, b.drop.r)).toFixed(2));
-      } else d.setAttribute("r", "0");
-      p.setAttribute("cx", cellX(i).toFixed(2));
-      p.setAttribute("cy", FLOOR_PX.toFixed(2));
-      p.setAttribute("rx", Math.max(0, b.puddle.rx.x).toFixed(2));
-      p.setAttribute("ry", Math.max(0, b.puddle.ry.x).toFixed(2));
+        paintAttr(d, "cx", b.x.x.toFixed(2));
+        paintAttr(d, "cy", b.drop.y.toFixed(2));
+        paintAttr(d, "r", (DROP_R * Math.min(1, b.drop.r)).toFixed(2));
+      } else paintAttr(d, "r", "0");
+      paintAttr(p, "cx", cellX(i).toFixed(2));
+      paintAttr(p, "cy", FLOOR_PX.toFixed(2));
+      paintAttr(p, "rx", Math.max(0, b.puddle.rx.x).toFixed(2));
+      paintAttr(p, "ry", Math.max(0, b.puddle.ry.x).toFixed(2));
     });
 
     /* the bead, and the neck it hangs from: the last digit's side, or the bottom of the digit being changed */
@@ -193,9 +194,9 @@ export function otpInput(svg, scope, { length, value = 0, zipped: startZipped = 
       const lean = Math.max(0, Math.sin(t - j * RIPPLE_LAG)) ** 2 * Math.max(0, nubIn.x);
       const a = blobs[j], b = blobs[j + 1];
       const out = lean * NUB_REACH_PX, rad = NUB_R * Math.min(1, Math.max(0, nubIn.x) * 1.5);
-      l.setAttribute("cx", (a.x.x + CELL.WIDTH_PX * Math.max(0, a.s.x) / 2 - NUB_R + out).toFixed(2));
-      r.setAttribute("cx", (b.x.x - CELL.WIDTH_PX * Math.max(0, b.s.x) / 2 + NUB_R - out).toFixed(2));
-      for (const n of [l, r]) { n.setAttribute("cy", MID.toFixed(2)); n.setAttribute("r", rad.toFixed(2)); }
+      paintAttr(l, "cx", (a.x.x + CELL.WIDTH_PX * Math.max(0, a.s.x) / 2 - NUB_R + out).toFixed(2));
+      paintAttr(r, "cx", (b.x.x - CELL.WIDTH_PX * Math.max(0, b.s.x) / 2 + NUB_R - out).toFixed(2));
+      for (const n of [l, r]) { paintAttr(n, "cy", MID.toFixed(2)); paintAttr(n, "r", rad.toFixed(2)); }
     });
   }
   scope.frame(paint);

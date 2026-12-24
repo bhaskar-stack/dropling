@@ -25,6 +25,7 @@
 import { spring, SPRINGS, reduced } from "../core/spring.js";
 import { ensureGooFilter } from "../core/filter.js";
 import { neck } from "../core/neck.js";
+import { paintAttr } from "../core/paint.js";
 
 const CHIP_R = 10;           // a chip's corners, shared with chip-group.css
 const NS = "http://www.w3.org/2000/svg";
@@ -123,12 +124,12 @@ export function chipGroup(root, scope, { onDrop, prefix = "gk-chip-group" } = {}
   function paint() {
     for (const c of chips.values()) {
       const k = Math.max(0, c.s.x) * (1 + LIFT * c.lift.x), w = c.w * k, h = c.h * k;
-      c.rect.setAttribute("x", (c.x.x - w / 2).toFixed(2));
-      c.rect.setAttribute("y", (c.y.x - h / 2).toFixed(2));
-      c.rect.setAttribute("width", w.toFixed(2));
-      c.rect.setAttribute("height", h.toFixed(2));
-      c.rect.setAttribute("rx", Math.min(CHIP_R, h / 2).toFixed(2));   // a drop while it buds, a rounded chip once it's whole
-      c.rect.setAttribute("fill", c.fill || "currentColor");
+      paintAttr(c.rect, "x", (c.x.x - w / 2).toFixed(2));
+      paintAttr(c.rect, "y", (c.y.x - h / 2).toFixed(2));
+      paintAttr(c.rect, "width", w.toFixed(2));
+      paintAttr(c.rect, "height", h.toFixed(2));
+      paintAttr(c.rect, "rx", Math.min(CHIP_R, h / 2).toFixed(2));   // a drop while it buds, a rounded chip once it's whole
+      paintAttr(c.rect, "fill", c.fill || "currentColor");
       // the label rides on its blob
       const dx = c.x.x - c.hx, dy = c.y.x - c.hy;
       c.el.style.transform = Math.abs(dx) + Math.abs(dy) > 0.05 || c.lift.x > 0.01 ? `translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px) scale(${(1 + LIFT * c.lift.x).toFixed(3)})` : "";
@@ -145,7 +146,7 @@ export function chipGroup(root, scope, { onDrop, prefix = "gk-chip-group" } = {}
         if (stretch > SNAP_PX) { drag.snapped.add(id); n.t.jump(0); }
         t = drag.snapped.has(id) ? 0 : t * Math.max(0.25, 1 - Math.max(0, stretch) / SNAP_PX);
       }
-      n.line.setAttribute("stroke", a.fill || "currentColor");
+      paintAttr(n.line, "stroke", a.fill || "currentColor");
       neck(n.line, { x: a.x.x, y: a.y.x }, { x: b.x.x, y: b.y.x }, t > 0.15 ? a.h * NECK_SHARE * Math.min(1, t) : 0);
     }
   }
