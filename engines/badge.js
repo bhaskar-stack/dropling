@@ -10,7 +10,7 @@
   it back: it slides in toward where it came from, the neck reaching out to
   meet it, and is gone. A dot does the same without a number.
 
-  The shell renders the child, the number (.gk-badge-mark) and the goo, and
+  The shell renders the child, the number (.dl-badge-mark) and the goo, and
   says what the count is in data-count ("" for none, "dot" for a dot); it
   calls sync() when that changes. The badge is drawn only: the count belongs
   in the name of the control it sits on.
@@ -51,25 +51,25 @@ export function badgeText(count, max = 99) {
 }
 
 /**
- * @param {HTMLElement} root  the shell's root (.gk-badge): the child, .gk-badge-mark and the goo
+ * @param {HTMLElement} root  the shell's root (.dl-badge): the child, .dl-badge-mark and the goo
  * @param {import("../core/mount.js").Scope} scope
  * @param {{ inset?: number, placement?: "top-end" | "top-start" | "bottom-end" | "bottom-start" }} opts
  */
 export function badge(root, scope, { inset = 3, placement = "top-end" } = {}) {
-  const mark = /** @type {HTMLElement} */ (root.querySelector(":scope > .gk-badge-mark"));
-  const goo = root.querySelector(":scope > .gk-badge-goo") || scope.append(root, (() => {
+  const mark = /** @type {HTMLElement} */ (root.querySelector(":scope > .dl-badge-mark"));
+  const goo = root.querySelector(":scope > .dl-badge-goo") || scope.append(root, (() => {
     const svg = document.createElementNS(NS, "svg");
-    svg.setAttribute("class", "gk-badge-goo");
+    svg.setAttribute("class", "dl-badge-goo");
     svg.setAttribute("aria-hidden", "true");
-    svg.innerHTML = `<g><circle class="gk-badge-source"/><line class="gk-badge-neck"/><rect class="gk-badge-body"/><circle class="gk-badge-feed"/></g>`;
+    svg.innerHTML = `<g><circle class="dl-badge-source"/><line class="dl-badge-neck"/><rect class="dl-badge-body"/><circle class="dl-badge-feed"/></g>`;
     return svg;
   })());
   const ink = /** @type {SVGGElement} */ (goo.querySelector("g"));
-  scope.attr(ink, "filter", ensureGooFilter("gk-badge-filter", BADGE_GOO));
-  const source = /** @type {SVGCircleElement} */ (ink.querySelector(".gk-badge-source"));
-  const line = /** @type {SVGLineElement} */ (ink.querySelector(".gk-badge-neck"));
-  const body = /** @type {SVGRectElement} */ (ink.querySelector(".gk-badge-body"));
-  const feed = /** @type {SVGCircleElement} */ (ink.querySelector(".gk-badge-feed"));
+  scope.attr(ink, "filter", ensureGooFilter("dl-badge-filter", BADGE_GOO));
+  const source = /** @type {SVGCircleElement} */ (ink.querySelector(".dl-badge-source"));
+  const line = /** @type {SVGLineElement} */ (ink.querySelector(".dl-badge-neck"));
+  const body = /** @type {SVGRectElement} */ (ink.querySelector(".dl-badge-body"));
+  const feed = /** @type {SVGCircleElement} */ (ink.querySelector(".dl-badge-feed"));
 
   const right = placement.endsWith("end"), top = placement.startsWith("top");
   /** where the badge sits (its middle) and where it comes from, in the root's box */

@@ -2,37 +2,37 @@
   Search Field. The field's surface and the clear button's are one goo layer
   drawn under the real input (engines/search-field.js), so the button can bud
   out of the field's end and roll back into it. The engine sets
-  --gk-search-field-out (0 to 1) as the button comes out, for its icon.
+  --dl-search-field-out (0 to 1) as the button comes out, for its icon.
 */
 
-.gk-search-field {
-  --gk-search-field-surface: light-dark(#ffffff, #1c1c1c);
-  --gk-search-field-edge: var(--gk-color-edge-soft);
-  --gk-search-field-button: 44px;    /* shared with BUTTON_PX + GAP_PX in the engine */
-  --gk-search-field-gap: 8px;
+.dl-search-field {
+  --dl-search-field-surface: light-dark(#ffffff, #1c1c1c);
+  --dl-search-field-edge: var(--dl-color-edge-soft);
+  --dl-search-field-button: 44px;    /* shared with BUTTON_PX + GAP_PX in the engine */
+  --dl-search-field-gap: 8px;
 
   position: relative;
   display: block;
   width: 100%;                       /* it fills what it's put in, like a field */
   min-width: 0;
   height: 44px;
-  color: var(--gk-color-fg);
+  color: var(--dl-color-fg);
 }
-.gk-search-field[data-disabled] { opacity: .45; }
+.dl-search-field[data-disabled] { opacity: .45; }
 /* before the engine runs, the field paints its own surface */
-.gk-search-field:not([data-mounted]) { border-radius: var(--gk-radius-field); corner-shape: var(--gk-corner); background: var(--gk-search-field-surface); box-shadow: inset 0 0 0 1px var(--gk-search-field-edge); }
+.dl-search-field:not([data-mounted]) { border-radius: var(--dl-radius-field); corner-shape: var(--dl-corner); background: var(--dl-search-field-surface); box-shadow: inset 0 0 0 1px var(--dl-search-field-edge); }
 
-.gk-search-field-icon {
+.dl-search-field-icon {
   position: absolute;
   z-index: 1;
   top: 50%;
   left: 15px;
   translate: 0 -50%;
-  color: var(--gk-color-muted);
+  color: var(--dl-color-muted);
   pointer-events: none;
 }
 
-.gk-search-field-input {
+.dl-search-field-input {
   position: relative;
   z-index: 1;
   display: block;
@@ -41,7 +41,7 @@
   margin: 0;
   padding: 0 16px 0 42px;
   border: 0;
-  border-radius: var(--gk-radius-field);
+  border-radius: var(--dl-radius-field);
   background: transparent;
   color: inherit;
   font: inherit;
@@ -51,61 +51,61 @@
   appearance: none;
 }
 /* with text, it leaves the button's room */
-.gk-search-field[data-filled] .gk-search-field-input { padding-right: calc(var(--gk-search-field-button) + var(--gk-search-field-gap) + 14px); }
-@media (pointer: coarse) { .gk-search-field-input { font-size: 16px; } }   /* any smaller, and an iPhone zooms in on it */
-.gk-search-field-input::placeholder { color: var(--gk-color-muted); opacity: 1; transition: color .2s ease; }
+.dl-search-field[data-filled] .dl-search-field-input { padding-right: calc(var(--dl-search-field-button) + var(--dl-search-field-gap) + 14px); }
+@media (pointer: coarse) { .dl-search-field-input { font-size: 16px; } }   /* any smaller, and an iPhone zooms in on it */
+.dl-search-field-input::placeholder { color: var(--dl-color-muted); opacity: 1; transition: color .2s ease; }
 /* while cleared text is on its way into the button, the placeholder waits, then fades in */
-.gk-search-field[data-swallowing] .gk-search-field-input::placeholder { color: transparent; transition: none; }
-@media (prefers-reduced-motion: reduce) { .gk-search-field-input::placeholder { transition: none; } }
-.gk-search-field-input::-webkit-search-cancel-button,
-.gk-search-field-input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }
-.gk-search-field-input:disabled { cursor: not-allowed; }
+.dl-search-field[data-swallowing] .dl-search-field-input::placeholder { color: transparent; transition: none; }
+@media (prefers-reduced-motion: reduce) { .dl-search-field-input::placeholder { transition: none; } }
+.dl-search-field-input::-webkit-search-cancel-button,
+.dl-search-field-input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }
+.dl-search-field-input:disabled { cursor: not-allowed; }
 
-.gk-search-field-clear {
+.dl-search-field-clear {
   position: absolute;
   z-index: 2;
   top: 50%;
   right: 0;
   display: grid;
   place-items: center;
-  width: var(--gk-search-field-button);
-  height: var(--gk-search-field-button);
+  width: var(--dl-search-field-button);
+  height: var(--dl-search-field-button);
   translate: 0 -50%;
   padding: 0;
   border: 0;
-  border-radius: var(--gk-radius-field);
+  border-radius: var(--dl-radius-field);
   background: transparent;
-  color: var(--gk-color-muted);
+  color: var(--dl-color-muted);
   cursor: pointer;
-  opacity: var(--gk-search-field-out, 0);
-  scale: calc(.5 + var(--gk-search-field-out, 0) * .5);
+  opacity: var(--dl-search-field-out, 0);
+  scale: calc(.5 + var(--dl-search-field-out, 0) * .5);
   -webkit-tap-highlight-color: transparent;
 }
-.gk-search-field-clear:hover { color: var(--gk-color-fg); }
-.gk-search-field-clear:disabled { pointer-events: none; }
+.dl-search-field-clear:hover { color: var(--dl-color-fg); }
+.dl-search-field-clear:disabled { pointer-events: none; }
 /* before the engine runs, the button shows plainly when there's text */
-.gk-search-field:not([data-mounted])[data-filled] .gk-search-field-clear { opacity: 1; scale: 1; }
+.dl-search-field:not([data-mounted])[data-filled] .dl-search-field-clear { opacity: 1; scale: 1; }
 
 /* the goo layer under the input */
-.gk-search-field-panel {
+.dl-search-field-panel {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   overflow: visible;
   pointer-events: none;
-  filter: drop-shadow(0 0 var(--gk-edge-blur) var(--gk-search-field-edge)) drop-shadow(0 0 var(--gk-edge-blur) var(--gk-search-field-edge));
+  filter: drop-shadow(0 0 var(--dl-edge-blur) var(--dl-search-field-edge)) drop-shadow(0 0 var(--dl-edge-blur) var(--dl-search-field-edge));
 }
-.gk-search-field-panel g { fill: var(--gk-search-field-surface); stroke: var(--gk-search-field-surface); }
-.gk-search-field-panel rect,
-.gk-search-field-panel circle { stroke: none; }
+.dl-search-field-panel g { fill: var(--dl-search-field-surface); stroke: var(--dl-search-field-surface); }
+.dl-search-field-panel rect,
+.dl-search-field-panel circle { stroke: none; }
 /* focused, the edge goes to the accent, round the field and the button alike */
-.gk-search-field:focus-within .gk-search-field-panel {
-  filter: drop-shadow(0 0 var(--gk-edge-blur) var(--gk-color-accent)) drop-shadow(0 0 var(--gk-edge-blur) var(--gk-color-accent));
+.dl-search-field:focus-within .dl-search-field-panel {
+  filter: drop-shadow(0 0 var(--dl-edge-blur) var(--dl-color-accent)) drop-shadow(0 0 var(--dl-edge-blur) var(--dl-color-accent));
 }
 
 /* the cleared text on its way into the button: over the input, clipped where the text starts */
-.gk-search-field-gulp {
+.dl-search-field-gulp {
   position: absolute;
   z-index: 1;
   top: 0;
@@ -115,8 +115,8 @@
   align-items: center;
   visibility: hidden;
   white-space: pre;
-  color: var(--gk-color-fg);
+  color: var(--dl-color-fg);
   pointer-events: none;
   clip-path: inset(-20px -80px -20px 0);
 }
-.gk-search-field-gulp > span { transform-origin: right center; }
+.dl-search-field-gulp > span { transform-origin: right center; }

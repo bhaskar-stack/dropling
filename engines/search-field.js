@@ -56,7 +56,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const easeIn = (t) => t * t;
 
 /** @param {HTMLElement} root  @param {import("../core/mount.js").Scope} scope */
-export function searchField(root, scope, { prefix = "gk-search-field" } = {}) {
+export function searchField(root, scope, { prefix = "dl-search-field" } = {}) {
   const input = /** @type {HTMLInputElement} */ (root.querySelector(`.${prefix}-input`));
 
   // under everything: the field's surface, the neck and the button's

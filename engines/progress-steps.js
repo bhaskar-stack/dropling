@@ -21,7 +21,7 @@
 
   The engine is only the motion. React keeps the steps, the labels and the
   ARIA; the engine reads the current step from data-value (and data-progress) on the root and the
-  nodes from .gk-progress-steps-node, and update() plays the change. Everything
+  nodes from .dl-progress-steps-node, and update() plays the change. Everything
   is kept in step indices, not pixels, so a resize or a reflow just measures
   again and nothing jumps.
 
@@ -67,19 +67,19 @@ export function pointAt(centres, t) {
 
 /** @param {HTMLElement} root  @param {import("../core/mount.js").Scope} scope */
 export function progressSteps(root, scope) {
-  const goo = root.querySelector(":scope > .gk-progress-steps-goo") || scope.append(root, (() => {
+  const goo = root.querySelector(":scope > .dl-progress-steps-goo") || scope.append(root, (() => {
     const svg = document.createElementNS(NS, "svg");
-    svg.setAttribute("class", "gk-progress-steps-goo");
+    svg.setAttribute("class", "dl-progress-steps-goo");
     svg.setAttribute("aria-hidden", "true");
-    svg.innerHTML = `<g><line class="gk-progress-steps-bar"/><line class="gk-progress-steps-neck"/></g>`;
+    svg.innerHTML = `<g><line class="dl-progress-steps-bar"/><line class="dl-progress-steps-neck"/></g>`;
     return svg;
   })());
   const ink = /** @type {SVGGElement} */ (goo.querySelector("g"));
-  scope.attr(ink, "filter", ensureGooFilter("gk-progress-steps-filter", STEPS_GOO));
-  const bar = /** @type {SVGLineElement} */ (ink.querySelector(".gk-progress-steps-bar"));
-  const thread = /** @type {SVGLineElement} */ (ink.querySelector(".gk-progress-steps-neck"));
+  scope.attr(ink, "filter", ensureGooFilter("dl-progress-steps-filter", STEPS_GOO));
+  const bar = /** @type {SVGLineElement} */ (ink.querySelector(".dl-progress-steps-bar"));
+  const thread = /** @type {SVGLineElement} */ (ink.querySelector(".dl-progress-steps-neck"));
 
-  const nodes = () => [...root.querySelectorAll(".gk-progress-steps-node")];
+  const nodes = () => [...root.querySelectorAll(".dl-progress-steps-node")];
   const read = () => Math.max(0, Math.min(nodes().length, Math.round(Number(root.dataset.value) || 0)));
   const readProgress = () => Math.max(0, Math.min(1, Number(root.dataset.progress) || 0));
   /* where the bar's end belongs: the last finished node, plus how far into the step you're on */
@@ -129,7 +129,7 @@ export function progressSteps(root, scope) {
     // drawing back, the bar still lies over the steps it's leaving: their numbers wait until it's past, or it would
     // run straight through them
     nodes().forEach((n, i) => {
-      const step = n.closest(".gk-progress-steps-step"), under = i > at && end.target < i - 0.5 && e > i - CLEAR;
+      const step = n.closest(".dl-progress-steps-step"), under = i > at && end.target < i - 0.5 && e > i - CLEAR;
       if (step && step.hasAttribute("data-covered") !== under) step.toggleAttribute("data-covered", under);
     });
   }
@@ -137,7 +137,7 @@ export function progressSteps(root, scope) {
   measure();
   scope.frame(paint);
   scope.attr(root, "data-mounted", "");
-  scope.defer(() => nodes().forEach((n) => n.closest(".gk-progress-steps-step")?.removeAttribute("data-covered")));
+  scope.defer(() => nodes().forEach((n) => n.closest(".dl-progress-steps-step")?.removeAttribute("data-covered")));
   paint();
   scope.resize(root, () => { measure(); paint(); requestPaint(); });
   document.fonts?.ready.then(() => { if (scope.alive()) { measure(); paint(); } });

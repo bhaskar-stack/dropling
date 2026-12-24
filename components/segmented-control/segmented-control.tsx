@@ -41,7 +41,7 @@ export interface SegmentedControlProps {
   "aria-describedby"?: string;
 }
 
-const PREFIX = "gk-segmented-control";
+const PREFIX = "dl-segmented-control";
 
 export function SegmentedControl({
   options, value, defaultValue, onValueChange, name, disabled = false, orientation = "horizontal", className = "", style, ...aria

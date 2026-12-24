@@ -77,7 +77,7 @@ const clamp01 = (v) => Math.max(0, Math.min(1, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 
 /** @param {HTMLElement} root  @param {import("../core/mount.js").Scope} scope */
-export function reactionPicker(root, scope, { prefix = "gk-reaction-picker" } = {}) {
+export function reactionPicker(root, scope, { prefix = "dl-reaction-picker" } = {}) {
   const trigger = /** @type {HTMLElement} */ (root.querySelector(`.${prefix}-trigger`));
   const tray = /** @type {HTMLElement} */ (root.querySelector(`.${prefix}-tray`));
   const count = /** @type {HTMLElement | null} */ (root.querySelector(`.${prefix}-count`));

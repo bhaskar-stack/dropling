@@ -6,9 +6,9 @@
   worked out from that. The eyes take the colour that sits on the accent.
 */
 
-.gk-blob {
-  --gk-blob-ink: color-mix(in oklab, var(--gk-color-accent), var(--gk-color-muted) var(--gk-blob-shade, 0%));
-  --gk-blob-eye: var(--gk-color-accent-contrast);
+.dl-blob {
+  --dl-blob-ink: color-mix(in oklab, var(--dl-color-accent), var(--dl-color-muted) var(--dl-blob-shade, 0%));
+  --dl-blob-eye: var(--dl-color-accent-contrast);
 
   position: relative;
   display: inline-block;
@@ -19,15 +19,15 @@
   vertical-align: middle;
   line-height: 0;
 }
-.gk-blob :is(canvas, svg) { position: absolute; inset: -20%; width: 140%; height: 140%; pointer-events: none; }
+.dl-blob :is(canvas, svg) { position: absolute; inset: -20%; width: 140%; height: 140%; pointer-events: none; }
 /* neither the outline nor the caret is ever drawn: they're how the engine learns the colours of the eyes and of its shadow */
-.gk-blob canvas { color: var(--gk-blob-ink); outline: 0 none var(--gk-blob-eye); caret-color: light-dark(rgb(0 0 0 / .1), rgb(0 0 0 / .34)); transition: color .3s; }
+.dl-blob canvas { color: var(--dl-blob-ink); outline: 0 none var(--dl-blob-eye); caret-color: light-dark(rgb(0 0 0 / .1), rgb(0 0 0 / .34)); transition: color .3s; }
 
 /* the still: flat, until the first frame is on the canvas, and for good where there's no card to draw one.
    Its shade goes the way the goo's does: darker, or a step lighter when it's near black, so there's a form to see */
-.gk-blob-body { fill: var(--gk-blob-ink); }
-.gk-blob-shaded { fill: color-mix(in srgb, var(--gk-blob-ink), oklch(from var(--gk-blob-ink) clamp(0, (0.32 - l) * 999, 1) 0 0) 38%); }
-.gk-blob-eyes { fill: var(--gk-blob-eye); }
-.gk-blob[data-live] svg { visibility: hidden; }
+.dl-blob-body { fill: var(--dl-blob-ink); }
+.dl-blob-shaded { fill: color-mix(in srgb, var(--dl-blob-ink), oklch(from var(--dl-blob-ink) clamp(0, (0.32 - l) * 999, 1) 0 0) 38%); }
+.dl-blob-eyes { fill: var(--dl-blob-eye); }
+.dl-blob[data-live] svg { visibility: hidden; }
 
-@media (prefers-reduced-motion: reduce) { .gk-blob canvas { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .dl-blob canvas { transition: none; } }

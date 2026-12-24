@@ -77,7 +77,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
  * @param {{ prefix?: string, item?: string, bare?: boolean }} [opts]  item: what counts as an option in the list;
  *   bare: the trigger has no surface at rest (an icon button), and the goo fills it only as the menu grows out
  */
-export function select(root, scope, { prefix = "gk-select", item = '[role="option"]', bare = false } = {}) {
+export function select(root, scope, { prefix = "dl-select", item = '[role="option"]', bare = false } = {}) {
   const trigger = /** @type {HTMLElement} */ (root.querySelector(`.${prefix}-trigger`));
   const list = /** @type {HTMLElement} */ (root.querySelector(`.${prefix}-list`));
   const chevron = /** @type {HTMLElement | null} */ (root.querySelector(`.${prefix}-chevron`));

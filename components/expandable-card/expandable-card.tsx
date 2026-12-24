@@ -19,7 +19,7 @@ import { mount } from "../../core/mount.js";
 import { expandableCard } from "../../engines/expandable-card.js";
 import "./expandable-card.css";
 
-const PREFIX = "gk-expandable-card";
+const PREFIX = "dl-expandable-card";
 
 export interface ExpandableItem {
   /** Names the open detail, for a screen reader: "Order 2841", "Inês Moreira". */
@@ -85,7 +85,7 @@ export function ExpandableCard({
     const was = last.current;
     last.current = open;
     if (open != null && was == null) panel.current?.focus({ preventScroll: true });
-    if (open == null && was != null) root.current?.querySelector<HTMLElement>(`[data-gk-card="${was}"]`)?.focus({ preventScroll: true });
+    if (open == null && was != null) root.current?.querySelector<HTMLElement>(`[data-dl-card="${was}"]`)?.focus({ preventScroll: true });
   }, [open]);
 
   const keys = (e: KeyboardEvent) => {
@@ -97,10 +97,10 @@ export function ExpandableCard({
   const item = shown != null ? items[shown] : null;
 
   const cards = (
-    <ul className={`${PREFIX}-list`} aria-label={label} style={{ "--gk-expandable-card-columns": columns } as CSSProperties}>
+    <ul className={`${PREFIX}-list`} aria-label={label} style={{ "--dl-expandable-card-columns": columns } as CSSProperties}>
       {items.map((it, i) => (
         <li key={it.label + i} style={it.style}>
-          <button type="button" className={`${PREFIX}-card`} data-gk-card={i} aria-haspopup="dialog" onClick={() => set(i)}>
+          <button type="button" className={`${PREFIX}-card`} data-dl-card={i} aria-haspopup="dialog" onClick={() => set(i)}>
             <span className={`${PREFIX}-face`}>{it.card}</span>
           </button>
         </li>

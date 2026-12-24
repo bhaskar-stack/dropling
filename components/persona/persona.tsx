@@ -95,20 +95,20 @@ export function Persona({
   return (
     <>
       <span ref={root} role="img" aria-label={`${name}, ${word}`} data-state={state} data-figure={figure} data-colors={colors ? "" : undefined}
-        className={`gk-persona ${className}`.trim()}
+        className={`dl-persona ${className}`.trim()}
         style={{
           width: size, height: size,
-          ...(typeof colors === "object" ? Object.fromEntries(Object.entries(colors).map(([k, v]) => [`--gk-persona-${k}`, v])) : {}),
+          ...(typeof colors === "object" ? Object.fromEntries(Object.entries(colors).map(([k, v]) => [`--dl-persona-${k}`, v])) : {}),
           ...style,
         } as CSSProperties}>
         <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-          <path className="gk-persona-body" d={shape} />
-          <path className="gk-persona-shade" d={shade} />
-          <path className="gk-persona-face" d={face} />
+          <path className="dl-persona-body" d={shape} />
+          <path className="dl-persona-shade" d={shade} />
+          <path className="dl-persona-face" d={face} />
         </svg>
         <canvas aria-hidden="true" />
       </span>
-      {announce && <span className="gk-persona-sr" role="status">{said}</span>}
+      {announce && <span className="dl-persona-sr" role="status">{said}</span>}
     </>
   );
 }

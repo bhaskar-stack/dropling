@@ -46,7 +46,7 @@ export interface GroupSelectProps {
   "aria-label"?: string;
 }
 
-const PREFIX = "gk-group-select";
+const PREFIX = "dl-group-select";
 
 /** The `size` seats in a row around `anchor`: starting at it if they're free, else sliding back toward the row's start. */
 function fit(rows: (Seat | null)[][], anchor: string | null, size: number) {

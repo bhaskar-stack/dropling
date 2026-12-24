@@ -43,7 +43,7 @@ export interface ChipGroupProps {
   "aria-label"?: string;
 }
 
-const PREFIX = "gk-chip-group";
+const PREFIX = "dl-chip-group";
 
 /** The groups with chip `key` taken out and put at `index` in group `to`. */
 function moved(sets: ChipSet[], key: string, to: number, index: number) {

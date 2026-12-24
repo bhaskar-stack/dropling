@@ -18,7 +18,7 @@ import { DemoFrame } from "../_shell/demo-frame";
 function FilledStar({ size = 14 }: { size?: number }) {
   const d = (StarIcon as unknown as [string, { d?: string }][]).map(([, a]) => a.d).filter(Boolean) as string[];
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" style={{ color: "var(--gk-color-accent-text)" }}>
+    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" style={{ color: "var(--dl-color-accent-text)" }}>
       {d.map((p) => <path key={p} d={p} fill="currentColor" stroke="currentColor" strokeWidth={1.5} strokeLinejoin="round" />)}
     </svg>
   );
@@ -86,7 +86,7 @@ export function Files() {
             </span>
             {f.star && <FilledStar />}
             <Popover label={`Actions for ${f.name}`} align="end" width={172}
-              className="@max-[340px]:[&_.gk-popover-list]:w-[148px]! @max-[340px]:[&_.gk-popover-sub]:w-[124px]! @max-[280px]:[&_.gk-popover-sub]:w-[110px]!"
+              className="@max-[340px]:[&_.dl-popover-list]:w-[148px]! @max-[340px]:[&_.dl-popover-sub]:w-[124px]! @max-[280px]:[&_.dl-popover-sub]:w-[110px]!"
               trigger={<HugeiconsIcon icon={MoreHorizontalIcon} size={18} strokeWidth={1.8} />}
               items={[
                 { label: f.star ? "Unstar" : "Star", icon: StarIcon, onSelect: () => act(f.name, "star") },
@@ -121,7 +121,7 @@ function Share() {
                 <HugeiconsIcon icon={Link01Icon} size={16} strokeWidth={1.7} className="shrink-0 text-muted" />
                 <span className="min-w-0 flex-1 truncate text-[13px] text-muted">goo.kit/d/q3-plan-8f2a</span>
                 <button type="button" onClick={() => setCopied(true)}
-                  className="cursor-pointer rounded-md px-2 py-1 text-[12px] font-semibold outline-none hover:bg-tint focus-visible:bg-tint-strong" style={{ color: "var(--gk-color-accent-text)" }}>
+                  className="cursor-pointer rounded-md px-2 py-1 text-[12px] font-semibold outline-none hover:bg-tint focus-visible:bg-tint-strong" style={{ color: "var(--dl-color-accent-text)" }}>
                   {copied ? "Copied" : "Copy"}
                 </button>
               </div>
@@ -161,7 +161,7 @@ function Toolbar() {
           {TOOLS.map((t) => (
             <button key={t.key} type="button" aria-label={t.label} aria-pressed={toggles(t.key) ? !!on[t.key] : undefined}
               onClick={toggles(t.key) ? () => setOn((o) => ({ ...o, [t.key]: !o[t.key] })) : undefined}
-              className="grid size-9 cursor-pointer place-items-center rounded-xl outline-none hover:bg-tint focus-visible:bg-tint-strong aria-pressed:text-[color:var(--gk-color-accent-text)]">
+              className="grid size-9 cursor-pointer place-items-center rounded-xl outline-none hover:bg-tint focus-visible:bg-tint-strong aria-pressed:text-[color:var(--dl-color-accent-text)]">
               <HugeiconsIcon icon={t.icon} size={18} strokeWidth={1.7} />
             </button>
           ))}

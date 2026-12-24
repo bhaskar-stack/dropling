@@ -36,7 +36,7 @@ export interface RatingProps {
   "aria-labelledby"?: string;
 }
 
-const PREFIX = "gk-rating";
+const PREFIX = "dl-rating";
 
 export function Rating({
   value, defaultValue = 0, max = 5, onValueChange, clearable = false,

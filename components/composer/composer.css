@@ -5,12 +5,12 @@
   the field grows for them. Flat: a hairline edge, no shadow; 16px corners.
 */
 
-.gk-composer {
-  --gk-composer-surface: light-dark(#ffffff, #1f1f1f);
-  --gk-composer-edge: var(--gk-color-edge-soft);
-  --gk-composer-chip: 56px;
+.dl-composer {
+  --dl-composer-surface: light-dark(#ffffff, #1f1f1f);
+  --dl-composer-edge: var(--dl-color-edge-soft);
+  --dl-composer-chip: 56px;
   /* focus shows by colour in here, never a ring */
-  --gk-focus-bead: none;
+  --dl-focus-bead: none;
 
   position: relative;
   display: flex;
@@ -19,7 +19,7 @@
 }
 
 /* the goo, under everything; a hairline edge drawn round it as one shape */
-.gk-composer-goo {
+.dl-composer-goo {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -27,30 +27,30 @@
   overflow: visible;
   pointer-events: none;
   z-index: 0;
-  filter: drop-shadow(0 0 var(--gk-edge-blur) var(--gk-composer-edge)) drop-shadow(0 0 var(--gk-edge-blur) var(--gk-composer-edge));
+  filter: drop-shadow(0 0 var(--dl-edge-blur) var(--dl-composer-edge)) drop-shadow(0 0 var(--dl-edge-blur) var(--dl-composer-edge));
 }
-.gk-composer-goo g { fill: var(--gk-composer-surface); stroke: var(--gk-composer-surface); }
-.gk-composer-goo rect { stroke: none; }
+.dl-composer-goo g { fill: var(--dl-composer-surface); stroke: var(--dl-composer-surface); }
+.dl-composer-goo rect { stroke: none; }
 /* before the engine runs, the field paints its own surface */
-.gk-composer:not([data-mounted]) .gk-composer-field { background: var(--gk-composer-surface); box-shadow: 0 0 0 1px var(--gk-composer-edge); border-radius: 16px; }
+.dl-composer:not([data-mounted]) .dl-composer-field { background: var(--dl-composer-surface); box-shadow: 0 0 0 1px var(--dl-composer-edge); border-radius: 16px; }
 
-.gk-composer-field { position: relative; z-index: 1; display: flex; flex-direction: column; padding: 6px; }
-.gk-composer-row { display: flex; align-items: center; gap: 8px; }
-.gk-composer-attach { flex: none; }
-.gk-composer-input {
+.dl-composer-field { position: relative; z-index: 1; display: flex; flex-direction: column; padding: 6px; }
+.dl-composer-row { display: flex; align-items: center; gap: 8px; }
+.dl-composer-attach { flex: none; }
+.dl-composer-input {
   flex: 1;
   min-width: 0;
   height: 36px;
   border: 0;
   background: transparent;
-  color: var(--gk-color-fg);
+  color: var(--dl-color-fg);
   font: inherit;
   font-size: 14px;
   outline: none;
 }
-@media (pointer: coarse) { .gk-composer-input { font-size: 16px; } }   /* any smaller, and an iPhone zooms in on it */
-.gk-composer-input::placeholder { color: var(--gk-color-muted); }
-.gk-composer-send {
+@media (pointer: coarse) { .dl-composer-input { font-size: 16px; } }   /* any smaller, and an iPhone zooms in on it */
+.dl-composer-input::placeholder { color: var(--dl-color-muted); }
+.dl-composer-send {
   display: grid;
   place-items: center;
   flex: none;
@@ -58,23 +58,23 @@
   height: 36px;
   border: 0;
   border-radius: 12px;
-  background: var(--gk-color-accent);
-  color: var(--gk-color-accent-contrast);
+  background: var(--dl-color-accent);
+  color: var(--dl-color-accent-contrast);
   cursor: pointer;
   outline: none;
   transition: opacity .15s ease, background-color .15s ease;
 }
-.gk-composer-send:disabled { opacity: .3; cursor: default; }
+.dl-composer-send:disabled { opacity: .3; cursor: default; }
 /* keyboard focus: the button deepens, no ring */
-.gk-composer-send:focus-visible { background: color-mix(in srgb, var(--gk-color-accent) 78%, var(--gk-color-fg)); }
+.dl-composer-send:focus-visible { background: color-mix(in srgb, var(--dl-color-accent) 78%, var(--dl-color-fg)); }
 
 /* the pocket: what's attached, along the field's top */
-.gk-composer-pocket { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 4px 4px 8px; list-style: none; }
-.gk-composer-chip { position: relative; width: var(--gk-composer-chip); height: var(--gk-composer-chip); transform-origin: center; }
-.gk-composer-thumb { display: block; width: 100%; height: 100%; overflow: hidden; border-radius: 10px; }
-.gk-composer-thumb > * { display: block; width: 100%; height: 100%; }
+.dl-composer-pocket { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 4px 4px 8px; list-style: none; }
+.dl-composer-chip { position: relative; width: var(--dl-composer-chip); height: var(--dl-composer-chip); transform-origin: center; }
+.dl-composer-thumb { display: block; width: 100%; height: 100%; overflow: hidden; border-radius: 10px; }
+.dl-composer-thumb > * { display: block; width: 100%; height: 100%; }
 /* remove: inside the thumb's corner on a dark glass disc, so it reads on any photo and in either theme */
-.gk-composer-remove {
+.dl-composer-remove {
   position: absolute;
   top: 0;
   right: 0;
@@ -91,16 +91,16 @@
   outline: none;
   transition: background-color .15s ease;
 }
-.gk-composer-remove:hover { background-color: rgb(0 0 0 / .75); }
+.dl-composer-remove:hover { background-color: rgb(0 0 0 / .75); }
 /* keyboard focus: the disc takes the accent */
-.gk-composer-remove:focus-visible { background-color: var(--gk-color-accent); color: var(--gk-color-accent-contrast); }
+.dl-composer-remove:focus-visible { background-color: var(--dl-color-accent); color: var(--dl-color-accent-contrast); }
 
 /* the tray, over the field; the engine fades its content in as the goo arrives */
-.gk-composer-tray { position: absolute; left: 0; right: 0; bottom: calc(100% + 12px); z-index: 2; padding: 10px; }
-.gk-composer-tray[hidden] { display: none; }
-.gk-composer[data-mounted] .gk-composer-tray { opacity: 0; }
-.gk-composer-tray-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; padding-left: 2px; font-size: 13px; font-weight: 500; color: var(--gk-color-muted); }
-.gk-composer-tray-close {
+.dl-composer-tray { position: absolute; left: 0; right: 0; bottom: calc(100% + 12px); z-index: 2; padding: 10px; }
+.dl-composer-tray[hidden] { display: none; }
+.dl-composer[data-mounted] .dl-composer-tray { opacity: 0; }
+.dl-composer-tray-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; padding-left: 2px; font-size: 13px; font-weight: 500; color: var(--dl-color-muted); }
+.dl-composer-tray-close {
   display: grid;
   place-items: center;
   width: 26px;
@@ -108,70 +108,70 @@
   padding: 0;
   border: 0;
   border-radius: 8px;
-  background: color-mix(in srgb, var(--gk-color-fg) 7%, transparent);
-  color: var(--gk-color-fg);
+  background: color-mix(in srgb, var(--dl-color-fg) 7%, transparent);
+  color: var(--dl-color-fg);
   cursor: pointer;
   outline: none;
 }
-.gk-composer-tray-close:focus-visible { background: color-mix(in srgb, var(--gk-color-fg) 18%, transparent); }
-.gk-composer-tray-action {
+.dl-composer-tray-close:focus-visible { background: color-mix(in srgb, var(--dl-color-fg) 18%, transparent); }
+.dl-composer-tray-action {
   width: 100%;
   height: 38px;
   margin-top: 10px;
   border: 0;
   border-radius: 12px;
-  background: var(--gk-color-accent);
-  color: var(--gk-color-accent-contrast);
+  background: var(--dl-color-accent);
+  color: var(--dl-color-accent-contrast);
   font: inherit;
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
   outline: none;
 }
-.gk-composer-tray-action:disabled { background: color-mix(in srgb, var(--gk-color-fg) 8%, transparent); color: var(--gk-color-muted); cursor: default; }
-.gk-composer-tray-action:focus-visible { background: color-mix(in srgb, var(--gk-color-accent) 78%, var(--gk-color-fg)); }
+.dl-composer-tray-action:disabled { background: color-mix(in srgb, var(--dl-color-fg) 8%, transparent); color: var(--dl-color-muted); cursor: default; }
+.dl-composer-tray-action:focus-visible { background: color-mix(in srgb, var(--dl-color-accent) 78%, var(--dl-color-fg)); }
 
 /* Files: a Checkbox List of recents, each row a file's icon, name and size; it scrolls past three */
-.gk-composer-file-list { max-height: 141px; overflow-y: auto; scrollbar-width: none; }
+.dl-composer-file-list { max-height: 141px; overflow-y: auto; scrollbar-width: none; }
 /* keyboard focus, with no bead: the row's box and name take the accent */
-.gk-composer-file-list .gk-checkbox-list-item:focus-visible .gk-checkbox-list-box { border-color: var(--gk-color-accent); background: color-mix(in srgb, var(--gk-color-accent) 22%, transparent); }
-.gk-composer-file-list .gk-checkbox-list-item:focus-visible .gk-composer-file-name { color: var(--gk-color-accent-text); }
-.gk-composer-file-list .gk-checkbox-list-item { align-items: center; padding: 6px 0 6px 4px; }
-.gk-composer-file-list .gk-checkbox-list-box { margin-top: 0; }
-.gk-composer-file-list .gk-checkbox-list-text { flex: 1; }
-.gk-composer-file { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.gk-composer-file-glyph { display: block; flex: none; width: 27px; height: 35px; }
-.gk-composer-file-glyph > svg { display: block; width: 100%; height: 100%; }
-.gk-composer-file-text { display: flex; flex-direction: column; min-width: 0; }
-.gk-composer-file-name { overflow: hidden; font-size: 13px; font-weight: 500; line-height: 18px; white-space: nowrap; text-overflow: ellipsis; }
-.gk-composer-file-meta { font-size: 12px; font-weight: 400; line-height: 16px; color: var(--gk-color-muted); }
+.dl-composer-file-list .dl-checkbox-list-item:focus-visible .dl-checkbox-list-box { border-color: var(--dl-color-accent); background: color-mix(in srgb, var(--dl-color-accent) 22%, transparent); }
+.dl-composer-file-list .dl-checkbox-list-item:focus-visible .dl-composer-file-name { color: var(--dl-color-accent-text); }
+.dl-composer-file-list .dl-checkbox-list-item { align-items: center; padding: 6px 0 6px 4px; }
+.dl-composer-file-list .dl-checkbox-list-box { margin-top: 0; }
+.dl-composer-file-list .dl-checkbox-list-text { flex: 1; }
+.dl-composer-file { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.dl-composer-file-glyph { display: block; flex: none; width: 27px; height: 35px; }
+.dl-composer-file-glyph > svg { display: block; width: 100%; height: 100%; }
+.dl-composer-file-text { display: flex; flex-direction: column; min-width: 0; }
+.dl-composer-file-name { overflow: hidden; font-size: 13px; font-weight: 500; line-height: 18px; white-space: nowrap; text-overflow: ellipsis; }
+.dl-composer-file-meta { font-size: 12px; font-weight: 400; line-height: 16px; color: var(--dl-color-muted); }
 
 /* a file's icon: the page and its preview follow the theme; the badge is the type's own colour */
-.gk-composer-file-icon {
-  --gk-file-page-a: light-dark(#ffffff, #343434);
-  --gk-file-page-b: light-dark(#f0f0f0, #272627);
-  --gk-file-fold-a: light-dark(#e9e9e9, #696667);
-  --gk-file-fold-b: light-dark(#e6e6e6, #272627);
-  --gk-file-edge: light-dark(#e2e2e2, #4c4c4c);
-  --gk-file-grid: light-dark(#e5e5e5, #323232);
-  --gk-file-cell-1: light-dark(#f8f9f9, #292928);
-  --gk-file-cell-2: light-dark(#efeeef, #383938);
-  --gk-file-cell-3: light-dark(#e3e2e2, #494849);
-  --gk-file-cell-4: light-dark(#dbdada, #555454);
-  --gk-file-cell-5: light-dark(#c8c9c9, #616160);
+.dl-composer-file-icon {
+  --dl-file-page-a: light-dark(#ffffff, #343434);
+  --dl-file-page-b: light-dark(#f0f0f0, #272627);
+  --dl-file-fold-a: light-dark(#e9e9e9, #696667);
+  --dl-file-fold-b: light-dark(#e6e6e6, #272627);
+  --dl-file-edge: light-dark(#e2e2e2, #4c4c4c);
+  --dl-file-grid: light-dark(#e5e5e5, #323232);
+  --dl-file-cell-1: light-dark(#f8f9f9, #292928);
+  --dl-file-cell-2: light-dark(#efeeef, #383938);
+  --dl-file-cell-3: light-dark(#e3e2e2, #494849);
+  --dl-file-cell-4: light-dark(#dbdada, #555454);
+  --dl-file-cell-5: light-dark(#c8c9c9, #616160);
   overflow: visible;
 }
-.gk-composer-file-icon text { font-family: inherit; }
+.dl-composer-file-icon text { font-family: inherit; }
 /* in the pocket (or a message): the icon on a tile */
-.gk-composer-file-thumb { display: grid; place-items: center; background: color-mix(in srgb, var(--gk-color-fg) 6%, transparent); }
-.gk-composer-thumb > .gk-composer-file-thumb { display: grid; }
-.gk-composer-file-thumb > svg { width: 30px; height: 39px; }
+.dl-composer-file-thumb { display: grid; place-items: center; background: color-mix(in srgb, var(--dl-color-fg) 6%, transparent); }
+.dl-composer-thumb > .dl-composer-file-thumb { display: grid; }
+.dl-composer-file-thumb > svg { width: 30px; height: 39px; }
 /* in the pocket the icon sits a little left and low, so the remove button has its corner to itself */
-.gk-composer-thumb > .gk-composer-file-thumb { padding: 6px 12px 0 0; }
+.dl-composer-thumb > .dl-composer-file-thumb { padding: 6px 12px 0 0; }
 
 /* Photos: a grid of recents; picked ones wear a tick and sit back a little */
-.gk-composer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-.gk-composer-cell {
+.dl-composer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.dl-composer-cell {
   position: relative;
   aspect-ratio: 1;
   padding: 0;
@@ -183,11 +183,11 @@
   outline: none;
   transition: scale .18s ease;
 }
-.gk-composer-cell > :first-child { display: block; width: 100%; height: 100%; }
-.gk-composer-cell[aria-pressed="true"] { scale: .9; }
-.gk-composer-cell:focus-visible { scale: .94; }
-.gk-composer-cell:focus-visible::after { content: ""; position: absolute; inset: 0; background: rgb(255 255 255 / .22); }
-.gk-composer-pick {
+.dl-composer-cell > :first-child { display: block; width: 100%; height: 100%; }
+.dl-composer-cell[aria-pressed="true"] { scale: .9; }
+.dl-composer-cell:focus-visible { scale: .94; }
+.dl-composer-cell:focus-visible::after { content: ""; position: absolute; inset: 0; background: rgb(255 255 255 / .22); }
+.dl-composer-pick {
   position: absolute;
   top: 5px;
   right: 5px;
@@ -196,24 +196,24 @@
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: var(--gk-color-accent);
-  color: var(--gk-color-accent-contrast);
+  background: var(--dl-color-accent);
+  color: var(--dl-color-accent-contrast);
 }
 
 /* Location: the map, with the soft drop finding you over it */
-.gk-composer-map { position: relative; height: 176px; overflow: hidden; border-radius: 12px; }
-.gk-composer-map > svg:first-child { position: absolute; inset: 0; width: 100%; height: 100%; }
-.gk-composer-map .gk-composer-tray-close { position: absolute; z-index: 1; top: 8px; right: 8px; background: var(--gk-composer-surface); }
+.dl-composer-map { position: relative; height: 176px; overflow: hidden; border-radius: 12px; }
+.dl-composer-map > svg:first-child { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dl-composer-map .dl-composer-tray-close { position: absolute; z-index: 1; top: 8px; right: 8px; background: var(--dl-composer-surface); }
 /* where you are, on its own patch, so no road runs behind the words */
 /* the words and the close button sit over the circle, or its edge would run through them */
-.gk-composer-map-status { position: absolute; z-index: 1; top: 8px; left: 8px; display: flex; flex-direction: column; padding: 5px 9px; border-radius: 8px; background: var(--gk-composer-surface); font-size: 12px; line-height: 1.35; color: var(--gk-color-muted); }
-.gk-composer-map-status strong { font-size: 13px; font-weight: 600; color: var(--gk-color-fg); }
-.gk-composer-locate-goo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.gk-composer-locate-goo g { fill: var(--gk-color-accent); opacity: .24; }
-.gk-composer-locate-dot { fill: var(--gk-color-accent); stroke: #ffffff; stroke-width: 2.5px; }
-.gk-composer-mini-map { position: relative; display: block; width: 100%; height: 100%; }
-.gk-composer-mini-map > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.gk-composer-mini-map::after {
+.dl-composer-map-status { position: absolute; z-index: 1; top: 8px; left: 8px; display: flex; flex-direction: column; padding: 5px 9px; border-radius: 8px; background: var(--dl-composer-surface); font-size: 12px; line-height: 1.35; color: var(--dl-color-muted); }
+.dl-composer-map-status strong { font-size: 13px; font-weight: 600; color: var(--dl-color-fg); }
+.dl-composer-locate-goo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.dl-composer-locate-goo g { fill: var(--dl-color-accent); opacity: .24; }
+.dl-composer-locate-dot { fill: var(--dl-color-accent); stroke: #ffffff; stroke-width: 2.5px; }
+.dl-composer-mini-map { position: relative; display: block; width: 100%; height: 100%; }
+.dl-composer-mini-map > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dl-composer-mini-map::after {
   content: "";
   position: absolute;
   left: 50%;
@@ -223,11 +223,11 @@
   margin: -5px 0 0 -5px;
   border: 2px solid #ffffff;
   border-radius: 50%;
-  background: var(--gk-color-accent);
+  background: var(--dl-color-accent);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gk-composer-send,
-  .gk-composer-remove,
-  .gk-composer-cell { transition: none; }
+  .dl-composer-send,
+  .dl-composer-remove,
+  .dl-composer-cell { transition: none; }
 }

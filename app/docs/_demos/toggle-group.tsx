@@ -42,7 +42,7 @@ function Toolbar() {
     <div className="w-80 overflow-hidden rounded-2xl border border-black/10 dark:border-white/10">
       <div className="border-b border-black/10 p-2 dark:border-white/10">
         <ToggleGroup aria-label="Text style" items={STYLES} value={on} onValueChange={setOn}
-          className="[--gk-toggle-group-radius:8px] [--gk-toggle-group-size:32px] [&_.gk-toggle-group-item]:px-0" style={{ gap: 4 }} />
+          className="[--dl-toggle-group-radius:8px] [--dl-toggle-group-size:32px] [&_.dl-toggle-group-item]:px-0" style={{ gap: 4 }} />
       </div>
       <p className="p-4 text-sm text-muted">Meet us at the <span className="text-fg" style={css}>old boathouse</span> at noon, and bring a jumper.</p>
     </div>

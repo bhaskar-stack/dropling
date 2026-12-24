@@ -38,7 +38,7 @@ const LIST_GOO = { blur: 2.4, alpha: 20, bias: -8, crisp: false, region: [10, 30
  * @param {HTMLElement} root  @param {import("../core/mount.js").Scope} scope
  * @param {{ onMove?: (from: number, to: number) => void, prefix?: string }} [options]
  */
-export function sortableList(root, scope, { onMove, prefix = "gk-sortable-list" } = {}) {
+export function sortableList(root, scope, { onMove, prefix = "dl-sortable-list" } = {}) {
   const goo = scope.append(root, (() => {
     const svg = document.createElementNS(NS, "svg");
     svg.setAttribute("class", `${prefix}-goo`);

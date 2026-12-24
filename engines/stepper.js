@@ -47,7 +47,7 @@ const UNIT_GOO = { blur: 2.2, alpha: 20, bias: -8, crisp: false, region: [10, 60
  * @param {{ slots: number, value?: number, prefix?: string, size?: number, radius?: number,
  *   at?: (i: number) => { x: number, y: number } }} options  `at`: a unit's centre (a row by default)
  */
-export function stepper(svg, scope, { slots, value = 0, prefix = "gk-stepper", size = UNITS.SIZE_PX, radius = UNITS.RADIUS_PX,
+export function stepper(svg, scope, { slots, value = 0, prefix = "dl-stepper", size = UNITS.SIZE_PX, radius = UNITS.RADIUS_PX,
   at = (i) => ({ x: slotX(i), y: UNITS.HEIGHT_PX / 2 }) }) {
   let g = svg.querySelector(`g.${prefix}-goo`) ?? svg.querySelector("g");
   if (!g || g.children.length !== slots) {

@@ -39,7 +39,7 @@ export interface PasswordFieldProps {
   "aria-describedby"?: string;
 }
 
-const PREFIX = "gk-password-field";
+const PREFIX = "dl-password-field";
 const SEGMENTS = 4;
 const LABELS: [string, string, string, string, string] = ["", "Weak", "Fair", "Good", "Strong"];
 const COMMON = /^(password|passw0rd|qwerty|letmein|welcome|admin|iloveyou|abc123|monkey|dragon|111111|123123|(?:0?1)?23456(?:7(?:89?)?)?)\d*!?$/i;

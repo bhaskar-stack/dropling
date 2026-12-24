@@ -39,8 +39,8 @@ export function Home({ count }: { count: number }) {
           <h2>Add one, then <i>make it yours.</i></h2>
           <p>The code is copied into your project, not installed as a package.</p>
           <ol className="land-steps">
-            <li><h3>Add it</h3><p>Its files go into one <code>goo</code> folder. Nothing joins your package.json.</p></li>
-            <li><h3>Bring in the colours, once</h3><p>Import <code>goo/theme/tokens.css</code> where your app starts.</p></li>
+            <li><h3>Add it</h3><p>Its files go into one <code>dropling</code> folder. Nothing joins your package.json.</p></li>
+            <li><h3>Bring in the colours, once</h3><p>Import <code>dropling/theme/tokens.css</code> where your app starts.</p></li>
             <li><h3>Make it fit</h3><p>Change how it looks or moves. No update will undo it.</p></li>
           </ol>
           <Link className="land-guide" href="/docs/installation">Read the installation guide</Link>

@@ -43,7 +43,7 @@ export interface DropTargetProps {
   "aria-label"?: string;
 }
 
-const PREFIX = "gk-drop-target";
+const PREFIX = "dl-drop-target";
 
 export function DropTarget({ items, targets, onDrop, empty = "All sorted", layout = "list", heading, status, disabled = false, className = "", style, ...aria }: DropTargetProps) {
   const root = useRef<HTMLDivElement>(null);
@@ -155,7 +155,7 @@ export function DropTarget({ items, targets, onDrop, empty = "All sorted", layou
       <div className={`${PREFIX}-items`} data-panel={layout === "list" ? "" : undefined}>
         {items.map((it, i) => (
           <button key={it.id} type="button" data-item="" data-key={it.id} className={`${PREFIX}-item`} disabled={disabled}
-            style={it.colors && ({ "--gk-drop-target-carry": it.colors[0], "--gk-drop-target-carry-2": it.colors[1] ?? it.colors[0] } as CSSProperties)}
+            style={it.colors && ({ "--dl-drop-target-carry": it.colors[0], "--dl-drop-target-carry-2": it.colors[1] ?? it.colors[0] } as CSSProperties)}
             data-lifted={lifted?.item === it.id ? "" : undefined} aria-pressed={lifted?.item === it.id}
             aria-roledescription="draggable item" aria-label={it.name} aria-describedby={`${PREFIX}-how`}
             tabIndex={i === at ? 0 : -1} onFocus={() => setFocus(i)}

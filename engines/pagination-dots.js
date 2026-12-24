@@ -21,9 +21,9 @@ const DOT_R = 4;   // the same size as the quiet dots, so the ink covers one exa
 /** @param {HTMLElement} root  @param {import("../core/mount.js").Scope} scope */
 export function paginationDots(root, scope) {
   return radioGroup(root, scope, {
-    ring: ".gk-pagination-dots-dot",
+    ring: ".dl-pagination-dots-dot",
     item: '[role="tab"]',
-    prefix: "gk-pagination-dots",
+    prefix: "dl-pagination-dots",
     dotR: DOT_R,
     chosen: () => [...root.querySelectorAll('[role="tab"]')].findIndex((el) => el.getAttribute("aria-selected") === "true"),
   });

@@ -1,114 +1,114 @@
 /* Expandable Card: cards in a list, and a stage over the component's own box that a card opens into. */
 
-.gk-expandable-card {
-  --gk-expandable-card-ink: var(--gk-color-goo);         /* a card in motion: the blob, the neck and the drop */
-  --gk-expandable-card-surface: var(--gk-color-bg);      /* a card, and the panel, at rest */
-  --gk-expandable-card-gap: 8px;
-  --gk-expandable-card-radius: 12px;                     /* a card's corners */
-  --gk-expandable-card-panel-radius: 14px;
-  --gk-expandable-card-padding: 12px 14px;
-  --gk-expandable-card-border: 0;                         /* a card's edge, if it has one: 1px solid a tint, say */
-  --gk-expandable-card-inset: 8px;                       /* the panel's edge, in from the component's */
-  --gk-expandable-card-side: 240px;                      /* the panel's width, placed to the side */
+.dl-expandable-card {
+  --dl-expandable-card-ink: var(--dl-color-goo);         /* a card in motion: the blob, the neck and the drop */
+  --dl-expandable-card-surface: var(--dl-color-bg);      /* a card, and the panel, at rest */
+  --dl-expandable-card-gap: 8px;
+  --dl-expandable-card-radius: 12px;                     /* a card's corners */
+  --dl-expandable-card-panel-radius: 14px;
+  --dl-expandable-card-padding: 12px 14px;
+  --dl-expandable-card-border: 0;                         /* a card's edge, if it has one: 1px solid a tint, say */
+  --dl-expandable-card-inset: 8px;                       /* the panel's edge, in from the component's */
+  --dl-expandable-card-side: 240px;                      /* the panel's width, placed to the side */
   position: relative;
   isolation: isolate;
 }
 
 /* ---- the cards ---- */
-.gk-expandable-card-list {
+.dl-expandable-card-list {
   display: grid;
-  grid-template-columns: repeat(var(--gk-expandable-card-columns, 1), minmax(0, 1fr));
-  grid-auto-rows: var(--gk-expandable-card-row, auto);   /* a fixed row, to place cards by span (a week's half hours) */
-  gap: var(--gk-expandable-card-gap);
+  grid-template-columns: repeat(var(--dl-expandable-card-columns, 1), minmax(0, 1fr));
+  grid-auto-rows: var(--dl-expandable-card-row, auto);   /* a fixed row, to place cards by span (a week's half hours) */
+  gap: var(--dl-expandable-card-gap);
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.gk-expandable-card-list > li { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }   /* a long title is cut short, never pushes its card out of its column */
-.gk-expandable-card-card {
+.dl-expandable-card-list > li { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }   /* a long title is cut short, never pushes its card out of its column */
+.dl-expandable-card-card {
   display: block;
   width: 100%;
-  padding: var(--gk-expandable-card-padding);
-  border: var(--gk-expandable-card-border);
-  border-radius: var(--gk-expandable-card-radius);
+  padding: var(--dl-expandable-card-padding);
+  border: var(--dl-expandable-card-border);
+  border-radius: var(--dl-expandable-card-radius);
   font: inherit;
   text-align: start;
-  color: var(--gk-color-fg);
-  background: var(--gk-expandable-card-surface);
+  color: var(--dl-color-fg);
+  background: var(--dl-expandable-card-surface);
   cursor: pointer;
   transition: background .15s ease;
 }
-.gk-expandable-card-card:hover { background: color-mix(in srgb, var(--gk-color-fg) 3%, var(--gk-expandable-card-surface)); }
-.gk-expandable-card-card:focus-visible { outline: none; }   /* the focus bead shows where focus is */
-.gk-expandable-card-face { display: block; transition: opacity .12s ease; }
+.dl-expandable-card-card:hover { background: color-mix(in srgb, var(--dl-color-fg) 3%, var(--dl-expandable-card-surface)); }
+.dl-expandable-card-card:focus-visible { outline: none; }   /* the focus bead shows where focus is */
+.dl-expandable-card-face { display: block; transition: opacity .12s ease; }
 /* while it's out, the slot is empty (the drop sits in it) and its face has melted away; home, the face is back at once */
-.gk-expandable-card-card[data-out] { border-color: transparent; background: color-mix(in srgb, var(--gk-color-fg) 5%, var(--gk-color-ground, transparent)); }
-.gk-expandable-card-card[data-out] .gk-expandable-card-face { opacity: 0; transition-duration: .1s; }
+.dl-expandable-card-card[data-out] { border-color: transparent; background: color-mix(in srgb, var(--dl-color-fg) 5%, var(--dl-color-ground, transparent)); }
+.dl-expandable-card-card[data-out] .dl-expandable-card-face { opacity: 0; transition-duration: .1s; }
 
 /* ---- the stage ---- */
-.gk-expandable-card-stage {
-  --gk-focus-bead: none;   /* the close button shows focus by its fill */
+.dl-expandable-card-stage {
+  --dl-focus-bead: none;   /* the close button shows focus by its fill */
   position: absolute;
   inset: 0;
   z-index: 2;
   border-radius: inherit;
   pointer-events: none;
 }
-.gk-expandable-card-stage:not([data-open]):not([data-busy]) { visibility: hidden; }
-.gk-expandable-card-stage[data-open] { pointer-events: auto; }
-.gk-expandable-card-scrim {
+.dl-expandable-card-stage:not([data-open]):not([data-busy]) { visibility: hidden; }
+.dl-expandable-card-stage[data-open] { pointer-events: auto; }
+.dl-expandable-card-scrim {
   position: absolute;
   inset: 0;
   border-radius: inherit;
   /* it always darkens: a wash of the text colour would light the edge up in the dark theme, a pale rim round the panel */
-  background: light-dark(color-mix(in srgb, var(--gk-color-fg) 22%, transparent), rgb(0 0 0 / .5));
-  opacity: var(--gk-expandable-card-scrim, 0);
+  background: light-dark(color-mix(in srgb, var(--dl-color-fg) 22%, transparent), rgb(0 0 0 / .5));
+  opacity: var(--dl-expandable-card-scrim, 0);
   cursor: pointer;
 }
-.gk-expandable-card-flight { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.gk-expandable-card-ink { fill: var(--gk-expandable-card-ink); stroke: none; }
+.dl-expandable-card-flight { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.dl-expandable-card-ink { fill: var(--dl-expandable-card-ink); stroke: none; }
 
 /* ---- to the side: the panel runs down the right, and the cards stay in reach under a lighter dim ---- */
-.gk-expandable-card[data-placement="side"] .gk-expandable-card-panel {
+.dl-expandable-card[data-placement="side"] .dl-expandable-card-panel {
   left: auto;
-  width: min(var(--gk-expandable-card-side), calc(100% - 2 * var(--gk-expandable-card-inset)));
+  width: min(var(--dl-expandable-card-side), calc(100% - 2 * var(--dl-expandable-card-inset)));
 }
-.gk-expandable-card[data-placement="side"] .gk-expandable-card-stage[data-open] { pointer-events: none; }
-.gk-expandable-card[data-placement="side"] .gk-expandable-card-scrim { opacity: calc(var(--gk-expandable-card-scrim, 0) * .35); cursor: auto; }
+.dl-expandable-card[data-placement="side"] .dl-expandable-card-stage[data-open] { pointer-events: none; }
+.dl-expandable-card[data-placement="side"] .dl-expandable-card-scrim { opacity: calc(var(--dl-expandable-card-scrim, 0) * .35); cursor: auto; }
 
 /* ---- the panel: its surface is the goo under it; the detail comes up once the flood has room for it ---- */
-.gk-expandable-card-panel {
+.dl-expandable-card-panel {
   position: absolute;
-  inset: var(--gk-expandable-card-inset);
+  inset: var(--dl-expandable-card-inset);
   display: flex;
   flex-direction: column;
-  border-radius: var(--gk-expandable-card-panel-radius);
+  border-radius: var(--dl-expandable-card-panel-radius);
   outline: none;
   pointer-events: none;
 }
-.gk-expandable-card-stage[data-open] .gk-expandable-card-panel { pointer-events: auto; }
-.gk-expandable-card-panel > * {
-  opacity: var(--gk-expandable-card-reveal, 0);
-  translate: 0 calc((1 - var(--gk-expandable-card-reveal, 0)) * 8px);
+.dl-expandable-card-stage[data-open] .dl-expandable-card-panel { pointer-events: auto; }
+.dl-expandable-card-panel > * {
+  opacity: var(--dl-expandable-card-reveal, 0);
+  translate: 0 calc((1 - var(--dl-expandable-card-reveal, 0)) * 8px);
 }
-.gk-expandable-card-head {
+.dl-expandable-card-head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
   padding: 14px 14px 0 18px;
 }
-.gk-expandable-card-title { min-width: 0; padding-top: 6px; font-size: 15px; font-weight: 600; line-height: 1.3; color: var(--gk-color-fg); }
-.gk-expandable-card-body {
+.dl-expandable-card-title { min-width: 0; padding-top: 6px; font-size: 15px; font-weight: 600; line-height: 1.3; color: var(--dl-color-fg); }
+.dl-expandable-card-body {
   flex: 1;
   min-height: 0;
   overflow: auto;
   padding: 10px 18px 18px;
   font-size: 14px;
   line-height: 1.45;
-  color: var(--gk-color-fg);
+  color: var(--dl-color-fg);
 }
-.gk-expandable-card-close {
+.dl-expandable-card-close {
   display: grid;
   place-items: center;
   flex: none;
@@ -116,14 +116,14 @@
   height: 32px;
   border: 0;
   border-radius: 10px;
-  color: var(--gk-color-fg);
-  background: color-mix(in srgb, var(--gk-color-fg) 7%, var(--gk-expandable-card-surface));
+  color: var(--dl-color-fg);
+  background: color-mix(in srgb, var(--dl-color-fg) 7%, var(--dl-expandable-card-surface));
   cursor: pointer;
   transition: background .15s ease, color .15s ease;
 }
-.gk-expandable-card-close:hover { background: color-mix(in srgb, var(--gk-color-fg) 12%, var(--gk-expandable-card-surface)); }
-.gk-expandable-card-close:focus-visible { outline: none; color: var(--gk-color-accent-contrast); background: var(--gk-color-accent); }
+.dl-expandable-card-close:hover { background: color-mix(in srgb, var(--dl-color-fg) 12%, var(--dl-expandable-card-surface)); }
+.dl-expandable-card-close:focus-visible { outline: none; color: var(--dl-color-accent-contrast); background: var(--dl-color-accent); }
 
 @media (prefers-reduced-motion: reduce) {
-  .gk-expandable-card-face, .gk-expandable-card-card { transition: none; }
+  .dl-expandable-card-face, .dl-expandable-card-card { transition: none; }
 }

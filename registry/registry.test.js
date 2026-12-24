@@ -16,7 +16,7 @@ test("registry.json and the agent guide match the entries, examples and imports"
   const out = await build();
   const stale = [...out].filter(([file, text]) => { try { return read(file) !== text; } catch { return true; } }).map(([file]) => file);
   assert.deepEqual(stale, [], "out of date: run `npm run registry`");
-  const pages = readdirSync(path.join(root, "skills/goo-kit/components")).map((f) => `skills/goo-kit/components/${f}`);
+  const pages = readdirSync(path.join(root, "skills/dropling/components")).map((f) => `skills/dropling/components/${f}`);
   assert.deepEqual(pages.filter((p) => !out.has(p)), [], "a page for a component that's gone");
 });
 
@@ -24,7 +24,7 @@ test("every component on disk can be installed, and has an example that uses it"
   const items = await loadItems();
   const folders = readdirSync(path.join(root, "components"), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort();
   assert.deepEqual(items.map((i) => i.name).sort(), folders);
-  for (const { name, example } of items) assert.ok(example.includes(`"@/goo/components/${name}/${name}"`), `${name}'s example doesn't import it`);
+  for (const { name, example } of items) assert.ok(example.includes(`"@/dropling/components/${name}/${name}"`), `${name}'s example doesn't import it`);
 });
 
 test("an example that keeps state or passes a function says it runs in the browser", async () => {
@@ -42,8 +42,8 @@ test("an install brings what's needed several imports deep, and no tests", () =>
 });
 
 test("the guide installs from the same address as everything else, and its links lead somewhere", () => {
-  assert.ok(read("skills/goo-kit/SKILL.md").includes(addCommand("slider", "switch")), "SKILL.md has an old address");
-  for (const file of ["skills/goo-kit/SKILL.md", "skills/goo-kit/components.md"]) {
+  assert.ok(read("skills/dropling/SKILL.md").includes(addCommand("slider", "switch")), "SKILL.md has an old address");
+  for (const file of ["skills/dropling/SKILL.md", "skills/dropling/components.md"]) {
     for (const [, to] of read(file).matchAll(/\]\(([^)#]+)\)/g)) assert.ok(read(path.join(path.dirname(file), to)).length, `${file} → ${to}`);
   }
 });

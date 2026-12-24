@@ -1,7 +1,7 @@
 /*
   Turns the docs entries into the two things an agent reads: registry.json, the
   list the shadcn CLI searches and installs from, and the component pages of the
-  agent guide in skills/goo-kit. Run it with `npm run registry` after changing an
+  agent guide in skills/dropling. Run it with `npm run registry` after changing an
   entry, an example or what a component imports.
 
   Nothing here is kept by hand. A component's files are found by following its
@@ -15,9 +15,9 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { REPO, addCommand } from "./address.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const GUIDE = "skills/goo-kit";
+const GUIDE = "skills/dropling";
 /** The one folder everything lands in, laid out as it is here so the imports between files still hold. */
-const HOME = "goo";
+const HOME = "dropling";
 const TOKENS = "theme/tokens.css";
 /** Goes along with every install, since the licence asks that its notice stays with the code. */
 const LICENCE = "LICENSE";
@@ -103,7 +103,7 @@ const SETUP = [
 function registry(items) {
   return {
     $schema: "https://ui.shadcn.com/schema/registry.json",
-    name: "goo-kit",
+    name: "dropling",
     homepage: `https://github.com/${REPO}`,
     items: items.map((item) => ({
       name: item.name,

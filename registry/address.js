@@ -1,6 +1,7 @@
 /* Where the kit is installed from, said once: the docs pages, registry.json and
-   the agent guide all take it from here. When there's a name or a site of its
-   own, change this (and the two mentions in README.md) and run `npm run registry`. */
+   the agent guide all take it from here. The repo still has its old name. When
+   it's renamed, or the kit has a site of its own, change this (and the two
+   mentions in README.md) and run `npm run registry`. */
 
 /** The GitHub repo, which the shadcn and skills CLIs both take as an address. */
 export const REPO = "bhaskar-stack/goo-kit";

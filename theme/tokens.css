@@ -1,14 +1,14 @@
 /*
-  Goo Kit theme tokens.
+  Dropling theme tokens.
 
   Every component reads its colours from here, so the goo ink follows the theme
   and nothing is hard-coded. Each value is a light-dark() pair: the page's
   color-scheme picks the side, so light and dark come from one list.
 
-  Naming: --gk-<category>-<role>[-<variant>]. "gk" is the placeholder prefix
-  for Goo Kit; renaming the library means replacing it here and in the classes.
+  Naming: --dl-<category>-<role>[-<variant>]. "dl" is
+  Dropling's prefix, here and in the classes.
 
-  Theme: follows the system by default. Set data-gk-theme="light" or "dark" on
+  Theme: follows the system by default. Set data-dl-theme="light" or "dark" on
   any element (usually <html>) to pin it.
 */
 
@@ -18,61 +18,61 @@
   /* surfaces and text: true greys, with no warm or cool tint, so they sit
      under any accent without colouring it, and dark mode reads as grey
      rather than brown */
-  --gk-color-bg: light-dark(#ffffff, #0a0a0a);
-  --gk-color-surface: light-dark(#fafafa, #121212);
-  /* --gk-color-ground isn't set here. A track is a tint of the ink, so it suits whatever it's put on; over a pattern or a
+  --dl-color-bg: light-dark(#ffffff, #0a0a0a);
+  --dl-color-surface: light-dark(#fafafa, #121212);
+  /* --dl-color-ground isn't set here. A track is a tint of the ink, so it suits whatever it's put on; over a pattern or a
      picture, set the ground to the colour the control should sit on and the tint is mixed into that instead: solid */
-  --gk-color-fg: light-dark(#0a0a0a, #f5f5f5);
-  --gk-color-muted: light-dark(#6b6b6b, #a1a1a1);
-  --gk-color-line: light-dark(#e8e8e8, #262626);
+  --dl-color-fg: light-dark(#0a0a0a, #f5f5f5);
+  --dl-color-muted: light-dark(#6b6b6b, #a1a1a1);
+  --dl-color-line: light-dark(#e8e8e8, #262626);
   /* the edge of a control, where the edge is how you see it's there or what
      state it's in (an empty box, a radio, a field's border, a switch that's
      off): at least 3:1 on the page and on a surface, light and dark (WCAG 1.4.11).
-     --gk-color-line is for rules that only divide. */
-  --gk-color-edge: color-mix(in srgb, var(--gk-color-fg) 46%, transparent);
-  --gk-color-edge-hover: color-mix(in srgb, var(--gk-color-fg) 62%, transparent);
+     --dl-color-line is for rules that only divide. */
+  --dl-color-edge: color-mix(in srgb, var(--dl-color-fg) 46%, transparent);
+  --dl-color-edge-hover: color-mix(in srgb, var(--dl-color-fg) 62%, transparent);
   /* the same edge for a field, where it's a soft line that fades outwards as the goo's does. A line that fades has to
      start darker to be as easy to see */
-  --gk-color-edge-soft: light-dark(color-mix(in srgb, var(--gk-color-fg) 90%, transparent), color-mix(in srgb, var(--gk-color-fg) 70%, transparent));
+  --dl-color-edge-soft: light-dark(color-mix(in srgb, var(--dl-color-fg) 90%, transparent), color-mix(in srgb, var(--dl-color-fg) 70%, transparent));
   /* how far it fades. Drawn twice, so the line itself stays clear */
-  --gk-edge-blur: .45px;
+  --dl-edge-blur: .45px;
   /* and the least any edge may fade, for the ones with a softness of their own (Safari, below) */
-  --gk-edge-least: 0px;
+  --dl-edge-least: 0px;
 
   /* the corners of a field (44px) and of a small button (36px). Goo has no hard start to its corners, they ease in from
      the straight, so whatever sits beside it is given the same corner; without corner-shape, a round one close to it */
-  --gk-radius-field: 13px;
-  --gk-radius-small: 10.5px;
-  --gk-corner: round;
+  --dl-radius-field: 13px;
+  --dl-radius-small: 10.5px;
+  --dl-corner: round;
 
   /* the one accent: Best Seat's rose */
-  --gk-color-accent: #cc385a;
+  --dl-color-accent: #cc385a;
   /* text or icons sitting on the accent (4.9:1 with the rose) */
-  --gk-color-accent-contrast: #ffffff;
+  --dl-color-accent-contrast: #ffffff;
   /* the accent used as text: the rose itself reads on light, but on dark it
      needs lifting to a lighter rose to stay above 4.5:1 */
-  --gk-color-accent-text: light-dark(#cc385a, #e8607e);
+  --dl-color-accent-text: light-dark(#cc385a, #e8607e);
   /* for errors, apart from the accent, so a failure never reads as a pick
      or a success whatever the accent is (5.4:1 on white, 7:1 on dark) */
-  --gk-color-danger: light-dark(#c4322a, #ff7b72);
+  --dl-color-danger: light-dark(#c4322a, #ff7b72);
 
   /* a component's main ink where it isn't the accent (a slider's thumb and
      bubble), and what sits on it. Point these and the accent at one colour
      and every component takes it on. */
-  --gk-color-ink: var(--gk-color-fg);
-  --gk-color-ink-contrast: var(--gk-color-bg);
+  --dl-color-ink: var(--dl-color-fg);
+  --dl-color-ink-contrast: var(--dl-color-bg);
 
   /* goo inks: one ink per goo layer. "goo" is the accent blob; "goo-plain" is
      what carried shapes turn while a target's reach meets them */
-  --gk-color-goo: var(--gk-color-accent);
-  --gk-color-goo-plain: var(--gk-color-fg);
+  --dl-color-goo: var(--dl-color-accent);
+  --dl-color-goo-plain: var(--dl-color-fg);
 }
 
-[data-gk-theme="light"] {
+[data-dl-theme="light"] {
   color-scheme: light;
 }
 
-[data-gk-theme="dark"] {
+[data-dl-theme="dark"] {
   color-scheme: dark;
 }
 
@@ -80,34 +80,34 @@
   The browser's own look, taken off the kit's elements: its button padding, its
   Arial in fields, its list bullets, and boxes that grow by their padding. A
   project with a CSS reset has done this already; this is so the components
-  look the same in one that hasn't. It only touches elements with a gk- class,
+  look the same in one that hasn't. It only touches elements with a dl- class,
   and sits in a layer, so anything a component or the project says wins.
 */
 @layer gk {
-  :where([class^="gk-"], [class*=" gk-"]),
-  :where([class^="gk-"], [class*=" gk-"])::before,
-  :where([class^="gk-"], [class*=" gk-"])::after { box-sizing: border-box; }
+  :where([class^="dl-"], [class*=" dl-"]),
+  :where([class^="dl-"], [class*=" dl-"])::before,
+  :where([class^="dl-"], [class*=" dl-"])::after { box-sizing: border-box; }
 
-  :where(button, input, textarea):where([class^="gk-"], [class*=" gk-"]) {
+  :where(button, input, textarea):where([class^="dl-"], [class*=" dl-"]) {
     margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent;
     font: inherit; letter-spacing: inherit; color: inherit;
   }
-  :where(ul, ol, p, h1, h2, h3, h4, dl, dd, figure):where([class^="gk-"], [class*=" gk-"]) { margin: 0; padding: 0; list-style: none; font: inherit; }
-  :where(svg, img):where([class^="gk-"], [class*=" gk-"]),
-  :where([class^="gk-"], [class*=" gk-"]) > :where(svg, img) { display: block; }
-  :where([class^="gk-"], [class*=" gk-"])[hidden] { display: none !important; }
+  :where(ul, ol, p, h1, h2, h3, h4, dl, dd, figure):where([class^="dl-"], [class*=" dl-"]) { margin: 0; padding: 0; list-style: none; font: inherit; }
+  :where(svg, img):where([class^="dl-"], [class*=" dl-"]),
+  :where([class^="dl-"], [class*=" dl-"]) > :where(svg, img) { display: block; }
+  :where([class^="dl-"], [class*=" dl-"])[hidden] { display: none !important; }
 }
 
 @supports (corner-shape: superellipse(1.4)) {
-  :root { --gk-radius-field: 16px; --gk-radius-small: 13px; --gk-corner: superellipse(1.4); }
+  :root { --dl-radius-field: 16px; --dl-radius-small: 13px; --dl-corner: superellipse(1.4); }
 }
 /* with fewer pixels to draw it in, a fade that small breaks up at the corners, so it's given a little more room */
-@media (max-resolution: 1.9dppx) { :root { --gk-edge-blur: .8px; } }
+@media (max-resolution: 1.9dppx) { :root { --dl-edge-blur: .8px; } }
 /* Safari (this font is only there) rounds a shadow's fade down to a whole pixel, so anything finer isn't drawn at all and a
    field would lose its edge. It gets the whole pixel, in a lighter ink so the line looks no heavier than it does elsewhere */
 @supports (font: -apple-system-body) {
   :root {
-    --gk-edge-blur: 1px; --gk-edge-least: 1px;
-    --gk-color-edge-soft: light-dark(color-mix(in srgb, var(--gk-color-fg) 70%, transparent), color-mix(in srgb, var(--gk-color-fg) 58%, transparent));
+    --dl-edge-blur: 1px; --dl-edge-least: 1px;
+    --dl-color-edge-soft: light-dark(color-mix(in srgb, var(--dl-color-fg) 70%, transparent), color-mix(in srgb, var(--dl-color-fg) 58%, transparent));
   }
 }

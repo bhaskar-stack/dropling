@@ -38,7 +38,7 @@ export interface SearchFieldProps {
   "aria-controls"?: string;
 }
 
-const PREFIX = "gk-search-field";
+const PREFIX = "dl-search-field";
 
 const Magnifier = () => (
   <svg className={`${PREFIX}-icon`} width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">

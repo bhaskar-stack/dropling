@@ -18,7 +18,7 @@ function Titled({ title, wide, children }: { title: string; wide?: boolean; chil
   );
 }
 /* a label that fills the row, with something on its right (a size, a count) */
-const SPREAD = "[&_.gk-checkbox-list-item]:w-full [&_.gk-checkbox-list-text]:flex-1";
+const SPREAD = "[&_.dl-checkbox-list-item]:w-full [&_.dl-checkbox-list-text]:flex-1";
 const Spread = ({ left, right }: { left: ReactNode; right: ReactNode }) => (
   <span className="flex justify-between gap-4"><span>{left}</span><span className="font-normal text-muted tabular-nums">{right}</span></span>
 );

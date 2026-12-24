@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { REPO } from "../../../registry/address.js";
 import { agentPrompt, usage } from "../../../registry/prompt.js";
 import { CARDS } from "./bento.js";
 
@@ -36,6 +37,6 @@ test("what Install copies names the card's own component", () => {
     assert.match(code, new RegExp(`components/${name}/`), slug);
     if (name === "orb") assert.match(code, new RegExp(`material="${slug}"`), slug);
     const prompt = agentPrompt({ title: slug, name, summary: "s", code });
-    assert.ok(prompt.includes(`goo-kit/${name}\n`) && prompt.includes(code.trim()), slug);
+    assert.ok(prompt.includes(`${REPO}/${name}\n`) && prompt.includes(code.trim()), slug);
   }
 });

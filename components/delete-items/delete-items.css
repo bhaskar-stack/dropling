@@ -3,18 +3,18 @@
   (engines/delete-items.js swings it). The goo the deleted things travel in is a layer
   over the page; the words and Undo sit to the bin's left.
 */
-.gk-delete-items {
+.dl-delete-items {
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--gk-color-fg);
-  --gk-focus-bead: none;
+  color: var(--dl-color-fg);
+  --dl-focus-bead: none;
   /* beside a line of text (a card's header) it sits centred on it, and never makes the line taller or moves its
      baseline: it takes no part in lining text up */
   align-self: center;
 }
-.gk-delete-items-icon {
+.dl-delete-items-icon {
   display: grid;
   width: 20px;
   height: 20px;
@@ -23,44 +23,44 @@
   transform-origin: 50% 90%;
   opacity: 0;
 }
-.gk-delete-items-icon svg { width: 100%; height: 100%; overflow: visible; }
-.gk-delete-items-lid { transform-box: view-box; transform-origin: 21px 6px; }   /* hinged on its right end, so it opens on the left */
+.dl-delete-items-icon svg { width: 100%; height: 100%; overflow: visible; }
+.dl-delete-items-lid { transform-box: view-box; transform-origin: 21px 6px; }   /* hinged on its right end, so it opens on the left */
 /* what went, and Undo at its end: a small snackbar by the control that deleted */
-.gk-delete-items-said {
+.dl-delete-items-said {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   min-height: 32px;
   padding: 0 4px 0 12px;
   border-radius: 10px;
-  background: color-mix(in srgb, var(--gk-color-fg) 7%, var(--gk-color-ground, transparent));
+  background: color-mix(in srgb, var(--dl-color-fg) 7%, var(--dl-color-ground, transparent));
   font-size: 13px;
-  color: var(--gk-color-fg);
+  color: var(--dl-color-fg);
   white-space: nowrap;
   opacity: 0;
   translate: 0 4px;
   pointer-events: none;
   transition: opacity .2s, translate .2s;
 }
-.gk-delete-items-said[data-said] { opacity: 1; translate: 0 0; pointer-events: auto; }
+.dl-delete-items-said[data-said] { opacity: 1; translate: 0 0; pointer-events: auto; }
 /* nothing said: it takes no room (it's still there, so what it says is announced when it comes) */
-.gk-delete-items-said:not([data-said]) { min-height: 0; padding: 0; }
-.gk-delete-items-undo {
+.dl-delete-items-said:not([data-said]) { min-height: 0; padding: 0; }
+.dl-delete-items-undo {
   border: 0;
   min-height: 24px;
   padding: 3px 9px;
   border-radius: 7px;
   background: transparent;
-  color: var(--gk-color-accent-text);
+  color: var(--dl-color-accent-text);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
   outline: none;
 }
-.gk-delete-items-undo:hover,
-.gk-delete-items-undo:focus-visible { background: color-mix(in srgb, var(--gk-color-fg) 8%, transparent); }
+.dl-delete-items-undo:hover,
+.dl-delete-items-undo:focus-visible { background: color-mix(in srgb, var(--dl-color-fg) 8%, transparent); }
 /* the layer the goo travels in, over the page; each pour is in the colour of what it took (the engine sets it) */
-.gk-delete-items-goo {
+.dl-delete-items-goo {
   position: fixed;
   inset: 0;
   width: 100vw;
@@ -69,5 +69,5 @@
   pointer-events: none;
   z-index: 60;
 }
-.gk-delete-items-goo rect, .gk-delete-items-goo circle { stroke: none; }
-@media (prefers-reduced-motion: reduce) { .gk-delete-items-said { transition: none; } }
+.dl-delete-items-goo rect, .dl-delete-items-goo circle { stroke: none; }
+@media (prefers-reduced-motion: reduce) { .dl-delete-items-said { transition: none; } }

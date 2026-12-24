@@ -71,7 +71,7 @@ function Pantry() {
   );
 }
 
-/* hashtags: tidied as they're added, so "Goo Kit" becomes #gookit */
+/* hashtags: tidied as they're added, so "Type Design" becomes #typedesign */
 function Hashtags() {
   return (
     <Field className="w-80" label="Tags for your post">

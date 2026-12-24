@@ -30,7 +30,7 @@ export function Files({ name, files }: { name: string; files: string[] }) {
   const shared = files.filter((f) => f.startsWith("core/")).length;
   return (
     <ul className="get-files" aria-label="Files it adds">
-      <li>goo/
+      <li>dropling/
         <ul>
           {[...folders].map(([folder, inside]) => (
             <li key={folder}>{folder}<ul>{inside.map((f) => <li key={f} data-own={folder === "engines/" || folder === `components/${name}/` ? "" : undefined}>{f}</li>)}</ul></li>

@@ -20,7 +20,7 @@ import { mount } from "../../core/mount.js";
 import { photoViewer } from "../../engines/photo-viewer.js";
 import "./photo-viewer.css";
 
-const PREFIX = "gk-photo-viewer";
+const PREFIX = "dl-photo-viewer";
 
 export interface Photo {
   /** The full-size photo. */
@@ -90,7 +90,7 @@ export function PhotoViewer({
     // moving between photos keeps focus where it is, so the new one is said; opening, the viewer's name says it
     setSaid(open != null && was != null && open !== was ? `Photo ${open + 1} of ${live.current.photos.length}: ${live.current.photos[open].alt}` : "");
     if (open != null && was == null) dialog.current?.focus({ preventScroll: true });
-    if (open == null && was != null) root.current?.querySelector<HTMLElement>(`[data-gk-photo="${was}"]`)?.focus({ preventScroll: true });
+    if (open == null && was != null) root.current?.querySelector<HTMLElement>(`[data-dl-photo="${was}"]`)?.focus({ preventScroll: true });
   }, [open]);
 
   const n = photos.length;
@@ -105,10 +105,10 @@ export function PhotoViewer({
   const photo = open != null ? photos[open] : null;
 
   const thumbs = (
-    <ul className={`${PREFIX}-grid`} aria-label={label} style={{ "--gk-photo-viewer-columns": columns } as CSSProperties}>
+    <ul className={`${PREFIX}-grid`} aria-label={label} style={{ "--dl-photo-viewer-columns": columns } as CSSProperties}>
       {photos.map((p, i) => (
         <li key={p.src + i}>
-          <button type="button" className={`${PREFIX}-thumb`} data-gk-photo={i} aria-label={p.alt} aria-haspopup="dialog" onClick={() => set(i)}>
+          <button type="button" className={`${PREFIX}-thumb`} data-dl-photo={i} aria-label={p.alt} aria-haspopup="dialog" onClick={() => set(i)}>
             {/* eslint-disable-next-line @next/next/no-img-element -- the kit is plain React; a photo is the app's own URL */}
             <img src={p.thumb ?? p.src} alt="" draggable={false} />
           </button>

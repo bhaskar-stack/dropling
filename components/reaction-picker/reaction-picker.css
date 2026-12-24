@@ -6,19 +6,19 @@
   over the row.
 */
 
-.gk-reaction-picker {
-  --gk-reaction-picker-surface: light-dark(#ffffff, #1f1f1f);
-  --gk-reaction-picker-edge: light-dark(rgb(0 0 0 / .14), rgb(255 255 255 / .16));
-  --gk-reaction-picker-slot: 40px;     /* one reaction's width in the row */
+.dl-reaction-picker {
+  --dl-reaction-picker-surface: light-dark(#ffffff, #1f1f1f);
+  --dl-reaction-picker-edge: light-dark(rgb(0 0 0 / .14), rgb(255 255 255 / .16));
+  --dl-reaction-picker-slot: 40px;     /* one reaction's width in the row */
 
   position: relative;
   display: inline-flex;
   vertical-align: middle;
 }
-.gk-reaction-picker[data-open],
-.gk-reaction-picker[data-shown] { z-index: 20; }
+.dl-reaction-picker[data-open],
+.dl-reaction-picker[data-shown] { z-index: 20; }
 
-.gk-reaction-picker-trigger {
+.dl-reaction-picker-trigger {
   position: relative;
   z-index: 3;
   display: inline-flex;
@@ -30,7 +30,7 @@
   border: 0;
   border-radius: 16px;
   background: transparent;
-  color: var(--gk-color-muted);
+  color: var(--dl-color-muted);
   font: inherit;
   font-size: 14px;
   font-weight: 600;
@@ -39,24 +39,24 @@
   outline: none;
   -webkit-tap-highlight-color: transparent;
 }
-.gk-reaction-picker-trigger:not(:has(.gk-reaction-picker-count)) { padding-right: 9px; }
-.gk-reaction-picker[data-reacted] .gk-reaction-picker-trigger { color: var(--gk-color-fg); }
+.dl-reaction-picker-trigger:not(:has(.dl-reaction-picker-count)) { padding-right: 9px; }
+.dl-reaction-picker[data-reacted] .dl-reaction-picker-trigger { color: var(--dl-color-fg); }
 /* keyboard focus: no ring round it (a stroke reads as a border on the pill); the icon and the count go to full ink instead */
-.gk-reaction-picker-trigger:focus-visible { color: var(--gk-color-fg); }
-.gk-reaction-picker-trigger:disabled { cursor: not-allowed; }
-.gk-reaction-picker[data-disabled] { opacity: .45; }
+.dl-reaction-picker-trigger:focus-visible { color: var(--dl-color-fg); }
+.dl-reaction-picker-trigger:disabled { cursor: not-allowed; }
+.dl-reaction-picker[data-disabled] { opacity: .45; }
 /* before the engine runs, the button paints its own surface */
-.gk-reaction-picker:not([data-mounted]) .gk-reaction-picker-trigger { background: var(--gk-reaction-picker-surface); box-shadow: 0 0 0 1px var(--gk-reaction-picker-edge); }
+.dl-reaction-picker:not([data-mounted]) .dl-reaction-picker-trigger { background: var(--dl-reaction-picker-surface); box-shadow: 0 0 0 1px var(--dl-reaction-picker-edge); }
 
-.gk-reaction-picker-current { display: grid; place-items: center; width: 18px; height: 18px; font-size: 17px; line-height: 1; }
-.gk-reaction-picker-count { display: inline-block; min-width: 1ch; }
+.dl-reaction-picker-current { display: grid; place-items: center; width: 18px; height: 18px; font-size: 17px; line-height: 1; }
+.dl-reaction-picker-count { display: inline-block; min-width: 1ch; }
 /* while the pick is on its way down, the button keeps its old face: it takes the new one as the drop lands */
-.gk-reaction-picker[data-carrying] .gk-reaction-picker-current:not(.gk-reaction-picker-ghost) { opacity: 0; }
+.dl-reaction-picker[data-carrying] .dl-reaction-picker-current:not(.dl-reaction-picker-ghost) { opacity: 0; }
 /* the old emoji, held where it was while the pick is tossed in, then swallowed */
-.gk-reaction-picker-ghost { position: absolute; pointer-events: none; }
+.dl-reaction-picker-ghost { position: absolute; pointer-events: none; }
 
 /* the goo surface, under the text */
-.gk-reaction-picker-panel {
+.dl-reaction-picker-panel {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -65,13 +65,13 @@
   pointer-events: none;
   z-index: 0;
   /* an edge and a lift, two shadows only: the filter runs every frame the row moves */
-  filter: drop-shadow(0 0 max(.7px, var(--gk-edge-least)) light-dark(rgb(0 0 0 / .26), rgb(255 255 255 / .26)));
+  filter: drop-shadow(0 0 max(.7px, var(--dl-edge-least)) light-dark(rgb(0 0 0 / .26), rgb(255 255 255 / .26)));
 }
-.gk-reaction-picker-panel g { fill: var(--gk-reaction-picker-surface); stroke: var(--gk-reaction-picker-surface); }
-.gk-reaction-picker-panel :is(rect, circle) { stroke: none; }
+.dl-reaction-picker-panel g { fill: var(--dl-reaction-picker-surface); stroke: var(--dl-reaction-picker-surface); }
+.dl-reaction-picker-panel :is(rect, circle) { stroke: none; }
 
 /* the row, above the button: its reactions sit in slots, and the engine carries each emoji on its drop */
-.gk-reaction-picker-tray {
+.dl-reaction-picker-tray {
   position: absolute;
   bottom: calc(100% + 10px);
   left: -6px;
@@ -81,16 +81,16 @@
   padding: 0 6px;
   outline: none;
 }
-.gk-reaction-picker-tray[hidden] { display: none; }
-.gk-reaction-picker-option {
+.dl-reaction-picker-tray[hidden] { display: none; }
+.dl-reaction-picker-option {
   display: grid;
   place-items: center;
-  width: var(--gk-reaction-picker-slot);
+  width: var(--dl-reaction-picker-slot);
   height: 100%;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.gk-reaction-picker-emoji {
+.dl-reaction-picker-emoji {
   position: relative;
   display: block;
   font-size: 25px;
@@ -98,7 +98,7 @@
   user-select: none;
 }
 /* yours, marked with a dot under it that rides along with the emoji */
-.gk-reaction-picker-option[aria-selected="true"] .gk-reaction-picker-emoji::after {
+.dl-reaction-picker-option[aria-selected="true"] .dl-reaction-picker-emoji::after {
   content: "";
   position: absolute;
   bottom: -7px;
@@ -107,19 +107,19 @@
   height: 4px;
   margin-left: -2px;
   border-radius: 50%;
-  background: var(--gk-color-accent);
+  background: var(--dl-color-accent);
 }
 
 /* the name of the one you're on, over it */
-.gk-reaction-picker-tip {
+.dl-reaction-picker-tip {
   position: absolute;
   bottom: calc(100% + 16px);
-  left: calc(6px + (var(--at) + .5) * var(--gk-reaction-picker-slot));
+  left: calc(6px + (var(--at) + .5) * var(--dl-reaction-picker-slot));
   translate: -50% 4px;
   padding: 3px 8px;
   border-radius: 6px;
-  background: var(--gk-color-fg);
-  color: var(--gk-color-bg);
+  background: var(--dl-color-fg);
+  color: var(--dl-color-bg);
   font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
@@ -127,8 +127,8 @@
   pointer-events: none;
   transition: opacity .15s ease, translate .2s ease, left .18s ease;
 }
-.gk-reaction-picker-tip[data-shown] { opacity: 1; translate: -50% 0; }
+.dl-reaction-picker-tip[data-shown] { opacity: 1; translate: -50% 0; }
 
 @media (prefers-reduced-motion: reduce) {
-  .gk-reaction-picker-tip { transition: none; }
+  .dl-reaction-picker-tip { transition: none; }
 }

@@ -53,7 +53,7 @@ function Delete() {
     <div className="flex w-80 flex-col gap-4">
       <span className="text-sm text-muted">12 photos selected</span>
       <SwipeToConfirm label="Swipe to delete" confirmedLabel="Deleted" confirmed={gone} onConfirm={() => setGone(true)}
-        style={{ ["--gk-swipe-ink" as string]: "#d4443b" }} />
+        style={{ ["--dl-swipe-ink" as string]: "#d4443b" }} />
       <button type="button" className={`${LINK} self-center ${gone ? "" : "invisible"}`} onClick={() => setGone(false)}>Undo</button>
     </div>
   );

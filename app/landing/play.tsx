@@ -310,7 +310,7 @@ export function Play() {
     Promise.allSettled(canvas.parentElement!.querySelector(".land-ways")!.getAnimations().map((a) => a.finished)).then(() => { out = true; });
     const ro = new ResizeObserver(fit), mo = new MutationObserver(tint);
     const io = new IntersectionObserver(([e]) => { part(me); clearTimeout(later); if (e.isIntersecting) go(); });
-    ro.observe(canvas); io.observe(canvas); mo.observe(document.documentElement, { attributeFilter: ["data-gk-theme"] });
+    ro.observe(canvas); io.observe(canvas); mo.observe(document.documentElement, { attributeFilter: ["data-dl-theme"] });
     addEventListener("pointermove", onMove, { passive: true }); addEventListener("pointerdown", onDown, { passive: true });
     return () => {
       part(me); clearTimeout(later); ro.disconnect(); io.disconnect(); mo.disconnect();

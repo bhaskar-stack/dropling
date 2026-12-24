@@ -38,7 +38,7 @@ export interface ProgressStepsProps {
   "aria-labelledby"?: string;
 }
 
-const PREFIX = "gk-progress-steps";
+const PREFIX = "dl-progress-steps";
 
 export function ProgressSteps({
   steps, value, progress = 0, orientation = "horizontal", onStepSelect, className = "", style, ...aria

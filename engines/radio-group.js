@@ -13,7 +13,7 @@
   the engine reads the choice from aria-checked (or opts.chosen) and update()
   plays the move.
 
-    const { api } = mount(group, radioGroup, { ring: ".gk-radio-group-ring" });
+    const { api } = mount(group, radioGroup, { ring: ".dl-radio-group-ring" });
     api.update();
 
   The goo layer can already be in the group (server-rendered by the React
@@ -44,7 +44,7 @@ const RADIO_GOO = { blur: 1.8, alpha: 20, bias: -8, crisp: false, region: [80, 8
 
 /** @param {HTMLElement} root  @param {import("../core/mount.js").Scope} scope */
 export function radioGroup(root, scope, {
-  ring = ".gk-radio-group-ring", item = '[role="radio"]', prefix = "gk-radio-group", chosen, dotR = DOT_R, neckPx = NECK_PX * dotR / DOT_R,
+  ring = ".dl-radio-group-ring", item = '[role="radio"]', prefix = "dl-radio-group", chosen, dotR = DOT_R, neckPx = NECK_PX * dotR / DOT_R,
 } = {}) {
   const goo = root.querySelector(`:scope > .${prefix}-goo`) || scope.append(root, (() => {
     const svg = document.createElementNS(NS, "svg");

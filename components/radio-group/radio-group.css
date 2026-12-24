@@ -5,62 +5,62 @@
   ring, the choice is the accent.
 */
 
-.gk-radio-group {
-  --gk-radio-group-ring: var(--gk-color-edge);
-  --gk-radio-group-ring-hover: var(--gk-color-edge-hover);
-  --gk-radio-group-ink: var(--gk-color-accent);
-  --gk-radio-group-text: var(--gk-color-fg);
-  --gk-radio-group-muted: var(--gk-color-muted);
+.dl-radio-group {
+  --dl-radio-group-ring: var(--dl-color-edge);
+  --dl-radio-group-ring-hover: var(--dl-color-edge-hover);
+  --dl-radio-group-ink: var(--dl-color-accent);
+  --dl-radio-group-text: var(--dl-color-fg);
+  --dl-radio-group-muted: var(--dl-color-muted);
 
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
-.gk-radio-group[data-orientation="horizontal"] { flex-direction: row; flex-wrap: wrap; gap: 4px 22px; }
+.dl-radio-group[data-orientation="horizontal"] { flex-direction: row; flex-wrap: wrap; gap: 4px 22px; }
 
-.gk-radio-group-item {
-  --gk-focus-bead-place: side;   /* a row in a column: the focus bead sits at the end nearer the pointer */
+.dl-radio-group-item {
+  --dl-focus-bead-place: side;   /* a row in a column: the focus bead sits at the end nearer the pointer */
   display: flex;
   align-items: flex-start;
   gap: 10px;
   padding: 6px 0;
   border: 0;
   background: none;
-  color: var(--gk-radio-group-text);
+  color: var(--dl-radio-group-text);
   font: inherit;
   text-align: start;
   cursor: pointer;
   outline: none;
   -webkit-tap-highlight-color: transparent;
 }
-.gk-radio-group-item:disabled { opacity: .45; cursor: not-allowed; }
+.dl-radio-group-item:disabled { opacity: .45; cursor: not-allowed; }
 
 /* the ring: 18px, lined up with the first line of the label */
-.gk-radio-group-ring {
+.dl-radio-group-ring {
   position: relative;
   flex: none;
   width: 18px;
   height: 18px;
   margin-top: 1px;
-  border: 1.5px solid var(--gk-radio-group-ring);
+  border: 1.5px solid var(--dl-radio-group-ring);
   border-radius: 50%;
   transition: border-color .18s ease;
 }
-.gk-radio-group-item:hover:not(:disabled) .gk-radio-group-ring { border-color: var(--gk-radio-group-ring-hover); }
-.gk-radio-group-item[aria-checked="true"] .gk-radio-group-ring { border-color: var(--gk-radio-group-ink); }
+.dl-radio-group-item:hover:not(:disabled) .dl-radio-group-ring { border-color: var(--dl-radio-group-ring-hover); }
+.dl-radio-group-item[aria-checked="true"] .dl-radio-group-ring { border-color: var(--dl-radio-group-ink); }
 /* before the engine runs, the chosen ring paints its own dot, so the first paint is right */
-.gk-radio-group:not([data-mounted]) .gk-radio-group-item[aria-checked="true"] .gk-radio-group-ring::after {
-  content: ""; position: absolute; inset: 2.5px; border-radius: 50%; background: var(--gk-radio-group-ink);
+.dl-radio-group:not([data-mounted]) .dl-radio-group-item[aria-checked="true"] .dl-radio-group-ring::after {
+  content: ""; position: absolute; inset: 2.5px; border-radius: 50%; background: var(--dl-radio-group-ink);
 }
 
-.gk-radio-group-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.gk-radio-group-label { font-size: 14px; font-weight: 500; line-height: 20px; }
-.gk-radio-group-description { font-size: 13px; line-height: 18px; color: var(--gk-radio-group-muted); }
+.dl-radio-group-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.dl-radio-group-label { font-size: 14px; font-weight: 500; line-height: 20px; }
+.dl-radio-group-description { font-size: 13px; line-height: 18px; color: var(--dl-radio-group-muted); }
 
 /* the goo layer covers the group; the dot rides over the rings */
-.gk-radio-group-goo { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.gk-radio-group-goo g { fill: var(--gk-radio-group-ink); stroke: var(--gk-radio-group-ink); }
-.gk-radio-group-neck { fill: none; stroke-linecap: round; }
+.dl-radio-group-goo { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.dl-radio-group-goo g { fill: var(--dl-radio-group-ink); stroke: var(--dl-radio-group-ink); }
+.dl-radio-group-neck { fill: none; stroke-linecap: round; }
 
-@media (prefers-reduced-motion: reduce) { .gk-radio-group-ring { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .dl-radio-group-ring { transition: none; } }

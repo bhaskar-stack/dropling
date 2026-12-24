@@ -52,7 +52,7 @@ export interface ReactionPickerProps {
   "aria-label"?: string;
 }
 
-const PREFIX = "gk-reaction-picker";
+const PREFIX = "dl-reaction-picker";
 const HOVER_OPEN_MS = 380;      // rest the mouse on the button this long and the row opens
 const HOVER_CLOSE_MS = 320;     // and leave it all this long and it closes
 const CLICK_AFTER_HOVER_MS = 500;   // a click this soon after the row opened by hover is the same intent, not a second one

@@ -17,7 +17,7 @@ export const deleteItemsEntry: DocsEntry = {
     { name: "undoIn", type: "HTMLElement | null", description: "Where the Undo bar goes: by the control that deleted, such as a card's footer. Left out, it sits beside the bin." },
     { name: "undoFor", type: "number", default: "5000", description: "How long Undo is offered, in ms. It waits while the pointer or focus is on it." },
     { name: "className / style", type: "string / CSSProperties", description: "On the bin, which sits where it's placed: a card's corner, a toolbar's end." },
-    { name: "--gk-delete-items-color", type: "CSS colour", default: "its own background", description: "A thing pours in the colour it's seen as; set this on one whose colour is in an image, as a photo in its own." },
+    { name: "--dl-delete-items-color", type: "CSS colour", default: "its own background", description: "A thing pours in the colour it's seen as; set this on one whose colour is in an image, as a photo in its own." },
     { name: "flip(containers, update)", type: "function", description: "Runs your state update so the other items glide to their new places rather than jump; use it around Undo's restore. A grid closes up this way after a delete too." },
   ],
   keyboard: [

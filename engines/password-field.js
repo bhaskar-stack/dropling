@@ -41,7 +41,7 @@ const BAR_GOO = { blur: 1.4, alpha: 20, bias: -8, crisp: false, region: [10, 200
  * @param {SVGSVGElement} svg  @param {import("../core/mount.js").Scope} scope
  * @param {{ segments?: number, value?: number, prefix?: string }} [options]  value: how many are lit
  */
-export function passwordField(svg, scope, { segments = 4, value = 0, prefix = "gk-password-field" } = {}) {
+export function passwordField(svg, scope, { segments = 4, value = 0, prefix = "dl-password-field" } = {}) {
   let g = svg.querySelector(`g.${prefix}-goo`);
   if (!g || g.children.length !== segments) {
     g?.remove();

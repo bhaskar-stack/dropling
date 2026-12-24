@@ -63,7 +63,7 @@ function Flock() {
 }
 
 function Volume() {
-  return <div className="w-full max-w-72" style={{ "--gk-slider-width": "100%" } as CSSProperties}>
+  return <div className="w-full max-w-72" style={{ "--dl-slider-width": "100%" } as CSSProperties}>
     <Slider aria-label="Volume" defaultValue={40} formatValue={(v) => `${v}%`} />
   </div>;
 }
@@ -111,7 +111,7 @@ const SHOWN: Record<string, ComponentType> = {
   "pagination-dots": framed(Workout),
   "swipe-to-confirm": Swipe,
   "avatar-group": () => <AvatarGroup people={TEAM} size={48} />,
-  switch: framed(Preferences),
+  switch: framed(() => <Preferences size="sm" />),   // small, so in a card this size the words lead and not the switches
 };
 
 export function Highlight({ slug }: { slug: string }) {

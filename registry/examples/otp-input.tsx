@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { OtpInput } from "@/goo/components/otp-input/otp-input";
+import { OtpInput } from "@/dropling/components/otp-input/otp-input";
 
 export function Verify({ check }: { check: (code: string) => Promise<boolean> }) {
   const [status, setStatus] = useState<"typing" | "checking" | "valid" | "invalid">("typing");

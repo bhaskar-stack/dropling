@@ -12,12 +12,12 @@ const RULE = "light-dark(rgba(0, 0, 0, .07), rgba(255, 255, 255, .07))";
 
 export function DemoFrame({ heading, status, children, className = "" }: { heading: ReactNode; status?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <section className={`flex flex-col rounded-2xl ${className}`.trim()} style={{ background: FRAME, border: `1px solid ${RULE}`, "--gk-color-ground": FRAME } as CSSProperties}>
+    <section className={`flex flex-col rounded-2xl ${className}`.trim()} style={{ background: FRAME, border: `1px solid ${RULE}`, "--dl-color-ground": FRAME } as CSSProperties}>
       <header className="flex items-baseline justify-between gap-3 px-4 pt-[11px] pb-2.5">
         <span className="text-[13px] font-medium text-muted">{heading}</span>
-        {status && <span className="font-mono text-[11px] tracking-[.06em] uppercase" style={{ color: "var(--gk-color-accent-text)" }}>{status}</span>}
+        {status && <span className="font-mono text-[11px] tracking-[.06em] uppercase" style={{ color: "var(--dl-color-accent-text)" }}>{status}</span>}
       </header>
-      <div className="mx-px mb-px flex flex-col gap-4 rounded-[15px] p-4" style={{ background: PANEL, "--gk-color-ground": PANEL } as CSSProperties}>{children}</div>
+      <div className="mx-px mb-px flex flex-col gap-4 rounded-[15px] p-4" style={{ background: PANEL, "--dl-color-ground": PANEL } as CSSProperties}>{children}</div>
     </section>
   );
 }

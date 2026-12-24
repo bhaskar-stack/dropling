@@ -1,4 +1,4 @@
-import { PhotoViewer } from "@/goo/components/photo-viewer/photo-viewer";
+import { PhotoViewer } from "@/dropling/components/photo-viewer/photo-viewer";
 
 export function Album() {
   return (

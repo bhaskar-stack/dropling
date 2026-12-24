@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { PaginationDots } from "@/goo/components/pagination-dots/pagination-dots";
+import { PaginationDots } from "@/dropling/components/pagination-dots/pagination-dots";
 
 const TIPS = ["Swipe a memo to delete it", "Hold a row to move it", "Pull down to refresh"];
 

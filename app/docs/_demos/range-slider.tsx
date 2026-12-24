@@ -8,7 +8,7 @@ import { DemoStage } from "../_shell/demo-stage";
 
 /* on the stage, each slider fills the scene's width, so it lines up with the heading above it */
 function Fill({ children }: { children: ReactNode }) {
-  return <div className="w-full max-w-md" style={{ "--gk-range-slider-width": "100%" } as CSSProperties}>{children}</div>;
+  return <div className="w-full max-w-md" style={{ "--dl-range-slider-width": "100%" } as CSSProperties}>{children}</div>;
 }
 
 function Heading({ title, note, value }: { title: string; note?: string; value: ReactNode }) {

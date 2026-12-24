@@ -14,13 +14,13 @@ export const expandableCardEntry: DocsEntry = {
   ],
   notFor: "Photos (use Photo Viewer), choosing from a list (Select), or a detail that's a page in its own right, with its own address.",
   props: [
-    { name: "items", type: "{ label: string; card: ReactNode; title?: ReactNode; detail: ReactNode; style?: CSSProperties }[]", description: "The cards, in order. card is what shows in the list, and its text names the card's button, so keep it to text and pictures. detail is what it opens into, under title (label if left out), and can hold controls. label names the open detail. style places a card in the list's grid, such as { gridColumn: 2, gridRow: \"3 / 5\" }; set --gk-expandable-card-row for a fixed row to place by." },
+    { name: "items", type: "{ label: string; card: ReactNode; title?: ReactNode; detail: ReactNode; style?: CSSProperties }[]", description: "The cards, in order. card is what shows in the list, and its text names the card's button, so keep it to text and pictures. detail is what it opens into, under title (label if left out), and can hold controls. label names the open detail. style places a card in the list's grid, such as { gridColumn: 2, gridRow: \"3 / 5\" }; set --dl-expandable-card-row for a fixed row to place by." },
     { name: "open", type: "number | null", description: "The card open, or null. With onOpenChange, controlled." },
     { name: "defaultOpen", type: "number | null", default: "null", description: "The card open at first, uncontrolled." },
     { name: "onOpenChange", type: "(open: number | null) => void", description: "A card opened, or it closed (null)." },
     { name: "children", type: "(cards: ReactNode) => ReactNode", description: "Place the cards yourself: you get them as one list to put anywhere inside, such as under a heading. The detail opens over the component's whole box." },
     { name: "columns", type: "number", default: "1", description: "Cards to a row: 1 is a list, more a grid." },
-    { name: "placement", type: "\"over\" | \"side\"", default: "\"over\"", description: "Where the detail opens: over the component's whole box, or into a panel down its right side (--gk-expandable-card-side wide), with the cards still in reach under a lighter dim. To the side, picking another card swaps it in: the open one drips home as the next pours out." },
+    { name: "placement", type: "\"over\" | \"side\"", default: "\"over\"", description: "Where the detail opens: over the component's whole box, or into a panel down its right side (--dl-expandable-card-side wide), with the cards still in reach under a lighter dim. To the side, picking another card swaps it in: the open one drips home as the next pours out." },
     { name: "aria-label", type: "string", default: "\"Cards\"", description: "Names the cards' list." },
   ],
   keyboard: [

@@ -9,9 +9,9 @@ import { DemoStage } from "../_shell/demo-stage";
 const chips = (...names: string[]) => names.map((n) => ({ id: n.toLowerCase().replace(/\W+/g, "-"), label: n }));
 
 const GUESTS: ChipSet[] = [
-  { id: "going", label: "Going", chips: chips("Ana", "Bo", "Kemi", "Luca"), color: "color-mix(in srgb, #2fa36b 26%, var(--gk-color-surface))" },
-  { id: "maybe", label: "Maybe", chips: chips("Iris", "Noor"), color: "color-mix(in srgb, #d99a1e 26%, var(--gk-color-surface))" },
-  { id: "no", label: "Can't come", chips: chips("Theo"), color: "color-mix(in srgb, #8a8a8a 24%, var(--gk-color-surface))" },
+  { id: "going", label: "Going", chips: chips("Ana", "Bo", "Kemi", "Luca"), color: "color-mix(in srgb, #2fa36b 26%, var(--dl-color-surface))" },
+  { id: "maybe", label: "Maybe", chips: chips("Iris", "Noor"), color: "color-mix(in srgb, #d99a1e 26%, var(--dl-color-surface))" },
+  { id: "no", label: "Can't come", chips: chips("Theo"), color: "color-mix(in srgb, #8a8a8a 24%, var(--dl-color-surface))" },
 ];
 const SPRINT: ChipSet[] = [
   { id: "todo", label: "To do", chips: chips("Search filters", "Empty states", "Dark mode") },

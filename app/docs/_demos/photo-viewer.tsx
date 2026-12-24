@@ -29,7 +29,7 @@ export const TRIP = ["tram", "harbour", "bookstall", "bridge", "castle", "viewpo
 function Album({ columns = 3 }: { columns?: number }) {
   return (
     <PhotoViewer photos={TRIP} columns={columns} aria-label="Lisbon, May" className={`${columns === 3 ? "album " : ""}w-full max-w-[560px] rounded-2xl`}
-      style={{ "--gk-photo-viewer-thumb-ratio": "4 / 3" } as CSSProperties}>
+      style={{ "--dl-photo-viewer-thumb-ratio": "4 / 3" } as CSSProperties}>
       {(thumbs) => <DemoFrame heading="Lisbon, May" status="8 photos">{thumbs}</DemoFrame>}
     </PhotoViewer>
   );
@@ -42,16 +42,16 @@ const bubble = "max-w-[80%] rounded-2xl px-3 py-2 text-sm leading-snug";
 function Chat() {
   return (
     <PhotoViewer photos={SENT} columns={3} aria-label="Photos from Inês" className="w-full max-w-[440px] rounded-2xl"
-      style={{ "--gk-photo-viewer-radius": "6px", "--gk-photo-viewer-gap": "4px" } as CSSProperties}>
+      style={{ "--dl-photo-viewer-radius": "6px", "--dl-photo-viewer-gap": "4px" } as CSSProperties}>
       {(thumbs) => (
         <DemoFrame heading="Inês" status="Online">
           <div className="flex flex-col gap-2">
-            <div className={`${bubble} self-end`} style={{ background: "var(--gk-color-accent)", color: "var(--gk-color-accent-contrast)" }}>
+            <div className={`${bubble} self-end`} style={{ background: "var(--dl-color-accent)", color: "var(--dl-color-accent-contrast)" }}>
               How was the walk up to Graça?
             </div>
             <div className={`${bubble} self-start bg-bg`}>Worth every step. Found your bookstall too, and the 28 finally came</div>
             <div className="w-[78%] self-start rounded-2xl bg-bg p-1">{thumbs}</div>
-            <div className={`${bubble} self-end`} style={{ background: "var(--gk-color-accent)", color: "var(--gk-color-accent-contrast)" }}>
+            <div className={`${bubble} self-end`} style={{ background: "var(--dl-color-accent)", color: "var(--dl-color-accent-contrast)" }}>
               That sunrise one is unreal
             </div>
             <div className={`${bubble} self-start bg-bg`}>Up at 6 for it. Sending the rest tonight</div>
@@ -106,7 +106,7 @@ function Receipts() {
   return (
     <PhotoViewer photos={CLAIM.map((c) => ({ ...c.photo, caption: `${c.what} · ${c.amount}` }))} columns={3} aria-label="Receipts"
       className="receipts w-full max-w-[460px] rounded-2xl"
-      style={{ "--gk-photo-viewer-thumb-ratio": "5 / 7", "--gk-photo-viewer-radius": "6px", "--gk-photo-viewer-gap": "10px" } as CSSProperties}>
+      style={{ "--dl-photo-viewer-thumb-ratio": "5 / 7", "--dl-photo-viewer-radius": "6px", "--dl-photo-viewer-gap": "10px" } as CSSProperties}>
       {(thumbs) => (
         <DemoFrame heading="Lisbon offsite" status="3 receipts">
           <ul className="flex flex-col gap-2 text-sm">

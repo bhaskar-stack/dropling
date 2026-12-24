@@ -43,19 +43,19 @@ const SWITCH_GOO = { blur: 2.4, alpha: 20, bias: -8, crisp: false, region: [40, 
 
 /** @param {HTMLElement} root  @param {import("../core/mount.js").Scope} scope */
 export function gooSwitch(root, scope) {
-  const goo = root.querySelector(":scope > .gk-switch-goo") || scope.append(root, (() => {
+  const goo = root.querySelector(":scope > .dl-switch-goo") || scope.append(root, (() => {
     const svg = document.createElementNS(NS, "svg");
-    svg.setAttribute("class", "gk-switch-goo");
+    svg.setAttribute("class", "dl-switch-goo");
     svg.setAttribute("aria-hidden", "true");
     svg.setAttribute("viewBox", `0 0 ${SWITCH.WIDTH_PX} ${SWITCH.HEIGHT_PX}`);
-    svg.innerHTML = `<g><line class="gk-switch-neck"/><circle class="gk-switch-tail" r="0"/><ellipse class="gk-switch-knob"/></g>`;
+    svg.innerHTML = `<g><line class="dl-switch-neck"/><circle class="dl-switch-tail" r="0"/><ellipse class="dl-switch-knob"/></g>`;
     return svg;
   })());
   const ink = goo.querySelector("g");
-  scope.attr(ink, "filter", ensureGooFilter("gk-switch-filter", SWITCH_GOO));
-  const knob = ink.querySelector(".gk-switch-knob");
-  const tail = ink.querySelector(".gk-switch-tail");
-  const line = ink.querySelector(".gk-switch-neck");
+  scope.attr(ink, "filter", ensureGooFilter("dl-switch-filter", SWITCH_GOO));
+  const knob = ink.querySelector(".dl-switch-knob");
+  const tail = ink.querySelector(".dl-switch-tail");
+  const line = ink.querySelector(".dl-switch-neck");
 
   let on = root.getAttribute("aria-checked") === "true";
   const x = spring(knobX(on), TRAVEL);

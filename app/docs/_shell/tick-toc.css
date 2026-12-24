@@ -7,7 +7,7 @@
   it folds back. It's the mirror of a left-hand rail, so the dashes stay where
   the pointer found them.
 
-  Everything keys off data-gk-theme on <html>, set before the first paint.
+  Everything keys off data-dl-theme on <html>, set before the first paint.
 */
 
 .tick-toc {
@@ -18,7 +18,7 @@
   z-index: 20;
   height: 100%;
 }
-:root[data-gk-theme="dark"] .tick-toc {
+:root[data-dl-theme="dark"] .tick-toc {
   --tick-toc-dash: rgba(255, 255, 255, .22);
   --tick-toc-dash-hover: rgba(255, 255, 255, .5);
 }

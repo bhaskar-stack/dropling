@@ -19,7 +19,7 @@
   the engine finds the chosen item by aria-checked or aria-selected, and
   update() plays the move to whichever item that is now.
 
-    const { api } = mount(list, segmentedControl, { variant: "pill", item: ".gk-segmented-control-item", prefix: "gk-segmented-control" });
+    const { api } = mount(list, segmentedControl, { variant: "pill", item: ".dl-segmented-control-item", prefix: "dl-segmented-control" });
     api.update();
 
   The goo layer can already be in the list (server-rendered by the React

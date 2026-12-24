@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Slider } from "@/goo/components/slider/slider";
+import { Slider } from "@/dropling/components/slider/slider";
 
 /* onValueChange runs as it moves; onValueCommit once, when it's let go */
 export function Tip({ onSave }: { onSave?: (percent: number) => void }) {

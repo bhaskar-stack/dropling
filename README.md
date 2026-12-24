@@ -1,4 +1,4 @@
-# Goo Kit (working name)
+# Dropling
 
 Components where things that belong together stick together. The goo isn't decoration: it shows how things relate. Groups move as one, targets reach for what you carry, parts fuse into a whole and split apart again.
 
@@ -32,7 +32,7 @@ The site is at `http://localhost:3000`, the overview at `/overview`, and the tun
 2. Write its demos in `app/docs/_demos/<slug>.tsx`, exporting `Demos` (its page: a `DemoStage` with one scene per way it gets used).
 3. In `registry/entries/index.ts`, move it from `PLANNED` to `READY`; in `app/docs/_demos/index.ts`, add its demos.
 
-4. Write a short example in `registry/examples/<slug>.tsx`, the way someone using it would, importing from `@/goo/…`. It's type-checked with everything else.
+4. Write a short example in `registry/examples/<slug>.tsx`, the way someone using it would, importing from `@/dropling/…`. It's type-checked with everything else.
 5. Run `npm run registry`. It finds the component's files by its imports and writes `registry.json` and its page in the agent guide. `npm test` fails if this is forgotten.
 
 The sidebar and the page at `/docs/<slug>` follow from that. The overview shows only a chosen few: to add one, give it a place and a few words in `app/docs/_shell/bento.js`, and its bare demo in `app/docs/_shell/highlights.tsx`.
@@ -43,7 +43,7 @@ The sidebar and the page at `/docs/<slug>` follow from that. The overview shows 
 npx shadcn@latest add bhaskar-stack/goo-kit/slider
 ```
 
-The files land in `goo/` (or `src/goo/`), with everything the component needs. While the repo is private, sign in with `gh auth login` first. To give a coding agent the guide too:
+The files land in `dropling/` (or `src/dropling/`), with everything the component needs. While the repo is private, sign in with `gh auth login` first. To give a coding agent the guide too:
 
 ```bash
 npx skills add bhaskar-stack/goo-kit
@@ -57,4 +57,4 @@ That's the short version; [LICENSE](LICENSE) (MIT with the Commons Clause) is th
 
 ## Naming
 
-See [docs/CONVENTIONS.md](docs/CONVENTIONS.md), which also covers comments and commit messages. "Goo Kit", `goo-kit` and the `gk` prefix are placeholders until the name is chosen.
+See [docs/CONVENTIONS.md](docs/CONVENTIONS.md), which also covers comments and commit messages. The library is Dropling, and `dl` is its prefix in the code.

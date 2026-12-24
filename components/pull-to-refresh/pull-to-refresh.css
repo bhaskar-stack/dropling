@@ -6,8 +6,8 @@
   that sets one); the region fills it.
 */
 
-.gk-pull-to-refresh {
-  --gk-pull-to-refresh-ink: var(--gk-color-ink);
+.dl-pull-to-refresh {
+  --dl-pull-to-refresh-ink: var(--dl-color-ink);
 
   position: relative;
   display: flex;
@@ -17,7 +17,7 @@
   isolation: isolate;
 }
 
-.gk-pull-to-refresh-scroll {
+.dl-pull-to-refresh-scroll {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
@@ -25,16 +25,16 @@
   outline: none;
   will-change: transform;
 }
-.gk-pull-to-refresh[data-pulling], .gk-pull-to-refresh[data-pulling] * { user-select: none; cursor: grabbing; }
+.dl-pull-to-refresh[data-pulling], .dl-pull-to-refresh[data-pulling] * { user-select: none; cursor: grabbing; }
 
 /* the goo layer: over the top of the region, under nothing that's interactive */
-.gk-pull-to-refresh-goo { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
-.gk-pull-to-refresh-goo g { fill: var(--gk-pull-to-refresh-ink); stroke: var(--gk-pull-to-refresh-ink); }
-.gk-pull-to-refresh-neck { fill: none; stroke-linecap: round; }
+.dl-pull-to-refresh-goo { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
+.dl-pull-to-refresh-goo g { fill: var(--dl-pull-to-refresh-ink); stroke: var(--dl-pull-to-refresh-ink); }
+.dl-pull-to-refresh-neck { fill: none; stroke-linecap: round; }
 
 /* the pill: its ink is drawn in the goo layer (so it hangs on a neck); the button is the words and the hit area on
    top of it, shown once the ink is full size */
-.gk-pull-to-refresh-pill {
+.dl-pull-to-refresh-pill {
   position: absolute;
   top: 0;
   left: 50%;
@@ -44,7 +44,7 @@
   border: 0;
   border-radius: 14px;
   background: none;
-  color: var(--gk-color-ink-contrast);
+  color: var(--dl-color-ink-contrast);
   font-family: inherit;
   font-size: 12px;
   font-weight: 600;
@@ -54,13 +54,13 @@
   opacity: 0;
   transform: translate(-50%, -40px);
 }
-.gk-pull-to-refresh:not([data-mounted]) .gk-pull-to-refresh-pill { background: var(--gk-pull-to-refresh-ink); }
-.gk-pull-to-refresh:not([data-mounted])[data-waiting="0"] .gk-pull-to-refresh-pill { display: none; }
-.gk-pull-to-refresh:not([data-mounted]):not([data-waiting="0"]) .gk-pull-to-refresh-pill { opacity: 1; transform: translate(-50%, 8px); }
-.gk-pull-to-refresh-pill:focus-visible { outline: none; text-decoration: underline; text-underline-offset: 3px; }
+.dl-pull-to-refresh:not([data-mounted]) .dl-pull-to-refresh-pill { background: var(--dl-pull-to-refresh-ink); }
+.dl-pull-to-refresh:not([data-mounted])[data-waiting="0"] .dl-pull-to-refresh-pill { display: none; }
+.dl-pull-to-refresh:not([data-mounted]):not([data-waiting="0"]) .dl-pull-to-refresh-pill { opacity: 1; transform: translate(-50%, 8px); }
+.dl-pull-to-refresh-pill:focus-visible { outline: none; text-decoration: underline; text-underline-offset: 3px; }
 
 /* the bump at the edge: the button is the hit area (48 by 24, over the goo that peeks out); the goo is the look */
-.gk-pull-to-refresh-tap {
+.dl-pull-to-refresh-tap {
   position: absolute;
   top: 0;
   left: 50%;
@@ -74,17 +74,17 @@
   transform: translateX(-50%);
 }
 /* focus shows as the bump swelling (the engine), not as a ring, nor the focus bead, which would sit on the first row */
-.gk-pull-to-refresh-tap { --gk-focus-bead: none; }
-.gk-pull-to-refresh-tap:focus-visible { outline: none; }
-.gk-pull-to-refresh:not([data-mounted]) .gk-pull-to-refresh-tap { display: none; }
+.dl-pull-to-refresh-tap { --dl-focus-bead: none; }
+.dl-pull-to-refresh-tap:focus-visible { outline: none; }
+.dl-pull-to-refresh:not([data-mounted]) .dl-pull-to-refresh-tap { display: none; }
 
 /* the word beside the drop: placed by the engine, there only while the drop is */
-.gk-pull-to-refresh-hint {
+.dl-pull-to-refresh-hint {
   position: absolute;
   top: 0;
   left: 0;
   z-index: 2;
-  color: var(--gk-color-muted);
+  color: var(--dl-color-muted);
   font-size: 12px;
   font-weight: 500;
   line-height: 16px;
@@ -93,4 +93,4 @@
   opacity: 0;
 }
 
-.gk-pull-to-refresh-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.dl-pull-to-refresh-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

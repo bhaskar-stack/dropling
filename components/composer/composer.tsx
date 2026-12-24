@@ -23,7 +23,7 @@ import { ActionButton } from "../action-button/action-button";
 import { CheckboxList } from "../checkbox-list/checkbox-list";
 import "./composer.css";
 
-const PREFIX = "gk-composer";
+const PREFIX = "dl-composer";
 /* the tray pours out as the pick is drawn back into the button */
 const POUR_AFTER_MS = 380;
 
@@ -102,7 +102,7 @@ export function Composer({ kinds, onSend, placeholder = "Message", label = "Mess
     api.current?.pour(true);
     // focus goes to what there is to choose (a photo), or failing that the tray's first button
     const tray = trayRef.current;
-    const first = tray?.querySelector<HTMLElement>(`.${PREFIX}-cell, .gk-checkbox-list-item, .${PREFIX}-tray-action:not(:disabled)`) ?? tray?.querySelector<HTMLElement>("button:not(:disabled)");
+    const first = tray?.querySelector<HTMLElement>(`.${PREFIX}-cell, .dl-checkbox-list-item, .${PREFIX}-tray-action:not(:disabled)`) ?? tray?.querySelector<HTMLElement>("button:not(:disabled)");
     first?.focus({ preventScroll: true });
   }, [trayOpen, tray]);
   // between the kinds closing and the tray pouring up it still counts as covered, or the thread would flash back for a moment
@@ -118,12 +118,12 @@ export function Composer({ kinds, onSend, placeholder = "Message", label = "Mess
   }, [items]);
   const close = useCallback(() => {
     api.current?.pour(false);
-    root.current?.querySelector<HTMLElement>(".gk-action-button-trigger")?.focus({ preventScroll: true });
+    root.current?.querySelector<HTMLElement>(".dl-action-button-trigger")?.focus({ preventScroll: true });
   }, []);
   const sendNow = useCallback<ComposerTray["send"]>((list, from = []) => {
     const rects = list.map((_, i) => from[i]?.getBoundingClientRect() ?? null);
     api.current?.pour(false, true);
-    root.current?.querySelector<HTMLElement>(".gk-action-button-trigger")?.focus({ preventScroll: true });
+    root.current?.querySelector<HTMLElement>(".dl-action-button-trigger")?.focus({ preventScroll: true });
     onSend?.({ text: "", attachments: list, from: rects });
   }, [onSend]);
   const handle = useMemo<ComposerTray>(() => ({ attach, close, send: sendNow }), [attach, close, sendNow]);
@@ -158,7 +158,7 @@ export function Composer({ kinds, onSend, placeholder = "Message", label = "Mess
         )}
         <div className={`${PREFIX}-row`}>
           <ActionButton className={`${PREFIX}-attach`} label="Attach" then="right" onOpenChange={setKindsOpen}
-            style={{ ["--gk-action-button-size" as string]: "36px", ["--gk-action-button-action" as string]: "36px" }}
+            style={{ ["--dl-action-button-size" as string]: "36px", ["--dl-action-button-action" as string]: "36px" }}
             actions={kinds.map((k, i) => ({
               label: k.label, icon: k.icon,
               onSelect: () => {
@@ -207,19 +207,19 @@ export function ComposerFileIcon({ type, tint, className = "" }: ComposerFileIco
   return (
     <svg className={`${PREFIX}-file-icon ${className}`.trim()} viewBox="36 11 84 110" aria-hidden="true">
       <defs>
-        <linearGradient id={`${id}p`} x1="38" y1="14" x2="118" y2="124" gradientUnits="userSpaceOnUse"><stop style={{ stopColor: "var(--gk-file-page-a)" }} /><stop offset="1" style={{ stopColor: "var(--gk-file-page-b)" }} /></linearGradient>
-        <linearGradient id={`${id}f`} x1="92" y1="12" x2="98.7" y2="40.5" gradientUnits="userSpaceOnUse"><stop style={{ stopColor: "var(--gk-file-fold-a)" }} /><stop offset="1" style={{ stopColor: "var(--gk-file-fold-b)" }} /></linearGradient>
+        <linearGradient id={`${id}p`} x1="38" y1="14" x2="118" y2="124" gradientUnits="userSpaceOnUse"><stop style={{ stopColor: "var(--dl-file-page-a)" }} /><stop offset="1" style={{ stopColor: "var(--dl-file-page-b)" }} /></linearGradient>
+        <linearGradient id={`${id}f`} x1="92" y1="12" x2="98.7" y2="40.5" gradientUnits="userSpaceOnUse"><stop style={{ stopColor: "var(--dl-file-fold-a)" }} /><stop offset="1" style={{ stopColor: "var(--dl-file-fold-b)" }} /></linearGradient>
         <linearGradient id={`${id}b`} x1="65" y1="70" x2="65" y2="94" gradientUnits="userSpaceOnUse"><stop stopColor={top} /><stop offset="1" stopColor={bottom} /></linearGradient>
         <clipPath id={`${id}g`}><rect x="60" y="48" width="40" height="48" rx="6" /></clipPath>
       </defs>
-      <path d={PAGE} fill={`url(#${id}p)`} style={{ stroke: "var(--gk-file-edge)" }} />
+      <path d={PAGE} fill={`url(#${id}p)`} style={{ stroke: "var(--dl-file-edge)" }} />
       <path d={PAGE_FOLD} fill={`url(#${id}f)`} />
-      <rect x="46" y="20" width="28" height="2" rx="1" style={{ fill: "var(--gk-file-edge)" }} />
-      <rect x="46" y="26" width="12" height="2" rx="1" style={{ fill: "var(--gk-file-edge)" }} />
+      <rect x="46" y="20" width="28" height="2" rx="1" style={{ fill: "var(--dl-file-edge)" }} />
+      <rect x="46" y="26" width="12" height="2" rx="1" style={{ fill: "var(--dl-file-edge)" }} />
       <g clipPath={`url(#${id}g)`}>
-        {CELLS.map(([x, y, k]) => <rect key={`${x}-${y}`} x={x} y={y} width="20" height="12" style={{ fill: `var(--gk-file-cell-${k})` }} />)}
+        {CELLS.map(([x, y, k]) => <rect key={`${x}-${y}`} x={x} y={y} width="20" height="12" style={{ fill: `var(--dl-file-cell-${k})` }} />)}
       </g>
-      <rect x="60.25" y="48.25" width="39.5" height="47.5" rx="5.75" fill="none" strokeWidth="0.5" style={{ stroke: "var(--gk-file-grid)" }} />
+      <rect x="60.25" y="48.25" width="39.5" height="47.5" rx="5.75" fill="none" strokeWidth="0.5" style={{ stroke: "var(--dl-file-grid)" }} />
       {/* the badge: the type's colour, its corner folded, and what it is on a pill across it; drawn larger
           than on the stack, from its corner, so the type still reads when the icon is small */}
       <g transform="translate(46 96) scale(1.5) translate(-52 -94)">
