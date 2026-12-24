@@ -3,19 +3,9 @@
 
 import Link from "next/link";
 import type { NavGroup } from "../../../registry/entries";
+import { Mark } from "./mark";
 import { MobileNav } from "./mobile-nav";
 import { MotionSwitch, ThemeSwitch } from "./preferences";
-
-/* two drops joined by a neck: the whole idea, small */
-export function Mark() {
-  return (
-    <svg width="26" height="16" viewBox="0 0 26 16" aria-hidden className="text-fg">
-      <circle cx="7" cy="8" r="6" fill="currentColor" />
-      <circle cx="20" cy="8" r="4.25" fill="currentColor" />
-      <path d="M11 6.2C14 7.4 15 7.4 17 6.6v2.8c-2-.8-3-.8-6 .4Z" fill="currentColor" />
-    </svg>
-  );
-}
 
 export function DocsBar({ menu }: { menu?: NavGroup[] }) {
   return (
