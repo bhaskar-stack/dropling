@@ -1,5 +1,5 @@
 /* The docs' top bar. The landing's window has it too (landing/window.tsx), without the menu, which would open over the
-   whole landing. */
+   whole landing, and without the motion switch, which belongs with the components it's for. */
 
 import Link from "next/link";
 import type { NavGroup } from "../../../registry/entries";
@@ -25,7 +25,7 @@ export function DocsBar({ menu }: { menu?: NavGroup[] }) {
       </Link>
       <span className="rounded-full border border-line px-2 text-xs leading-5 text-muted max-[359px]:hidden">Docs</span>
       <div className="ml-auto flex items-center gap-2">
-        <MotionSwitch />
+        {menu && <MotionSwitch />}
         <ThemeSwitch />
         {menu && <MobileNav groups={menu} />}
       </div>
