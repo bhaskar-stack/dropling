@@ -31,7 +31,7 @@ The library is **Dropling**, a little drop, as a duckling is a little duck. `dl`
 
 ## Surfaces
 
-- Flat: no drop shadows or elevation. A surface is told apart by its fill, or by a 1px hairline edge where the fill alone isn't enough. A text field's edge may turn the accent while it has focus.
+- Flat: no drop shadows or elevation. (One exception, on the site and not in the kit: the landing page's main button, which stands a little off the page.) A surface is told apart by its fill, or by a 1px hairline edge where the fill alone isn't enough. A text field's edge may turn the accent while it has focus.
 - Corner radii are 16px at most; pick the smallest that reads (12px for a tile, 16px for a card or a tray), and a thing nested inside another runs parallel to it (the outer radius less the gap). Round things that are round by nature, such as dots, knobs, avatars, radios and goo drops, stay circles.
 - Fields and buttons share one outline, the goo's: corners that ease in from the straight (`--dl-radius-field` or `--dl-radius-small`, with `corner-shape: var(--dl-corner)`), and round a field a soft edge line (`--dl-color-edge-soft`, as two small `drop-shadow`s). A field, and the button that goes with it, is 44px tall with 15px text; a smaller button is 36px with 14px. A goo field is drawn 2px inside its box, so its edge line lands where a plain field's does.
 - In demos, a plain field is `.text-field`, a button `.cta` (`data-small`, `data-quiet`; `app/controls.css`), and a labelled field `Field` (`app/docs/_shell/form.tsx`). Never style one by hand.

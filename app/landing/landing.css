@@ -87,6 +87,21 @@
 .land main > .land-last { min-height: min(760px, 88svh); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; text-align: center; } .land-last .land-ways { margin-top: 0; }
 .land-go { display: grid; place-items: center; height: 36px; padding: 0 16px; border-radius: var(--dl-radius-small); corner-shape: var(--dl-corner); background: var(--ink); color: var(--dl-color-ink-contrast); font-size: 14px; font-weight: 500; white-space: nowrap; transition: background .15s; }
 .land-go:hover { background: color-mix(in srgb, var(--ink) 84%, var(--site-color-bg)); }
+@property --face { syntax: "<color>"; inherits: false; initial-value: transparent; }   /* so the hover fades; a gradient alone would snap */
+/* The one to press stands a little off the page, the only thing on it that does. A line of light round the inside, brightest
+   along the top; a soft glow in from the edge; a thin rim in its own colour outside that; and a short shadow under it.
+   White can't be lit any whiter, so on a dark page the face is a shade off white, to leave the light somewhere to show. */
+.land-go:not([data-quiet]) {
+  --face: light-dark(#141414, #e6e6e6); --rim: light-dark(#0a0a0a, #cfcfcf);
+  --lit: light-dark(rgb(255 255 255 / .4), #fff); --lit-low: light-dark(rgb(255 255 255 / .14), rgb(255 255 255 / .5));
+  --glow: light-dark(rgb(255 255 255 / .24), rgb(255 255 255 / .9)); --cast: light-dark(rgb(0 0 0 / .2), rgb(0 0 0 / .6));
+  padding-inline: 15px; border: 1px solid transparent;
+  background: linear-gradient(var(--face), var(--face)) padding-box, linear-gradient(var(--lit), var(--lit-low)) border-box, var(--face) border-box;
+  box-shadow: inset 0 0 6px 2px var(--glow), 0 0 0 1px var(--rim), 0 3px 6px var(--cast);
+  transition: --face .15s, box-shadow .15s, translate .15s;
+}
+.land-go:not([data-quiet]):hover { --face: light-dark(#2b2b2b, #f4f4f4); }
+.land-go:not([data-quiet]):active { translate: 0 1px; box-shadow: inset 0 0 6px 2px var(--glow), 0 0 0 1px var(--rim), 0 1px 2px var(--cast); }
 .land-go[data-quiet] { background: var(--card); color: var(--ink); } .land-go[data-quiet]:hover { background: var(--groove); }
 .land-foot { position: absolute; inset: auto 0 0; border-top: 1px solid var(--site-color-line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 20px 24px; font-size: 13px; color: var(--site-color-muted); }
 .land-foot nav { display: flex; flex-wrap: wrap; margin: 0 -8px; } .land-foot a { padding: 8px; border-radius: 8px; transition: color .15s; } .land-foot a:hover { color: var(--ink); }
