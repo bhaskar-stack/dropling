@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { ChipGroup, type ChipSet } from "@/goo/components/chip-group/chip-group";
 

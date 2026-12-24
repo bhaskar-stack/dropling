@@ -9,6 +9,8 @@ npx shadcn@latest add bhaskar-stack/goo-kit/stepper
 ## Example
 
 ```tsx
+"use client";
+
 import { useState } from "react";
 import { Stepper } from "@/goo/components/stepper/stepper";
 

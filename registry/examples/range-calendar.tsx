@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { RangeCalendar } from "@/goo/components/range-calendar/range-calendar";
 

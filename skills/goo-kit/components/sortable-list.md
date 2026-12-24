@@ -9,6 +9,8 @@ npx shadcn@latest add bhaskar-stack/goo-kit/sortable-list
 ## Example
 
 ```tsx
+"use client";
+
 import { useState } from "react";
 import { SortableList, type SortableItem } from "@/goo/components/sortable-list/sortable-list";
 

@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { SegmentedControl } from "@/goo/components/segmented-control/segmented-control";
 

@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { PasswordField } from "@/goo/components/password-field/password-field";
 

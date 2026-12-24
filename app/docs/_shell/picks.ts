@@ -18,9 +18,5 @@ export function pick(slug: string): Pick {
   };
 }
 
-/** The example as a file of its own. One that keeps state, or hands a component a function, has to say it runs in the
-    browser, or Next.js won't build it. */
-export const asFile = (code: string) => (/\buse[A-Z]|=>/.test(code) ? `"use client";\n\n${code}` : code);
-
 /** A few to look through, where there's no room for them all. */
 export const PICKS = ["slider", "tabs", "select", "switch", "stepper", "dial"].map(pick);

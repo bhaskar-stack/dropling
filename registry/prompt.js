@@ -21,7 +21,7 @@ What it is: ${summary}${notFor ? `\nNot for: ${notFor}` : ""}
 
 1. Install it: ${addCommand(name)}
    The files land in goo/ and import each other, so keep them where they are.
-2. The first time only: import goo/theme/tokens.css in the root stylesheet, and set "allowJs": true in the tsconfig that covers goo/.
+2. The first time only: add import "@/goo/theme/tokens.css"; where the app starts (app/layout.tsx in Next.js, src/main.tsx in Vite), and set "allowJs": true in the tsconfig that covers goo/.
 3. Use it where it fits in what we're building, starting from the example below. If it isn't clear where it belongs, ask me first.
 4. Match the project's colours by overriding the --gk-color-* tokens. Don't edit the files in goo/, and don't add focus rings or shadows: focus and motion are built in.
 

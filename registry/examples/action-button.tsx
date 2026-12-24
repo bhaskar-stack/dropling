@@ -1,3 +1,5 @@
+"use client";
+
 import { Calendar03Icon, Image01Icon, Note01Icon } from "@hugeicons/core-free-icons";
 import { ActionButton } from "@/goo/components/action-button/action-button";
 

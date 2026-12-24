@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { FileUpload, type FileUploadItem } from "@/goo/components/file-upload/file-upload";
 

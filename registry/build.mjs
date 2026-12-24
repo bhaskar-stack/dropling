@@ -95,7 +95,7 @@ const describe = (item) => plain([
 /** Shown after an install, so whoever ran it has the next step and a working example in front of them. */
 const SETUP = [
   "Once per project:",
-  `- Import ${HOME}/${TOKENS} in the app's root stylesheet or entry file.`,
+  `- Add import "@/${HOME}/${TOKENS}"; where the app starts: app/layout.tsx in Next.js, src/main.tsx in Vite.`,
   "- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.",
   "- The example imports through an \"@/\" alias. Without one, use a relative path.",
 ].join("\n");

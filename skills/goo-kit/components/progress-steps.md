@@ -9,6 +9,8 @@ npx shadcn@latest add bhaskar-stack/goo-kit/progress-steps
 ## Example
 
 ```tsx
+"use client";
+
 import { useState } from "react";
 import { ProgressSteps } from "@/goo/components/progress-steps/progress-steps";
 

@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { CheckboxList } from "@/goo/components/checkbox-list/checkbox-list";
 

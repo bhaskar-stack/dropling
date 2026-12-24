@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { TagInput } from "@/goo/components/tag-input/tag-input";
 

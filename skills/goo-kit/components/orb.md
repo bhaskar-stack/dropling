@@ -9,6 +9,8 @@ npx shadcn@latest add bhaskar-stack/goo-kit/orb
 ## Example
 
 ```tsx
+"use client";
+
 import { Orb } from "@/goo/components/orb/orb";
 
 /* one size and material for one agent, everywhere it shows. level takes a function, read every frame, so a mic's level never re-renders the page */
