@@ -7,6 +7,7 @@ import { DocsBar } from "../docs/_shell/docs-bar";
 import { Overview } from "../docs/_shell/overview";
 import { PICKS } from "../docs/_shell/picks";
 import { Field } from "./field";
+import { Play } from "./play";
 import { GoesWith } from "./goes-with";
 import { Window, WindowNav } from "./window";
 import { Yours } from "./yours";
@@ -22,6 +23,7 @@ export function Home({ count }: { count: number }) {
         <p>React components that show people where they are, what they picked and where it went.</p>
         <div className="land-ways"><Link className="land-go" href="/overview">Browse components</Link><Link className="land-go" data-quiet="" href="/docs/installation">How to use</Link></div>
         <Field />
+        <Play />
       </section>
       <section className="land-kit" aria-label="The components page">
         <Window>
