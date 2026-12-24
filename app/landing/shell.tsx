@@ -38,9 +38,10 @@ function useLine() {
 export function Shell({ children }: { children: ReactNode }) {
   const bar = useLine();
   return (
-    <div className="land">
-      {/* the docs' own bar, to the pixel, so the logo and the theme switch stay where they are from one to the other */}
-      <header ref={bar} className="land-head sticky top-0 z-50 border-b bg-bg/85 backdrop-blur">
+    <div className="land pt-[57px]">
+      {/* the docs' own bar, to the pixel, so the logo and the theme switch stay where they are from one to the other;
+          and fixed like it, not sticky, which an iPhone puts back in place a moment late on every frame of a scroll, so it shivers */}
+      <header ref={bar} className="land-head fixed inset-x-0 top-0 z-50 border-b bg-bg/85 backdrop-blur">
         <div className="land-bar h-14 px-4 sm:px-6">
           <div className="flex items-center gap-3 justify-self-start"><Link href="/" className="flex items-center whitespace-nowrap gap-2 rounded-md font-semibold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fg"><Mark /> <span>Goo Kit</span></Link><span aria-hidden className="land-docs rounded-full border border-line px-2 text-xs leading-5 text-muted">Docs</span></div>
           <SiteNav />

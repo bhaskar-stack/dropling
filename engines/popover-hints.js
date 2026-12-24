@@ -19,6 +19,7 @@
 import { spring, reduced, requestPaint } from "../core/spring.js";
 import { ensureGooFilter } from "../core/filter.js";
 import { neck } from "../core/neck.js";
+import { paintAttr } from "../core/paint.js";
 
 const NS = "http://www.w3.org/2000/svg";
 
@@ -65,7 +66,7 @@ export function popoverHints(root, scope, { side = "bottom", buttons = ":scope >
   function paint() {
     const t = Math.max(0, open.x), k = smooth(clamp01(t / 0.35));
     if (t < 0.002 && !shown) {
-      body.setAttribute("width", "0"); body.setAttribute("height", "0");
+      paintAttr(body, "width", "0"); paintAttr(body, "height", "0");
       neck(line, { x: 0, y: 0 }, { x: 0, y: 0 }, 0);
       bubble.style.opacity = "0";
       if (open.settled) { bubble.hidden = true; }
@@ -78,9 +79,9 @@ export function popoverHints(root, scope, { side = "bottom", buttons = ":scope >
     const dist = (GAP + bh) * clamp01(t);
     const top = side === "top" ? from - dist : from + dist - bh;
     const left = x.x - bw / 2;
-    body.setAttribute("x", left.toFixed(2)); body.setAttribute("y", top.toFixed(2));
-    body.setAttribute("width", bw.toFixed(2)); body.setAttribute("height", bh.toFixed(2));
-    body.setAttribute("rx", Math.min(RADIUS, bw / 2, bh / 2).toFixed(2));
+    paintAttr(body, "x", left.toFixed(2)); paintAttr(body, "y", top.toFixed(2));
+    paintAttr(body, "width", bw.toFixed(2)); paintAttr(body, "height", bh.toFixed(2));
+    paintAttr(body, "rx", Math.min(RADIUS, bw / 2, bh / 2).toFixed(2));
     // the neck: thick while it's coming out, and while it's on its way across to another button
     const off = Math.abs(x.x - bx);
     const width = k * Math.max(HOLD_PX * clamp01(t), NECK_PX * Math.max(clamp01(1 - (t - 0.4) / 0.5), clamp01(off / STRETCH_PX)));

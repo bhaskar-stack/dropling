@@ -26,6 +26,7 @@
 import { spring, SPRINGS, reduced } from "../core/spring.js";
 import { ensureGooFilter } from "../core/filter.js";
 import { neck } from "../core/neck.js";
+import { paintAttr } from "../core/paint.js";
 
 const NS = "http://www.w3.org/2000/svg";
 
@@ -215,9 +216,9 @@ export function avatarGroup(root, scope, { prefix = "gk-avatar-group" } = {}) {
       const disc = /** @type {HTMLElement | null} */ (f.el.firstElementChild);
       if (disc) disc.style.transform = `scale(${s.toFixed(3)})`;
       const cx = f.cx + x, cy = f.cy + y, r = (f.r + RIM_PX) * s;
-      f.plate.setAttribute("cx", cx.toFixed(2));
-      f.plate.setAttribute("cy", cy.toFixed(2));
-      f.plate.setAttribute("r", r.toFixed(2));
+      paintAttr(f.plate, "cx", cx.toFixed(2));
+      paintAttr(f.plate, "cy", cy.toFixed(2));
+      paintAttr(f.plate, "r", r.toFixed(2));
       // the neck back to the face before: thick while they overlap, thinning as they part. A leaver keeps its neck to
       // the face it's melting into, and a bud to the one it's coming out of, so nothing ever floats free
       // (the first face in a row has no neck back: its plate fuses with the row above, which is close enough to touch)

@@ -22,6 +22,7 @@
 import { spring, SPRINGS, reduced } from "../core/spring.js";
 import { ensureGooFilter } from "../core/filter.js";
 import { LIFE } from "../core/lifecycle.js";
+import { paintAttr } from "../core/paint.js";
 
 const NS = "http://www.w3.org/2000/svg";
 
@@ -75,11 +76,11 @@ export function passwordField(svg, scope, { segments = 4, value = 0, prefix = "g
   function paint() {
     const L = length();
     tracks.forEach((t, i) => {
-      t.setAttribute("x", (centre(i) - L / 2).toFixed(2));
-      t.setAttribute("y", String(y));
-      t.setAttribute("width", L.toFixed(2));
-      t.setAttribute("height", String(H));
-      t.setAttribute("rx", String(H / 2));
+      paintAttr(t, "x", (centre(i) - L / 2).toFixed(2));
+      paintAttr(t, "y", String(y));
+      paintAttr(t, "width", L.toFixed(2));
+      paintAttr(t, "height", String(H));
+      paintAttr(t, "rx", String(H / 2));
     });
     bits.forEach((b, i) => {
       const k = Math.max(0, b.s.x);
@@ -87,11 +88,11 @@ export function passwordField(svg, scope, { segments = 4, value = 0, prefix = "g
       const w = Math.max(H * Math.min(1, k * 2), L * k), h = H * Math.min(1, k * 2.5);
       const reach = Math.max(0, b.join.x) * REACH_PX * Math.min(1, k);
       const r = rects[i];
-      r.setAttribute("x", (b.x.x - w / 2).toFixed(2));
-      r.setAttribute("y", (y + (H - h) / 2).toFixed(2));
-      r.setAttribute("width", (k < 0.02 ? 0 : w + reach).toFixed(2));
-      r.setAttribute("height", h.toFixed(2));
-      r.setAttribute("rx", (h / 2).toFixed(2));
+      paintAttr(r, "x", (b.x.x - w / 2).toFixed(2));
+      paintAttr(r, "y", (y + (H - h) / 2).toFixed(2));
+      paintAttr(r, "width", (k < 0.02 ? 0 : w + reach).toFixed(2));
+      paintAttr(r, "height", h.toFixed(2));
+      paintAttr(r, "rx", (h / 2).toFixed(2));
     });
   }
   scope.frame(paint);

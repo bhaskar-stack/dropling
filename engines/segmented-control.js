@@ -31,6 +31,7 @@ import { spring } from "../core/spring.js";
 import { ensureGooFilter } from "../core/filter.js";
 import { neck } from "../core/neck.js";
 import { letGoShare } from "../core/lifecycle.js";
+import { paintAttr } from "../core/paint.js";
 
 const THUMB_R_MAX = 13;      // the thumb's corner radius at most, so it runs parallel to the track's (segmented-control.css)
 const NS = "http://www.w3.org/2000/svg";
@@ -107,12 +108,12 @@ export function segmentedControl(root, scope, { variant = "pill", item, prefix, 
   let cross = 0, thick = 0, tailPos = 0, tailSize = 0, at = -1;
 
   function rect(el, x, y, width, height) {
-    el.setAttribute("x", x.toFixed(2));
-    el.setAttribute("y", y.toFixed(2));
-    el.setAttribute("width", Math.max(0, width).toFixed(2));
-    el.setAttribute("height", Math.max(0, height).toFixed(2));
+    paintAttr(el, "x", x.toFixed(2));
+    paintAttr(el, "y", y.toFixed(2));
+    paintAttr(el, "width", Math.max(0, width).toFixed(2));
+    paintAttr(el, "height", Math.max(0, height).toFixed(2));
     // a capsule, but never rounder than the track allows: its 16px corners less the 3px it sits in from them
-    el.setAttribute("rx", Math.min(round, Math.max(0, Math.min(width, height)) / 2).toFixed(2));
+    paintAttr(el, "rx", Math.min(round, Math.max(0, Math.min(width, height)) / 2).toFixed(2));
   }
 
   /* a shape centred at m along the axis and c across it, ms long and cs thick */

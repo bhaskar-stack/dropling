@@ -11,8 +11,8 @@
 import { useEffect, useRef } from "react";
 import { reduced } from "../../core/index.js";
 import { blobKin, seeBlob, type BlobShape } from "../../engines/blob.js";
-import { FEEL, REST, tones } from "../../engines/creature.js";
-import { drawShader } from "../../engines/orb-gpu.js";
+import { join, part } from "../../engines/alive.js";
+import { FEEL, REST, drawAll, tones } from "../../engines/creature.js";
 
 const FOOT = .5 + (1 / 1.06 / 1.18) * .74 / 2;       // how far down its picture a Blob's foot is
 const TURN = 1.12, TURNS = 8;                         // seconds the rope takes to go round, and how many times before a swap
@@ -59,12 +59,13 @@ class Player {
     this.round = this.round.map((r, i) => r + (this.face - r) * (1 - Math.exp(-dt * (16 - i * 3.5))));   // round it goes, head first
   }
 
-  /* the picture of it, on its own small canvas */
-  drawn(wide: number, small: number) {
+  /* how it looks now, for its own small canvas */
+  seen(wide: number, small: number) {
     const { canvas } = this.to;
     if (canvas.width !== wide) canvas.width = canvas.height = wide;
     const is = seeBlob(wide, this.pose as typeof REST, { t: this.t, lv: 0, lid: this.lid, spin: 0, breath: Math.sin(this.t * 1.9), side: 1, turn: this.round, small, kin: this.made.kin, tones: this.tone, floor: "" });
-    return drawShader(this.to, is.kind, is.fragment, is.px, is.set, is.fine) === "goo";
+    is.floor.there = 0;                                  // what it's standing on is an edge, and there's no shadow on that
+    return { to: this.to, is };
   }
 }
 
@@ -218,7 +219,7 @@ export function Play() {
     const rope = new Rope([new Player("Pim", "loaf"), new Player("Odo", "ball"), new Player("Wren", "tower")]);
     const toss = new Catch([new Player("Bea", "star"), new Player("Kit", "egg")]), seek = new Seek(new Player("Fig", "flower"));
     const all = [...toss.who, ...rope.who, seek.who];
-    let out = false, wide = 0, high = 0, dpr = 1, u = 1, raf = 0, was = 0, seen = false, later = 0, ink = "", glint = "", frame = 0;
+    let out = false, wide = 0, high = 0, dpr = 1, u = 1, was = 0, later = 0, ink = "", glint = "", frame = 0;
     const pointer = { x: -1e4, y: -1e4 };
 
     const fit = () => {
@@ -249,11 +250,11 @@ export function Play() {
       on.drawImage(w.to.canvas, -across / 2, middle - foot, across, across);
       on.restore();
     };
-    const paint = () => {
-      const floor = high - 6, px = Math.round(56 * u * dpr), small = clamp((72 - 40 * u) / 36);
-      let ready = true;
-      for (const w of all) if (w.up > -43 * u) ready = w.drawn(px, small) && ready;
-      if (!ready) return false;
+    const looks = () => all.filter((w) => w.up > -43 * u).map((w) => w.seen(Math.round(56 * u * dpr), clamp((72 - 40 * u) / 36)));
+    /* the scene, once each of them has been drawn */
+    const paint = (got: string[]) => {
+      if (got.some((how) => how !== "goo")) return false;
+      const floor = high - 6;
       on.setTransform(dpr, 0, 0, dpr, 0, 0); on.clearRect(0, 0, wide, high);
       place(seek.who, floor);
       toss.draw(on, floor, ink, glint); place(toss.who[0], floor); place(toss.who[1], floor);     // it leaves from behind a head and lands behind one
@@ -266,20 +267,21 @@ export function Play() {
       return true;
     };
 
-    const loop = (now: number) => {
-      raf = 0;
-      if (!seen) return;
-      if (reduced()) {
-        /* standing about: the rope held up, one looking out from behind */
-        for (const w of all) { w.stand(); w.out = 1; w.pose = { ...REST, mw: 0 }; w.lid = 1; w.round = [0, 0, 0]; }
-        rope.next("turning"); rope.turned = .5; rope.who.forEach((w, i) => { w.x = rope.at + (i - 1) * 62 * u; w.round = w.round.map(() => [.5, 0, -.5][i]); });
-        toss.clock = 0; toss.drop.r = 0; toss.who.forEach((w, i) => { w.x = toss.at + (i ? 46 : -46) * u; w.round = w.round.map(() => (i ? -.45 : .45)); });
-        seek.x = seek.who.x = mix(...seek.lanes[0], .5); seek.who.up = -11 * u; seek.who.behind = true; seek.next("look");
-        paint(); was = 0;
-        later = window.setTimeout(() => { raf = requestAnimationFrame(loop); }, 400);     // in case motion's allowed again
-        return;
-      }
-      const dt = was ? Math.min(.033, (now - was) / 1000) : .016, box = frame++ % 6 ? null : canvas.getBoundingClientRect();
+    const go = () => { clearTimeout(later); if (reduced()) still(); else { was = 0; join(me); } };
+    const still = () => {
+      /* standing about: the rope held up, one looking out from behind */
+      for (const w of all) { w.stand(); w.out = 1; w.pose = { ...REST, mw: 0 }; w.lid = 1; w.round = [0, 0, 0]; }
+      rope.next("turning"); rope.turned = .5; rope.who.forEach((w, i) => { w.x = rope.at + (i - 1) * 62 * u; w.round = w.round.map(() => [.5, 0, -.5][i]); });
+      toss.clock = 0; toss.drop.r = 0; toss.who.forEach((w, i) => { w.x = toss.at + (i ? 46 : -46) * u; w.round = w.round.map(() => (i ? -.45 : .45)); });
+      seek.x = seek.who.x = mix(...seek.lanes[0], .5); seek.who.up = -11 * u; seek.who.behind = true; seek.next("look");
+      paint(drawAll(looks()));
+      later = window.setTimeout(go, 400);                                                   // in case motion's allowed again
+    };
+    const step = (now: number) => {
+      if (reduced()) { part(me); still(); return []; }
+      if (canvas.style.opacity === "0") return [];                                          // faded out as the window opens (rise.tsx): nobody's watching
+      dt = was ? Math.min(.033, (now - was) / 1000) : .016;
+      const box = frame++ % 6 ? null : canvas.getBoundingClientRect();
       if (box) { left = box.left; top = box.top; }
       was = now;
       const up = (who: Player[]) => (who.every((w) => w.out >= 1) ? dt : 0);                    // nobody plays till they're all up
@@ -291,10 +293,10 @@ export function Play() {
         if (w.poked < .5) w.up += arc(w.poked / .5) * 20 * u;
         w.step(dt, 22 * u);
       });
-      if (paint() && out) all.forEach((w, i) => { w.out = Math.min(1, w.out + dt / (.45 + i * .11)); });           // up from behind the edge, one after another
-      raf = requestAnimationFrame(loop);
+      return looks();
     };
-    let left = 0, top = 0;
+    const me = { step, drawn: (got: string[]) => { if (paint(got) && out) all.forEach((w, i) => { w.out = Math.min(1, w.out + dt / (.45 + i * .11)); }); } };           // up from behind the edge, one after another
+    let dt = 0, left = 0, top = 0;
 
     const onMove = (e: PointerEvent) => { if (e.pointerType === "mouse") { pointer.x = e.clientX; pointer.y = e.clientY; } };
     const onDown = (e: PointerEvent) => {
@@ -306,12 +308,12 @@ export function Play() {
     fit(); tint();
     /* on a first visit the words come first (landing.css), and these when the buttons are in */
     Promise.allSettled(canvas.parentElement!.querySelector(".land-ways")!.getAnimations().map((a) => a.finished)).then(() => { out = true; });
-    const ro = new ResizeObserver(() => { fit(); if (!raf && seen) raf = requestAnimationFrame(loop); }), mo = new MutationObserver(tint);
-    const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; clearTimeout(later); if (seen && !raf) { was = 0; raf = requestAnimationFrame(loop); } });
+    const ro = new ResizeObserver(fit), mo = new MutationObserver(tint);
+    const io = new IntersectionObserver(([e]) => { part(me); clearTimeout(later); if (e.isIntersecting) go(); });
     ro.observe(canvas); io.observe(canvas); mo.observe(document.documentElement, { attributeFilter: ["data-gk-theme"] });
     addEventListener("pointermove", onMove, { passive: true }); addEventListener("pointerdown", onDown, { passive: true });
     return () => {
-      cancelAnimationFrame(raf); clearTimeout(later); ro.disconnect(); io.disconnect(); mo.disconnect();
+      part(me); clearTimeout(later); ro.disconnect(); io.disconnect(); mo.disconnect();
       removeEventListener("pointermove", onMove); removeEventListener("pointerdown", onDown);
     };
   }, []);

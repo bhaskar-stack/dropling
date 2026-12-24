@@ -29,6 +29,7 @@ import { spring, SPRINGS } from "../core/spring.js";
 import { ensureGooFilter } from "../core/filter.js";
 import { neck } from "../core/neck.js";
 import { letGoShare } from "../core/lifecycle.js";
+import { paintAttr } from "../core/paint.js";
 
 const NS = "http://www.w3.org/2000/svg";
 
@@ -77,15 +78,15 @@ export function radioGroup(root, scope, {
 
   function paint() {
     const r = dotR * Math.max(0, size.x), s = squash.x;
-    dot.setAttribute("cx", x.x.toFixed(2));
-    dot.setAttribute("cy", y.x.toFixed(2));
+    paintAttr(dot, "cx", x.x.toFixed(2));
+    paintAttr(dot, "cy", y.x.toFixed(2));
     // stretched along the way it travelled, flattened across it
-    dot.setAttribute(alongX ? "rx" : "ry", (r * (1 + s)).toFixed(2));
-    dot.setAttribute(alongX ? "ry" : "rx", (r * (1 - s * .6)).toFixed(2));
+    paintAttr(dot, alongX ? "rx" : "ry", (r * (1 + s)).toFixed(2));
+    paintAttr(dot, alongX ? "ry" : "rx", (r * (1 - s * .6)).toFixed(2));
     const tr = dotR * letGoShare(tailR.x / dotR);         // the old ring's share, gone as the dot lands
-    tail.setAttribute("cx", from.x.toFixed(2));
-    tail.setAttribute("cy", from.y.toFixed(2));
-    tail.setAttribute("r", tr.toFixed(2));
+    paintAttr(tail, "cx", from.x.toFixed(2));
+    paintAttr(tail, "cy", from.y.toFixed(2));
+    paintAttr(tail, "r", tr.toFixed(2));
     neck(line, from, { x: x.x, y: y.x }, tr > .3 && r > .3 ? neckPx * Math.min(1, tr / dotR) : 0);
   }
   scope.frame(paint);

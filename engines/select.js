@@ -31,6 +31,7 @@ import { spring, reduced, requestPaint } from "../core/spring.js";
 import { ensureGooFilter } from "../core/filter.js";
 import { neck } from "../core/neck.js";
 import { letGoShare } from "../core/lifecycle.js";
+import { paintAttr } from "../core/paint.js";
 
 const NS = "http://www.w3.org/2000/svg";
 
@@ -149,9 +150,9 @@ export function select(root, scope, { prefix = "gk-select", item = '[role="optio
 
   const rect = (el, x, y, w, h, r) => {
     w = Math.max(0, w); h = Math.max(0, h);
-    el.setAttribute("x", x.toFixed(2)); el.setAttribute("y", y.toFixed(2));
-    el.setAttribute("width", w.toFixed(2)); el.setAttribute("height", h.toFixed(2));
-    el.setAttribute("rx", Math.min(r, w / 2, h / 2).toFixed(2));
+    paintAttr(el, "x", x.toFixed(2)); paintAttr(el, "y", y.toFixed(2));
+    paintAttr(el, "width", w.toFixed(2)); paintAttr(el, "height", h.toFixed(2));
+    paintAttr(el, "rx", Math.min(r, w / 2, h / 2).toFixed(2));
   };
 
   function paint() {

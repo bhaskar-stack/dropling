@@ -27,6 +27,7 @@
 import { spring, SPRINGS, reduced } from "../core/spring.js";
 import { ensureGooFilter } from "../core/filter.js";
 import { LIFE } from "../core/lifecycle.js";
+import { paintAttr } from "../core/paint.js";
 
 const NS = "http://www.w3.org/2000/svg";
 
@@ -73,11 +74,11 @@ export function stepper(svg, scope, { slots, value = 0, prefix = "gk-stepper", s
     units.forEach((u, i) => {
       const k = Math.max(0, u.s.x), w = size * k;
       const r = rects[i];
-      r.setAttribute("x", (u.x.x - w / 2).toFixed(2));
-      r.setAttribute("y", (u.y.x - w / 2).toFixed(2));
-      r.setAttribute("width", w.toFixed(2));
-      r.setAttribute("height", w.toFixed(2));
-      r.setAttribute("rx", (radius * k).toFixed(2));
+      paintAttr(r, "x", (u.x.x - w / 2).toFixed(2));
+      paintAttr(r, "y", (u.y.x - w / 2).toFixed(2));
+      paintAttr(r, "width", w.toFixed(2));
+      paintAttr(r, "height", w.toFixed(2));
+      paintAttr(r, "rx", (radius * k).toFixed(2));
     });
   }
   scope.frame(paint);

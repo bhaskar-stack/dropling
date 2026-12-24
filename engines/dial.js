@@ -50,6 +50,7 @@
 import { spring, reduced } from "../core/spring.js";
 import { ensureGooFilter } from "../core/filter.js";
 import { letGoShare } from "../core/lifecycle.js";
+import { paintAttr } from "../core/paint.js";
 
 const NS = "http://www.w3.org/2000/svg";
 
@@ -143,12 +144,12 @@ export function dial(root, scope, {
   };
   /* a neck along the groove from one angle to another, so the marker is seen to travel round the dial */
   const arc = (path, from, to, width) => {
-    if (width <= 0.2 || Math.abs(to - from) < 0.5) { path.setAttribute("d", ""); return; }
+    if (width <= 0.2 || Math.abs(to - from) < 0.5) { paintAttr(path, "d", ""); return; }
     // in two halves, so a whole ring (or more than half of one) still draws
     const a = point(from), m = point((from + to) / 2), b = point(to), r = RING * size, cw = to > from ? 1 : 0;
     const seg = (p) => `A${r.toFixed(2)} ${r.toFixed(2)} 0 0 ${cw} ${p.x.toFixed(2)} ${p.y.toFixed(2)}`;
-    path.setAttribute("d", `M${a.x.toFixed(2)} ${a.y.toFixed(2)}${seg(m)}${seg(b)}`);
-    path.setAttribute("stroke-width", width.toFixed(2));
+    paintAttr(path, "d", `M${a.x.toFixed(2)} ${a.y.toFixed(2)}${seg(m)}${seg(b)}`);
+    paintAttr(path, "stroke-width", width.toFixed(2));
   };
   const placeAt = (f) => stopAngle(f, count(), sweep, start);
 
@@ -157,20 +158,20 @@ export function dial(root, scope, {
     arc(fillPath, angleOf(fillFrom), turn.x, fill ? 2 * dot * FILL : 0);
     root.style.setProperty("--gk-dial-turn", `${turn.x.toFixed(2)}deg`);
     const m = point(turn.x), s = squash.x;
-    marker.setAttribute("cx", m.x.toFixed(2));
-    marker.setAttribute("cy", m.y.toFixed(2));
+    paintAttr(marker, "cx", m.x.toFixed(2));
+    paintAttr(marker, "cy", m.y.toFixed(2));
     // stretched along the groove, the way it moved, and flattened across it
-    marker.setAttribute("rx", (dot * (1 + s)).toFixed(2));
-    marker.setAttribute("ry", (dot * (1 - s * 0.6)).toFixed(2));
-    marker.setAttribute("transform", `rotate(${turn.x.toFixed(2)} ${m.x.toFixed(2)} ${m.y.toFixed(2)})`);
+    paintAttr(marker, "rx", (dot * (1 + s)).toFixed(2));
+    paintAttr(marker, "ry", (dot * (1 - s * 0.6)).toFixed(2));
+    paintAttr(marker, "transform", `rotate(${turn.x.toFixed(2)} ${m.x.toFixed(2)} ${m.y.toFixed(2)})`);
 
     const tr = dot * letGoShare(tailR.x / dot);
     const behind = Math.max(-TRAIL_DEG, Math.min(TRAIL_DEG, turn.x - tailAt.x));
     const tailDeg = turn.x - behind;
     const t = point(tailDeg);
-    tail.setAttribute("cx", t.x.toFixed(2));
-    tail.setAttribute("cy", t.y.toFixed(2));
-    tail.setAttribute("r", tr.toFixed(2));
+    paintAttr(tail, "cx", t.x.toFixed(2));
+    paintAttr(tail, "cy", t.y.toFixed(2));
+    paintAttr(tail, "r", tr.toFixed(2));
     arc(tailNeck, tailDeg, turn.x, tr > 0.3 ? neckPx * Math.min(1, tr / dot) : 0);
 
     /* the stop holding on: its share stays put, and the neck to the marker thins as the pull stretches it */
@@ -180,26 +181,26 @@ export function dial(root, scope, {
     const near = Math.max(0, Math.min(1, 1 - (off - reach) / (gap * 0.15)));
     const hr = dot * 0.9 * Math.max(0, hold.x) * near;
     const h = point(home);
-    anchor.setAttribute("cx", h.x.toFixed(2));
-    anchor.setAttribute("cy", h.y.toFixed(2));
-    anchor.setAttribute("r", hr.toFixed(2));
+    paintAttr(anchor, "cx", h.x.toFixed(2));
+    paintAttr(anchor, "cy", h.y.toFixed(2));
+    paintAttr(anchor, "r", hr.toFixed(2));
     const stretch = Math.min(1, off / reach);
     arc(holdNeck, home, turn.x, hr > 0.3 ? neckPx * hold.x * near * (1 - 0.45 * stretch) : 0);
 
     /* where things are now: a faint marker of its own, out of the ink, and drops running from it into the marker */
     const g = ghost();
     const gp = point(g == null ? 0 : placeAt(g));
-    ghostDot.setAttribute("cx", gp.x.toFixed(2));
-    ghostDot.setAttribute("cy", gp.y.toFixed(2));
-    ghostDot.setAttribute("r", g == null ? "0" : (dot * 0.8).toFixed(2));
+    paintAttr(ghostDot, "cx", gp.x.toFixed(2));
+    paintAttr(ghostDot, "cy", gp.y.toFixed(2));
+    paintAttr(ghostDot, "r", g == null ? "0" : (dot * 0.8).toFixed(2));
     flowDots.forEach((el, k) => {
       const f = flows[k];
-      if (!f || g == null) { el.setAttribute("r", "0"); return; }
+      if (!f || g == null) { paintAttr(el, "r", "0"); return; }
       const e = f.t * f.t * (3 - 2 * f.t);              // eases out of where things are and into the marker
       const p = point(placeAt(g) + (turn.x - placeAt(g)) * e);
-      el.setAttribute("cx", p.x.toFixed(2));
-      el.setAttribute("cy", p.y.toFixed(2));
-      el.setAttribute("r", (dot * FLOW_SHARE * Math.min(1, f.t * 6)).toFixed(2));
+      paintAttr(el, "cx", p.x.toFixed(2));
+      paintAttr(el, "cy", p.y.toFixed(2));
+      paintAttr(el, "r", (dot * FLOW_SHARE * Math.min(1, f.t * 6)).toFixed(2));
     });
   }
 
