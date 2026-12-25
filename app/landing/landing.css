@@ -89,7 +89,7 @@
 .land-take > div { display: grid; grid-template-columns: 1fr 1.1fr; gap: 72px; padding: 40px; background: var(--card); border: .5px solid var(--site-color-line); border-radius: 16px; }
 .land-text { display: flex; flex-direction: column; gap: 14px; }
 .land main > .land-last { min-height: min(760px, 88svh); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; text-align: center; } .land-last .land-ways { margin-top: 0; }
-.land-go { --tall: 36px; display: grid; place-items: center; height: var(--tall); padding: 0 16px; --round: var(--dl-radius-small); border-radius: var(--round); corner-shape: var(--dl-corner); background: var(--face); color: var(--dl-color-ink-contrast); font-size: 14px; font-weight: 500; white-space: nowrap; transition: --face .15s; }
+.land-go { user-select: none; -webkit-user-select: none; --tall: 36px; display: grid; place-items: center; height: var(--tall); padding: 0 16px; --round: var(--dl-radius-small); border-radius: var(--round); corner-shape: var(--dl-corner); background: var(--face); color: var(--dl-color-ink-contrast); font-size: 14px; font-weight: 500; white-space: nowrap; transition: --face .15s; }
 /* The one to press stands a little off the page, the only thing on it that does. A line of light round the inside, brightest
    along the top; a soft glow in from the edge; a thin rim in its own colour outside that; and a short shadow under it.
    White can't be lit any whiter, so on a dark page the face is a shade off white, to leave the light somewhere to show.
