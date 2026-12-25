@@ -27,7 +27,7 @@ The library is **Dropling**, a little drop, as a duckling is a little duck. `dl`
 
 ## Focus
 
-- No ring, outline or glow round a focused or selected component. Keyboard focus, and the option under the pointer, is shown by the focus bead (`core/focus-bead.js`), which every mounted component gets from `mount()`; a component may add a tint or colour change on top. To show focus some other way, set `--dl-focus-bead: none` on the element; to keep the bead for the keyboard alone, set `--dl-hover-bead: none` on any part of a page; rows in a column set `--dl-focus-bead-place: side`, so the drop sits at the end of the row nearer the pointer.
+- No ring, outline or glow round a focused or selected component. Keyboard focus is shown by the focus bead (`core/focus-bead.js`), which every mounted component gets from `mount()`; it's for the keyboard alone, never the mouse; a component may add a tint or colour change on top. To show focus some other way, set `--dl-focus-bead: none` on the element; rows in a column set `--dl-focus-bead-place: side`, so the drop sits at the start of the row.
 
 ## Surfaces
 

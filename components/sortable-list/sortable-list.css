@@ -29,7 +29,7 @@
 .dl-sortable-list-row[data-lifted] { z-index: 2; }
 
 .dl-sortable-list-item {
-  --dl-focus-bead-place: side;   /* a row in a column: the focus bead sits at the end nearer the pointer */
+  --dl-focus-bead-place: side;   /* a row in a column: the focus bead sits beside it, not under it */
   display: flex;
   align-items: center;
   gap: 10px;

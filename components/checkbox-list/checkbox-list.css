@@ -19,7 +19,7 @@
 .dl-checkbox-list-options { display: flex; flex-direction: column; }
 
 .dl-checkbox-list-item {
-  --dl-focus-bead-place: side;   /* a row in a column: the focus bead sits at the end nearer the pointer */
+  --dl-focus-bead-place: side;   /* a row in a column: the focus bead sits beside it, not under it */
   position: relative;
   z-index: 1;   /* over the ink, so the ticks stay crisp on it */
   display: flex;
