@@ -28,6 +28,7 @@ import * as tagInput from "./tag-input";
 import * as dial from "./dial";
 import * as colourSwatches from "./colour-swatches";
 import * as reactionPicker from "./reaction-picker";
+import * as likeButton from "./like-button";
 import * as datePicker from "./date-picker";
 import * as toggleGroup from "./toggle-group";
 import * as rangeCalendar from "./range-calendar";
@@ -57,6 +58,7 @@ export const DEMOS: Record<string, { Demos: ComponentType }> = {
   "tag-input": tagInput,
   dial,
   "colour-swatches": colourSwatches,
+  "like-button": likeButton,
   "reaction-picker": reactionPicker,
   "date-picker": datePicker,
   "toggle-group": toggleGroup,
