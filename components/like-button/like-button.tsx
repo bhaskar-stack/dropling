@@ -12,7 +12,7 @@
 
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { mount } from "../../core/mount.js";
-import { WALL, heart, likeButton } from "../../engines/like-button.js";
+import { WALL, heart, likeButton, sparklesFor } from "../../engines/like-button.js";
 import "./like-button.css";
 
 export interface LikeButtonProps {
@@ -27,6 +27,8 @@ export interface LikeButtonProps {
   format?: (total: number) => string;
   /** The heart's width, px. The number is written to match. */
   size?: number;
+  /** How much it sparkles when you like. Left out, it goes by the size: none under 20px, a few, and many from 64px. */
+  sparkles?: "none" | "few" | "many";
   disabled?: boolean;
   id?: string;
   className?: string;
@@ -40,7 +42,7 @@ const HEART = heart();
 const plain = (n: number) => n.toLocaleString("en-US");
 
 export function LikeButton({
-  liked, defaultLiked = false, onLikedChange, count, format = plain, size = 22, disabled = false,
+  liked, defaultLiked = false, onLikedChange, count, format = plain, size = 22, sparkles = sparklesFor(size), disabled = false,
   id, className = "", style, "aria-label": ariaLabel = "Like",
 }: LikeButtonProps) {
   const [inner, setInner] = useState(defaultLiked);
@@ -64,7 +66,7 @@ export function LikeButton({
     <button ref={root} type="button" id={id} className={`${PREFIX} ${className}`.trim()} disabled={disabled}
       style={{ ...style, ["--dl-like-button-size" as string]: `${size}px` }}
       aria-pressed={on} aria-label={total === undefined ? ariaLabel : `${ariaLabel}, ${total.toLocaleString("en-US")} ${total === 1 ? "like" : "likes"}`}
-      data-liked={on ? "" : undefined}
+      data-liked={on ? "" : undefined} data-sparkles={sparkles}
       onClick={() => { if (liked === undefined) setInner(!on); onLikedChange?.(!on); }}>
       <svg className={`${PREFIX}-art`} viewBox="0 0 24 24" aria-hidden="true">
         <clipPath id={clip}><path className={`${PREFIX}-edge`} d={HEART} /></clipPath>
