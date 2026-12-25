@@ -8,10 +8,12 @@
   then shuts its eyes, draws its antenna in and is a plain solid heart again.
   The movements are small and none of them hurries.
 
-  A few sparkles go with it: three round the heart once it's awake, and two over
-  the number as it takes the drop in. Each is a dot that draws out into a star
-  and closes up again, one after another and never all at once. Taking a like
-  back has none.
+  Sparkles go with it: round the heart once it's awake, then over the number as
+  it takes the drop in. Each is a dot that draws out into a star and closes up
+  again, one after another and never all at once. How many depends on where the
+  heart is: none in a row of comments, where they'd be specks, a few on a post,
+  and more and finer ones on a big heart (data-sparkles on the root). Taking a
+  like back has none.
 
   Take the like back and the same drop wells up out of the number, which is one
   less without it, and flies home. The heart draws it in and is hollow again.
@@ -64,11 +66,22 @@ const TIP = { stiffness: 220, damping: 19 };      // the antenna trails what it'
 const FILL = { stiffness: 170, damping: 24 };
 const FACE = { stiffness: 190, damping: 25 };
 
-/* the sparkles: where each ends up, how far across it reaches from its middle, and when it comes (ms). The first are round
-   the heart, from its middle and mirrored if the number's on the left, and clear of the drop's way; timed from the press.
-   The others are over the digits that change, in halves of the space the drop covers there; timed from the drop going in */
-const ROUND_HEART = [[-14.4, -11, 3.1, 420], [-15.4, 3.8, 1.9, 640], [15.4, -11, 2.3, 860]];
-const OVER_COUNT = [[1.25, -1.3, 2.9, 40], [-0.95, -1.5, 1.9, 230]];
+/* the sparkles: where each ends up, how far across it reaches from its middle, and when it comes (ms). Those round the heart
+   go from its middle and are timed from the press. With a number they're mirrored if it's on the left, and keep out of the
+   drop's way; on its own the heart has them on every side. Those over the number are in halves of the space the drop covers
+   there, timed from the drop going in. A big heart has more of them and finer ones: the same few blown up would be clumsy */
+const SPARKLES = {
+  few: {
+    heart: [[-14.4, -11, 3.1, 420], [-15.4, 3.8, 1.9, 640], [15.4, -11, 2.3, 860]],
+    count: [[1.25, -1.3, 2.9, 40], [-0.95, -1.5, 1.9, 230]],
+    alone: [[-14.4, -10.6, 2.9, 420], [15, -8.6, 2.1, 620], [14.2, 6.4, 2.6, 820], [-14.8, 5, 1.8, 1000]],
+  },
+  many: {
+    heart: [[-14.6, -11, 2.2, 420], [-18, -4.4, 1.1, 540], [-15.4, 5, 1.6, 660], [-8.4, -15.8, 1.2, 780], [15.6, -11.4, 1.9, 880], [13.4, 8.4, 1.2, 1000]],
+    count: [[1.35, -1.25, 2.1, 40], [-0.9, -1.5, 1.4, 180], [0.35, -2, 1, 320]],
+    alone: [[-14.6, -11, 2.2, 420], [15.6, -10, 1.7, 540], [-18, -3.4, 1.1, 640], [14.4, 7, 2.1, 760], [-14, 7.4, 1.5, 860], [18.4, -1.4, 1, 960], [-7.6, -16, 1.2, 1060], [8.6, -15.6, 0.9, 1160]],
+  },
+};
 const SPARK_MS = 780, DRIFT = 2.6;    // how long each lasts, and how far it floats out as it does
 
 /* soft all over where the drop leaves and lands, in the heart's units */
@@ -93,6 +106,9 @@ export function heart(puff = 0) {
   for (let i = n - 2; i > 0; i -= 6) d += `C${[flip[i - 2], flip[i - 1], flip[i - 4], flip[i - 3], flip[i - 6], flip[i - 5]].map(say).join(" ")}`;
   return `${d}Z`;
 }
+
+/** How much a heart this wide sparkles, unless it's told. @param {number} size px @returns {"none" | "few" | "many"} */
+export const sparklesFor = (size) => (size < 20 ? "none" : size < 64 ? "few" : "many");
 
 /** A sparkle at x, y: a round dot (0) drawn out into a four-pointed star (1), reaching r from its middle.
     @param {number} x @param {number} y @param {number} r @param {number} star @param {number} [turn] degrees */
@@ -133,7 +149,16 @@ export function likeButton(root, scope, { prefix = "dl-like-button", liked = fal
   let where = liked ? "number" : "home";
   const shine = spring(0, FACE);          // the sparkles go if you change your mind
   let sincePress = 1e4, sinceIn = 1e4;    // ms
-  const sparkling = () => Math.min(sincePress - 860, sinceIn - 230) < SPARK_MS && shine.x > 0.01;
+  /** @type {{ heart: number[][], count: number[][] }} */
+  let lit = { heart: [], count: [] };
+  const showing = (list, since) => list.some((s) => since < s[3] + SPARK_MS);
+  const sparkling = () => shine.x > 0.01 && (showing(lit.heart, sincePress) || showing(lit.count, sinceIn));
+  /* which ones, for the like that's starting */
+  function light() {
+    const set = SPARKLES[root.dataset.sparkles ?? "few"];
+    lit = !set ? { heart: [], count: [] } : $("count") ? set : { heart: set.alone, count: [] };
+    sincePress = 0; sinceIn = 1e4; shine.jump(1);
+  }
   let p = 0, part = 0, told = liked, next = "";
   const from = { x: 12, y: TIP_Y };
   let to = { x: 40, y: 12, w: 8, h: 12 }, side = 1;
@@ -226,8 +251,8 @@ export function likeButton(root, scope, { prefix = "dl-like-button", liked = fal
   }
   function sparkles() {
     let d = "";
-    for (const [x, y, r, at] of ROUND_HEART) d += spark(12 + x * side, 12 + y, x * side, y, r, (sincePress - at) / SPARK_MS);
-    for (const [x, y, r, at] of OVER_COUNT) d += spark(to.x + x * to.w, to.y + y * to.h, x, y, r, (sinceIn - at) / SPARK_MS);
+    for (const [x, y, r, at] of lit.heart) d += spark(12 + x * side, 12 + y, x * side, y, r, (sincePress - at) / SPARK_MS);
+    for (const [x, y, r, at] of lit.count) d += spark(to.x + x * to.w, to.y + y * to.h, x, y, r, (sinceIn - at) / SPARK_MS);
     return d;
   }
 
@@ -311,7 +336,7 @@ export function likeButton(root, scope, { prefix = "dl-like-button", liked = fal
       want = on; next = text;
       if (reduced()) { settle(); return; }
       clock = 0; shine.set(on ? 1 : 0);
-      if (on && !sparkling()) { sincePress = 0; sinceIn = 1e4; shine.jump(1); }
+      if (on && !sparkling()) light();
       if (on) { lid.jump(1); if (where !== "home") clock = CROUCH; }
       else tall.kick(-1.8);
       run();

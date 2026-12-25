@@ -38,6 +38,7 @@ export function PhotoLikes({ others }: { others: number }) {
 | `count` | `number` | – | Everyone else's likes. The number shows it with yours added. Leave it out for a heart on its own. |
 | `format` | `(total: number) => string` | `1,234` | How the number is written, for "1.2K" and the like. It's read out in full either way. |
 | `size` | `number` | `22` | The heart's width in px. The number is sized to match, and the button is never smaller than 36px. |
+| `sparkles` | `"none" \| "few" \| "many"` | `by size` | How much it sparkles when you like. By size: none under 20px, where a list of them would be busy, a few up to 64px, and more, finer ones above that. |
 | `disabled` | `boolean` | `false` | Shows the heart and the count, but can't be pressed or focused. |
 | `aria-label` | `string` | `"Like"` | Names what's being liked ("Like Jonas's photo"). The count is added to it. |
 
