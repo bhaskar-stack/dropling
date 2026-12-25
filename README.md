@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://dropling.dev"><img src="app/opengraph-image.png" width="800" alt="Dropling. Make it obvious what goes with what. A week of days, where Monday, Tuesday and Wednesday are joined into one band with a small creature standing on each, and Friday stands apart with one of its own."></a>
+  <a href="https://dropling.dev"><img src="app/opengraph-image.png" width="800" alt="Dropling. Make it obvious what goes with what. A glossy black drop hangs over smooth white liquid that has risen to meet it, with rings spreading out around it."></a>
 </p>
 
 # Dropling
