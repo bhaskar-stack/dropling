@@ -227,6 +227,11 @@
           "target": "dropling/engines/pointer.js"
         },
         {
+          "path": "engines/voice.js",
+          "type": "registry:file",
+          "target": "dropling/engines/voice.js"
+        },
+        {
           "path": "core/filter.js",
           "type": "registry:file",
           "target": "dropling/core/filter.js"
@@ -398,6 +403,11 @@
           "path": "engines/pointer.js",
           "type": "registry:file",
           "target": "dropling/engines/pointer.js"
+        },
+        {
+          "path": "engines/voice.js",
+          "type": "registry:file",
+          "target": "dropling/engines/voice.js"
         },
         {
           "path": "core/filter.js",
@@ -1346,6 +1356,11 @@
           "target": "dropling/engines/pointer.js"
         },
         {
+          "path": "engines/voice.js",
+          "type": "registry:file",
+          "target": "dropling/engines/voice.js"
+        },
+        {
           "path": "core/filter.js",
           "type": "registry:file",
           "target": "dropling/core/filter.js"
@@ -1819,6 +1834,11 @@
           "path": "engines/pointer.js",
           "type": "registry:file",
           "target": "dropling/engines/pointer.js"
+        },
+        {
+          "path": "engines/voice.js",
+          "type": "registry:file",
+          "target": "dropling/engines/voice.js"
         },
         {
           "path": "core/filter.js",

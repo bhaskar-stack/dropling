@@ -24,8 +24,10 @@
 */
 
 import { alive } from "./alive.js";
-import { PLAIN, REST, dice, pose, seeCreature } from "./creature.js";
+import { HOP, HOPS, PLAIN, REST, dice, pose, seeCreature } from "./creature.js";
+import { reduced } from "../core/spring.js";
 import { clamp, ease, mix } from "./orb-math.js";
+import { pitch, voice as ofItsOwn } from "./voice.js";
 
 /** @typedef {import("./creature.js").Mood} MascotState */
 /** @typedef {"down" | "up" | "left" | "right"} Toward */
@@ -50,6 +52,15 @@ export const babble = (t, intensity) => {
   return clamp(0.45 + s * (0.45 + 0.25 * intensity)) * (Math.sin(t / 900) > -0.75 ? 1 : 0.15);
 };
 
+/**
+ * What's heard as it arrives in a state, and when: the hops and landings are the ones it makes. The other states are quiet.
+ * @type {Partial<Record<MascotState, readonly (readonly [at: number, says: import("./voice.js").Says, up?: number])[]>>}
+ */
+export const HEARD = Object.freeze({
+  done: [[HOPS[0], "hop"], [HOPS[0] + HOP, "land"], [HOPS[1], "hop", 1], [HOPS[1] + HOP, "cheer"]],
+  error: [[0.12, "melt"]],
+});
+
 /** The moment each state is held at when nothing may move: arms up, mouth open, bubble half full. */
 export const HELD = Object.freeze({ idle: 0, listening: 1, thinking: 1.2, speaking: 1, done: 2.4, error: 3, sleeping: 1.4 });
 /** A state, held still. @param {MascotState} state @param {Toward} [toward] */
@@ -72,11 +83,13 @@ export function mascotKin(seed) {
 /**
  * @param {HTMLElement} root
  * @param {import("../core/mount.js").Scope} scope
- * @param {{ state?: MascotState, intensity?: number, level?: number | null, toward?: Toward, seed?: string | number, watch?: boolean, facing?: Facing }} [options]
+ * @param {{ state?: MascotState, intensity?: number, level?: number | null, toward?: Toward, seed?: string | number, watch?: boolean, facing?: Facing, sound?: boolean | number }} [options]
  */
-export function gooMascot(root, scope, { state: first = "idle", intensity = 0.5, level = null, toward = "down", seed = "mascot", watch = true, facing = "front" } = {}) {
+export function gooMascot(root, scope, { state: first = "idle", intensity = 0.5, level = null, toward = "down", seed = "mascot", watch = true, facing = "front", sound = false } = {}) {
   let state = first, hard = clamp(intensity), voice = level, input = toward;
   let since = HELD[first], spin = 1, heard = 0;                // a cold start shows it already in its state, as the still did
+  const mouth = ofItsOwn({ sound, k: () => pitch(seed, root.clientWidth) });
+  scope.defer(mouth.quit);
   const talks = () => state === "speaking" || state === "listening";
 
   const life = alive(root, scope, {
@@ -84,17 +97,25 @@ export function gooMascot(root, scope, { state: first = "idle", intensity = 0.5,
     held() { spin = 1; heard = talks() ? 0.6 : 0; return held(state, input); },
     want({ t, dt, gaze, glance }) {
       since += dt;
+      for (const [at, says, up] of HEARD[state] ?? []) if (at > since - dt && at <= since) mouth.say(says, up);
       heard += ((talks() ? voice ?? babble(t * 1000, hard) : 0) - heard) * ease(dt, 22);
       spin += dt * (2 + 5 * hard);
       const [side, up] = TOWARD[input];
       return pose(state, { t: since, lv: heard, hard, side, up, gaze, glance });
     },
     more: () => ({ lv: heard, spin, pace: 1.6 + hard, side: TOWARD[input][0] }),
+    poked: (up) => mouth.say("poke", up),
   });
 
   return {
     /** @param {MascotState} next */
-    setState(next) { if (next === state) return; state = next; since = 0; life.changed(); },
+    setState(next) {
+      if (next === state) return;
+      state = next; since = 0; mouth.hush(); life.changed();
+      /* held still there are no hops to hear, but it can still say how it went */
+      const last = HEARD[next]?.at(-1);
+      if (last && reduced()) mouth.say(last[1]);
+    },
     /** @param {number} v */
     setIntensity(v) { hard = clamp(v); },
     /** The voice: drives its mouth when speaking and its ear when listening. null lets it babble on its own. @param {number | null} v */
@@ -102,8 +123,10 @@ export function gooMascot(root, scope, { state: first = "idle", intensity = 0.5,
     /** @param {Toward} v */
     setToward(v) { input = v; life.changed(); },
     /** @param {string | number} v */
-    setSeed(v) { life.setKin(mascotKin(v)); },
+    setSeed(v) { seed = v; life.setKin(mascotKin(v)); },
     setWatch: life.setWatch,
     setFacing: life.setFacing,
+    /** Whether it has a voice, or how loud, 0 to 1. @param {boolean | number} v */
+    setSound: mouth.setSound,
   };
 }

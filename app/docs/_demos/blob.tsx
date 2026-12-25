@@ -11,16 +11,18 @@ import { DemoFrame } from "../_shell/demo-frame";
 import { DemoStage } from "../_shell/demo-stage";
 import { Field } from "../_shell/form";
 import { Sizes } from "../_shell/sizes";
+import { SoundButton } from "../_shell/sound-button";
 import { CornerPicker } from "../_shell/state-picker";
 
-/* the playground: one Blob, large, with every shape it can be in the corner */
+/* the playground: one Blob, large, with every shape it can be in the corner, and its voice */
 const SHAPES: BlobShape[] = ["ball", "egg", "square", "tower", "loaf", "triangle", "dome", "hexagon", "diamond", "flower", "star", "heart"];
 function Playground() {
-  const [shape, setShape] = useState<BlobShape>("flower");
+  const [shape, setShape] = useState<BlobShape>("flower"), [sound, setSound] = useState(false);
   return (
     <div className="flex h-full max-w-full flex-col items-center">
       <CornerPicker label="Shape" value={shape} onChange={setShape} options={SHAPES.map((s) => [s, s[0].toUpperCase() + s.slice(1)])} />
-      <div className="flex flex-1 items-center max-sm:pt-5"><Blob seed="Juno" shape={shape} size={260} label={`A Blob, ${shape}`} /></div>
+      <div className="flex flex-1 items-center max-sm:pt-5"><Blob seed="Juno" shape={shape} size={260} label={`A Blob, ${shape}`} sound={sound} /></div>
+      <SoundButton on={sound} onChange={setSound} />
     </div>
   );
 }
