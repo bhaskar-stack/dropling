@@ -6,13 +6,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
-import { addCommand } from "./address.js";
+import { GUIDE_COMMAND, SITE, addCommand } from "./address.js";
 import { build, filesFor, loadItems } from "./build.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const read = (file) => readFileSync(path.join(root, file), "utf8");
 
-test("registry.json and the agent guide match the entries, examples and imports", async () => {
+test("registry.json, the agent guide and the README's list match the entries, examples and imports", async () => {
   const out = await build();
   const stale = [...out].filter(([file, text]) => { try { return read(file) !== text; } catch { return true; } }).map(([file]) => file);
   assert.deepEqual(stale, [], "out of date: run `npm run registry`");
@@ -46,4 +46,10 @@ test("the guide installs from the same address as everything else, and its links
   for (const file of ["skills/dropling/SKILL.md", "skills/dropling/components.md"]) {
     for (const [, to] of read(file).matchAll(/\]\(([^)#]+)\)/g)) assert.ok(read(path.join(path.dirname(file), to)).length, `${file} → ${to}`);
   }
+});
+
+test("the README has today's commands and address, and its links lead somewhere", () => {
+  const text = read("README.md");
+  for (const said of [addCommand("slider"), GUIDE_COMMAND, SITE]) assert.ok(text.includes(said), `README.md doesn't say ${said}`);
+  for (const [, to] of text.matchAll(/(?:\]\(|src=")(?!https?:)([^)#"]+)/g)) assert.ok(read(to).length, `README.md → ${to}`);
 });
