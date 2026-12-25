@@ -1,7 +1,7 @@
 /*
   Turns the docs entries into the two things an agent reads: registry.json, the
   list the shadcn CLI searches and installs from, and the component pages of the
-  agent guide in skills/dropling. Run it with `npm run registry` after changing an
+  agent guide in skills/dropling. The README's list of components comes from them too. Run it with `npm run registry` after changing an
   entry, an example or what a component imports.
 
   Nothing here is kept by hand. A component's files are found by following its
@@ -13,6 +13,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { REPO, addCommand } from "./address.js";
+import { CATEGORIES } from "./entries/types.ts";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const GUIDE = "skills/dropling";
@@ -156,12 +157,25 @@ function index(items) {
   ].join("\n\n") + "\n";
 }
 
+/** The README's list: a row for each kind, each name leading to its page in the guide. */
+function readme(items, kinds) {
+  const start = "<!-- components: written by `npm run registry` -->", end = "<!-- /components -->", text = read("README.md");
+  const [from, to] = [text.indexOf(start), text.indexOf(end)];
+  if (from < 0 || to < from) throw new Error("README.md has lost the markers round its list of components");
+  const rows = kinds.map((kind) => {
+    const inKind = items.filter((i) => i.entries[0].category === kind);
+    return inKind.length && `| ${kind.endsWith("orbs") ? "Orbs" : kind} | ${inKind.map((i) => `[${about(i).title}](${GUIDE}/components/${i.name}.md)${i.entries.length > 1 ? `, in ${i.entries.length} looks` : ""}`).join(", ")} |`;
+  }).filter(Boolean);
+  return `${text.slice(0, from + start.length)}\n| Kind | Components |\n|---|---|\n${rows.join("\n")}\n${text.slice(to)}`;
+}
+
 /** Everything this writes, as path → text. */
 export async function build() {
   const items = await loadItems();
   return new Map([
     ["registry.json", JSON.stringify(registry(items), null, 2) + "\n"],
     [`${GUIDE}/components.md`, index(items)],
+    ["README.md", readme(items, CATEGORIES)],
     ...items.map((item) => [`${GUIDE}/components/${item.name}.md`, page(item)]),
   ]);
 }
@@ -172,5 +186,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   rmSync(path.join(ROOT, GUIDE, "components"), { recursive: true, force: true });
   mkdirSync(path.join(ROOT, GUIDE, "components"), { recursive: true });
   for (const [file, text] of out) writeFileSync(path.join(ROOT, file), text);
-  console.log(`${out.size - 2} components written to registry.json and ${GUIDE}`);
+  console.log(`${out.size - 3} components written to registry.json, ${GUIDE} and README.md`);
 }
