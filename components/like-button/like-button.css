@@ -55,6 +55,7 @@
 .dl-like-button-wall { fill: none; stroke: currentColor; }
 .dl-like-button[data-liked]:not([data-mounted]) .dl-like-button-wall { fill: currentColor; }
 .dl-like-button-goo { fill: var(--dl-like-button-liked); stroke: var(--dl-like-button-liked); }
+.dl-like-button-sparks { fill: var(--dl-like-button-liked); stroke: var(--dl-like-button-liked); stroke-width: .5; stroke-linejoin: round; }
 .dl-like-button-goo :is(circle, rect) { stroke: none; }
 .dl-like-button-face { fill: var(--dl-like-button-face); stroke: var(--dl-like-button-face); }
 .dl-like-button-face rect { stroke: none; }

@@ -8,6 +8,11 @@
   then shuts its eyes, draws its antenna in and is a plain solid heart again.
   The movements are small and none of them hurries.
 
+  A few sparkles go with it: three round the heart once it's awake, and two over
+  the number as it takes the drop in. Each is a dot that draws out into a star
+  and closes up again, one after another and never all at once. Taking a like
+  back has none.
+
   Take the like back and the same drop wells up out of the number, which is one
   less without it, and flies home. The heart draws it in and is hollow again.
 
@@ -59,6 +64,13 @@ const TIP = { stiffness: 220, damping: 19 };      // the antenna trails what it'
 const FILL = { stiffness: 170, damping: 24 };
 const FACE = { stiffness: 190, damping: 25 };
 
+/* the sparkles: where each ends up, how far across it reaches from its middle, and when it comes (ms). The first are round
+   the heart, from its middle and mirrored if the number's on the left, and clear of the drop's way; timed from the press.
+   The others are over the digits that change, in halves of the space the drop covers there; timed from the drop going in */
+const ROUND_HEART = [[-14.4, -11, 3.1, 420], [-15.4, 3.8, 1.9, 640], [15.4, -11, 2.3, 860]];
+const OVER_COUNT = [[1.25, -1.3, 2.9, 40], [-0.95, -1.5, 1.9, 230]];
+const SPARK_MS = 780, DRIFT = 2.6;    // how long each lasts, and how far it floats out as it does
+
 /* soft all over where the drop leaves and lands, in the heart's units */
 const INK = { blur: 0.95, alpha: 20, bias: -7.6, crisp: true, region: [90, 90] };
 
@@ -82,6 +94,14 @@ export function heart(puff = 0) {
   return `${d}Z`;
 }
 
+/** A sparkle at x, y: a round dot (0) drawn out into a four-pointed star (1), reaching r from its middle.
+    @param {number} x @param {number} y @param {number} r @param {number} star @param {number} [turn] degrees */
+export function sparkle(x, y, r, star, turn = 0) {
+  const waist = r * mix(0.92, 0.13, star), a = turn * Math.PI / 180;
+  const at = (far, k) => `${(x + Math.sin(a + k * Math.PI / 4) * far).toFixed(2)} ${(y - Math.cos(a + k * Math.PI / 4) * far).toFixed(2)}`;
+  return `M${at(r, 0)}${[2, 4, 6, 8].map((k) => `Q${at(waist * Math.SQRT2, k - 1)} ${at(r, k)}`).join("")}Z`;
+}
+
 /** The characters that change between two numbers: from the first that differs, or all of it if none do.
     @param {string} a @param {string} b @returns {number} */
 export function changesFrom(a, b) {
@@ -99,7 +119,7 @@ export function changesFrom(a, b) {
  */
 export function likeButton(root, scope, { prefix = "dl-like-button", liked = false, onArrive = () => {} } = {}) {
   const $ = (name) => /** @type {any} */ (root.querySelector(`.${prefix}-${name}`));
-  const svg = /** @type {SVGSVGElement} */ ($("art")), body = $("body"), wall = $("wall"), edge = $("edge"), face = $("face"), goo = $("goo");
+  const svg = /** @type {SVGSVGElement} */ ($("art")), body = $("body"), wall = $("wall"), edge = $("edge"), face = $("face"), goo = $("goo"), sparks = $("sparks");
   const [base, stalk, tip, drop] = /** @type {SVGElement[]} */ ([...goo.children]);
   const [leftEye, rightEye, mouth] = /** @type {SVGElement[]} */ ([...face.children]);
   goo.setAttribute("filter", ensureGooFilter(`${prefix}-filter`, INK));
@@ -111,6 +131,9 @@ export function likeButton(root, scope, { prefix = "dl-like-button", liked = fal
   let want = liked, pressed = false, hovered = false, clock = SLEEPS, running = false;
   /** @type {"home" | "air" | "in" | "number" | "out"} */
   let where = liked ? "number" : "home";
+  const shine = spring(0, FACE);          // the sparkles go if you change your mind
+  let sincePress = 1e4, sinceIn = 1e4;    // ms
+  const sparkling = () => Math.min(sincePress - 860, sinceIn - 230) < SPARK_MS && shine.x > 0.01;
   let p = 0, part = 0, told = liked, next = "";
   const from = { x: 12, y: TIP_Y };
   let to = { x: 40, y: 12, w: 8, h: 12 }, side = 1;
@@ -140,7 +163,7 @@ export function likeButton(root, scope, { prefix = "dl-like-button", liked = fal
 
   function step(dt) {
     const ms = dt * 1000, thrown = where !== "home";
-    clock += ms;
+    clock += ms; sincePress += ms; sinceIn += ms;
     if (want) {
       const t = clock, hop = (t - CROUCH) / HOP_MS;
       fill.set(1);
@@ -172,7 +195,7 @@ export function likeButton(root, scope, { prefix = "dl-like-button", liked = fal
     } else if (where === "in") {
       part += ms;
       if (part >= SPREAD_MS) tell(true);
-      if (part >= SPREAD_MS && part - ms < SPREAD_MS) taken.kick(5);
+      if (part >= SPREAD_MS && part - ms < SPREAD_MS) { taken.kick(5); sinceIn = 0; }
       if (part >= SPREAD_MS + SOAK_MS) where = "number";
     } else if (where === "number" && !want) {
       if (find()) { where = "out"; part = 0; } else { where = "home"; tell(false); }
@@ -182,7 +205,7 @@ export function likeButton(root, scope, { prefix = "dl-like-button", liked = fal
       if (part >= WELL_MS + GATHER_MS) { where = "air"; p = 1; from.x = 12 + side * 1.5; from.y = TIP_Y + 1.5; }
     }
     const quiet = where === (want ? "number" : "home") || (want && where === "home" && clock > THROW);
-    if (quiet && clock > SLEEPS + 200) { running = false; return false; }
+    if (quiet && clock > SLEEPS + 200 && !sparkling()) { running = false; return false; }
   }
 
   function run() { if (!running) { running = true; scope.animate(step); } }
@@ -194,7 +217,22 @@ export function likeButton(root, scope, { prefix = "dl-like-button", liked = fal
     paintAttr(drop, "transform", `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${turn.toFixed(1)})`);
   };
 
+  /* it's round as it comes and goes and a star in between, floating out and turning a little */
+  function spark(x, y, awayX, awayY, r, t) {
+    if (t <= 0 || t >= 1) return "";
+    const big = t < 0.42 ? 1 - (1 - t / 0.42) ** 2 : (1 + Math.cos(Math.PI * (t - 0.42) / 0.58)) / 2, size = r * big * clamp(shine.x);
+    const short = (1 - t) ** 2 * DRIFT, far = Math.hypot(awayX, awayY) || 1;
+    return size < 0.2 ? "" : sparkle(x - awayX / far * short, y - awayY / far * short, size, clamp(big * 2.4 - 0.45), mix(-16, 10, t));
+  }
+  function sparkles() {
+    let d = "";
+    for (const [x, y, r, at] of ROUND_HEART) d += spark(12 + x * side, 12 + y, x * side, y, r, (sincePress - at) / SPARK_MS);
+    for (const [x, y, r, at] of OVER_COUNT) d += spark(to.x + x * to.w, to.y + y * to.h, x, y, r, (sinceIn - at) / SPARK_MS);
+    return d;
+  }
+
   function paint() {
+    paintAttr(sparks, "d", sparkles());
     const high = tall.x * (1 + swell.x), wide = (1 + (1 - tall.x) * 0.62) * (1 + swell.x), a = clamp(awake.x);
     const d = heart(a);
     paintAttr(wall, "d", d); paintAttr(edge, "d", d);
@@ -254,6 +292,7 @@ export function likeButton(root, scope, { prefix = "dl-like-button", liked = fal
   const settle = () => {
     where = want ? "number" : "home"; clock = SLEEPS; p = 0;
     fill.jump(want ? 1 : 0); [awake, out, look, up, bud, swell, taken].forEach((s) => s.jump(0)); tall.jump(1);
+    sincePress = sinceIn = 1e4; shine.jump(0);
     tell(want);
   };
   const sizes = () => swell.set(hovered && !pressed ? 0.07 : 0);
@@ -271,7 +310,8 @@ export function likeButton(root, scope, { prefix = "dl-like-button", liked = fal
       if (on === want) return;
       want = on; next = text;
       if (reduced()) { settle(); return; }
-      clock = 0;
+      clock = 0; shine.set(on ? 1 : 0);
+      if (on && !sparkling()) { sincePress = 0; sinceIn = 1e4; shine.jump(1); }
       if (on) { lid.jump(1); if (where !== "home") clock = CROUCH; }
       else tall.kick(-1.8);
       run();

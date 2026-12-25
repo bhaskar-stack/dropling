@@ -51,8 +51,8 @@ export function PhotoLikes({ others }: { others: number }) {
 - The count is part of the name ("Like Jonas's photo, 666 likes") and is right the moment you press, without waiting for the drop.
 - Liked is a solid heart and not liked is a hollow one, so it doesn't rest on colour.
 - Keyboard focus is a soft tint behind the button, in place of the kit's usual focus drop, which would look like a second like.
-- The heart, its face and the drop are aria-hidden and take no pointer events.
+- The heart, its face, the drop and the sparkles are aria-hidden and take no pointer events.
 
 ## Reduced motion
 
-The heart is filled or hollow at once and the number changes with it: no face and no drop.
+The heart is filled or hollow at once and the number changes with it: no face, no drop and no sparkles.
