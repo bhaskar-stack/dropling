@@ -146,14 +146,14 @@ const item = (e: Ev, you: Answer | null, answer: (a: Answer) => void): Expandabl
 };
 const TEAM_CALL: Ev["guests"] = [["ines", "yes"], ["tomas", "yes"], ["ama", null], ["leo", "yes"]];
 const WEEK: Ev[] = [
-  { day: 0, from: "09:00", to: "09:30", hue: null, what: "Stand-up", call: "meet.studio.co/stand-up", guests: TEAM_CALL, you: "yes", note: "Blockers first, then what shipped." },
+  { day: 0, from: "09:00", to: "09:30", hue: null, what: "Stand-up", call: "meet.example.com/stand-up", guests: TEAM_CALL, you: "yes", note: "Blockers first, then what shipped." },
   { day: 0, from: "13:00", to: "14:30", hue: 240, what: "Onboarding", place: "Room 2, second floor", guests: [["ama", "yes"], ["kofi", "yes"], ["rui", null]], you: null, note: "Walk the new starters through the design system and where things live." },
   { day: 1, from: "10:00", to: "11:00", hue: 350, what: "Design review", place: "Room 2, second floor", guests: [["ines", "yes"], ["tomas", "maybe"]], you: "yes", note: "Two versions of the checkout's address step to pick between." },
-  { day: 2, from: "09:00", to: "09:30", hue: null, what: "Stand-up", call: "meet.studio.co/stand-up", guests: TEAM_CALL, you: "yes", note: "Blockers first, then what shipped." },
+  { day: 2, from: "09:00", to: "09:30", hue: null, what: "Stand-up", call: "meet.example.com/stand-up", guests: TEAM_CALL, you: "yes", note: "Blockers first, then what shipped." },
   { day: 2, from: "14:00", to: "16:00", hue: 220, what: "Launch notes", note: "Draft the release notes and the post for Thursday. No meetings." },
   { day: 3, from: "11:00", to: "12:00", hue: 290, what: "1:1 with Leo", place: "Café on the corner", guests: [["leo", "yes"]], you: null, note: "Roadmap for the new year, and the hiring plan." },
   { day: 4, from: "12:30", to: "13:30", hue: 155, what: "Team lunch", place: "Tasca do Chico", guests: [["tomas", "yes"], ["ines", "yes"], ["ama", "no"], ["leo", null]], you: "maybe", note: "Table booked under the studio." },
-  { day: 4, from: "15:00", to: "16:00", hue: 85, what: "Demo day", call: "meet.studio.co/demo-day", guests: [["leo", "yes"], ["ines", "yes"], ["tomas", null]], you: null, note: "Five minutes each. Show the thing, not the slides." },
+  { day: 4, from: "15:00", to: "16:00", hue: 85, what: "Demo day", call: "meet.example.com/demo-day", guests: [["leo", "yes"], ["ines", "yes"], ["tomas", null]], you: null, note: "Five minutes each. Show the thing, not the slides." },
 ];
 const LINE = "color-mix(in srgb, var(--dl-color-fg) 10%, transparent)";   // the line token is too close to the panel in dark
 function Week() {

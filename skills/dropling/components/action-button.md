@@ -3,7 +3,7 @@
 A floating button for a few actions; they come out of it, so you see where they belong.
 
 ```bash
-npx shadcn@latest add bhaskar-stack/goo-kit/action-button
+npx shadcn@latest add bhaskar-stack/dropling/action-button
 ```
 
 ## Example

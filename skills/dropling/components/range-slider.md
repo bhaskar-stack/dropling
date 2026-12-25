@@ -3,7 +3,7 @@
 A min and a max on one track; the thumbs join when they meet, so you can't lose one behind the other.
 
 ```bash
-npx shadcn@latest add bhaskar-stack/goo-kit/range-slider
+npx shadcn@latest add bhaskar-stack/dropling/range-slider
 ```
 
 ## Example

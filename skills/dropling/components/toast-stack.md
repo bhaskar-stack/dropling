@@ -3,7 +3,7 @@
 Toasts of a kind merge into one with a count, and pull apart to be read.
 
 ```bash
-npx shadcn@latest add bhaskar-stack/goo-kit/toast-stack
+npx shadcn@latest add bhaskar-stack/dropling/toast-stack
 ```
 
 ## Example

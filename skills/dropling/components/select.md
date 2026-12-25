@@ -3,7 +3,7 @@
 One choice from a list that opens out of its trigger; your pick goes back into it, so you see it was taken.
 
 ```bash
-npx shadcn@latest add bhaskar-stack/goo-kit/select
+npx shadcn@latest add bhaskar-stack/dropling/select
 ```
 
 ## Example
