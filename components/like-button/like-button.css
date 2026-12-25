@@ -1,0 +1,66 @@
+/*
+  Like Button. The heart, its antenna and the drop are one SVG that spills out
+  of the heart's box, over the number, so the drop can land on it
+  (engines/like-button.js).
+*/
+
+.dl-like-button {
+  --dl-like-button-rest: var(--dl-color-muted);
+  --dl-like-button-liked: var(--dl-color-accent);
+  --dl-like-button-face: var(--dl-color-accent-contrast);
+  --dl-focus-bead: none;              /* the drop here is your like: a second one under it would only be confusing */
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--dl-like-button-size) * .32);
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 7px;
+  justify-content: center;
+  border: 0;
+  border-radius: 12px;
+  corner-shape: var(--dl-corner);
+  background: none;
+  color: var(--dl-like-button-rest);
+  font: inherit;
+  font-size: calc(var(--dl-like-button-size) * .28 + 8px);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: color .18s ease;
+}
+.dl-like-button:focus-visible { background: color-mix(in srgb, var(--dl-color-fg) 14%, transparent); }
+.dl-like-button:focus-visible:not([data-warm]) { color: var(--dl-color-fg); }
+.dl-like-button:is([data-warm], [data-liked]:not([data-mounted])) { color: var(--dl-like-button-liked); }
+.dl-like-button:disabled { cursor: not-allowed; opacity: .45; }
+@media (hover: hover) {
+  .dl-like-button:not([data-warm], :disabled):hover { color: var(--dl-color-fg); }
+}
+
+.dl-like-button-art {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: var(--dl-like-button-size);
+  height: var(--dl-like-button-size);
+  overflow: visible;
+  pointer-events: none;
+}
+.dl-like-button-wall { fill: none; stroke: currentColor; }
+.dl-like-button[data-liked]:not([data-mounted]) .dl-like-button-wall { fill: currentColor; }
+.dl-like-button-goo { fill: var(--dl-like-button-liked); stroke: var(--dl-like-button-liked); }
+.dl-like-button-goo :is(circle, rect) { stroke: none; }
+.dl-like-button-face { fill: var(--dl-like-button-face); stroke: var(--dl-like-button-face); }
+.dl-like-button-face rect { stroke: none; }
+
+.dl-like-button-count { min-width: 1ch; text-align: start; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dl-like-button { transition: none; }
+}
