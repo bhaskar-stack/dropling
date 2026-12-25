@@ -29,10 +29,10 @@ export const likeButtonEntry: DocsEntry = {
     "The count is part of the name (\"Like Jonas's photo, 666 likes\") and is right the moment you press, without waiting for the drop.",
     "Liked is a solid heart and not liked is a hollow one, so it doesn't rest on colour.",
     "Keyboard focus is a soft tint behind the button, in place of the kit's usual focus drop, which would look like a second like.",
-    "The heart, its face and the drop are aria-hidden and take no pointer events.",
+    "The heart, its face, the drop and the sparkles are aria-hidden and take no pointer events.",
   ],
-  reducedMotion: "The heart is filled or hollow at once and the number changes with it: no face and no drop.",
+  reducedMotion: "The heart is filled or hollow at once and the number changes with it: no face, no drop and no sparkles.",
   clip:
     "5 s loop on a photo post: the pointer presses the heart and it closes up solid, wakes with a face and an antenna, lifts, and tosses its drop into the number, " +
-    "which goes from 665 to 666; it shuts its eyes and settles. Pressed again, the drop comes out of the number and flies home, and the heart is hollow.",
+    "which goes from 665 to 666, with a few sparkles round the heart and over the number; it shuts its eyes and settles. Pressed again, the drop comes out of the number and flies home, and the heart is hollow.",
 };
