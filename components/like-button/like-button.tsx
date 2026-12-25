@@ -68,6 +68,7 @@ export function LikeButton({
       onClick={() => { if (liked === undefined) setInner(!on); onLikedChange?.(!on); }}>
       <svg className={`${PREFIX}-art`} viewBox="0 0 24 24" aria-hidden="true">
         <clipPath id={clip}><path className={`${PREFIX}-edge`} d={HEART} /></clipPath>
+        <path className={`${PREFIX}-sparks`} />
         <g className={`${PREFIX}-goo`} display="none"><circle /><line strokeLinecap="round" /><circle /><rect /></g>
         <g className={`${PREFIX}-body`}>
           <path className={`${PREFIX}-wall`} d={HEART} clipPath={`url(#${clip})`} strokeWidth={WALL * 2} />
