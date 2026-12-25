@@ -11,7 +11,7 @@ import { TickToc, type TocItem } from "../../../docs/_shell/tick-toc";
 import { Page, Section } from "../../../docs/_shell/page-parts";
 import { Code, Steps } from "./steps";
 
-export const metadata: Metadata = { title: "Installation", description: "Add a component to a React project, and make it yours." };
+export const metadata: Metadata = { title: "Installation", description: "Add a component to a React project, and make it yours.", alternates: { types: { "text/markdown": "/docs/installation.md" } } };
 
 const SECTIONS: TocItem[] = [
   { id: "before", title: "What you need" },
