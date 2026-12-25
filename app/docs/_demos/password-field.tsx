@@ -18,7 +18,7 @@ function SignUp() {
   const [pw, setPw] = useState("");
   return (
     <div className="flex w-80 flex-col gap-4">
-      <Field label="Email">{(id) => <input id={id} type="email" defaultValue="sam@studio.co" className="text-field" />}</Field>
+      <Field label="Email">{(id) => <input id={id} type="email" defaultValue="sam@example.com" className="text-field" />}</Field>
       <Field label="Password">{(id) => <PasswordField id={id} value={pw} onValueChange={setPw} placeholder="At least 10 characters" />}</Field>
       <Button on={guessStrength(pw) >= 3}>Create account</Button>
     </div>

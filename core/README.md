@@ -1,6 +1,6 @@
 # core
 
-Plain JS, no framework: the pieces every component shares. The numbers are the ones tuned in the original screens (`docs/REFERENCE.md`).
+Plain JS, no framework: the pieces every component shares. The numbers were tuned by hand, on real screens.
 
 | File | What it gives you |
 |---|---|

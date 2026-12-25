@@ -3,7 +3,7 @@
 A card that opens into its detail in place and closes back into the list, so you never lose your place.
 
 ```bash
-npx shadcn@latest add bhaskar-stack/goo-kit/expandable-card
+npx shadcn@latest add bhaskar-stack/dropling/expandable-card
 ```
 
 ## Example

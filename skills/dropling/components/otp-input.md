@@ -3,7 +3,7 @@
 A one-time code field that shows checking and success in the code itself, not in a spinner beside it.
 
 ```bash
-npx shadcn@latest add bhaskar-stack/goo-kit/otp-input
+npx shadcn@latest add bhaskar-stack/dropling/otp-input
 ```
 
 ## Example

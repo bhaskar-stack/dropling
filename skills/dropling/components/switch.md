@@ -3,7 +3,7 @@
 On or off, with the change carried by the knob's move instead of a colour flip.
 
 ```bash
-npx shadcn@latest add bhaskar-stack/goo-kit/switch
+npx shadcn@latest add bhaskar-stack/dropling/switch
 ```
 
 ## Example

@@ -3,7 +3,7 @@
 A drop of goo with a face, that shows what an agent is doing by the shape it takes.
 
 ```bash
-npx shadcn@latest add bhaskar-stack/goo-kit/mascot
+npx shadcn@latest add bhaskar-stack/dropling/mascot
 ```
 
 ## Example

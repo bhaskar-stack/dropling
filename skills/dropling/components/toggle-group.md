@@ -3,7 +3,7 @@
 Neighbouring picks fuse into one band, like Monday to Wednesday in a week.
 
 ```bash
-npx shadcn@latest add bhaskar-stack/goo-kit/toggle-group
+npx shadcn@latest add bhaskar-stack/dropling/toggle-group
 ```
 
 ## Example

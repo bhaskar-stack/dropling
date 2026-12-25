@@ -12,7 +12,7 @@ import { Field } from "../_shell/form";
 
 /* recipients: only addresses get in, tidied to lower case */
 function Recipients() {
-  const [to, setTo] = useState(["maya@studio.co", "jon@studio.co"]);
+  const [to, setTo] = useState(["maya@example.com", "jon@example.com"]);
   const [refused, setRefused] = useState("");
   return (
     <Field className="w-80" label="To">
