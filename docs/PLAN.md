@@ -149,6 +149,58 @@ Specs to settle per component before building: props, states (idle, hover, press
 - [ ] Launch post: a 10–15s montage, the site link, the thesis line.
 - [ ] The README: install, the components table, how to add one.
 
+### After launch: the next components
+
+Ideas agreed on 25 December, to build one at a time once the kit is out. Each carries a **NEW** tag: here while it waits, and beside its name in the docs sidebar when it ships. They aren't in the registry's planned list, so the sidebar doesn't show them at launch. The bar is the same as for the rest: if the goo tells you nothing, it's out.
+
+They bring three relationships the kit doesn't have yet:
+
+- **Sharing out:** one amount in parts. If one grows, another gives.
+- **Passing on:** something leaves one place and arrives in another.
+- **Holding on:** something is about to go, but hasn't yet. A thread thins as time runs out, and it can still be caught.
+
+| Family | Component | Tag | What the goo does |
+|---|---|---|---|
+| Agents | **Agent Crew** (first) | NEW | An agent splits into helpers, and each returns with its result. |
+| | Approval | NEW | A request hangs off the agent: approve pulls it in, deny snaps it off. |
+| | Sources | NEW | A claim stretches to the source it came from. |
+| | Context Meter | NEW | Files and messages fill it up; summarising squeezes them down. |
+| Sharing out | **Split Slider** (second) | NEW | One bar split into shares that always add up to 100%. |
+| | Bill Split | NEW | People pull their share off the total. |
+| | Storage Meter | NEW | Clear a type of file and its part melts away. |
+| Working together | **Live Cursors** | NEW | Cursors stick together when you follow someone. |
+| | Hand Off | NEW | A task passes from one avatar to another. |
+| | Comment Pin | NEW | Replies bud off it; resolving absorbs them. |
+| | Voice Room | NEW | Whoever speaks swells; side chats pull away. |
+| Connecting | **Node Links** (last of the first wave: the biggest job) | NEW | Wires that stretch, reach for a port and snap. |
+| | Board | NEW | Columns reach out for the card you're carrying. |
+| | Folders | NEW | Drop one item on another and they become a folder. |
+| | Split Panes | NEW | Drag a divider to the edge and two panes merge. |
+| Finding your way | **Tour** | NEW | One bubble stretches from each tip to the next. |
+| | Section Tracker | NEW | A drop stretches over the sections in view. |
+| | Map Clusters | NEW | Pins merge as you zoom out and split as you zoom in. |
+| Time and place | **Week Planner** | NEW | Back-to-back meetings join; clashes push apart. |
+| Holding on | **Undo Send** | NEW | A sent message hangs by a thread; pull it back before it snaps. |
+| | Session Timeout | NEW | You're drifting off; one press pulls you back in. |
+| | Hold to Confirm | NEW | Goo gathers under your finger and drains if you let go early. |
+| Logic and data | **Filter Builder** | NEW | "And" joins conditions into one shape; "or" keeps them apart. |
+| | Merge Duplicates | NEW | Two contacts flow into one, and you pick what each gives. |
+| | Transfer List | NEW | Items pass between two lists, trailing a thread. |
+| Live | **Live Pill** | NEW | One status pill splits in two when a second thing starts. |
+| | Poll | NEW | Your vote drops into an answer and its bar swells. |
+| | Device Pairing | NEW | Two devices reach for each other and join; a weak signal thins the link. |
+| AI writing | **Suggested Edit** | NEW | New words hang beside the old; accept and they soak in. |
+| | Branches | NEW | A chat forks into two answers; keep one and the other melts back. |
+| | Memory | NEW | A fact drips out of the chat into what the agent remembers. |
+| Sound and video | **Trim Handles** | NEW | Cut a clip and it pinches in two; push the parts together and they heal. |
+| | Crossfade | NEW | Two tracks overlap, and the join is the length of the fade. |
+| | Voice Note | NEW | Your recording beads up as you talk; slide away and it drips off. |
+| Phone and habits | **Swipe Actions** | NEW | A row stretches to show its actions, and snaps if you go all the way. |
+| | Streak | NEW | Days in a row fuse; a missed day leaves a gap. |
+| | Meeting Finder | NEW | Everyone's free time overlaps, and the shared slot pools. |
+
+In bold: the pick of each family. The suggested first wave is the bold ones from the first six families, and the second wave the bold ones from the last six. A seat picker isn't on the list because Group Select already is one: anything more a seat map needs goes there. Still to settle: the order, once the launch clips show what people share.
+
 ## Risks and how to handle them
 
 | Risk | Mitigation |
