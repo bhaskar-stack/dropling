@@ -3,7 +3,7 @@
 For an action that shouldn't happen by accident: drag the thumb all the way to confirm.
 
 ```bash
-npx shadcn@latest add bhaskar-stack/goo-kit/swipe-to-confirm
+npx shadcn@latest add bhaskar-stack/dropling/swipe-to-confirm
 ```
 
 ## Example

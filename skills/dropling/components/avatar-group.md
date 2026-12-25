@@ -3,7 +3,7 @@
 A stack of faces that fans out to show who's there, and shows people joining and leaving as it happens.
 
 ```bash
-npx shadcn@latest add bhaskar-stack/goo-kit/avatar-group
+npx shadcn@latest add bhaskar-stack/dropling/avatar-group
 ```
 
 ## Example

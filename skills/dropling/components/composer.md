@@ -3,7 +3,7 @@
 A message field that takes attachments: what you pick pours out of its button into a tray, then drops into the field and stays joined to it.
 
 ```bash
-npx shadcn@latest add bhaskar-stack/goo-kit/composer
+npx shadcn@latest add bhaskar-stack/dropling/composer
 ```
 
 ## Example

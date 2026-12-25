@@ -3,7 +3,7 @@
 A heart that throws your like into the total, so you see the number go up because of you.
 
 ```bash
-npx shadcn@latest add bhaskar-stack/goo-kit/like-button
+npx shadcn@latest add bhaskar-stack/dropling/like-button
 ```
 
 ## Example

@@ -3,7 +3,7 @@
 Pick a colour and see it land on the thing it colours, not just a ring on the swatch.
 
 ```bash
-npx shadcn@latest add bhaskar-stack/goo-kit/colour-swatches
+npx shadcn@latest add bhaskar-stack/dropling/colour-swatches
 ```
 
 ## Example
