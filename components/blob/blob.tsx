@@ -26,6 +26,8 @@ export interface BlobProps {
   size?: number;
   /** Follow the pointer with its eyes, then its body, and fidget when left alone. Turn it off for long lists. */
   watch?: boolean;
+  /** Give it a voice: true, or how loud from 0 to 1. A poke pops, in a note of its own from its seed and size. Nothing plays before the first click, tap or key on the page. */
+  sound?: boolean | number;
   /** Which way it faces: ahead, to one side, or with its back to you, for someone away or busy. It twists round to get there. */
   facing?: "front" | "left" | "right" | "away";
   /** Names it as an image ("Ada's avatar"). Without one it's decorative and hidden from screen readers. */
@@ -37,12 +39,12 @@ export interface BlobProps {
 /* made before the browser paints, so one taking another character's place never shows its still first */
 const useBeforePaint = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
-export function Blob({ seed, shape, size = 48, watch = true, facing = "front", label, className = "", style }: BlobProps) {
+export function Blob({ seed, shape, size = 48, watch = true, sound = false, facing = "front", label, className = "", style }: BlobProps) {
   const made = useMemo(() => blobKin(seed, shape), [seed, shape]);
   const still = useMemo(() => blobStill(made, facing), [made, facing]);
   const clip = `${useId().replace(/:/g, "")}-body`;
   // the engine is made once, from the first seed; later seeds arrive through setSeed
-  const [first] = useState(() => ({ seed, shape, watch, facing }));
+  const [first] = useState(() => ({ seed, shape, watch, facing, sound }));
   const root = useRef<HTMLSpanElement>(null);
   const api = useRef<ReturnType<typeof gooBlob> | null>(null);
 
@@ -59,6 +61,7 @@ export function Blob({ seed, shape, size = 48, watch = true, facing = "front", l
   }, [seed, shape]);
   useEffect(() => { api.current?.setWatch(watch); }, [watch]);
   useEffect(() => { api.current?.setFacing(facing); }, [facing]);
+  useEffect(() => { api.current?.setSound(sound); }, [sound]);
 
   const drawn = (
     <>

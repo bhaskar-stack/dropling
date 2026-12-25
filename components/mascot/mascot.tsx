@@ -48,6 +48,8 @@ export interface MascotProps {
   colors?: boolean | Partial<Record<MascotState, string>>;
   /** Follow the pointer when idle, and fidget when left alone. */
   watch?: boolean;
+  /** Give it a voice: true, or how loud from 0 to 1. A poke pops, done is two hops and a cheer, an error sags. Nothing plays before the first click, tap or key on the page. */
+  sound?: boolean | number;
   /** Which way it faces: ahead, to one side, or with its back to you, when it's busy with something else or shouldn't look. It twists round to get there, head first. */
   facing?: "front" | "left" | "right" | "away";
   className?: string;
@@ -60,12 +62,12 @@ const useBeforePaint = typeof window === "undefined" ? useEffect : useLayoutEffe
 
 export function Mascot({
   state = "idle", intensity = 0.5, level, toward = "down", seed = "mascot", size = 96,
-  name = "Assistant", labels, announce = false, colors = false, watch = true, facing = "front", className = "", style,
+  name = "Assistant", labels, announce = false, colors = false, watch = true, sound = false, facing = "front", className = "", style,
 }: MascotProps) {
   const word = labels?.[state] ?? MASCOT_WORDS[state];
 
   // the engine is made once, from the first props; later ones flow in through its api
-  const [first] = useState(() => ({ seed, state, intensity, level: level ?? null, toward, watch, facing }));
+  const [first] = useState(() => ({ seed, state, intensity, level: level ?? null, toward, watch, facing, sound }));
   const root = useRef<HTMLSpanElement>(null);
   const api = useRef<ReturnType<typeof gooMascot> | null>(null);
   useBeforePaint(() => {
@@ -84,6 +86,7 @@ export function Mascot({
   useEffect(() => { api.current?.setToward(toward); }, [toward]);
   useEffect(() => { api.current?.setWatch(watch); }, [watch]);
   useEffect(() => { api.current?.setFacing(facing); }, [facing]);
+  useEffect(() => { api.current?.setSound(sound); }, [sound]);
 
   /* the live region says only changes, never the first state */
   const [said, setSaid] = useState("");

@@ -31,7 +31,8 @@ import { watchPointer } from "./pointer.js";
 export const FACING = Object.freeze({ front: 0, right: 0.62, left: -0.62, away: Math.PI });
 /* turning: the head is quick, the middle follows and the foot trails and swings past; that spread is the twist */
 const TWIST = [{ stiffness: 130, damping: 18 }, { stiffness: 60, damping: 10 }, { stiffness: 26, damping: 6.4 }];
-const POP = 0.62;                 // seconds a drop is off its head
+/** Seconds a drop is off its head. */
+export const POP = 0.62;
 
 /** Where to turn to from an angle: the short way round, and from half a turn on the way it was already going. */
 export function turnTo(from, to, way = 1) {
@@ -79,15 +80,16 @@ export function drops(since) {
  * @param {(now: { t: number, dt: number, gaze: [number, number], glance: number, hover: boolean, rush: number, poked: number }) => Partial<Pose>} is.want
  *   the pose it's after this frame. gaze: the pointer; glance: where it has idly looked; rush: how suddenly the pointer has come; poked: seconds since a poke
  * @param {() => { lv?: number, spin?: number, pace?: number, side?: number }} [is.more]  its voice, how far round its curl has wound, how fast it breathes, which side the ear is
+ * @param {(up: number) => void} [is.poked]  told as it's poked, and how many times in a row that makes
  * @param {Record<string, number>} [is.rest]  every number its pose has, standing still
  * @param {Record<string, readonly number[]>} [is.feel]  how stiff and how damped each of them is
  */
-export function alive(root, scope, { kin, see, facing = "front", watch, held, want, more = () => ({}), rest = REST, feel = FEEL }) {
+export function alive(root, scope, { kin, see, facing = "front", watch, held, want, more = () => ({}), poked: ouch = () => {}, rest = REST, feel = FEEL }) {
   const canvas = /** @type {HTMLCanvasElement} */ (root.querySelector("canvas")), to = canvas.getContext("2d");
   let faces = facing, way = 1, t = Math.random() * 20, lid = 1, blink = 0.6 + Math.random() * 3, glance = 0, look = 2 + Math.random() * 2, px = 0, drawn = false;
   let now_ = /** @type {import("./creature.js").Seen | null} */ (null), box = canvas.getBoundingClientRect();
   let melt = reduced() ? null : take(box);          // whoever was here a moment ago, to start from
-  let next = kin, hover = false, rush = 0, poked = 9, seen = 0, frame = 0;
+  let next = kin, hover = false, rush = 0, poked = 9, row = 0, seen = 0, frame = 0;
   const is = { ...kin }, at = { ...held() }, speed = Object.fromEntries(Object.keys(rest).map((k) => [k, 0]));
   const turn = TWIST.map((feel) => spring(FACING[facing], feel));
   const gaze = [0, 0], eye = [0, 0];                    // where the pointer is, and how far round to it its face has come
@@ -220,7 +222,7 @@ export function alive(root, scope, { kin, see, facing = "front", watch, held, wa
   scope.on(root, "pointerenter", (e) => { hover = e.pointerType === "mouse"; });
   scope.on(root, "pointerleave", () => { hover = false; });
   /* poked, it squashes and springs back, and shuts its eyes for a moment */
-  scope.on(root, "pointerdown", () => { if (reduced()) return; speed.sy -= 5.5; speed.tx += 2.4; blink = 0.14; poked = 0; });
+  scope.on(root, "pointerdown", () => { if (reduced()) return; speed.sy -= 5.5; speed.tx += 2.4; blink = 0.14; row = poked < POP ? Math.min(4, row + 1) : 0; poked = 0; ouch(row); });
 
   colours(); size();
   scope.resize(canvas, () => { if (size() && !reduced()) paint(); });     // a new size wipes it; otherwise it's drawn with the others

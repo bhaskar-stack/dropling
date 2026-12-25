@@ -176,8 +176,8 @@ export const FEEL = Object.freeze({
   swirl: [60, 12], bubble: [90, 14], talk: [160, 24], open: [700, 44], lx: [120, 17], ly: [120, 17], other: [260, 26],
 });
 
-const HOP = 0.52;                 // seconds off the ground
-const HOPS = [0.2, 1.16];         // when each one leaves it
+/** Done: seconds off the ground, and when each hop leaves it. */
+export const HOP = 0.52, HOPS = Object.freeze([0.2, 1.16]);
 
 /**
  * What each mood asks of it.
