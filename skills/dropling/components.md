@@ -32,7 +32,7 @@ Every component, by what it's for. Open its page before using it: the example, p
 ## Inputs
 
 - [Checkbox List](components/checkbox-list.md) (`checkbox-list`): Ticked neighbours fuse into one ribbon. Untick one and it pinches in two.
-- [Colour Swatches](components/colour-swatches.md) (`colour-swatches`): Pick a colour and see it land on the thing it colours, not just a ring on the swatch.
+- [Colour Swatches](components/colour-swatches.md) (`colour-swatches`): Pick a colour and see it land on everything it colours, not just a ring on the swatch.
 - [Composer](components/composer.md) (`composer`): A message field that takes attachments: what you pick pours out of its button into a tray, then drops into the field and stays joined to it.
 - [Date Picker](components/date-picker.md) (`date-picker`): A date or a range, picked in a calendar that opens out of its field; a range reads as one band across the weeks.
 - [Dial](components/dial.md) (`dial`): A stepped dial: each stop holds until you turn past it, so you feel every step.
