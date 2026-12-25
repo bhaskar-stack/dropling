@@ -10,7 +10,7 @@
     "start": "next start",
     "lint": "eslint",
     "registry": "node registry/build.mjs",
-    "test": "node --test core/ engines/ registry/ app/docs/"
+    "test": "node --test core/ engines/ registry/ app/docs/ app/landing/"
   },
   "dependencies": {
     "@hugeicons/core-free-icons": "^4.5.0",
