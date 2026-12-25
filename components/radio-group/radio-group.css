@@ -20,7 +20,7 @@
 .dl-radio-group[data-orientation="horizontal"] { flex-direction: row; flex-wrap: wrap; gap: 4px 22px; }
 
 .dl-radio-group-item {
-  --dl-focus-bead-place: side;   /* a row in a column: the focus bead sits at the end nearer the pointer */
+  --dl-focus-bead-place: side;   /* a row in a column: the focus bead sits beside it, not under it */
   display: flex;
   align-items: flex-start;
   gap: 10px;

@@ -80,7 +80,7 @@ html::-webkit-scrollbar, .no-scrollbar::-webkit-scrollbar { display: none; }
 /* a column down the stage's right edge, from where there's room beside the demos */
 @media (min-width: 40rem) {
   .dl-segmented-control.accent-picker { flex-direction: column; }
-  /* a column: the focus bead sits beside the swatch it marks, at the end nearer the pointer, not under the column */
+  /* a column: the focus bead sits beside the swatch it marks, not under the column */
   .dl-segmented-control.accent-picker .dl-segmented-control-item { --dl-focus-bead-place: side; }
 }
 .accent-picker .dl-segmented-control-goo { filter: var(--stage-tool-lift); }
