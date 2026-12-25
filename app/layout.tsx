@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Suspense } from "react";
 import { Rise } from "./landing/rise";
+import { SITE } from "../registry/address.js";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -14,9 +15,13 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+/* a shared link shows app/opengraph-image.png, with the title and description of the page it's to */
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE),
   title: { default: "Dropling", template: "%s · Dropling" },
   description: "React components that show people where they are, what they picked and where it went.",
+  openGraph: { type: "website", siteName: "Dropling" },
+  twitter: { card: "summary_large_image" },
 };
 
 /* Runs before the first paint: the saved theme, or dark on a first visit,

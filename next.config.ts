@@ -6,10 +6,13 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [{ source: "/docs", destination: "/overview", permanent: false }];
   },
-  /* the playground, served off disk in development (app/dev-files) */
   async rewrites() {
-    if (process.env.NODE_ENV === "production") return [];
+    /* a docs page as Markdown, for coding agents: its address with .md on the end */
+    const markdown = { source: "/docs/:page([a-z-]+).md", destination: "/markdown/:page" };
+    if (process.env.NODE_ENV === "production") return [markdown];
+    /* and the playground, served off disk in development (app/dev-files) */
     return [
+      markdown,
       { source: "/playground", destination: "/dev-files/playground" },
       ...["playground", "core", "engines", "components", "theme"].map((dir) => ({
         source: `/${dir}/:path*`,
