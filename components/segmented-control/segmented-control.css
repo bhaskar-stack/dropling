@@ -23,7 +23,7 @@
    so the ink takes the panel's corners, less the padding, and the two curves run parallel */
 .dl-segmented-control[data-orientation="vertical"] { flex-direction: column; padding: 4px; border-radius: 12px; }
 .dl-segmented-control[data-orientation="vertical"] .dl-segmented-control-item { border-radius: 8px; }
-/* stacked, the focus bead sits at the end of an option nearer the pointer, not under it */
+/* stacked, the focus bead sits beside an option, not under it */
 .dl-segmented-control[data-orientation="vertical"] .dl-segmented-control-item { --dl-focus-bead-place: side; }
 
 .dl-segmented-control-goo {
