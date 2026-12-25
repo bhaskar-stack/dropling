@@ -5,7 +5,7 @@
    Blob (engines/blob.js), posed here a frame at a time. Whatever they play with is made of what they are: the rope is
    drawn back into whoever's holding it, and the drop goes into the one who catches it.
 
-   They notice the pointer when it's close, and jump if they're poked. Nothing's drawn while they can't be seen, and with
+   They notice the pointer when it's close, and jump if they're poked, which is the only time they make a sound. Nothing's drawn while they can't be seen, and with
    motion reduced they stand still. */
 
 import { useEffect, useRef } from "react";
@@ -13,10 +13,12 @@ import { reduced } from "../../core/index.js";
 import { blobKin, seeBlob, type BlobShape } from "../../engines/blob.js";
 import { join, part } from "../../engines/alive.js";
 import { FEEL, REST, drawAll, tones } from "../../engines/creature.js";
+import { SAYS, pitch, voice } from "../../engines/voice.js";
 
 const FOOT = .5 + (1 / 1.06 / 1.18) * .74 / 2;       // how far down its picture a Blob's foot is
 const TURN = 1.12, TURNS = 8;                         // seconds the rope takes to go round, and how many times before a swap
 const AIR = .2;                                       // of a turn, either side of the rope passing under, spent off the ground
+const JUMP = .5;                                      // seconds in the air when it's poked
 
 type Rgb = number[];
 type Pose = Record<keyof typeof REST, number>;
@@ -37,8 +39,8 @@ class Player {
   /* what it's asked for this frame */
   face = 0; look = 0; high = 0; tall = 1; glad = 0; big = 1;
   round = [0, 0, 0];
-  lid = 1; blink = Math.random() * 4; t = Math.random() * 20; poked = 9; wasX = 0; wasUp = 0; out = 0;
-  constructor(seed: string, shape: BlobShape) { this.made = blobKin(seed, shape); }
+  lid = 1; blink = Math.random() * 4; t = Math.random() * 20; poked = 9; row = 0; wasX = 0; wasUp = 0; out = 0;
+  constructor(readonly seed: string, shape: BlobShape) { this.made = blobKin(seed, shape); }
 
   stand() { this.up = this.flip = this.face = this.look = this.high = this.glad = 0; this.tall = this.big = 1; this.behind = false; }
 
@@ -220,6 +222,8 @@ export function Play() {
     const toss = new Catch([new Player("Bea", "star"), new Player("Kit", "egg")]), seek = new Seek(new Player("Fig", "flower"));
     const all = [...toss.who, ...rope.who, seek.who];
     let out = false, wide = 0, high = 0, dpr = 1, u = 1, was = 0, later = 0, ink = "", glint = "", frame = 0;
+    /* softer than they can be: nobody turned this on */
+    const mouths = new Map(all.map((w) => [w, voice({ sound: .7, k: () => pitch(w.seed, 40 * u) })]));
     const pointer = { x: -1e4, y: -1e4 };
 
     const fit = () => {
@@ -290,7 +294,7 @@ export function Play() {
         /* close by, the pointer's more interesting than the game */
         const dx = pointer.x - left - w.x, dy = top + high - 24 * u - w.up - pointer.y, near = 1 - ease((Math.hypot(dx, dy) - 50 * u) / (90 * u));
         if (near > 0 && w.up > -20 * u) { w.look = mix(w.look, clamp(dx / 90, -1, 1) * .34, near); w.high = mix(w.high, clamp(dy / 90, -1, 1) * .1, near); }
-        if (w.poked < .5) w.up += arc(w.poked / .5) * 20 * u;
+        if (w.poked < JUMP) w.up += arc(w.poked / JUMP) * 20 * u;
         w.step(dt, 22 * u);
       });
       return looks();
@@ -300,9 +304,15 @@ export function Play() {
 
     const onMove = (e: PointerEvent) => { if (e.pointerType === "mouse") { pointer.x = e.clientX; pointer.y = e.clientY; } };
     const onDown = (e: PointerEvent) => {
-      if (reduced() || (e.target as Element).closest?.("a, button")) return;
-      const box = canvas.getBoundingClientRect();
-      for (const w of all) if (Math.abs(e.clientX - box.left - w.x) < 18 * u && Math.abs(e.clientY - (box.bottom - 6 - w.up - 17 * u)) < 22 * u) { w.poked = 0; w.speed.sy -= 5.5; w.speed.tx += 2.4; }
+      if (reduced() || canvas.style.opacity === "0" || (e.target as Element).closest?.("a, button")) return;
+      const box = canvas.getBoundingClientRect(), edge = box.bottom - 6;
+      for (const w of all) {
+        if (Math.abs(e.clientX - box.left - w.x) > 18 * u || Math.abs(e.clientY - (edge - w.up - 17 * u)) > 22 * u || (w.behind && e.clientY > edge)) continue;   // behind the window it can't be got at
+        w.row = w.poked < JUMP ? Math.min(4, w.row + 1) : 0;
+        w.poked = 0; w.speed.sy -= 5.5; w.speed.tx += 2.4;
+        /* squashed, let go, and down again as its foot is */
+        mouths.get(w)!.say([...SAYS.poke(w.row).slice(0, 2), ...SAYS.land(0).map((b) => ({ ...b, at: b.at + JUMP }))]);
+      }
     };
 
     fit(); tint();
@@ -313,7 +323,7 @@ export function Play() {
     ro.observe(canvas); io.observe(canvas); mo.observe(document.documentElement, { attributeFilter: ["data-dl-theme"] });
     addEventListener("pointermove", onMove, { passive: true }); addEventListener("pointerdown", onDown, { passive: true });
     return () => {
-      part(me); clearTimeout(later); ro.disconnect(); io.disconnect(); mo.disconnect();
+      part(me); clearTimeout(later); mouths.forEach((m) => m.quit()); ro.disconnect(); io.disconnect(); mo.disconnect();
       removeEventListener("pointermove", onMove); removeEventListener("pointerdown", onDown);
     };
   }, []);
