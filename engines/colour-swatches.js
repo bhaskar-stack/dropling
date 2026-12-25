@@ -11,6 +11,12 @@
   them, until the whole target has changed; the stream drains into it as it
   goes. So the colour on the target is seen to come from the swatch.
 
+  One pick can colour several things: a brand colour that's on a button, a
+  tab and a chart, or a calendar's events across a week. Then it leaves the
+  swatch as one stream and splits, a branch to each, so you see everything
+  the colour is on. The nearest is reached first, and each floods from its
+  own landing.
+
   The engine draws the stream (a goo layer over the page, only while a pour
   is under way) and the flood (a goo layer it puts inside the target, under
   the target's own content). It also sets CSS variables on the target, for
@@ -23,7 +29,7 @@
 
   The target hears "<prefix>-land" the moment the drop lands (detail: the
   colour, and x and y in px from its corner) and "<prefix>-fill" when it's
-  given a colour with no pour. A target without the class paints itself from
+  given a colour with no pour (or its pour is cut short by the next one). A target without the class paints itself from
   those: a 3D model, say, that splashes the colour onto its own surface.
 
   The class .dl-colour-swatches-target (in the component's CSS) paints the
@@ -32,6 +38,7 @@
     const { api } = mount(root, colourSwatches, { prefix: "dl-colour-swatches" });
     api.fill(target, "#3b82f6");                     // say what it is now, with no pour
     api.pour(swatch, target, "#f43f5e", [0.5, 0.4]); // pour a pick into it, landing 40% down
+    api.pour(swatch, [button, tab, chart], "#f43f5e"); // or into several at once
 */
 
 import { reduced } from "../core/spring.js";
@@ -45,9 +52,13 @@ const TAIL_WAIT_MS = 110;   // the tail holds on to the swatch a moment, then le
 const TAIL_MS = 400;        // the tail's own run: slow to leave, then a rush, like the end of a genie
 const SPLAT_MS = 240;       // the stream draining into the flood once the head lands
 const FLOOD_MS = 900;       // the new colour spreading over the whole target, slow enough to see its edge wobble
-const BEADS = 44;           // drops along the stream, close enough that the goo melts them into one line
+const BEADS = 44;           // drops along a stream, close enough that the goo melts them into one line
+const BEAD_GAP_PX = 6;      // how far apart they can be and still do: a short branch needs fewer
+const SHARE = 0.76;         // how thick each of several branches is: the one drop's paint, shared out
+const NEAR = 0.8;           // of several branches, one that had no way to go would take this much of the travel time
 const HEAD_PX = 10;         // the head's radius: full, a drop of paint
 const TAIL_PX = 4.5;        // the tail's: a thread where it leaves the swatch
+const SMALL_PX = 110;       // a target whose far corner is nearer than this floods sooner: the same time over a chip would crawl
 const SPLASH = 7;           // drops thrown ahead of the flood as the head splats
 /* a stream of drops 6–18px across: blur enough that they melt into one line, cut hard so it keeps an edge */
 const POUR_GOO = { blur: 3.4, alpha: 20, bias: -8.6, crisp: false, region: [20, 20] };
@@ -79,9 +90,11 @@ export function colourSwatches(root, scope, { prefix = "dl-colour-swatches" } = 
   let layer = null;
   /** @type {SVGGElement | null} */
   let ink = null;
-  /** @typedef {{ swatch: HTMLElement, target: HTMLElement, colour: string, at: [number, number], t0: number | null,
-   *   base: SVGCircleElement, beads: SVGCircleElement[], span: SVGRectElement, landed: boolean,
-   *   flood: SVGCircleElement[], splash: SVGCircleElement[] }} Pour */
+  /** One branch: the way to one target, and the flood in it.
+   * @typedef {{ target: HTMLElement, beads: SVGCircleElement[], head: number, tail: number, travel: number, landed: boolean, done: boolean,
+   *   flood: SVGCircleElement[], splash: SVGCircleElement[] }} Branch */
+  /** @typedef {{ swatch: HTMLElement, colour: string, at: [number, number], t0: number | null,
+   *   base: SVGCircleElement, span: SVGRectElement, branches: Branch[] }} Pour */
   /** @type {Pour | null} */
   let pour = null;
 
@@ -118,17 +131,24 @@ export function colourSwatches(root, scope, { prefix = "dl-colour-swatches" } = 
     return svg.firstChild;
   }
 
-  /** the pour under way ends now: its colour is the target's, and its stream goes */
+  /** a branch is over: its colour is its target's now, and its drops go */
+  function settle(branch, colour) {
+    if (branch.done) return;
+    branch.done = true;
+    /* cut short before it landed: a target that paints itself still has to hear what it is now */
+    if (!branch.landed) branch.target.dispatchEvent(new CustomEvent(`${prefix}-fill`, { bubbles: true, detail: { colour } }));
+    vars(branch.target, { from: colour, to: colour, r: "0px" });
+    branch.target.removeAttribute("data-pouring");
+    [...branch.beads, ...branch.flood, ...branch.splash].forEach((c) => c.remove());
+  }
+  /** the pour under way ends now, wherever it's got to */
   function finish() {
     if (!pour) return;
-    vars(pour.target, { from: pour.colour, to: pour.colour, r: "0px" });
-    pour.target.removeAttribute("data-pouring");
-    pour.base.remove();
-    pour.span.remove();
-    pour.beads.forEach((b) => b.remove());
-    pour.flood.forEach((c) => c.remove());
-    pour.splash.forEach((c) => c.remove());
+    const { branches, colour, base, span } = pour;
     pour = null;
+    branches.forEach((b) => settle(b, colour));
+    base.remove();
+    span.remove();
   }
   scope.defer(finish);
 
@@ -137,110 +157,137 @@ export function colourSwatches(root, scope, { prefix = "dl-colour-swatches" } = 
     return { x: r.left + r.width / 2, y: r.top + r.height / 2, r: Math.min(r.width, r.height) / 2 };
   };
 
-  /* one frame of the pour; it stops itself once the pour is done */
+  /* one frame of the pour; it stops itself once every branch is done */
   function step(_, now) {
     const p = pour;
     if (!p) return false;
     p.t0 ??= now;
     const ms = now - p.t0;
-    const a = centre(p.swatch), box = p.target.getBoundingClientRect();
-    const b = { x: box.left + box.width * p.at[0], y: box.top + box.height * p.at[1] };
-
-    /* the stream: the head runs on ahead, the tail holds on to the swatch, then rushes after it */
-    const head = inOut(clamp01(ms / TRAVEL_MS));
-    const tail = easeIn(clamp01((ms - TAIL_WAIT_MS) / TAIL_MS));
-    const drain = 1 - clamp01((ms - TRAVEL_MS) / SPLAT_MS);   // shrinks into the flood once it's landed
-    p.beads.forEach((bead, i) => {
-      const k = i / (BEADS - 1);
-      const q = along(a, b, tail + (head - tail) * k);
-      const r = (TAIL_PX + (HEAD_PX - TAIL_PX) * k ** 1.4) * Math.min(1, 0.4 + ms / 120) * drain;
-      paintAttr(bead, "cx", q.x.toFixed(2));
-      paintAttr(bead, "cy", q.y.toFixed(2));
-      paintAttr(bead, "r", Math.max(0, r).toFixed(2));
-    });
-    /* a clear box round the swatch and the target, so the goo's area holds still while the stream stretches
+    const a = centre(p.swatch);
+    /* a clear box round the swatch and every target, so the goo's area holds still while the stream stretches
        (an area that follows a fast-changing shape can drop a frame) */
-    const x0 = Math.min(a.x - a.r, box.left), y0 = Math.min(a.y - a.r, box.top);
-    paintAttr(p.span, "x", (x0 - 24).toFixed(1));
-    paintAttr(p.span, "y", (y0 - 24).toFixed(1));
-    paintAttr(p.span, "width", (Math.max(a.x + a.r, box.right) - x0 + 48).toFixed(1));
-    paintAttr(p.span, "height", (Math.max(a.y + a.r, box.bottom) - y0 + 48).toFixed(1));
+    const area = { x0: a.x - a.r, y0: a.y - a.r, x1: a.x + a.r, y1: a.y + a.r };
+    for (const s of p.branches) {
+      const box = s.target.getBoundingClientRect();
+      area.x0 = Math.min(area.x0, box.left); area.y0 = Math.min(area.y0, box.top);
+      area.x1 = Math.max(area.x1, box.right); area.y1 = Math.max(area.y1, box.bottom);
+      if (!s.done) run(p, s, ms, a, box);
+    }
+    paintAttr(p.span, "x", (area.x0 - 24).toFixed(1));
+    paintAttr(p.span, "y", (area.y0 - 24).toFixed(1));
+    paintAttr(p.span, "width", (area.x1 - area.x0 + 48).toFixed(1));
+    paintAttr(p.span, "height", (area.y1 - area.y0 + 48).toFixed(1));
 
     /* the swatch's own drop, under the stream's root, so the stream necks out of the colour and lets go of it */
     paintAttr(p.base, "cx", a.x.toFixed(2));
     paintAttr(p.base, "cy", a.y.toFixed(2));
     paintAttr(p.base, "r", Math.max(0, a.r - 0.5).toFixed(2));
 
-    /* the flood: from the landing, out past the farthest corner */
-    if (ms >= TRAVEL_MS) {
-      const x = b.x - box.left, y = b.y - box.top;
-      const far = Math.hypot(Math.max(x, box.width - x), Math.max(y, box.height - y));
-      if (!p.landed) {
-        p.landed = true;
-        vars(p.target, { x: `${x.toFixed(1)}px`, y: `${y.toFixed(1)}px` });
-        p.target.dispatchEvent(new CustomEvent(`${prefix}-land`, { bubbles: true, detail: { colour: p.colour, x, y } }));
-      }
-      const g = clamp01((ms - TRAVEL_MS) / FLOOD_MS), f = 1 - (1 - g) ** 2;   // eases out gently, so the spread stays in view
-      const R = HEAD_PX + (far * 1.2 - HEAD_PX) * f;   // past the far corner, so the wobbling edge clears it
-      vars(p.target, { r: `${R.toFixed(1)}px` });
-      /* the body of the flood: a ring of lobes round the landing, turning a little, so its edge wobbles as it spreads */
-      p.flood.forEach((c, i) => {
-        const th = (i / p.flood.length) * Math.PI * 2 + g * 1.4;
-        const d = i === 0 ? 0 : R * (0.22 + 0.1 * ((i * 0.618) % 1));   // uneven, so the edge isn't a circle
-        paintAttr(c, "cx", (x + Math.cos(th) * d).toFixed(1));
-        paintAttr(c, "cy", (y + Math.sin(th) * d).toFixed(1));
-        paintAttr(c, "r", (i === 0 ? R * 0.84 : R * (0.66 + 0.1 * ((i * 0.381) % 1))).toFixed(1));
-      });
-      /* the splash: drops thrown out ahead as the head lands, then swallowed as the flood catches up */
-      const throwOut = out(clamp01(g * 3));   // the drops fly fast, then the flood takes its time catching them
-      p.splash.forEach((c, i) => {
-        const th = i * 2.39996 + 0.6;                    // the golden angle, so they fall unevenly, like a real splash
-        const reach = far * (0.42 + 0.4 * ((i * 0.618) % 1)) * throwOut;
-        paintAttr(c, "cx", (x + Math.cos(th) * reach).toFixed(1));
-        paintAttr(c, "cy", (y + Math.sin(th) * reach).toFixed(1));
-        paintAttr(c, "r", ((5 + 7 * ((i * 0.381) % 1)) * Math.min(1, g * 8) * (1 + 1.5 * f)).toFixed(1));
-      });
-    }
-    if (ms >= TRAVEL_MS + Math.max(FLOOD_MS, SPLAT_MS)) { finish(); return false; }
+    if (p.branches.every((s) => s.done)) { finish(); return false; }
     return true;
+  }
+
+  /* one branch, one frame: the stream on its way, then the flood in its target */
+  function run(p, s, ms, a, box) {
+    const b = { x: box.left + box.width * p.at[0], y: box.top + box.height * p.at[1] };
+
+    /* the stream: the head runs on ahead, the tail holds on to the swatch, then rushes after it */
+    const head = inOut(clamp01(ms / s.travel));
+    const tail = easeIn(clamp01((ms - TAIL_WAIT_MS) / TAIL_MS));
+    const drain = 1 - clamp01((ms - s.travel) / SPLAT_MS);   // shrinks into the flood once it's landed
+    s.beads.forEach((bead, i) => {
+      const k = i / (s.beads.length - 1);
+      const q = along(a, b, tail + (head - tail) * k);
+      const r = (s.tail + (s.head - s.tail) * k ** 1.4) * Math.min(1, 0.4 + ms / 120) * drain;
+      paintAttr(bead, "cx", q.x.toFixed(2));
+      paintAttr(bead, "cy", q.y.toFixed(2));
+      paintAttr(bead, "r", Math.max(0, r).toFixed(2));
+    });
+    if (ms < s.travel) return;
+
+    /* the flood: from the landing, out past the farthest corner */
+    const x = b.x - box.left, y = b.y - box.top;
+    const far = Math.hypot(Math.max(x, box.width - x), Math.max(y, box.height - y));
+    if (!s.landed) {
+      s.landed = true;
+      vars(s.target, { x: `${x.toFixed(1)}px`, y: `${y.toFixed(1)}px` });
+      s.target.dispatchEvent(new CustomEvent(`${prefix}-land`, { bubbles: true, detail: { colour: p.colour, x, y } }));
+      if (s.done) return;   // whoever heard it filled the target there and then
+    }
+    const time = FLOOD_MS * Math.min(1, 0.6 + 0.4 * (far / SMALL_PX));
+    const g = clamp01((ms - s.travel) / time), f = 1 - (1 - g) ** 2;   // eases out gently, so the spread stays in view
+    const R = s.head + (far * 1.2 - s.head) * f;   // past the far corner, so the wobbling edge clears it
+    vars(s.target, { r: `${R.toFixed(1)}px` });
+    /* the body of the flood: a ring of lobes round the landing, turning a little, so its edge wobbles as it spreads */
+    s.flood.forEach((c, i) => {
+      const th = (i / s.flood.length) * Math.PI * 2 + g * 1.4;
+      const d = i === 0 ? 0 : R * (0.22 + 0.1 * ((i * 0.618) % 1));   // uneven, so the edge isn't a circle
+      paintAttr(c, "cx", (x + Math.cos(th) * d).toFixed(1));
+      paintAttr(c, "cy", (y + Math.sin(th) * d).toFixed(1));
+      paintAttr(c, "r", (i === 0 ? R * 0.84 : R * (0.66 + 0.1 * ((i * 0.381) % 1))).toFixed(1));
+    });
+    /* the splash: drops thrown out ahead as the head lands, then swallowed as the flood catches up */
+    const throwOut = out(clamp01(g * 3));   // the drops fly fast, then the flood takes its time catching them
+    s.splash.forEach((c, i) => {
+      const th = i * 2.39996 + 0.6;                    // the golden angle, so they fall unevenly, like a real splash
+      const reach = far * (0.42 + 0.4 * ((i * 0.618) % 1)) * throwOut;
+      paintAttr(c, "cx", (x + Math.cos(th) * reach).toFixed(1));
+      paintAttr(c, "cy", (y + Math.sin(th) * reach).toFixed(1));
+      paintAttr(c, "r", ((5 + 7 * ((i * 0.381) % 1)) * Math.min(1, g * 8) * (1 + 1.5 * f)).toFixed(1));
+    });
+    if (ms >= s.travel + Math.max(time, SPLAT_MS)) settle(s, p.colour);
   }
 
   return {
     /** Say what colour the target is now, with no pour (on mount, or a change made elsewhere). */
     fill(target, colour) {
-      if (pour?.target === target) finish();
+      if (pour?.branches.some((s) => s.target === target && !s.done)) finish();
       vars(target, { from: colour, to: colour, r: "0px" });
       target.dispatchEvent(new CustomEvent(`${prefix}-fill`, { bubbles: true, detail: { colour } }));
     },
 
     /**
-     * Pour a picked colour from its swatch into the target.
-     * @param {HTMLElement} swatch  @param {HTMLElement} target  @param {string} colour
-     * @param {[number, number]} [at]  where it lands, as fractions of the target's width and height
+     * Pour a picked colour from its swatch into the target, or into several at once.
+     * @param {HTMLElement} swatch  @param {HTMLElement | HTMLElement[]} into  @param {string} colour
+     * @param {[number, number]} [at]  where it lands, as fractions of each target's width and height
      */
-    pour(swatch, target, colour, at = [0.5, 0.5]) {
+    pour(swatch, into, colour, at = [0.5, 0.5]) {
       /* a pick while one is still pouring: that one lands at once, and this one pours over it */
       finish();
-      if (reduced() || !scope.alive()) { this.fill(target, colour); return; }
-      vars(target, { to: colour, r: "0px" });
-      target.setAttribute("data-pouring", "");
+      const targets = Array.isArray(into) ? into : [into];
+      if (!targets.length) return;
+      if (reduced() || !scope.alive()) { targets.forEach((t) => this.fill(t, colour)); return; }
       ensureLayer();
-      const make = (into = ink) => {
+      const make = (g = ink) => {
         const c = document.createElementNS(NS, "circle");
         c.style.fill = colour;
         paintAttr(c, "r", "0");
-        into.append(c);
+        g.append(c);
         return c;
       };
-      /* the flood is drawn here only for a target that asks for it; any other paints its own */
-      const pool = target.classList.contains(`${prefix}-target`) ? floodLayer(target) : null;
+      const many = (n, g) => Array.from({ length: n }, () => make(g));
       const span = document.createElementNS(NS, "rect");
       paintAttr(span, "fill", "none");
       ink.append(span);
-      pour = {
-        swatch, target, colour, at, t0: null, base: make(), beads: Array.from({ length: BEADS }, () => make()), span, landed: false,
-        flood: pool ? Array.from({ length: 6 }, () => make(pool)) : [], splash: pool ? Array.from({ length: SPLASH }, () => make(pool)) : [],
-      };
+      const base = make(), a = centre(swatch);
+      const boxes = targets.map((t) => t.getBoundingClientRect());
+      const ways = boxes.map((r) => Math.hypot(r.left + r.width * at[0] - a.x, r.top + r.height * at[1] - a.y));
+      const longest = Math.max(...ways, 1), share = targets.length === 1 ? 1 : SHARE;
+      const branches = targets.map((target, i) => {
+        vars(target, { to: colour, r: "0px" });
+        target.setAttribute("data-pouring", "");
+        /* the flood is drawn here only for a target that asks for it; any other paints its own */
+        const pool = target.classList.contains(`${prefix}-target`) ? floodLayer(target) : null;
+        const beads = targets.length === 1 ? BEADS : Math.round(Math.min(BEADS, Math.max(12, ways[i] / BEAD_GAP_PX)));
+        return {
+          target, beads: many(beads), landed: false, done: false,
+          /* a drop no bigger than what it lands in */
+          head: Math.min(HEAD_PX * share, Math.max(TAIL_PX * share + 1, Math.min(boxes[i].width, boxes[i].height) * 0.4)), tail: TAIL_PX * share,
+          travel: targets.length === 1 ? TRAVEL_MS : TRAVEL_MS * (NEAR + (1 - NEAR) * (ways[i] / longest)),
+          flood: pool ? many(6, pool) : [], splash: pool ? many(SPLASH, pool) : [],
+        };
+      });
+      pour = { swatch, colour, at, t0: null, base, span, branches };
       scope.animate(step);
     },
   };
