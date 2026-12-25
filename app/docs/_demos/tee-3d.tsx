@@ -15,6 +15,7 @@
 
 import { useEffect, useRef } from "react";
 import type * as THREE from "three";
+import { DROPS, splashing } from "./splash-3d";
 
 const MODEL = "/demos/tee/tee.glb";
 const DRACO = "/demos/tee/draco/";
@@ -28,39 +29,15 @@ const RIPPLE_S = 1.1;                        // how long the cloth keeps moving 
 const DRAG_RAD_PX = 0.011;                   // radians of turn per px of drag: a full turn is a long drag
 const COAST = 3.5;                           // how fast a let-go turn slows, per second
 const KEY_RAD = Math.PI / 6;                 // an arrow key: 30°
-const DROPS = 7;
 
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
-
-/* the flood and the ripple, added to the standard material: a metaball field round the hit decides each point's colour,
-   and a wave running out from the hit moves the cloth along its normal */
-const VERTEX_HEAD = /* glsl */ `
-  uniform vec3 uHit; uniform float uWave; uniform float uT;
-  varying vec3 vObj;`;
-const VERTEX_BODY = /* glsl */ `
-  #include <begin_vertex>
-  vObj = position;
-  float hitD = distance(position, uHit);
-  transformed += normal * uWave * exp(-uT * 4.0) * exp(-hitD * 2.6) * sin(hitD * 42.0 - uT * 46.0);`;
-const FRAGMENT_HEAD = /* glsl */ `
-  uniform vec3 uFrom; uniform vec3 uTo; uniform vec3 uC; uniform float uR; uniform vec4 uDrops[${DROPS}];
-  varying vec3 vObj;`;
-const FRAGMENT_BODY = /* glsl */ `
-  #include <color_fragment>
-  vec3 q = vObj - uC;
-  float field = uR * uR / max(1e-6, dot(q, q));
-  for (int i = 0; i < ${DROPS}; i++) { vec3 e = vObj - uDrops[i].xyz; field += uDrops[i].w * uDrops[i].w / max(1e-6, dot(e, e)); }
-  /* lobes, so the edge isn't a circle */
-  field *= 1.0 + 0.14 * sin(vObj.x * 23.0 + 1.3) * sin(vObj.y * 19.0) * sin(vObj.z * 17.0 + 0.7);
-  float inside = smoothstep(0.94, 1.06, field);
-  diffuseColor.rgb = mix(uFrom, uTo, inside);`;
 
 /** The shirt, and the element to pour into: pass target as Colour Swatches' pourInto, and put art on the page. */
 export function useTee3D(from: string, label: string) {
   const target = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const first = useRef(from);
+  const wearing = useRef(from);   // kept outside the scene, which is made again whenever the page comes back
 
   useEffect(() => {
     const wrap = target.current!, cv = canvas.current!;
@@ -94,20 +71,10 @@ export function useTee3D(from: string, label: string) {
       camera.position.set(0, 0.42, 2.97);
       camera.lookAt(0, 0, 0);
 
-      const uniforms = {
-        uFrom: { value: new T.Color(first.current) }, uTo: { value: new T.Color(first.current) },
-        uC: { value: new T.Vector3() }, uR: { value: 0 },
-        uDrops: { value: Array.from({ length: DROPS }, () => new T.Vector4(0, 0, 0, 0)) },
-        uHit: { value: new T.Vector3() }, uWave: { value: 0 }, uT: { value: 0 },
-      };
       const cloth = new T.MeshPhysicalMaterial({
         color: 0xffffff, roughness: 0.9, sheen: 0.5, sheenRoughness: 0.8, sheenColor: new T.Color(0.18, 0.18, 0.18), side: T.DoubleSide,
       });
-      cloth.onBeforeCompile = (shader) => {
-        Object.assign(shader.uniforms, uniforms);
-        shader.vertexShader = shader.vertexShader.replace("#include <common>", `#include <common>\n${VERTEX_HEAD}`).replace("#include <begin_vertex>", VERTEX_BODY);
-        shader.fragmentShader = shader.fragmentShader.replace("#include <common>", `#include <common>\n${FRAGMENT_HEAD}`).replace("#include <color_fragment>", FRAGMENT_BODY);
-      };
+      const uniforms = splashing(T, cloth, wearing.current);
 
       const draco = new DRACOLoader().setDecoderPath(DRACO);
       const gltf = await new GLTFLoader().setDRACOLoader(draco).loadAsync(MODEL).catch(() => null);
@@ -194,6 +161,7 @@ export function useTee3D(from: string, label: string) {
       const ray = new T.Raycaster();
       const onLand = (e: Event) => {
         const { colour, x, y } = (e as CustomEvent<{ colour: string; x: number; y: number }>).detail;
+        wearing.current = colour;
         if (landAt !== null) uniforms.uFrom.value.copy(uniforms.uTo.value);   // a splash still spreading lands at once
         uniforms.uTo.value.set(colour);
         if (still()) { uniforms.uFrom.value.set(colour); wake(); return; }
@@ -224,6 +192,7 @@ export function useTee3D(from: string, label: string) {
       };
       const onFill = (e: Event) => {
         const { colour } = (e as CustomEvent<{ colour: string }>).detail;
+        wearing.current = colour;
         uniforms.uFrom.value.set(colour);
         uniforms.uTo.value.set(colour);
         wake();
