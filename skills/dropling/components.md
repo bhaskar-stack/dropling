@@ -37,6 +37,7 @@ Every component, by what it's for. Open its page before using it: the example, p
 - [Date Picker](components/date-picker.md) (`date-picker`): A date or a range, picked in a calendar that opens out of its field; a range reads as one band across the weeks.
 - [Dial](components/dial.md) (`dial`): A stepped dial: each stop holds until you turn past it, so you feel every step.
 - [File Upload](components/file-upload.md) (`file-upload`): A drop zone that shows it will take the file, then adds it to the list where you can see it.
+- [Like Button](components/like-button.md) (`like-button`): A heart that throws your like into the total, so you see the number go up because of you.
 - [OTP Input](components/otp-input.md) (`otp-input`): A one-time code field that shows checking and success in the code itself, not in a spinner beside it.
 - [Password Field](components/password-field.md) (`password-field`): Strength as one bar that fills as the password gets stronger, with no label to read.
 - [Range Slider](components/range-slider.md) (`range-slider`): A min and a max on one track; the thumbs join when they meet, so you can't lose one behind the other.
