@@ -68,7 +68,7 @@
 /* the surface sits 1px inside the frame's edge, its corners 1px tighter so the two run parallel */
 .dl-drop-target-list:has(.dl-drop-target-head) .dl-drop-target-items { margin: 0 1px 1px; border-radius: 15px; }
 .dl-drop-target-item {
-  --dl-focus-bead-place: side;   /* a row in a column: the focus bead sits at the end nearer the pointer */
+  --dl-focus-bead-place: side;   /* a row in a column: the focus bead sits beside it, not under it */
   position: relative;
   z-index: 1;
   display: flex;

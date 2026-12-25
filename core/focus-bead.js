@@ -9,18 +9,16 @@
   and it buds in; Tab out and it melts away. If the focused thing glides
   (a sortable row, a chip moving groups) the drop follows it.
 
-  It also follows the pointer: hover an option and the drop runs to it the
-  same way; move off the component and it goes back to keyboard focus, or
-  melts away. It shows for keyboard focus (:focus-visible), never for a click
-  on its own, and only inside kit components (any element marked data-mounted, which every
-  engine sets on its root). mount() turns it on while any component is
-  mounted, so there's nothing to wire up.
+  It's for the keyboard alone (:focus-visible): never for a click, and never
+  for the mouse, whose own cursor already says where it is. It shows only
+  inside kit components (any element marked data-mounted, which every engine
+  sets on its root). mount() turns it on while any component is mounted, so
+  there's nothing to wire up.
 
   One layer serves the whole page, fixed over it, so a drop is never cut off
   by a parent that clips. Its colour is --dl-focus-bead, or the accent, as the
   focused element sees them; a component can opt out with
-  --dl-focus-bead: none (and show focus its own way). A page that wants it for
-  the keyboard alone sets --dl-hover-bead: none, on itself or any part of it.
+  --dl-focus-bead: none (and show focus its own way).
 */
 
 import { spring, SPRINGS, onFrame, animate, requestPaint, reduced } from "./spring.js";
@@ -53,16 +51,14 @@ let tailX = 0, tailY = 0, followUntil = 0, following = false;
 
 /** The point the drop hangs from: the middle of the element's bottom edge, in page coordinates. */
 /* rows in a column (--dl-focus-bead-place: side) have the drop at one end instead, beside the row's middle:
-   under a full-width row it would sit in the gap between two rows and belong to neither. Which end follows the
-   pointer, -1 left or 1 right; the keys keep whichever was used last. A row set in from the edge of its panel can
+   under a full-width row it would sit in the gap between two rows and belong to neither. A row set in from the edge of its panel can
    say how far out the drop hangs (--dl-focus-bead-gap, in px), so it clears the panel rather than sitting on its edge */
-let side = -1;
 const sided = (el) => getComputedStyle(el).getPropertyValue("--dl-focus-bead-place").trim() === "side";
 function anchor(el) {
   const r = el.getBoundingClientRect(), seen = r.width > 0 && r.height > 0;
   if (sided(el)) {
     const off = (parseFloat(getComputedStyle(el).getPropertyValue("--dl-focus-bead-gap")) || HANG_PX) + BEAD_R;
-    return { x: (side < 0 ? r.left - off : r.right + off) + scrollX, y: r.top + r.height / 2 + scrollY, seen };
+    return { x: r.left - off + scrollX, y: r.top + r.height / 2 + scrollY, seen };
   }
   return { x: r.left + r.width / 2 + scrollX, y: r.bottom + HANG_PX + BEAD_R + scrollY, seen };
 }
@@ -96,7 +92,7 @@ function follow() {
   });
 }
 
-function show(root, el, jump = false) {
+function show(root, el) {
   if (!layer) return;
   const look = getComputedStyle(el);
   const ink = look.getPropertyValue("--dl-focus-bead").trim() || look.getPropertyValue("--dl-color-accent").trim();
@@ -104,8 +100,7 @@ function show(root, el, jump = false) {
   const p = anchor(el);
   if (!p.seen) { hide(); return; }
   layer.g.style.fill = layer.g.style.stroke = ink || "currentColor";
-  // a switch to the row's other end is a fresh drop, not a neck dragged across the row's words
-  const near = !jump && at && at.root === root && size.x > 0.5 && Math.hypot(p.x - x.x, p.y - y.x) < STRETCH_MAX_PX;
+  const near = at && at.root === root && size.x > 0.5 && Math.hypot(p.x - x.x, p.y - y.x) < STRETCH_MAX_PX;
   if (near && !reduced()) {
     // over to the next option: what's left behind stretches after it on a neck, and lets go
     tailX = x.x; tailY = y.x;
@@ -129,68 +124,19 @@ function hide() {
   requestPaint();
 }
 
-/* two things can hold the drop: keyboard focus, and the pointer hovering an option. The pointer wins while it's
-   over a component; when it leaves, the drop goes back to keyboard focus if there is any, or melts away */
-/** @type {null | { root: Element, el: Element }} */
-let focused = null, hovered = null;
-function settle() {
-  const to = hovered ?? focused;
-  if (to) show(to.root, to.el); else if (at) hide();
-}
-
 function onFocusIn(/** @type {FocusEvent} */ e) {
   const el = /** @type {Element} */ (e.target);
   const root = el.closest?.("[data-mounted]");
   let visible = false;
   try { visible = el.matches(":focus-visible"); } catch { /* an old browser: no bead */ }
-  focused = root && visible ? { root, el } : null;
-  if (!hovered) settle();
+  if (root && visible) show(root, el); else if (at) hide();
 }
 function onFocusOut(/** @type {FocusEvent} */ e) {
   // focus going nowhere (out of the page, onto the body); focusin handles everywhere else
   if (e.relatedTarget) return;
-  focused = null;
-  if (!hovered) settle();
+  if (at) hide();
 }
 
-/* what the pointer can point at: the options inside a component, not the gaps between them */
-const POINTABLE = 'button, a[href], input, select, textarea, [role="option"], [role="gridcell"][tabindex], [role="tab"], [role="radio"], [role="checkbox"], [role="switch"], [role="slider"], [role="spinbutton"]';
-/** Whether the drop goes to what's pointed at here, or keeps to the keyboard. */
-const follows = (/** @type {Element} */ el) => getComputedStyle(el).getPropertyValue("--dl-hover-bead").trim() !== "none";
-/** Which end of a sided row the pointer is nearer; true if that changed. */
-function aim(/** @type {PointerEvent} */ e, /** @type {Element} */ el) {
-  if (!sided(el)) return false;
-  const r = el.getBoundingClientRect(), to = e.clientX < r.left + r.width / 2 ? -1 : 1;
-  if (to === side) return false;
-  side = to;
-  return true;
-}
-function onPointerMove(/** @type {PointerEvent} */ e) {
-  if (!hovered || e.pointerType === "touch" || e.buttons) return;
-  if (aim(e, hovered.el)) show(hovered.root, hovered.el, true);
-}
-function onPointerOver(/** @type {PointerEvent} */ e) {
-  // a finger doesn't hover; and while a button is held (a drag), the drop stays where it is
-  if (e.pointerType === "touch" || e.buttons) return;
-  const t = /** @type {Element} */ (e.target);
-  const root = t.closest?.("[data-mounted]");
-  const el = root && t.closest(POINTABLE);
-  if (el && root.contains(el) && !el.matches(':disabled, [aria-disabled="true"]') && follows(el)) {
-    const flipped = aim(e, el);
-    if (hovered?.el === el && !flipped) return;
-    hovered = { root, el };
-    if (flipped) show(root, el, true); else settle();
-  } else if (hovered && !(root && root === hovered.root)) {
-    // off the component altogether (a gap inside it keeps the drop where it was, so it doesn't flicker)
-    hovered = null;
-    settle();
-  }
-}
-function onPointerLeave() {
-  if (!hovered) return;
-  hovered = null;
-  settle();
-}
 function onKey() { if (at) follow(); }
 function onScroll() { if (at || size.x > 0) requestPaint(); }
 
@@ -211,9 +157,6 @@ function install() {
   };
   on(document, "focusin", /** @type {EventListener} */ (onFocusIn), { capture: true });
   on(document, "focusout", /** @type {EventListener} */ (onFocusOut), { capture: true });
-  on(document, "pointerover", /** @type {EventListener} */ (onPointerOver), { capture: true, passive: true });
-  on(document, "pointermove", /** @type {EventListener} */ (onPointerMove), { capture: true, passive: true });
-  on(document.documentElement, "pointerleave", onPointerLeave);
   on(document, "keydown", onKey, { capture: true });
   on(window, "scroll", onScroll, { capture: true, passive: true });
   on(window, "resize", onKey);
@@ -229,7 +172,7 @@ function uninstall() {
   layer.undo.forEach((fn) => fn());
   layer.svg.remove();
   layer = null;
-  at = focused = hovered = null;
+  at = null;
   size.jump(0); share.jump(0);
 }
 
