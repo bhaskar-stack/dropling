@@ -8,7 +8,7 @@
   fallback, not a setting anyone should forget they turned on.
 */
 
-import { useEffect, useId, useRef, useSyncExternalStore, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useId, useRef, useSyncExternalStore, type CSSProperties } from "react";
 import { SegmentedControl } from "../../../components/segmented-control/segmented-control";
 import { Switch } from "../../../components/switch/switch";
 import { forceReducedMotion, reduced } from "../../../core/spring.js";
@@ -137,7 +137,8 @@ export function ThemeSwitch() {
 /*
   The demo colour: try every component in one of a few colours. It points the
   library's accent and ink tokens at the colour on <html>, so every demo on
-  every page follows, and it sticks (localStorage, applied before the first
+  every component's page follows (the overview stays black and white: see
+  PlainColours), and it sticks (localStorage, applied before the first
   paint by the head script, which also marks the choice in data-site-accent
   so the picker is drawn right from the start). The first choice, black and
   white, clears it: app/globals.css then points the accent at the text colour,
@@ -174,6 +175,17 @@ function setAccent(name: string) {
     try { localStorage.removeItem(ACCENT_KEY); } catch {}
   }
   accentListeners.forEach((fn) => fn());
+}
+
+/* Keeps the page black and white while it's showing, whatever colour was picked. The page you leave stays in the document,
+   hidden, so looking for something on it would keep the next one plain too; an effect is undone as it's hidden. */
+export function PlainColours() {
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    root.setAttribute("data-site-plain", "");
+    return () => root.removeAttribute("data-site-plain");
+  }, []);
+  return null;
 }
 
 const bead = (a: (typeof ACCENTS)[number]) => (
