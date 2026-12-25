@@ -9,6 +9,7 @@ import { addCommand } from "../../../registry/address";
 import { entryBySlug, READY } from "../../../registry/entries";
 import { pick } from "./picks";
 import { Page } from "./page-parts";
+import { PlainColours } from "./preferences";
 import { CARDS } from "./bento";
 import { Highlight } from "./highlights";
 import { InstallButton } from "./install-button";
@@ -25,6 +26,7 @@ export function Overview({ inside = false }: { inside?: boolean }) {
   const Title = inside ? "h2" : "h1", Name = inside ? "h3" : "h2";
   return (
     <Page wide>
+      <PlainColours />
       <header className="flex flex-col gap-2">
         <Title className="text-2xl font-semibold tracking-tight text-balance">Components</Title>
         <p className="text-base text-muted text-pretty">Try a few here. <span className="lg:hidden">There are {READY.length} in all.</span><span className="hidden lg:inline">All {READY.length} components are in the sidebar.</span></p>
