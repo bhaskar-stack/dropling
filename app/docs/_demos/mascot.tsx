@@ -11,15 +11,17 @@ import { PasswordField } from "../../../components/password-field/password-field
 import { DemoStage } from "../_shell/demo-stage";
 import { Field } from "../_shell/form";
 import { Sizes } from "../_shell/sizes";
+import { SoundButton } from "../_shell/sound-button";
 import { StatePicker } from "../_shell/state-picker";
 
-/* the playground: the Mascot, large, with its states in the corner */
+/* the playground: the Mascot, large, with its states in the corner, and its voice */
 function Playground() {
-  const [state, setState] = useState<MascotState>("thinking");
+  const [state, setState] = useState<MascotState>("thinking"), [sound, setSound] = useState(false);
   return (
     <div className="flex h-full max-w-full flex-col items-center">
       <StatePicker who="mascot" value={state} onChange={setState} />
-      <div className="flex flex-1 items-center max-sm:pt-5"><Mascot state={state} size={260} toward="right" colors /></div>
+      <div className="flex flex-1 items-center max-sm:pt-5"><Mascot state={state} size={260} toward="right" colors sound={sound} /></div>
+      <SoundButton on={sound} onChange={setSound} />
     </div>
   );
 }

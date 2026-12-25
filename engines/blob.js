@@ -29,6 +29,7 @@
 import { alive, FACING } from "./alive.js";
 import { REST, creature, dice, seen } from "./creature.js";
 import { mix } from "./orb-math.js";
+import { pitch, voice } from "./voice.js";
 
 const FLOOR = -0.74;
 const WAVES = 16;
@@ -204,13 +205,17 @@ export function blobStill({ kin, waves }, facing = "front") {
   return { body, stalk, drops, eyes };
 }
 
+const PLAYING = 30;               // seconds after a poke that it still counts as being played with
+
 /**
  * @param {HTMLElement} root
  * @param {import("../core/mount.js").Scope} scope
- * @param {{ seed: string | number, shape?: BlobShape, watch?: boolean, facing?: import("./alive.js").Facing }} options
+ * @param {{ seed: string | number, shape?: BlobShape, watch?: boolean, facing?: import("./alive.js").Facing, sound?: boolean | number }} options
  */
-export function gooBlob(root, scope, { seed, shape, watch = true, facing = "front" }) {
+export function gooBlob(root, scope, { seed, shape, watch = true, facing = "front", sound = false }) {
   let made = blobKin(seed, shape), hopped = 0, rest = 5 + Math.random() * 9;
+  const says = voice({ sound, k: () => pitch(seed, root.clientWidth) });
+  scope.defer(says.quit);
   const mouth = () => (root.clientWidth >= MOUTH_FROM ? { mc: made.smile, mw: 0.05 } : { mw: 0 });
   const life = alive(root, scope, {
     kin: made.kin, see: seeBlob, facing, watch,
@@ -222,7 +227,9 @@ export function gooBlob(root, scope, { seed, shape, watch = true, facing = "fron
       if (poked < 0.5) Object.assign(pose, { smile: 1 });
       /* left alone it hops, now and then */
       if (watch && !hover && (rest -= dt) < 0) {
-        const x = ((hopped += dt) - 0.16) / 0.42;
+        const was = hopped, x = ((hopped += dt) - 0.16) / 0.42, off = (at) => was < at && hopped >= at;
+        /* it doesn't make a noise nobody asked for: its hops are only heard for a while after a poke, when it's being played with */
+        if (poked < PLAYING) { if (off(0.16)) says.say("hop"); if (off(0.58)) says.say("land"); }
         if (x < 0) pose.sy = 0.8;
         else if (x < 1) Object.assign(pose, { hop: 4 * x * (1 - x) * 0.2, sy: 1.1 });
         else { hopped = 0; rest = 7 + Math.random() * 12; }
@@ -230,11 +237,14 @@ export function gooBlob(root, scope, { seed, shape, watch = true, facing = "fron
       return pose;
     },
     more: () => ({ pace: 1.9 }),
+    poked: (up) => says.say("poke", up),
   });
   return {
     /** Who to be. @param {string | number} v @param {BlobShape} [as] */
-    setSeed(v, as) { made = blobKin(v, as); life.setKin(made.kin); },
+    setSeed(v, as) { seed = v; made = blobKin(v, as); life.setKin(made.kin); },
     setWatch: life.setWatch,
     setFacing: life.setFacing,
+    /** Whether it has a voice, or how loud, 0 to 1. @param {boolean | number} v */
+    setSound: says.setSound,
   };
 }

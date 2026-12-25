@@ -47,6 +47,7 @@ export function ChatHeader({ status }: { status: "ready" | "streaming" | "failed
 | `labels` | `Partial<Record<state, string>>` | – | The words for each state in its label and announcements, to change them or translate them. |
 | `colors` | `boolean \| Partial<Record<state, string>>` | `false` | Give each state a colour of its own instead of the accent: true for the kit's, or your own for any of them. Also set as --dl-mascot-idle, --dl-mascot-thinking… for the rest of the page. |
 | `facing` | `"front" \| "left" \| "right" \| "away"` | `"front"` | Which way it faces, in any state. Turn it away while someone types a password, or when it's busy with something else. |
+| `sound` | `boolean \| number` | `false` | Give it a voice, made from code: true, or how loud from 0 to 1. A poke pops, done is two hops and a cheer, and an error sags. Its size and seed set its note. Nothing plays before the first click, tap or key on the page. |
 | `announce` | `boolean` | `false` | Read state changes aloud through a polite live region. |
 | `watch` | `boolean` | `true` | Follow the pointer when idle, and fidget when left alone. |
 
@@ -61,9 +62,10 @@ export function ChatHeader({ status }: { status: "ready" | "streaming" | "failed
 - The words for each state can be changed or translated with labels; an error reads "ran into a problem" by default.
 - Facing away isn't announced. When it means something, say so on the page or through labels.
 - A poke (click or tap) is only for delight and does nothing else, so there's nothing a keyboard user misses.
+- Sound is off unless you turn it on, and never the only sign of anything: every sound goes with a move or a change of state you can see. Give people a way to turn it off.
 - The state never rests on colour alone, with or without colors: every state has an outline of its own, so error is a puddle and done has its arms up, whatever the colour.
 - With colors, the eyes turn white on the light theme and near black on the dark one, where the colours are lighter, so they keep their contrast on every state.
 
 ## Reduced motion
 
-Each state is a still pose and changes cut from one to the next: the ear out, the curl wound, the mouth open, the arms up, the puddle, the bubble half full. No breathing, blinking, hopping or reacting, and it faces another way at once.
+Each state is a still pose and changes cut from one to the next: the ear out, the curl wound, the mouth open, the arms up, the puddle, the bubble half full. No breathing, blinking, hopping or reacting, and it faces another way at once. With sound on, done and error are still heard, without the hops.
