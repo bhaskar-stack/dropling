@@ -1,6 +1,6 @@
 # Colour Swatches
 
-Pick a colour and see it land on the thing it colours, not just a ring on the swatch.
+Pick a colour and see it land on everything it colours, not just a ring on the swatch.
 
 ```bash
 npx shadcn@latest add bhaskar-stack/dropling/colour-swatches
@@ -24,7 +24,7 @@ export function MugColour() {
   const mug = useRef<HTMLDivElement>(null);
   return (
     <>
-      {/* pourInto is optional. With this class the element is painted for you: say what colour it starts, and each pick floods in */}
+      {/* pourInto is optional: a ref, or a function returning several elements. With this class the element is painted for you: say what colour it starts, and each pick floods in */}
       <div ref={mug} className="dl-colour-swatches-target" style={{ width: 120, height: 120, borderRadius: 16, "--dl-colour-swatches-from": "#d8c3a5" } as CSSProperties} />
       <ColourSwatches aria-label="Mug colour" options={COLOURS} defaultValue="sand" pourInto={mug} />
     </>
@@ -34,8 +34,8 @@ export function MugColour() {
 
 ## When to use
 
-- Picking a colour for something on screen: a product, a cover, a note, a theme.
-- When the thing being coloured is in view, so the pour has somewhere to land.
+- Picking a colour for something in view: a product, or one part of it.
+- A colour that's on several things at once, such as every event in a calendar: the pour splits and lands on each, so it's clear what will change.
 
 **Not for:** Choices that aren't colours: use Radio Group or Segmented Control. Any colour at all: use a colour picker.
 
@@ -47,8 +47,8 @@ export function MugColour() {
 | `value` | `string \| null` | – | Controlled value; null for no pick yet. Pair it with onValueChange. |
 | `defaultValue` | `string` | – | Starting value when uncontrolled. |
 | `onValueChange` | `(value: string, swatch) => void` | – | Every new pick, by pointer or key, with the swatch itself. |
-| `pourInto` | `RefObject<HTMLElement>` | – | What each pick pours into. Give it the class dl-colour-swatches-target and the flood is painted for you; or paint it yourself from the dl-colour-swatches-land event (the colour, and where it landed) and dl-colour-swatches-fill, as the 3D T-shirt does. |
-| `pourAt` | `[number, number]` | `[0.5, 0.5]` | Where the pour lands on the target, as fractions of its width and height. |
+| `pourInto` | `RefObject<HTMLElement> \| (() => Iterable<HTMLElement>)` | – | What each pick pours into: a ref, or a function returning every element the colour is on, and the pour splits to reach them all. Give each the class dl-colour-swatches-target and the flood is painted for you; or paint it yourself from the dl-colour-swatches-land event (the colour, and where it landed) and dl-colour-swatches-fill, as the 3D T-shirt does. |
+| `pourAt` | `[number, number]` | `[0.5, 0.5]` | Where the pour lands on each target, as fractions of its width and height. |
 | `size` | `"md" \| "sm"` | `"md"` | 28px swatches, or 20px for tight rows. |
 | `name` | `string` | – | Submits the value with a form. |
 | `disabled` | `boolean` | `false` | Turns every swatch off. |
@@ -69,4 +69,4 @@ export function MugColour() {
 
 ## Reduced motion
 
-No pour: the target takes the new colour at once.
+No pour: everything it colours takes the new colour at once.

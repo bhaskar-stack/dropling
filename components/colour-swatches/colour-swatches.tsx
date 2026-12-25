@@ -8,7 +8,8 @@
   pick, stretches, leaves a share behind that pinches off and lands with a
   squash (engines/segmented-control.js). Give it a
   target (pourInto) and each pick pours out of its swatch into the target,
-  which floods with the new colour from where it lands. The pour and the
+  which floods with the new colour from where it lands; give it several and
+  the pour splits, a branch to each. The pour and the
   flood are the engine's (engines/colour-swatches.js); the target paints the
   flood with the CSS variables the engine sets on it.
 */
@@ -29,6 +30,8 @@ export interface ColourSwatch {
   disabled?: boolean;
 }
 
+export type PourInto = RefObject<HTMLElement | null> | (() => Iterable<HTMLElement>);
+
 export interface ColourSwatchesProps {
   options: ColourSwatch[];
   /** Controlled value; null for no pick yet. Pair with onValueChange. */
@@ -36,9 +39,10 @@ export interface ColourSwatchesProps {
   /** Starting value when uncontrolled. */
   defaultValue?: string;
   onValueChange?: (value: string, swatch: ColourSwatch) => void;
-  /** The element each pick pours into. It's given the CSS variables to paint the flood with. */
-  pourInto?: RefObject<HTMLElement | null>;
-  /** Where the pour lands on the target, as fractions of its width and height. */
+  /** What each pick pours into: a ref, or a function that returns every element the colour is on, and the pour splits to reach
+      them all. Each is given the CSS variables to paint the flood with. */
+  pourInto?: PourInto;
+  /** Where the pour lands, as fractions of the target's width and height. */
   pourAt?: [number, number];
   /** 28px swatches (the default), or 20px for tight rows. */
   size?: "md" | "sm";
@@ -53,6 +57,13 @@ export interface ColourSwatchesProps {
 
 const PREFIX = "dl-colour-swatches";
 
+/** the elements to pour into, as they are now */
+function targetsOf(into?: PourInto) {
+  if (!into) return [];
+  if (typeof into === "function") return [...into()];
+  return into.current ? [into.current] : [];
+}
+
 export function ColourSwatches({
   options, value, defaultValue, onValueChange, pourInto, pourAt = [0.5, 0.5], size = "md", name, disabled = false,
   className = "", style, ...aria
@@ -63,7 +74,7 @@ export function ColourSwatches({
   const root = useRef<HTMLDivElement>(null);
   const api = useRef<ReturnType<typeof colourSwatches> | null>(null);
   const tile = useRef<ReturnType<typeof segmentedControl> | null>(null);
-  const poured = useRef<string | null>(null);   // the value a pour has already taken to the target
+  const wearing = useRef(new WeakMap<HTMLElement, string>());   // the colour each target has, or has on its way
 
   useLayoutEffect(() => {
     const { api: engine, unmount } = mount(root.current!, colourSwatches, { prefix: PREFIX });
@@ -73,22 +84,29 @@ export function ColourSwatches({
     return () => { unmount(); pill.unmount(); api.current = null; tile.current = null; };
   }, []);
   useLayoutEffect(() => { tile.current?.update(); }, [current]);
-  /* a value that didn't come by a pour (the first one, or one set from outside) colours the target straight away */
+  /* a target that isn't wearing the picked colour, and has no pour bringing it, takes it straight away: the first value, one
+     set from outside, or something new to colour. Looked at after every render, since what there is to colour can change on any */
   const colour = options.find((o) => o.value === current)?.color;
   useLayoutEffect(() => {
-    const target = pourInto?.current;
-    if (target && colour && poured.current !== current) api.current?.fill(target, colour);
-    poured.current = null;
-  }, [current, colour, pourInto]);
+    if (!colour) return;
+    for (const target of targetsOf(pourInto)) {
+      if (wearing.current.get(target) === colour) continue;
+      wearing.current.set(target, colour);
+      api.current?.fill(target, colour);
+    }
+  });
 
   const off = options.map((o) => disabled || !!o.disabled);
   const swatches = () => [...(root.current?.querySelectorAll<HTMLButtonElement>(`.${PREFIX}-swatch`) ?? [])];
   const choose = (i: number) => {
     const o = options[i];
     if (o.value === current) return;
-    const target = pourInto?.current;
+    const targets = targetsOf(pourInto);
     const from = swatches()[i]?.querySelector<HTMLElement>(`.${PREFIX}-colour`);
-    if (target && from) { api.current?.pour(from, target, o.color, pourAt); poured.current = o.value; }
+    if (targets.length && from) {
+      targets.forEach((t) => wearing.current.set(t, o.color));
+      api.current?.pour(from, targets, o.color, pourAt);
+    }
     if (!controlled) setInner(o.value);
     onValueChange?.(o.value, o);
   };

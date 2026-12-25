@@ -6,7 +6,7 @@
 */
 
 .dl-colour-swatches {
-  --dl-colour-swatches-tile: color-mix(in srgb, var(--dl-color-fg) 14%, var(--dl-color-bg));
+  --dl-colour-swatches-tile: color-mix(in srgb, var(--dl-color-fg) 14%, var(--dl-color-ground, var(--dl-color-bg)));   /* solid, tinted from the card it's on */
   --dl-colour-swatches-edge: color-mix(in srgb, var(--dl-color-fg) 14%, transparent);
   --dl-colour-swatches-size: 28px;
   --dl-colour-swatches-pad: 6px;   /* the tile round the colour */
