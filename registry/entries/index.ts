@@ -3,6 +3,7 @@
    relationship its goo shows, which is the idea behind the kit. Adding a
    component means writing its entry and moving it from PLANNED to READY. */
 
+import { CATEGORIES } from "./types";
 import type { Category, DocsEntry, Relationship } from "./types";
 import { slider } from "./slider";
 import { switchEntry } from "./switch";
@@ -49,7 +50,7 @@ import { photoViewerEntry } from "./photo-viewer";
 import { expandableCardEntry } from "./expandable-card";
 import { avatarGroupEntry } from "./avatar-group";
 
-export const CATEGORIES: Category[] = ["Inputs", "Selection", "Drag and drop", "Navigation", "Feedback and overlays", "Dot orbs", "Goo orbs", "Characters"];
+export { CATEGORIES };
 
 /** In the order the story is told: being together, coming together, growing, and parting. */
 export const RELATIONSHIPS: { name: Relationship; meaning: string }[] = [

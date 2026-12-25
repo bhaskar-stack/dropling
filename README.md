@@ -1,49 +1,76 @@
+<p align="center">
+  <a href="https://dropling.dev"><img src="app/opengraph-image.png" width="800" alt="Dropling. Make it obvious what goes with what. A week of days, where Monday, Tuesday and Wednesday are joined into one band with a small creature standing on each, and Friday stands apart with one of its own."></a>
+</p>
+
 # Dropling
 
-Components where things that belong together stick together. The goo isn't decoration: it shows how things relate. Groups move as one, targets reach for what you carry, parts fuse into a whole and split apart again.
+React components that show people where they are, what they picked and where it went.
 
-It grows out of the gooey screens in the AI-masti lab. Start with [docs/README.md](docs/README.md).
+They're made of goo, and the goo says something: days picked together join into one band, a menu grows out of its button, and what you delete drops into the bin in front of you. Try them all at [dropling.dev](https://dropling.dev).
 
-## Layout
+## Add one to your project
 
-| Folder | What's in it |
-|---|---|
-| `core/` | Plain JS shared by every component: springs, the goo filter, neck, reach, lifecycle, mount |
-| `engines/` | One plain-JS engine per component: geometry and motion |
-| `components/` | React 19 shells: refs, props, ARIA, CSS |
-| `registry/` | One docs entry and one example per component, and the script that builds `registry.json` and the agent guide from them |
-| `skills/` | The agent guide: how an AI coding agent picks, installs and uses the components |
-| `theme/` | `tokens.css`: the colour tokens for light and dark |
-| `app/` | The site: landing, docs, live demos (Next.js App Router, Tailwind) |
-| `playground/` | Plain HTML pages for tuning each primitive, and the rebuilds next to the originals |
-| `docs/` | The plan, context and reference for building the library |
+You need React 19. You get the code, not a package: the command copies the source into your project, and it's yours to change. It doesn't need Tailwind.
 
-## Run it
-
-```bash
-npm run dev
-```
-
-The site is at `http://localhost:3000`, the overview at `/overview`, and the tuning playground at `/playground` (development only). `npm test` runs the core's tests.
-
-## Adding a component to the docs
-
-1. Write its entry in `registry/entries/<slug>.ts` (props, keyboard, accessibility, reduced motion).
-2. Write its demos in `app/docs/_demos/<slug>.tsx`, exporting `Demos` (its page: a `DemoStage` with one scene per way it gets used).
-3. In `registry/entries/index.ts`, move it from `PLANNED` to `READY`; in `app/docs/_demos/index.ts`, add its demos.
-
-4. Write a short example in `registry/examples/<slug>.tsx`, the way someone using it would, importing from `@/dropling/…`. It's type-checked with everything else.
-5. Run `npm run registry`. It finds the component's files by its imports and writes `registry.json` and its page in the agent guide. `npm test` fails if this is forgotten.
-
-The sidebar and the page at `/docs/<slug>` follow from that. The overview shows only a chosen few: to add one, give it a place and a few words in `app/docs/_shell/bento.js`, and its bare demo in `app/docs/_shell/highlights.tsx`.
-
-## Using it from another project
+**1. Add a component.** It lands in one `dropling/` folder, with everything it uses.
 
 ```bash
 npx shadcn@latest add bhaskar-stack/goo-kit/slider
 ```
 
-The files land in `dropling/` (or `src/dropling/`), with everything the component needs. While the repo is private, sign in with `gh auth login` first. To give a coding agent the guide too:
+**2. Bring in the colours, once,** where your app starts: `app/layout.tsx` in Next.js, `src/main.tsx` in Vite.
+
+```tsx
+import "@/dropling/theme/tokens.css";
+```
+
+**3. Use it.**
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { Slider } from "@/dropling/components/slider/slider";
+
+export function Tip() {
+  const [tip, setTip] = useState(15);
+  return (
+    <Slider
+      aria-label="Tip"
+      max={30}
+      value={tip}
+      onValueChange={setTip}
+      formatValue={(v) => `${v}%`}
+    />
+  );
+}
+```
+
+Next.js needs nothing else. Anywhere else, set up an `@/` import alias and, with TypeScript, `"allowJs": true`.
+
+## What's in it
+
+<!-- components: written by `npm run registry` -->
+| Kind | Components |
+|---|---|
+| Inputs | [Checkbox List](skills/dropling/components/checkbox-list.md), [Colour Swatches](skills/dropling/components/colour-swatches.md), [Composer](skills/dropling/components/composer.md), [Date Picker](skills/dropling/components/date-picker.md), [Dial](skills/dropling/components/dial.md), [File Upload](skills/dropling/components/file-upload.md), [Like Button](skills/dropling/components/like-button.md), [OTP Input](skills/dropling/components/otp-input.md), [Password Field](skills/dropling/components/password-field.md), [Range Slider](skills/dropling/components/range-slider.md), [Rating](skills/dropling/components/rating.md), [Reaction Picker](skills/dropling/components/reaction-picker.md), [Search Field](skills/dropling/components/search-field.md), [Select](skills/dropling/components/select.md), [Slider](skills/dropling/components/slider.md), [Stepper](skills/dropling/components/stepper.md), [Swipe to Confirm](skills/dropling/components/swipe-to-confirm.md), [Switch](skills/dropling/components/switch.md), [Tag Input](skills/dropling/components/tag-input.md) |
+| Selection | [Chip Group](skills/dropling/components/chip-group.md), [Group Select](skills/dropling/components/group-select.md), [Radio Group](skills/dropling/components/radio-group.md), [Range Calendar](skills/dropling/components/range-calendar.md), [Segmented Control](skills/dropling/components/segmented-control.md), [Tabs](skills/dropling/components/tabs.md), [Toggle Group](skills/dropling/components/toggle-group.md) |
+| Drag and drop | [Add to Cart](skills/dropling/components/add-to-cart.md), [Drop Target](skills/dropling/components/drop-target.md), [Sortable List](skills/dropling/components/sortable-list.md) |
+| Navigation | [Pagination Dots](skills/dropling/components/pagination-dots.md), [Progress Steps](skills/dropling/components/progress-steps.md), [Pull to Refresh](skills/dropling/components/pull-to-refresh.md) |
+| Feedback and overlays | [Action Button](skills/dropling/components/action-button.md), [Avatar Group](skills/dropling/components/avatar-group.md), [Badge](skills/dropling/components/badge.md), [Delete Items](skills/dropling/components/delete-items.md), [Expandable Card](skills/dropling/components/expandable-card.md), [Photo Viewer](skills/dropling/components/photo-viewer.md), [Popover](skills/dropling/components/popover.md), [Toast Stack](skills/dropling/components/toast-stack.md) |
+| Orbs | [Orb](skills/dropling/components/orb.md), in 10 looks |
+| Characters | [Blob](skills/dropling/components/blob.md), [Mascot](skills/dropling/components/mascot.md), [Persona](skills/dropling/components/persona.md) |
+<!-- /components -->
+
+All of them work in light and dark and from the keyboard, keep still for people who prefer reduced motion, and have the names and roles a screen reader needs.
+
+## Make it yours
+
+Light and dark follow the system. Set `data-dl-theme="light"` or `"dark"` on any element to keep one. To use your own colour, set `--dl-color-accent` after the import, and `--dl-color-accent-contrast` for the text that sits on it. Beyond that, change the files.
+
+## For coding agents
+
+A guide for Claude Code, Cursor and others: which component fits, how to install it, and an example of each.
 
 ```bash
 npx skills add bhaskar-stack/goo-kit
@@ -55,6 +82,4 @@ Free to use, in personal and commercial work, including products you charge for.
 
 That's the short version; [LICENSE](LICENSE) (MIT with the Commons Clause) is the one that counts. The photos, the 3D model and the decoder in `public/demos/` belong to their makers and aren't covered by it.
 
-## Naming
-
-See [docs/CONVENTIONS.md](docs/CONVENTIONS.md), which also covers comments and commit messages. The library is Dropling, and `dl` is its prefix in the code.
+To run the site or work on a component, see [CONTRIBUTING.md](CONTRIBUTING.md).

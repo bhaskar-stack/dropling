@@ -7,6 +7,9 @@ export type Relationship = "Belonging" | "Attraction" | "Commitment" | "Growth" 
 /** What kind of thing it is: how someone looking for a component would look for it. */
 export type Category = "Inputs" | "Selection" | "Drag and drop" | "Navigation" | "Feedback and overlays" | "Dot orbs" | "Goo orbs" | "Characters";
 
+/** In the order the sidebar and the README list them. */
+export const CATEGORIES: Category[] = ["Inputs", "Selection", "Drag and drop", "Navigation", "Feedback and overlays", "Dot orbs", "Goo orbs", "Characters"];
+
 export interface DocsEntry {
   slug: string;
   title: string;
