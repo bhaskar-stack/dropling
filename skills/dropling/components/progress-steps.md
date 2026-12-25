@@ -3,7 +3,7 @@
 Finished steps fuse into one bar, and the step you're on hangs off its end.
 
 ```bash
-npx shadcn@latest add bhaskar-stack/goo-kit/progress-steps
+npx shadcn@latest add bhaskar-stack/dropling/progress-steps
 ```
 
 ## Example

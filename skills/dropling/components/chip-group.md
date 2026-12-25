@@ -3,7 +3,7 @@
 Chips grouped by kind; drag one onto another group to move it there.
 
 ```bash
-npx shadcn@latest add bhaskar-stack/goo-kit/chip-group
+npx shadcn@latest add bhaskar-stack/dropling/chip-group
 ```
 
 ## Example

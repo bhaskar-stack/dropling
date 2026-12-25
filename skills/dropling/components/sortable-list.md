@@ -3,7 +3,7 @@
 Reorder by dragging: the rest make room as you carry an item, so you see where it will land.
 
 ```bash
-npx shadcn@latest add bhaskar-stack/goo-kit/sortable-list
+npx shadcn@latest add bhaskar-stack/dropling/sortable-list
 ```
 
 ## Example

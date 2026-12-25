@@ -3,7 +3,7 @@
 Quick reactions from one button; your pick replaces the old one, with no menu to close.
 
 ```bash
-npx shadcn@latest add bhaskar-stack/goo-kit/reaction-picker
+npx shadcn@latest add bhaskar-stack/dropling/reaction-picker
 ```
 
 ## Example

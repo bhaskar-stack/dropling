@@ -3,7 +3,7 @@
 The value grows out of the thumb, so you see where it comes from.
 
 ```bash
-npx shadcn@latest add bhaskar-stack/goo-kit/slider
+npx shadcn@latest add bhaskar-stack/dropling/slider
 ```
 
 ## Example

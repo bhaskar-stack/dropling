@@ -17,7 +17,7 @@ React components installed as source into one `dropling/` folder. The goo is the
 ## Install
 
 ```bash
-npx shadcn@latest add bhaskar-stack/goo-kit/slider bhaskar-stack/goo-kit/switch
+npx shadcn@latest add bhaskar-stack/dropling/slider bhaskar-stack/dropling/switch
 ```
 
 It brings in everything the component needs, and works without a `components.json` or Tailwind. Files land in `dropling/`, or `src/dropling/` in a project with a `src` folder. Keep that layout: the files import each other by relative path. Keep `dropling/LICENSE` too; the licence asks for it.

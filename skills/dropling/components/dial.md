@@ -3,7 +3,7 @@
 A stepped dial: each stop holds until you turn past it, so you feel every step.
 
 ```bash
-npx shadcn@latest add bhaskar-stack/goo-kit/dial
+npx shadcn@latest add bhaskar-stack/dropling/dial
 ```
 
 ## Example

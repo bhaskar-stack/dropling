@@ -3,7 +3,7 @@
 Drag and drop where targets show they can take the item before you let go.
 
 ```bash
-npx shadcn@latest add bhaskar-stack/goo-kit/drop-target
+npx shadcn@latest add bhaskar-stack/dropling/drop-target
 ```
 
 ## Example
