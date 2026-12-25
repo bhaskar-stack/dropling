@@ -321,7 +321,7 @@ export function DatePicker(props: DatePickerProps) {
 
   const weekdays = Array.from({ length: 7 }, (_, i) => fmt({ weekday: "short" }).format(new Date(2024, 0, 7 + weekStartsOn + i)));
   const full = fmt({ weekday: "long", day: "numeric", month: "long", year: "numeric" });
-  const spoken = !current ? (range ? "no dates chosen" : "no date chosen")
+  const spoken = !current ? `${placeholder}, ${range ? "no dates chosen" : "no date chosen"}`
     : range ? `${full.format(current.start)} to ${full.format(current.end)}` : full.format(current.start);
   const named = ariaLabel ? { "aria-label": `${ariaLabel}: ${spoken}` }
     : ariaLabelledby ? { "aria-labelledby": `${ariaLabelledby} ${valueId}` } : {};

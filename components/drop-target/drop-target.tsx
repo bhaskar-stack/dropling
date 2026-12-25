@@ -15,7 +15,7 @@
   puts it back. Every step is announced.
 */
 
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 import { mount } from "../../core/mount.js";
 import { dropTarget } from "../../engines/drop-target.js";
 import { rovingIndex } from "../../core/roving.js";
@@ -49,6 +49,7 @@ export function DropTarget({ items, targets, onDrop, empty = "All sorted", layou
   const root = useRef<HTMLDivElement>(null);
   const api = useRef<ReturnType<typeof dropTarget> | null>(null);
   const [focus, setFocus] = useState(0);
+  const uid = useId();
   const [lifted, setLifted] = useState<{ item: string; aim: number } | null>(null);
   const [said, setSaid] = useState("");
   const refocus = useRef(false);         // a drop while focus was in here: it moves on to the next item
@@ -157,7 +158,7 @@ export function DropTarget({ items, targets, onDrop, empty = "All sorted", layou
           <button key={it.id} type="button" data-item="" data-key={it.id} className={`${PREFIX}-item`} disabled={disabled}
             style={it.colors && ({ "--dl-drop-target-carry": it.colors[0], "--dl-drop-target-carry-2": it.colors[1] ?? it.colors[0] } as CSSProperties)}
             data-lifted={lifted?.item === it.id ? "" : undefined} aria-pressed={lifted?.item === it.id}
-            aria-roledescription="draggable item" aria-label={it.name} aria-describedby={`${PREFIX}-how`}
+            aria-roledescription="draggable item" aria-label={it.name} aria-describedby={`${it.description ? `${uid}-${it.id} ` : ""}${uid}-how`}
             tabIndex={i === at ? 0 : -1} onFocus={() => setFocus(i)}
             onBlur={() => { if (lifted?.item === it.id) setLifted(null); }}
             onKeyDown={(e) => onKeyDown(e, i)} onMouseDown={(e) => { if (lifted && lifted.item !== it.id) e.preventDefault(); }}
@@ -165,14 +166,14 @@ export function DropTarget({ items, targets, onDrop, empty = "All sorted", layou
             {it.icon && <span className={`${PREFIX}-mark`} aria-hidden="true">{it.icon}</span>}
             <span className={`${PREFIX}-text`}>
               <span className={`${PREFIX}-label`}>{it.label}</span>
-              {it.description && <span className={`${PREFIX}-description`}>{it.description}</span>}
+              {it.description && <span id={`${uid}-${it.id}`} className={`${PREFIX}-description`}>{it.description}</span>}
             </span>
           </button>
         ))}
         {!items.length && <p className={`${PREFIX}-empty`}>{empty}</p>}
       </div>
       </div>
-      <span id={`${PREFIX}-how`} hidden>Space or click to pick up; arrows to choose where, or click a place; Space to drop; Escape to put back.</span>
+      <span id={`${uid}-how`} hidden>Space or click to pick up; arrows to choose where, or click a place; Space to drop; Escape to put back.</span>
       <span className={`${PREFIX}-said`} aria-live="assertive">{said}</span>
     </div>
   );

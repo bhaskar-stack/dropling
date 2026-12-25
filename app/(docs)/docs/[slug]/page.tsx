@@ -139,11 +139,11 @@ async function Entry({ params }: { params: PageProps<"/docs/[slug]">["params"] }
       </Section>
 
       <Section id="keyboard" title="Keyboard">
-        <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2.5 text-sm">
+        <dl className="grid gap-x-6 gap-y-2.5 text-sm sm:grid-cols-[auto_1fr]">
           {entry.keyboard.map((k) => (
             <Fragment key={k.keys}>
               <dt><kbd className="rounded-md border border-line bg-surface px-1.5 py-0.5 font-mono text-xs whitespace-nowrap">{k.keys}</kbd></dt>
-              <dd>{k.action}</dd>
+              <dd className="mb-2 sm:mb-0">{k.action}</dd>
             </Fragment>
           ))}
         </dl>
