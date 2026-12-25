@@ -257,13 +257,17 @@ html[data-site-accent="green"] .accent-picker[data-static] [data-accent-option="
 @media (prefers-reduced-motion: reduce) { .demo-caption-in:not([hidden]) { animation: none; } }
 
 /* the colour picker's first choice, and the site's own default: black and white. The kit's tokens say rose; on the
-   site nothing is coloured until a colour is picked, so the accent is the text colour and what sits on it the page's */
-:root:not([data-site-accent]) {
-  --dl-color-accent: var(--dl-color-fg);
-  --dl-color-accent-text: var(--dl-color-fg);
-  --dl-color-accent-contrast: var(--dl-color-bg);
-  --dl-color-ink: var(--dl-color-fg);
-  --dl-color-ink-contrast: var(--dl-color-bg);
+   site nothing is coloured until a colour is picked, so the accent is the text colour and what sits on it the page's.
+   The overview keeps to it whatever was picked: the picker is on the component pages, so a colour there would seem to
+   come from nowhere, with no way back. It's said for the whole page (data-site-plain, from PlainColours in
+   docs/_shell/preferences.tsx), since some components draw outside their card, and it has to be important to win over the
+   picked colour, which is set on <html> itself */
+:root:not([data-site-accent]), :root[data-site-plain] {
+  --dl-color-accent: var(--dl-color-fg) !important;
+  --dl-color-accent-text: var(--dl-color-fg) !important;
+  --dl-color-accent-contrast: var(--dl-color-bg) !important;
+  --dl-color-ink: var(--dl-color-fg) !important;
+  --dl-color-ink-contrast: var(--dl-color-bg) !important;
 }
 
 /* The theme's reveal (app/docs/_shell/preferences.tsx): the new page grows out of the switch as goo over the old
