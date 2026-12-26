@@ -2,8 +2,8 @@
   Paint splashing onto a 3D thing, as goo: a main blob spreading out from
   where the pour hit and a few drops thrown ahead of it, melting into one as
   metaballs do. It's added to a standard three.js material, and it lives on
-  the thing's own surface, so it turns with it. The T-shirt and the
-  headphones in the Colour Swatches demos are both painted this way.
+  the thing's own surface, so it turns with it. The T-shirt in the Colour
+  Swatches demo is painted this way.
 */
 
 import type * as THREE from "three";
