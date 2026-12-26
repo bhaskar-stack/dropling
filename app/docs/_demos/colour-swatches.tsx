@@ -1,15 +1,13 @@
 "use client";
 
 /* Live demos for Colour Swatches. Each answers what the colour is about to
-   change: the item itself, the events that belong to one calendar, or one
-   part of a thing and not the rest. */
+   change: the item itself, or every event that belongs to one calendar. */
 
 import { useId, useRef, useState, type CSSProperties } from "react";
 import { ColourSwatches, type ColourSwatch } from "../../../components/colour-swatches/colour-swatches";
 import { SegmentedControl } from "../../../components/segmented-control/segmented-control";
 import { DemoFrame } from "../_shell/demo-frame";
 import { DemoStage } from "../_shell/demo-stage";
-import { useHeadphones3D, type Part } from "./headphones-3d";
 import { useTee3D } from "./tee-3d";
 
 const swatches = (list: [string, string][]): ColourSwatch[] => list.map(([label, color]) => ({ value: label.toLowerCase(), label, color }));
@@ -81,40 +79,11 @@ function Calendar() {
   );
 }
 
-/* headphones made to order: the same swatches, poured into whichever part you're on (see headphones-3d.tsx) */
-const FINISHES = swatches([["Bone", "#e4dccb"], ["Moss", "#7d8f69"], ["Clay", "#c0694c"], ["Cobalt", "#3557c8"], ["Plum", "#7a3e6c"], ["Graphite", "#35363b"]]);
-const finish = (value: string) => FINISHES.find((f) => f.value === value)!;
-function Parts() {
-  const id = useId();
-  const [part, setPart] = useState<Part>("cups");
-  const [picks, setPicks] = useState<{ value: Record<Part, string>; color: Record<Part, string> }>({
-    value: { cups: "bone", band: "graphite", cushions: "clay" },
-    color: { cups: finish("bone").color, band: finish("graphite").color, cushions: finish("clay").color },
-  });
-  const { art, into } = useHeadphones3D(picks.color, part, setPart);
-  return (
-    <div className="flex w-72 flex-col gap-4">
-      {art}
-      <div className="flex items-baseline justify-between">
-        <span className="font-semibold">Wireless headphones</span><span className="tabular-nums">$149</span>
-      </div>
-      <SegmentedControl aria-label="Part" value={part} onValueChange={(v) => setPart(v as Part)}
-        options={[{ value: "cups", label: "Cups" }, { value: "band", label: "Band" }, { value: "cushions", label: "Cushions" }]} />
-      <div className="flex items-center justify-between gap-3">
-        <span id={id} className="text-sm text-fg"><span className="sr-only">{part} colour, </span>{finish(picks.value[part]).label}</span>
-        <ColourSwatches aria-labelledby={id} size="sm" options={FINISHES} value={picks.value[part]} pourInto={into}
-          onValueChange={(v, s) => setPicks((p) => ({ value: { ...p.value, [part]: v }, color: { ...p.color, [part]: s.color } }))} />
-      </div>
-    </div>
-  );
-}
-
 export function Demos() {
   return (
     <DemoStage tall scenes={[
       { name: "Product", demo: <Product /> },
       { name: "Calendar", demo: <Calendar /> },
-      { name: "Parts", demo: <Parts /> },
     ]} />
   );
 }
