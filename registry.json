@@ -227,6 +227,11 @@
           "target": "dropling/engines/pointer.js"
         },
         {
+          "path": "engines/sound.js",
+          "type": "registry:file",
+          "target": "dropling/engines/sound.js"
+        },
+        {
           "path": "engines/voice.js",
           "type": "registry:file",
           "target": "dropling/engines/voice.js"
@@ -403,6 +408,11 @@
           "path": "engines/pointer.js",
           "type": "registry:file",
           "target": "dropling/engines/pointer.js"
+        },
+        {
+          "path": "engines/sound.js",
+          "type": "registry:file",
+          "target": "dropling/engines/sound.js"
         },
         {
           "path": "engines/voice.js",
@@ -1425,6 +1435,11 @@
           "target": "dropling/engines/pointer.js"
         },
         {
+          "path": "engines/sound.js",
+          "type": "registry:file",
+          "target": "dropling/engines/sound.js"
+        },
+        {
           "path": "engines/voice.js",
           "type": "registry:file",
           "target": "dropling/engines/voice.js"
@@ -1903,6 +1918,11 @@
           "path": "engines/pointer.js",
           "type": "registry:file",
           "target": "dropling/engines/pointer.js"
+        },
+        {
+          "path": "engines/sound.js",
+          "type": "registry:file",
+          "target": "dropling/engines/sound.js"
         },
         {
           "path": "engines/voice.js",
@@ -3347,9 +3367,19 @@
           "target": "dropling/engines/segmented-control.js"
         },
         {
+          "path": "engines/sound.js",
+          "type": "registry:file",
+          "target": "dropling/engines/sound.js"
+        },
+        {
           "path": "engines/theme-reveal.js",
           "type": "registry:file",
           "target": "dropling/engines/theme-reveal.js"
+        },
+        {
+          "path": "engines/theme-sound.js",
+          "type": "registry:file",
+          "target": "dropling/engines/theme-sound.js"
         },
         {
           "path": "engines/theme-switcher.js",
