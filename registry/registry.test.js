@@ -53,3 +53,11 @@ test("the README has today's commands and address, and its links lead somewhere"
   for (const said of [addCommand("slider"), GUIDE_COMMAND, SITE]) assert.ok(text.includes(said), `README.md doesn't say ${said}`);
   for (const [, to] of text.matchAll(/(?:\]\(|src=")(?!https?:)([^)#"]+)/g)) assert.ok(read(to).length, `README.md → ${to}`);
 });
+
+test("every colour that turns over with the theme is set wherever a theme is", () => {
+  const css = read("theme/tokens.css").replace(/\/\*[\s\S]*?\*\//g, "");
+  const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, at, body]) => ({ at, body }));
+  const turns = rules.filter((r) => /light-dark\(|var\(--dl-color-(fg|bg|accent)\)/.test(r.body));
+  assert.ok(turns.length > 0);
+  for (const r of turns) assert.match(r.at, /:root,\s*\[data-dl-theme\]/, `only on ${r.at.trim()}:\n${r.body}`);
+});

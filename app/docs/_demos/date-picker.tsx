@@ -76,7 +76,7 @@ function Profile() {
 
 export function Demos() {
   return (
-    <DemoStage tall scenes={[
+    <DemoStage tall phone={200} scenes={[
       { name: "Stay", demo: <Stay /> },
       { name: "Table", demo: <Table /> },
       { name: "Birthday", demo: <Profile /> },

@@ -183,7 +183,7 @@ function Limits() {
 
 export function Demos() {
   return (
-    <DemoStage tall scenes={[
+    <DemoStage tall phone={322} scenes={[
       { name: "Attachments", demo: <Attachments /> },
       { name: "Limits", demo: <Limits /> },
       { name: "Disabled", demo: (

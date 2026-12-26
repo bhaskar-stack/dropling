@@ -57,7 +57,7 @@ function Toolbar() {
 
 export function Demos() {
   return (
-    <DemoStage scenes={[
+    <DemoStage phone={288} scenes={[
       { name: "Directory", demo: <Directory /> },
       { name: "Shop", demo: <Shop /> },
       { name: "Toolbar", demo: <Toolbar /> },

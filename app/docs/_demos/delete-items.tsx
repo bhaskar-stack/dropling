@@ -300,7 +300,7 @@ function Notifications() {
 
 export function Demos() {
   return (
-    <DemoStage
+    <DemoStage phone={432}
       roomy
       scenes={[
         { name: "Voice memos", demo: <Memos /> },

@@ -45,6 +45,7 @@ import * as fileUploadDemos from "./file-upload";
 import * as blobDemos from "./blob";
 import * as mascotDemos from "./mascot";
 import * as personaDemos from "./persona";
+import * as themeSwitcher from "./theme-switcher";
 import * as avatarGroupDemos from "./avatar-group";
 
 export const DEMOS: Record<string, { Demos: ComponentType }> = {
@@ -58,6 +59,7 @@ export const DEMOS: Record<string, { Demos: ComponentType }> = {
   "tag-input": tagInput,
   dial,
   "colour-swatches": colourSwatches,
+  "theme-switcher": themeSwitcher,
   "like-button": likeButton,
   "reaction-picker": reactionPicker,
   "date-picker": datePicker,

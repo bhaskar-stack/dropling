@@ -8,6 +8,7 @@ import type { Category, DocsEntry, Relationship } from "./types";
 import { slider } from "./slider";
 import { switchEntry } from "./switch";
 import { segmentedControl } from "./segmented-control";
+import { themeSwitcherEntry } from "./theme-switcher";
 import { tabs } from "./tabs";
 import { rangeSlider } from "./range-slider";
 import { radioGroup } from "./radio-group";
@@ -63,7 +64,7 @@ export const RELATIONSHIPS: { name: Relationship; meaning: string }[] = [
   { name: "Letting go", meaning: "No longer together." },
 ];
 
-export const READY: DocsEntry[] = [slider, switchEntry, rangeSlider, stepperEntry, otpInputEntry, ratingEntry, swipeToConfirm, selectEntry, searchFieldEntry, fileUploadEntry, checkboxListEntry, passwordFieldEntry, tagInputEntry, colourSwatchesEntry, dialEntry, likeButtonEntry, reactionPickerEntry, datePickerEntry, composerEntry, toggleGroupEntry, rangeCalendarEntry, chipGroupEntry, dropTargetEntry, sortableListEntry, groupSelectEntry, addToCartEntry, avatarGroupEntry, segmentedControl, tabs, radioGroup, paginationDots, progressStepsEntry, pullToRefreshEntry, toastStackEntry, badgeEntry, popoverEntry, deleteItemsEntry, actionButtonEntry, photoViewerEntry, expandableCardEntry, swarmEntry, taffyEntry, urchinEntry, shellEntry, beadEntry, lavaEntry, spikeEntry, huddleEntry, glazeEntry, knotEntry, blobEntry, mascotEntry, personaEntry];
+export const READY: DocsEntry[] = [slider, switchEntry, rangeSlider, stepperEntry, otpInputEntry, ratingEntry, swipeToConfirm, selectEntry, searchFieldEntry, fileUploadEntry, checkboxListEntry, passwordFieldEntry, tagInputEntry, colourSwatchesEntry, dialEntry, likeButtonEntry, reactionPickerEntry, datePickerEntry, composerEntry, toggleGroupEntry, rangeCalendarEntry, chipGroupEntry, dropTargetEntry, sortableListEntry, groupSelectEntry, addToCartEntry, avatarGroupEntry, segmentedControl, themeSwitcherEntry, tabs, radioGroup, paginationDots, progressStepsEntry, pullToRefreshEntry, toastStackEntry, badgeEntry, popoverEntry, deleteItemsEntry, actionButtonEntry, photoViewerEntry, expandableCardEntry, swarmEntry, taffyEntry, urchinEntry, shellEntry, beadEntry, lavaEntry, spikeEntry, huddleEntry, glazeEntry, knotEntry, blobEntry, mascotEntry, personaEntry];
 
 export type PlannedEntry = Pick<DocsEntry, "slug" | "title" | "category" | "relationships" | "summary">;
 

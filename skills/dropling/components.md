@@ -65,4 +65,5 @@ Every component, by what it's for. Open its page before using it: the example, p
 - [Range Calendar](components/range-calendar.md) (`range-calendar`): The days in a range fuse into one band as you go, wrapping from one week to the next.
 - [Segmented Control](components/segmented-control.md) (`segmented-control`): A few options side by side, one chosen: the selection travels across, so you see where it went.
 - [Tabs](components/tabs.md) (`tabs`): Tabs whose underline moves to the one you pick, so you see where you came from.
+- [Theme Switcher](components/theme-switcher.md) (`theme-switcher`): Light, dark or the system's, each shown as a small page: the new theme spreads out of the one you pick.
 - [Toggle Group](components/toggle-group.md) (`toggle-group`): Neighbouring picks fuse into one band, like Monday to Wednesday in a week.

@@ -10,6 +10,7 @@ import { MotionSwitch, ThemeSwitch } from "./preferences";
 export function DocsBar({ menu }: { menu?: NavGroup[] }) {
   return (
     <div className="flex h-14 items-center gap-3 px-4 sm:px-6">
+      {menu && <MobileNav groups={menu} />}
       <Link href="/" className="flex items-center gap-2 whitespace-nowrap rounded-md font-semibold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fg">
         <Mark /> Dropling
       </Link>
@@ -17,7 +18,6 @@ export function DocsBar({ menu }: { menu?: NavGroup[] }) {
       <div className="ml-auto flex items-center gap-2">
         {menu && <MotionSwitch />}
         <ThemeSwitch />
-        {menu && <MobileNav groups={menu} />}
       </div>
     </div>
   );
