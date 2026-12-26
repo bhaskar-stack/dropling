@@ -81,7 +81,7 @@ function Calendar() {
 
 export function Demos() {
   return (
-    <DemoStage tall scenes={[
+    <DemoStage tall phone={422} scenes={[
       { name: "Product", demo: <Product /> },
       { name: "Calendar", demo: <Calendar /> },
     ]} />

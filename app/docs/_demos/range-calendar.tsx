@@ -37,7 +37,7 @@ function Report() {
 
 export function Demos() {
   return (
-    <DemoStage tall scenes={[
+    <DemoStage tall phone={396} scenes={[
       { name: "Leave", demo: <Leave /> },
       { name: "Report", demo: <Report /> },
       { name: "Disabled", demo: <div className="w-80"><RangeCalendar aria-label="Booked" defaultValue={{ start: at(19), end: at(22) }} disabled /></div> },

@@ -70,7 +70,7 @@ function Ages() {
 
 export function Demos() {
   return (
-    <DemoStage scenes={[
+    <DemoStage phone={172} scenes={[
       { name: "Price", demo: <Fill><Price /></Fill> },
       { name: "Hours", demo: <Hours /> },
       { name: "Ages", demo: <Ages /> },

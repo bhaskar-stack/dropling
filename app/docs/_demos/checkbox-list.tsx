@@ -165,7 +165,7 @@ function Consent() {
 
 export function Demos() {
   return (
-    <DemoStage tall scenes={[
+    <DemoStage tall phone={312} scenes={[
       { name: "Notifications", demo: <Notifications /> },
       { name: "Checklist", demo: <Checklist /> },
       { name: "Files", demo: <Files /> },

@@ -69,7 +69,7 @@ function Release() {
 
 export function Demos() {
   return (
-    <DemoStage scenes={[
+    <DemoStage phone={286} scenes={[
       { name: "Message", demo: <Message /> },
       { name: "Post", demo: <Post /> },
       { name: "Team set", demo: <Release /> },

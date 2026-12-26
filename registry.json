@@ -3326,6 +3326,90 @@
       "docs": "Once per project:\n- Add import \"@/dropling/theme/tokens.css\"; where the app starts: app/layout.tsx in Next.js, src/main.tsx in Vite.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\n\"use client\";\n\nimport { useState } from \"react\";\nimport { TagInput } from \"@/dropling/components/tag-input/tag-input\";\n\nexport function Skills() {\n  const [tags, setTags] = useState([\"Prototyping\"]);\n  return <TagInput aria-label=\"Skills\" placeholder=\"Add a skill\" max={5} value={tags} onValueChange={setTags} />;\n}"
     },
     {
+      "name": "theme-switcher",
+      "type": "registry:item",
+      "title": "Theme Switcher",
+      "description": "Light, dark or the system's, each shown as a small page: the new theme spreads out of the one you pick. Use for: The appearance setting of an app or a site, where there's room to show each theme. A header or an account menu, with the icons alone. Not for: A setting that doesn't change the whole page: use Segmented Control.",
+      "files": [
+        {
+          "path": "components/theme-switcher/theme-switcher.tsx",
+          "type": "registry:file",
+          "target": "dropling/components/theme-switcher/theme-switcher.tsx"
+        },
+        {
+          "path": "components/theme-switcher/theme-switcher.css",
+          "type": "registry:file",
+          "target": "dropling/components/theme-switcher/theme-switcher.css"
+        },
+        {
+          "path": "engines/segmented-control.js",
+          "type": "registry:file",
+          "target": "dropling/engines/segmented-control.js"
+        },
+        {
+          "path": "engines/theme-reveal.js",
+          "type": "registry:file",
+          "target": "dropling/engines/theme-reveal.js"
+        },
+        {
+          "path": "engines/theme-switcher.js",
+          "type": "registry:file",
+          "target": "dropling/engines/theme-switcher.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "dropling/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "dropling/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "dropling/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "dropling/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "dropling/core/neck.js"
+        },
+        {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "dropling/core/paint.js"
+        },
+        {
+          "path": "core/roving.js",
+          "type": "registry:file",
+          "target": "dropling/core/roving.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "dropling/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "dropling/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "dropling/LICENSE"
+        }
+      ],
+      "docs": "Once per project:\n- Add import \"@/dropling/theme/tokens.css\"; where the app starts: app/layout.tsx in Next.js, src/main.tsx in Vite.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\n\"use client\";\n\nimport { ThemeSwitcher } from \"@/dropling/components/theme-switcher/theme-switcher\";\n\nexport function Appearance() {\n  return (\n    <section>\n      <h2 id=\"appearance\">Appearance</h2>\n      <ThemeSwitcher aria-labelledby=\"appearance\" />\n    </section>\n  );\n}"
+    },
+    {
       "name": "toast-stack",
       "type": "registry:item",
       "title": "Toast Stack",

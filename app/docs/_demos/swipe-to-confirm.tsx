@@ -61,7 +61,7 @@ function Delete() {
 
 export function Demos() {
   return (
-    <DemoStage scenes={[
+    <DemoStage phone={200} scenes={[
       { name: "Pay", demo: <Pay /> },
       { name: "Door", demo: <Door /> },
       { name: "Delete", demo: <Delete /> },

@@ -53,7 +53,7 @@ function Review() {
 
 export function Demos() {
   return (
-    <DemoStage scenes={[
+    <DemoStage phone={160} scenes={[
       { name: "Recipe", demo: <Recipe /> },
       { name: "Ten", demo: <Ten /> },
       { name: "Review", demo: <Review /> },

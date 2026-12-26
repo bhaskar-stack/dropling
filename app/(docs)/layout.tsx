@@ -14,8 +14,9 @@ export default function DocsLayout({ children }: LayoutProps<"/">) {
   const groups = navGroups();
   return (
     <div className="flex flex-1 flex-col pt-[57px] font-sans">
-      {/* fixed, with its height left above the page: sticky, an iPhone lets it shiver as you scroll */}
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-bg/85 backdrop-blur">
+      {/* fixed, with its height left above the page: sticky, an iPhone lets it shiver as you scroll.
+          Solid on a phone, since Safari colours the strip behind the clock from it, and keeps the old theme's if it's see-through */}
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-bg md:bg-bg/85 md:backdrop-blur">
         <DocsBar menu={groups} />
       </header>
       <div className="flex w-full flex-1">

@@ -122,7 +122,7 @@ const SIZES: [number, MascotState][] = [[96, "idle"], [64, "listening"], [48, "d
 export function Demos() {
   return (
     <>
-      <DemoStage tall scenes={[
+      <DemoStage tall phone={394} scenes={[
         { name: "Playground", demo: <Playground /> },
         { name: "Chat", demo: <Chat /> },
         { name: "Voice", demo: <Voice /> },

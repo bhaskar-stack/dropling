@@ -278,6 +278,6 @@ html[data-land-change]::view-transition-old(root),
 html[data-land-change]::view-transition-new(root) { animation-duration: .16s; }
 html[data-dl-theme-switching]::view-transition-old(root),
 html[data-dl-theme-switching]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-html[data-dl-theme-switching] :not(.theme-toggle, .theme-toggle *),
-html[data-dl-theme-switching] :not(.theme-toggle, .theme-toggle *)::before,
-html[data-dl-theme-switching] :not(.theme-toggle, .theme-toggle *)::after { transition: none !important; }
+html[data-dl-theme-switching] :not(.dl-theme-switcher, .dl-theme-switcher *, [data-dl-theme-keep], [data-dl-theme-keep] *),
+html[data-dl-theme-switching] :not(.dl-theme-switcher, .dl-theme-switcher *, [data-dl-theme-keep], [data-dl-theme-keep] *)::before,
+html[data-dl-theme-switching] :not(.dl-theme-switcher, .dl-theme-switcher *, [data-dl-theme-keep], [data-dl-theme-keep] *)::after { transition: none !important; }

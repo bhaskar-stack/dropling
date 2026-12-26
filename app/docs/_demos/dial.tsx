@@ -204,7 +204,7 @@ export function Mixer() {
 
 export function Demos() {
   return (
-    <DemoStage tall scenes={[
+    <DemoStage tall phone={330} scenes={[
       { name: "Oven", demo: <Oven /> },
       { name: "Timer", demo: <Timer /> },
       { name: "Thermostat", demo: <Thermostat /> },

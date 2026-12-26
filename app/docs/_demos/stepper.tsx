@@ -74,7 +74,7 @@ function Glasses() {
 
 export function Demos() {
   return (
-    <DemoStage scenes={[
+    <DemoStage phone={195} scenes={[
       { name: "Guests", demo: <Guests /> },
       { name: "Water", demo: <Glasses /> },
       { name: "Pairs", demo: <Pairs /> },

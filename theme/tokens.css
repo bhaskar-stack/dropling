@@ -9,12 +9,19 @@
   Dropling's prefix, here and in the classes.
 
   Theme: follows the system by default. Set data-dl-theme="light" or "dark" on
-  any element (usually <html>) to pin it.
+  any element (usually <html>) to pin it, and everything inside follows. Your
+  own colours go on :root and [data-dl-theme] both, so they follow too.
 */
 
 :root {
   color-scheme: light dark;
+}
 
+/* the colours that turn over with the theme, said again wherever one is set, so a light part of a dark page (or the other way
+   round) gets its own side of each. On :root alone they'd be settled once for the whole page: a build may rewrite light-dark()
+   for older browsers, and what it writes doesn't turn over further down */
+:root,
+[data-dl-theme] {
   /* surfaces and text: true greys, with no warm or cool tint, so they sit
      under any accent without colouring it, and dark mode reads as grey
      rather than brown */
@@ -34,21 +41,6 @@
   /* the same edge for a field, where it's a soft line that fades outwards as the goo's does. A line that fades has to
      start darker to be as easy to see */
   --dl-color-edge-soft: light-dark(color-mix(in srgb, var(--dl-color-fg) 90%, transparent), color-mix(in srgb, var(--dl-color-fg) 70%, transparent));
-  /* how far it fades. Drawn twice, so the line itself stays clear */
-  --dl-edge-blur: .45px;
-  /* and the least any edge may fade, for the ones with a softness of their own (Safari, below) */
-  --dl-edge-least: 0px;
-
-  /* the corners of a field (44px) and of a small button (36px). Goo has no hard start to its corners, they ease in from
-     the straight, so whatever sits beside it is given the same corner; without corner-shape, a round one close to it */
-  --dl-radius-field: 13px;
-  --dl-radius-small: 10.5px;
-  --dl-corner: round;
-
-  /* the one accent: Best Seat's rose */
-  --dl-color-accent: #cc385a;
-  /* text or icons sitting on the accent (4.9:1 with the rose) */
-  --dl-color-accent-contrast: #ffffff;
   /* the accent used as text: the rose itself reads on light, but on dark it
      needs lifting to a lighter rose to stay above 4.5:1 */
   --dl-color-accent-text: light-dark(#cc385a, #e8607e);
@@ -66,6 +58,25 @@
      what carried shapes turn while a target's reach meets them */
   --dl-color-goo: var(--dl-color-accent);
   --dl-color-goo-plain: var(--dl-color-fg);
+}
+
+/* and what's the same in both */
+:root {
+  /* the one accent: Best Seat's rose */
+  --dl-color-accent: #cc385a;
+  /* text or icons sitting on the accent (4.9:1 with the rose) */
+  --dl-color-accent-contrast: #ffffff;
+
+  /* how far a field's edge fades. Drawn twice, so the line itself stays clear */
+  --dl-edge-blur: .45px;
+  /* and the least any edge may fade, for the ones with a softness of their own (Safari, below) */
+  --dl-edge-least: 0px;
+
+  /* the corners of a field (44px) and of a small button (36px). Goo has no hard start to its corners, they ease in from
+     the straight, so whatever sits beside it is given the same corner; without corner-shape, a round one close to it */
+  --dl-radius-field: 13px;
+  --dl-radius-small: 10.5px;
+  --dl-corner: round;
 }
 
 [data-dl-theme="light"] {
@@ -106,8 +117,9 @@
 /* Safari (this font is only there) rounds a shadow's fade down to a whole pixel, so anything finer isn't drawn at all and a
    field would lose its edge. It gets the whole pixel, in a lighter ink so the line looks no heavier than it does elsewhere */
 @supports (font: -apple-system-body) {
-  :root {
-    --dl-edge-blur: 1px; --dl-edge-least: 1px;
+  :root { --dl-edge-blur: 1px; --dl-edge-least: 1px; }
+  :root,
+  [data-dl-theme] {
     --dl-color-edge-soft: light-dark(color-mix(in srgb, var(--dl-color-fg) 70%, transparent), color-mix(in srgb, var(--dl-color-fg) 58%, transparent));
   }
 }

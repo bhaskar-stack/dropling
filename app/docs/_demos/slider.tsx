@@ -67,7 +67,7 @@ function Chapters() {
 
 export function Demos() {
   return (
-    <DemoStage scenes={[
+    <DemoStage phone={180} scenes={[
       { name: "Tip", demo: <Fill><TipSlider /></Fill> },
       { name: "Plain", demo: <Volume /> },
       { name: "Chapters", demo: <Chapters /> },

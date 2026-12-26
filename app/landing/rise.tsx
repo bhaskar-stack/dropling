@@ -35,11 +35,12 @@ function setStage() {
   const win = document.querySelector<HTMLElement>(".land .window");
   if (!win) return null;
   const land = win.closest<HTMLElement>(".land")!, slot = win.parentElement!, [side, page] = all(".window-body > *", win), bar = land.querySelector<HTMLElement>(".land-bar")!, head = bar.parentElement!;
-  const pad = parseFloat(getComputedStyle(slot).paddingTop), narrow = innerWidth < 1024, thin = side.offsetWidth;
-  const leaving = all(".land-first > *", land), nav = bar.querySelector<HTMLElement>(".land-nav")!, inner = all(":scope > header > *", win), docs = bar.querySelector<HTMLElement>(".land-docs")!, right = bar.querySelector<HTMLElement>(".land-right")!;
+  const room = getComputedStyle(slot), pad = parseFloat(room.paddingTop), aside = parseFloat(room.paddingLeft), narrow = innerWidth < 1024, thin = side.offsetWidth, tall = slot.offsetHeight;
+  const leaving = all(".land-first > *", land), nav = bar.querySelector<HTMLElement>(".land-nav")!, inner = all(":scope > header > *", win), docs = bar.querySelector<HTMLElement>(".land-docs")!, name = bar.firstElementChild as HTMLElement;
   const swap = pour(bar.querySelector<HTMLElement>(".land-swap")!);
   let below = false;
-  const touched = [win, side, nav, docs, right, ...inner, ...leaving];
+  const touched = [win, side, nav, docs, name, ...inner, ...leaving];
+  slot.style.height = `${tall}px`;                                                     // its place stays open for it while it's away
   land.toggleAttribute("data-moving", true);
   return {
     side, page,
@@ -49,21 +50,21 @@ function setStage() {
       const r = slot.getBoundingClientRect(), W = innerWidth, H = innerHeight, mix = (a: number, b: number) => a + (b - a) * p, top = mix(below ? H : r.top + pad, -1);
       /* a pixel past the screen on every side, so its border is gone when it gets there */
       Object.assign(win.style, {
-        position: "fixed", zIndex: "40", left: `${mix(r.left + pad, -1)}px`, top: `${top}px`,
-        width: `${mix(r.width - pad * 2, W + 2)}px`, height: `${mix(r.height - pad * 2, H + 2)}px`, borderRadius: `${CORNER * (1 - p)}px`,
+        position: "fixed", zIndex: "40", left: `${mix(r.left + aside, -1)}px`, top: `${top}px`,
+        width: `${mix(r.width - aside * 2, W + 2)}px`, height: `${mix(r.height - pad * 2, H + 2)}px`, borderRadius: `${CORNER * (1 - p)}px`,
       });
       if (!narrow && thin < 256) side.style.width = `${mix(224, 256)}px`;
       for (const e of leaving) { e.style.opacity = String(between(1 - p * 1.5)); e.style.translate = `0 ${-28 * p}px`; }
       nav.style.opacity = String(between(1 - p * 2.4));
       for (const e of inner) e.style.opacity = String(between(1 - p * 1.7));     // its own bar gives way to the one it's coming up under
       docs.style.opacity = String(between(p * 2.4 - 1.4)); docs.style.visibility = "visible";
-      if (narrow) right.style.paddingRight = `${40 * p}px`;                        // where the menu button will be
+      if (narrow) name.style.translate = `${44 * p}px 0`;                            // the menu button will be to the left of it
       head.toggleAttribute("data-met", top < head.offsetHeight);
       swap.put(t);
     },
     clear() {
-      for (const e of touched) for (const k of ["position", "z-index", "left", "top", "width", "height", "border-radius", "opacity", "translate", "visibility", "padding-right"]) e.style.removeProperty(k);
-      swap.clear(); head.removeAttribute("data-met"); land.removeAttribute("data-moving");
+      for (const e of touched) for (const k of ["position", "z-index", "left", "top", "width", "height", "border-radius", "opacity", "translate", "visibility"]) e.style.removeProperty(k);
+      slot.style.height = ""; swap.clear(); head.removeAttribute("data-met"); land.removeAttribute("data-moving");
     },
   };
 }

@@ -28,9 +28,9 @@ export const metadata: Metadata = {
    is set before anything shows, so the page never flashes the other
    one and the theme switch is drawn on the right side. A saved demo colour is
    applied the same way, except on the overview and the landing that shows it, which stay black and white
-   (PlainColours keeps that right from then on). Keep the keys in step with THEME_KEY and ACCENT_KEY
-   in app/docs/_shell/preferences.tsx. */
-const THEME_SCRIPT = `try{var d=document.documentElement,t=localStorage.getItem("dl-theme");if(t!=="light"&&t!=="dark")t="dark";d.setAttribute("data-dl-theme",t);if(location.pathname==="/"||location.pathname==="/overview")d.setAttribute("data-site-plain","");var a=JSON.parse(localStorage.getItem("dl-accent")||"null");if(a&&a.vars){for(var k in a.vars)if(k.indexOf("--dl-color-")===0)d.style.setProperty(k,a.vars[k]);d.setAttribute("data-site-accent",String(a.name))}}catch(e){}`;
+   (PlainColours keeps that right from then on). Keep the keys in step with THEME_KEY
+   in engines/theme-switcher.js and ACCENT_KEY in app/docs/_shell/preferences.tsx. */
+const THEME_SCRIPT = `try{var d=document.documentElement,t=localStorage.getItem("dl-theme");if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";if(t!=="light"&&t!=="dark")t="dark";d.setAttribute("data-dl-theme",t);if(location.pathname==="/"||location.pathname==="/overview")d.setAttribute("data-site-plain","");var a=JSON.parse(localStorage.getItem("dl-accent")||"null");if(a&&a.vars){for(var k in a.vars)if(k.indexOf("--dl-color-")===0)d.style.setProperty(k,a.vars[k]);d.setAttribute("data-site-accent",String(a.name))}}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

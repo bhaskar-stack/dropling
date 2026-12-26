@@ -54,7 +54,7 @@ function Meeting() {
 
 export function Demos() {
   return (
-    <DemoStage tall scenes={[
+    <DemoStage tall phone={200} scenes={[
       { name: "Cinema", demo: <Cinema /> },
       { name: "Meeting", demo: <Meeting /> },
       { name: "Disabled", demo: <GroupSelect aria-label="Seats" rows={SEATS.slice(0, 2)} rowLabels={SEAT_ROWS} size={2} defaultValue="D6" disabled className={FITS} /> },
