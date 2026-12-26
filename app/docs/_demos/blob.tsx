@@ -111,7 +111,7 @@ function NameIt() {
 export function Demos() {
   return (
     <>
-      <DemoStage tall scenes={[
+      <DemoStage tall phone={394} scenes={[
         { name: "Playground", demo: <Playground /> },
         { name: "Family", demo: <Family /> },
         { name: "Thread", demo: <Thread /> },

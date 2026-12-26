@@ -60,7 +60,7 @@ function Photos() {
 
 export function Demos() {
   return (
-    <DemoStage tall scenes={[
+    <DemoStage tall phone={434} scenes={[
       { name: "Inbox", demo: <Inbox /> },
       { name: "Photos", demo: <Photos /> },
       { name: "Disabled", demo: <DropTarget aria-label="Inbox" className="w-80" items={MAIL.slice(0, 2)} targets={[{ id: "a", label: "Archive", icon: ARCHIVE }, { id: "t", label: "Trash", icon: TRASH }]} onDrop={() => {}} disabled /> },

@@ -105,7 +105,7 @@ function Room() {
 
 export function Demos() {
   return (
-    <DemoStage scenes={[
+    <DemoStage phone={220} scenes={[
       { name: "Sign in", demo: <Verify /> },
       { name: "Wrong code", demo: <Wrong /> },
       { name: "PIN", demo: <Pin /> },

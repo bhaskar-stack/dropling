@@ -25,7 +25,7 @@ const PICKS: SortableItem[] = [
 
 export function Demos() {
   return (
-    <DemoStage scenes={[
+    <DemoStage phone={320} scenes={[
       { name: "Trip", demo: <Trip /> },
       { name: "Wishlist", demo: <div className="w-72"><SortableList aria-label="Wishlist, most wanted first" defaultValue={PICKS} /></div> },
       { name: "Disabled", demo: <div className="w-72"><SortableList aria-label="Stops" defaultValue={STOPS.slice(0, 3).map((s) => ({ id: s, name: s }))} disabled /></div> },

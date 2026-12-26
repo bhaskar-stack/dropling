@@ -336,7 +336,7 @@ function Board() {
 
 export function Demos() {
   return (
-    <DemoStage tall roomy scenes={[
+    <DemoStage tall roomy phone={522} scenes={[
       { name: "Week", demo: <Week /> },
       { name: "Settings", demo: <Settings /> },
       { name: "Board", demo: <Board /> },

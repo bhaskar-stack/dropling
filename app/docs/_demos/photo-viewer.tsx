@@ -124,7 +124,7 @@ function Receipts() {
 
 export function Demos() {
   return (
-    <DemoStage tall roomy scenes={[
+    <DemoStage tall roomy phone={482} scenes={[
       { name: "Album", demo: <Album /> },
       { name: "Chat", demo: <Chat /> },
       { name: "Stay", demo: <Stay /> },

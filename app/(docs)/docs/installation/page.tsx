@@ -53,7 +53,7 @@ export default function Installation() {
 
       <Section id="yours" title="Make it yours">
         <p className={text}>
-          Light and dark follow the system. To keep one, set <Code>data-dl-theme=&quot;light&quot;</Code> or <Code>&quot;dark&quot;</Code> on any element, and everything inside it follows. To use your own colours, set these after the import:
+          Light and dark follow the system. To keep one, set <Code>data-dl-theme=&quot;light&quot;</Code> or <Code>&quot;dark&quot;</Code> on any element, and everything inside it follows. To use your own colours, set these on <Code>:root, [data-dl-theme]</Code> after the import:
         </p>
         <dl className="grid gap-x-6 gap-y-1 text-sm sm:grid-cols-[auto_1fr] sm:gap-y-2.5">
           {TOKENS.map(([name, does]) => <Fragment key={name}><dt className="font-mono text-[12.5px] leading-5">{name}</dt><dd className="mb-2 text-muted sm:mb-0">{does}</dd></Fragment>)}

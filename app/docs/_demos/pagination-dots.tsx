@@ -167,7 +167,7 @@ function Autoplay() {
 
 export function Demos() {
   return (
-    <DemoStage roomy scenes={[
+    <DemoStage roomy phone={411} scenes={[
       { name: "Workout", demo: <Workout /> },
       { name: "Gallery", demo: <Gallery /> },
       { name: "Autoplay", demo: <Autoplay /> },

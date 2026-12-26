@@ -21,7 +21,7 @@ const SPRINT: ChipSet[] = [
 
 export function Demos() {
   return (
-    <DemoStage tall scenes={[
+    <DemoStage tall phone={342} scenes={[
       { name: "Guests", demo: <ChipGroup aria-label="Guests" defaultValue={GUESTS} className="w-80" /> },
       { name: "Sprint", demo: <ChipGroup aria-label="Sprint" defaultValue={SPRINT} className="w-80" /> },
       { name: "Disabled", demo: <ChipGroup aria-label="Guests" defaultValue={GUESTS} className="w-80" disabled /> },

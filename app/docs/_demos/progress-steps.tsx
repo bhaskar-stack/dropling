@@ -108,7 +108,7 @@ function Recipe() {
 
 export function Demos() {
   return (
-    <DemoStage
+    <DemoStage phone={368}
       scenes={[
         { name: "Checkout", demo: <Checkout /> },
         { name: "Deploy", demo: <Deploy /> },

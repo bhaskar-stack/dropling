@@ -71,7 +71,7 @@ function Delivery() {
 
 export function Demos() {
   return (
-    <DemoStage scenes={[
+    <DemoStage phone={166} scenes={[
       { name: "Billing", demo: <Billing /> },
       { name: "Calendar", demo: <CalendarView /> },
       { name: "Unavailable", demo: <Delivery /> },

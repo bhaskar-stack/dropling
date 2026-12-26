@@ -9,5 +9,14 @@
 .window-body > * { overflow: hidden; overscroll-behavior: auto; }   /* where it can't scroll, or has no more to, the landing does */
 @media (hover: hover) { .window[data-scrolls] .window-body > * { overflow-y: auto; } }
 .window-page { flex: 1; min-width: 0; }
+/* On a phone it's never scrolled in, so rather than being cut off wherever the screen's height falls, it ends under its first
+   card, with the same room there as at the sides. The other cards are laid out below, out of sight, so they're ready in their
+   places when it opens (rise.tsx). */
+@media (max-width: 639px) {
+  .land:not([data-moving]) .window { height: auto; }
+  .land:not([data-moving]) .window-page > * { padding-bottom: 16px; }
+  .land:not([data-moving]) .window .bento { position: relative; }
+  .land:not([data-moving]) .window .bento-card:nth-child(n + 2) { position: absolute; top: 100%; inset-inline: 0; visibility: hidden; }
+}
 /* the frame's margins would cost a small laptop the page's five columns; the sidebar has the room to give */
 @media (min-width: 1024px) and (max-width: 1340px) { .window-body > aside { width: 224px; } }

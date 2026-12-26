@@ -132,7 +132,7 @@ function Guests() {
 
 export function Demos() {
   return (
-    <DemoStage scenes={[
+    <DemoStage phone={260} scenes={[
       { name: "Team", demo: <AvatarGroup people={TEAM} size={44} /> },
       { name: "Waitlist", demo: <Waitlist /> },
       { name: "Editing", demo: <Editing /> },
