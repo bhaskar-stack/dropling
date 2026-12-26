@@ -1,0 +1,124 @@
+/*
+  Theme Switcher. A row of cards, each a small page in its own theme, with a
+  name under it; the picked name sits on ink that travels between them on goo
+  (engines/segmented-control.js). Or, for a header, a pill of icons with the
+  same ink. The rules at the end are for the page while the new theme spreads
+  over it (engines/theme-reveal.js).
+*/
+
+.dl-theme-switcher {
+  --dl-theme-switcher-ink: var(--dl-color-ink);
+  --dl-theme-switcher-on-ink: var(--dl-color-ink-contrast);
+  --dl-theme-switcher-text: var(--dl-color-muted);
+  --dl-theme-switcher-width: 176px;   /* a card, at most; three share the room when there's less */
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  justify-content: center;
+  gap: clamp(10px, 3%, 20px);
+  max-width: 100%;
+}
+
+.dl-theme-switcher-option {
+  flex: 0 1 var(--dl-theme-switcher-width);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--dl-theme-switcher-text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dl-theme-switcher-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 184 / 132;
+  overflow: hidden;
+  border-radius: 14px;
+  corner-shape: var(--dl-corner);
+  transition: scale .3s cubic-bezier(.3, .8, .3, 1);
+}
+/* the edge, over the page, since a light card on a light page has none of its own */
+.dl-theme-switcher-card::after { content: ""; position: absolute; inset: 0; border: 1px solid color-mix(in srgb, var(--dl-color-fg) 16%, transparent); border-radius: inherit; corner-shape: inherit; }
+.dl-theme-switcher-option:active .dl-theme-switcher-card { scale: .975; }
+
+/* the page in the card. Both themes' colours are named here rather than read from the tokens, so the cards are right wherever yours are set: a build
+   may settle a light-dark() pair of your own once, at the top of the page, and then both cards would show the same side */
+.dl-theme-switcher-page {
+  position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+  --bg: var(--dl-theme-switcher-light-bg, #ffffff); --fg: var(--dl-theme-switcher-light-fg, #0a0a0a); --lift: var(--bg); --print: .145;
+}
+.dl-theme-switcher-page[data-mode="dark"] { --bg: var(--dl-theme-switcher-dark-bg, #0a0a0a); --fg: var(--dl-theme-switcher-dark-fg, #f5f5f5); --lift: color-mix(in srgb, var(--fg) 28%, var(--bg)); --print: .97; }
+.dl-theme-switcher-page .bg { fill: var(--bg); }
+.dl-theme-switcher-page .fg { fill: var(--fg); }
+.dl-theme-switcher-page .tint { fill: color-mix(in srgb, var(--fg) 8%, var(--bg)); }
+.dl-theme-switcher-page .lift { fill: var(--lift); }
+.dl-theme-switcher-page .soft { fill: color-mix(in srgb, var(--fg) 26%, var(--bg)); }
+.dl-theme-switcher-page .faint { fill: color-mix(in srgb, var(--fg) 15%, var(--bg)); }
+/* your ink where it's a colour. Where it's black or white it turns over with the theme, as it does on the real page */
+.dl-theme-switcher-page .ink { fill: var(--fg); }
+@supports (color: oklch(from red calc(l + c) c h)) {
+  .dl-theme-switcher-page .ink { fill: oklch(from var(--dl-color-ink) calc(l * clamp(0, (c - .03) * 1000, 1) + var(--print) * (1 - clamp(0, (c - .03) * 1000, 1))) c h); }
+}
+/* the slider's value: in the thumb, and up out of it on the card that's picked or that you're on */
+.dl-theme-switcher-page .value { transform-box: fill-box; transform-origin: 50% 100%; transform: scale(.5); transition: transform .6s cubic-bezier(.3, 1.35, .4, 1); }
+.dl-theme-switcher-option[aria-checked="true"] .value,
+.dl-theme-switcher-option:focus-visible .value { transform: translateY(-13.5px); }
+@media (hover: hover) { .dl-theme-switcher-option:hover .value { transform: translateY(-13.5px); } }
+
+.dl-theme-switcher-name {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  padding: 4px 12px;
+  border-radius: 12px;
+  white-space: nowrap;
+  transition: color .2s ease .06s;
+}
+.dl-theme-switcher-option:hover { color: var(--dl-color-fg); }
+.dl-theme-switcher-option[aria-checked="true"] .dl-theme-switcher-name { color: var(--dl-theme-switcher-on-ink); }
+
+.dl-theme-switcher-goo { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.dl-theme-switcher-goo g { fill: var(--dl-theme-switcher-ink); stroke: var(--dl-theme-switcher-ink); }
+.dl-theme-switcher-neck { fill: none; stroke-linecap: round; }
+/* before the engine starts: the picked name paints its own */
+.dl-theme-switcher:not([data-mounted]) .dl-theme-switcher-option[aria-checked="true"] .dl-theme-switcher-name { background: var(--dl-theme-switcher-ink); }
+
+/* icons alone */
+.dl-theme-switcher[data-look="icons"] {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--dl-color-fg) 7%, var(--dl-color-ground, transparent));
+  vertical-align: middle;
+}
+.dl-theme-switcher[data-look="icons"] .dl-theme-switcher-option { flex: none; }
+.dl-theme-switcher[data-look="icons"] .dl-theme-switcher-name { display: grid; place-items: center; width: 36px; height: 30px; padding: 0; border-radius: 13px; }
+.dl-theme-switcher[data-look="icons"] svg:not(.dl-theme-switcher-goo) { width: 17px; height: 17px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dl-theme-switcher-card, .dl-theme-switcher-name, .dl-theme-switcher-page .value { transition: none; }
+}
+
+/* while the new theme spreads: no cross-fade of the browser's own, and nothing fades at its own pace, so the edge is the only
+   place anything changes. What you picked it with carries on; keep anything else moving with data-dl-theme-keep. */
+html[data-dl-theme-switching]::view-transition-old(root),
+html[data-dl-theme-switching]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html[data-dl-theme-switching] :not(.dl-theme-switcher, .dl-theme-switcher *, [data-dl-theme-keep], [data-dl-theme-keep] *),
+html[data-dl-theme-switching] :not(.dl-theme-switcher, .dl-theme-switcher *, [data-dl-theme-keep], [data-dl-theme-keep] *)::before,
+html[data-dl-theme-switching] :not(.dl-theme-switcher, .dl-theme-switcher *, [data-dl-theme-keep], [data-dl-theme-keep] *)::after { transition: none !important; }

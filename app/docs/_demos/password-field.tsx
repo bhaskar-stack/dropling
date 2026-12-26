@@ -95,7 +95,7 @@ function SignIn() {
 
 export function Demos() {
   return (
-    <DemoStage scenes={[
+    <DemoStage phone={298} scenes={[
       { name: "Sign up", demo: <SignUp /> },
       { name: "Rules", demo: <Rules /> },
       { name: "Suggest", demo: <Generate /> },

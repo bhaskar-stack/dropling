@@ -411,32 +411,32 @@ function Tile({ icon, label, value }: { icon: typeof Timer02Icon; label: string;
 
 
 export function SwarmDemos() {
-  return <DemoStage tall scenes={[{ name: "States", demo: <States material="swarm" /> }, { name: "Research", demo: <Research /> }]} />;
+  return <DemoStage tall phone={435} scenes={[{ name: "States", demo: <States material="swarm" /> }, { name: "Research", demo: <Research /> }]} />;
 }
 export function TaffyDemos() {
-  return <DemoStage tall scenes={[{ name: "States", demo: <States material="taffy" /> }, { name: "Call", demo: <Call /> }]} />;
+  return <DemoStage tall phone={408} scenes={[{ name: "States", demo: <States material="taffy" /> }, { name: "Call", demo: <Call /> }]} />;
 }
 export function SpikeDemos() {
-  return <DemoStage tall scenes={[{ name: "States", demo: <States material="spike" /> }, { name: "Dictation", demo: <Dictate /> }]} />;
+  return <DemoStage tall phone={456} scenes={[{ name: "States", demo: <States material="spike" /> }, { name: "Dictation", demo: <Dictate /> }]} />;
 }
 export function UrchinDemos() {
-  return <DemoStage tall scenes={[{ name: "States", demo: <States material="urchin" /> }, { name: "Heating", demo: <Warm /> }]} />;
+  return <DemoStage tall phone={412} scenes={[{ name: "States", demo: <States material="urchin" /> }, { name: "Heating", demo: <Warm /> }]} />;
 }
 export function ShellDemos() {
-  return <DemoStage tall scenes={[{ name: "States", demo: <States material="shell" /> }, { name: "Find", demo: <Find /> }]} />;
+  return <DemoStage tall phone={442} scenes={[{ name: "States", demo: <States material="shell" /> }, { name: "Find", demo: <Find /> }]} />;
 }
 export function BeadDemos() {
-  return <DemoStage tall scenes={[{ name: "States", demo: <States material="bead" /> }, { name: "Chat", demo: <Chat /> }]} />;
+  return <DemoStage tall phone={408} scenes={[{ name: "States", demo: <States material="bead" /> }, { name: "Chat", demo: <Chat /> }]} />;
 }
 export function LavaDemos() {
-  return <DemoStage tall scenes={[{ name: "States", demo: <States material="lava" /> }, { name: "Meeting", demo: <Meeting /> }]} />;
+  return <DemoStage tall phone={408} scenes={[{ name: "States", demo: <States material="lava" /> }, { name: "Meeting", demo: <Meeting /> }]} />;
 }
 export function HuddleDemos() {
-  return <DemoStage tall scenes={[{ name: "States", demo: <States material="huddle" /> }, { name: "Dinner", demo: <Evening /> }]} />;
+  return <DemoStage tall phone={448} scenes={[{ name: "States", demo: <States material="huddle" /> }, { name: "Dinner", demo: <Evening /> }]} />;
 }
 export function GlazeDemos() {
-  return <DemoStage tall scenes={[{ name: "States", demo: <States material="glaze" /> }, { name: "Kitchen", demo: <Kitchen /> }]} />;
+  return <DemoStage tall phone={432} scenes={[{ name: "States", demo: <States material="glaze" /> }, { name: "Kitchen", demo: <Kitchen /> }]} />;
 }
 export function KnotDemos() {
-  return <DemoStage tall scenes={[{ name: "States", demo: <States material="knot" /> }, { name: "Billing", demo: <Bill /> }]} />;
+  return <DemoStage tall phone={432} scenes={[{ name: "States", demo: <States material="knot" /> }, { name: "Billing", demo: <Bill /> }]} />;
 }

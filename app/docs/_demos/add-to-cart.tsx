@@ -61,7 +61,7 @@ function AddOns() {
 
 export function Demos() {
   return (
-    <DemoStage tall scenes={[
+    <DemoStage tall phone={412} scenes={[
       { name: "Shop", demo: <Shop /> },
       { name: "Add-ons", demo: <AddOns /> },
       { name: "Sold out", demo: <Shop soldOut /> },

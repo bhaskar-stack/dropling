@@ -49,7 +49,7 @@ Copy the example from the component's page and change it. It's checked against t
 Override the tokens after importing them. Don't edit colours inside `dropling/`.
 
 ```css
-:root {
+:root, [data-dl-theme] {
   --dl-color-accent: light-dark(#1f6b4a, #5fbf92);          /* what's on or picked */
   --dl-color-accent-contrast: light-dark(#ffffff, #0a0a0a); /* text on the accent */
   --dl-color-accent-text: light-dark(#1f6b4a, #5fbf92);     /* the accent as text */
@@ -60,7 +60,7 @@ Override the tokens after importing them. Don't edit colours inside `dropling/`.
 - `--dl-color-ink` and `--dl-color-ink-contrast` are the main shapes, such as a slider's thumb, and the text on them.
 - `--dl-color-bg`, `--dl-color-surface`, `--dl-color-fg`, `--dl-color-muted` and `--dl-color-line` are the page. Point them at the project's own variables if it has them.
 - Text takes the page's font. The few small labels in mono use `--dl-font-mono`.
-- Light and dark follow the system. If the project has its own theme switch, set `data-dl-theme="light"` or `"dark"` along with it, usually on `<html>`.
+- Light and dark follow the system. If the project has its own theme switch, set `data-dl-theme="light"` or `"dark"` along with it, usually on `<html>`. It can go on part of a page too: give that part its own background and text colour, and keep both selectors above so your colours turn over there as well.
 - Check contrast after a change: 4.5:1 for text, 3:1 for a control's edges and state.
 
 ## Leave these as they are

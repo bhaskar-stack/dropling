@@ -74,7 +74,7 @@ function Unavailable() {
 
 export function Demos() {
   return (
-    <DemoStage scenes={[
+    <DemoStage phone={248} scenes={[
       { name: "Shipping", demo: <Shipping /> },
       { name: "Row", demo: <Row /> },
       { name: "Unset", demo: <Unset /> },

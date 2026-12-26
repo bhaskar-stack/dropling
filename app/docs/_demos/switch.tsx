@@ -74,7 +74,7 @@ function Controlled() {
 
 export function Demos() {
   return (
-    <DemoStage scenes={[
+    <DemoStage phone={355} scenes={[
       { name: "Settings", demo: <Preferences /> },
       { name: "Controlled", demo: <Controlled /> },
       { name: "Sizes", demo: (

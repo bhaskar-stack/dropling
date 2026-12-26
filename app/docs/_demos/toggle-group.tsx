@@ -70,7 +70,7 @@ const INCLUDED = ["Wi-Fi", "Breakfast", "Parking", "Late checkout"].map((m) => (
 
 export function Demos() {
   return (
-    <DemoStage scenes={[
+    <DemoStage phone={370} scenes={[
       { name: "Alarm", demo: <Alarm /> },
       { name: "Toolbar", demo: <Toolbar /> },
       { name: "Delivery", demo: <Delivery /> },

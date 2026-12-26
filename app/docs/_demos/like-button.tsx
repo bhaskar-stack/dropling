@@ -68,7 +68,7 @@ function Song() {
 
 export function Demos() {
   return (
-    <DemoStage scenes={[
+    <DemoStage phone={368} scenes={[
       { name: "Post", demo: <Post /> },
       { name: "Comments", demo: <Comments /> },
       { name: "Song", demo: <Song /> },

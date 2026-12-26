@@ -85,7 +85,7 @@ function Hashtags() {
 
 export function Demos() {
   return (
-    <DemoStage scenes={[
+    <DemoStage phone={192} scenes={[
       { name: "Recipients", demo: <Recipients /> },
       { name: "Skills", demo: <Skills /> },
       { name: "Labels", demo: <Labels /> },
