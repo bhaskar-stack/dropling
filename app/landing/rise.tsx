@@ -118,6 +118,10 @@ function arrive(to: string) {
   const was = path;
   path = to;
   if (was && was !== to) document.documentElement.setAttribute("data-been", "");     // the landing only makes an entrance once (landing.css)
+  /* A page you go to opens at its top. While a new one is still coming it's too short to scroll, so it looks as if it's there
+     already, and then the browser puts it as far down as the page you left. Going back or forward still finds your place */
+  if (was && was !== to && back !== to && !location.hash) scrollTo({ top: 0, behavior: "instant" });
+  back = "";
   const asked = arrived;
   arrived = null;
   if (DOCS.test(to) && was === "/") {
@@ -142,6 +146,8 @@ function arrive(to: string) {
   asked?.();
 }
 
+let back = "";   // where the browser's Back or Forward button is taking you
+const popped = () => { note(); back = location.pathname; };
 const note = () => { if (DOCS.test(path)) keep = { page: path === "/overview" ? scrollY : 0, side: document.querySelector("[data-docs-side]")?.scrollTop ?? 0 }; };
 
 function onClick(e: MouseEvent) {
@@ -160,8 +166,8 @@ export function Rise() {
   useLayoutEffect(() => { arrive(here); }, [here]);
   useEffect(() => {
     router = route;
-    addEventListener("click", onClick, true); addEventListener("popstate", note, true);
-    return () => { removeEventListener("click", onClick, true); removeEventListener("popstate", note, true); };
+    addEventListener("click", onClick, true); addEventListener("popstate", popped, true);
+    return () => { removeEventListener("click", onClick, true); removeEventListener("popstate", popped, true); };
   }, [route]);
   return null;
 }

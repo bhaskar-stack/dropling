@@ -205,8 +205,9 @@ let latest = 0;   // a quick second pick takes over from the first, which mustn'
  * @param {() => void} change  makes the change, there and then
  * @param {Element | null} [from]  what it comes out of; without one the theme just changes
  * @param {"ripple" | "drop" | "none"} [look]
+ * @param {(look: "ripple" | "drop") => void} [begun]  told as it sets off, for a sound to go with it. Not when the theme just changes
  */
-export function revealTheme(change, from, look = "ripple") {
+export function revealTheme(change, from, look = "ripple", begun = undefined) {
   if (!from || look === "none" || reduced() || typeof document.startViewTransition !== "function") { change(); return; }
   if (look === "ripple" && !prepareRipple()) look = "drop";
   const html = document.documentElement, mine = ++latest;
@@ -215,6 +216,16 @@ export function revealTheme(change, from, look = "ripple") {
   showing?.cancel();   // Safari would hold the last one's end over this one's first frame
   html.setAttribute(MARK, look);
   const seen = document.startViewTransition(change);
+  /* While it spreads, what's on the screen is a picture of the page, and a press on it reaches nothing. So a press is the end of
+     the show: the new theme is there at once, and the press lands on what was under it */
+  const pressed = (/** @type {MouseEvent} */ e) => {
+    if (e.target !== html) return;
+    e.stopPropagation();
+    const land = () => document.elementFromPoint(e.clientX, e.clientY)?.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, composed: true, detail: 1, clientX: e.clientX, clientY: e.clientY, view: window }));
+    seen.finished.then(land, land);
+    seen.skipTransition();
+  };
+  addEventListener("click", pressed, true);
   seen.ready.then(() => {
     if (mine !== latest) return;
     const ripple = look === "ripple";
@@ -222,8 +233,10 @@ export function revealTheme(change, from, look = "ripple") {
       duration: ripple ? RIPPLE_MS : DROP_MS, easing: "linear", fill: "both", pseudoElement: "::view-transition-new(root)",
     });
     if (ripple) bend(x, y);
+    begun?.(ripple ? "ripple" : "drop");
   }, () => {});
   seen.finished.finally(() => {
+    removeEventListener("click", pressed, true);
     if (mine !== latest) return;
     html.removeAttribute(MARK);
     showing?.cancel();

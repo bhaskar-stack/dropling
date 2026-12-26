@@ -19,7 +19,8 @@ import { mount } from "../../core/mount.js";
 import { rovingIndex } from "../../core/roving.js";
 import { segmentedControl } from "../../engines/segmented-control.js";
 import { prepareRipple, revealTheme } from "../../engines/theme-reveal.js";
-import { THEME_KEY, pickedTheme, setTheme, watchTheme } from "../../engines/theme-switcher.js";
+import { themeSound } from "../../engines/theme-sound.js";
+import { THEME_KEY, pickedTheme, setTheme, shownAs, watchTheme } from "../../engines/theme-switcher.js";
 import "./theme-switcher.css";
 
 export type Theme = "light" | "dark" | "system";
@@ -29,6 +30,8 @@ export interface ThemeSwitcherProps {
   look?: "cards" | "icons";
   /** How the new theme arrives: soft light that bends the page as it passes, a drop of goo with a clean edge, or no show at all. */
   reveal?: "ripple" | "drop" | "none";
+  /** Let it be heard: true, or how loud from 0 to 1. The ripple is a warm chord that swells and fades, and the drop is one wet plop. Both rise into a light theme and sink into a dark one. */
+  sound?: boolean | number;
   /** Which to offer, in order. */
   themes?: Theme[];
   /** What each is called, for another language. */
@@ -52,7 +55,7 @@ export { themeScript } from "../../engines/theme-switcher.js";
  * The theme, for a control of your own: what's picked (null until the page is running), and a way to pick.
  * Pass the element it was picked with, and the new theme comes out of it.
  */
-export function useTheme({ reveal = "ripple", storageKey = THEME_KEY }: Pick<ThemeSwitcherProps, "reveal" | "storageKey"> = {}) {
+export function useTheme({ reveal = "ripple", sound = false, storageKey = THEME_KEY }: Pick<ThemeSwitcherProps, "reveal" | "sound" | "storageKey"> = {}) {
   const subscribe = useCallback((fn: () => void) => watchTheme(fn, storageKey), [storageKey]);
   /* the server can't know the pick, so nothing is marked until the page is running */
   const theme = useSyncExternalStore(subscribe, () => pickedTheme(storageKey), () => null);
@@ -63,14 +66,14 @@ export function useTheme({ reveal = "ripple", storageKey = THEME_KEY }: Pick<The
     return () => clearTimeout(t);
   }, [reveal]);
   /* all of it drawn before the browser looks, or the reveal would show the old theme arriving */
-  const pick = (next: Theme, from?: Element | null) => revealTheme(() => flushSync(() => setTheme(next, storageKey)), from, reveal);
+  const pick = (next: Theme, from?: Element | null) => revealTheme(() => flushSync(() => setTheme(next, storageKey)), from, reveal, themeSound(shownAs(next), sound));
   return [theme, pick] as const;
 }
 
 const NAMES: Record<Theme, string> = { light: "Light", dark: "Dark", system: "System" };
 
 export function ThemeSwitcher({
-  look = "cards", reveal = "ripple", themes = ["light", "dark", "system"], labels, value, onValueChange, storageKey = THEME_KEY,
+  look = "cards", reveal = "ripple", sound = false, themes = ["light", "dark", "system"], labels, value, onValueChange, storageKey = THEME_KEY,
   className = "", style, "aria-label": label, "aria-labelledby": labelledby,
 }: ThemeSwitcherProps) {
   const [saved] = useTheme({ reveal, storageKey });
@@ -96,7 +99,7 @@ export function ThemeSwitcher({
     revealTheme(() => flushSync(() => {
       if (value === undefined) setTheme(next, storageKey);
       onValueChange?.(next);
-    }), buttons()[i]?.firstElementChild, reveal);
+    }), buttons()[i]?.firstElementChild, reveal, themeSound(shownAs(next), sound));
   };
   const at = current ? themes.indexOf(current) : -1;
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
