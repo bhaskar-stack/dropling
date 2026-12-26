@@ -38,8 +38,9 @@ export interface Scene {
 /** tall: for a component that grows a long way down. roomy: 80px more, for scenes whose card holds a list or
     a panel that reads cramped at the usual height (the card grows to match, so it still sits 41px clear).
     phone: how tall the tallest scene is on a phone, in px, with the padding round it.
+    corner: a control for every scene, at the top left, across from the colours.
     foot: a control of the demo's own, where the scenes would be, for when there's only one. */
-export function DemoStage({ scenes, tall = false, roomy = false, phone = 0, foot }: { scenes: Scene[]; tall?: boolean; roomy?: boolean; phone?: number; foot?: ReactNode }) {
+export function DemoStage({ scenes, tall = false, roomy = false, phone = 0, corner, foot }: { scenes: Scene[]; tall?: boolean; roomy?: boolean; phone?: number; corner?: ReactNode; foot?: ReactNode }) {
   const [name, setName] = useState(scenes[0].name);
   const scene = scenes.find((s) => s.name === name) ?? scenes[0];
   const box = useRef<HTMLDivElement>(null), [held, setHeld] = useState(phone);
@@ -49,7 +50,8 @@ export function DemoStage({ scenes, tall = false, roomy = false, phone = 0, foot
   };
   return (
     <div className="demo-stage relative flex flex-col rounded-2xl border border-line">
-      <div className="flex justify-end p-3 sm:absolute sm:top-0 sm:right-0 sm:z-10">
+      <div className="flex items-center justify-end p-3 sm:pointer-events-none sm:absolute sm:inset-x-0 sm:top-0 sm:z-10 sm:items-start sm:*:pointer-events-auto">
+        {corner && <div className="mr-auto">{corner}</div>}
         <AccentPicker />
       </div>
       {/* above the switcher on a phone, where a menu can come down over it */}
