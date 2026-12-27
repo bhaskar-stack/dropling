@@ -25,7 +25,7 @@ function FilledStar({ size = 14 }: { size?: number }) {
 }
 
 /* a file list: each row's ⋯ is a menu of what you can do to that file, and Move to opens a submenu of folders.
-   A deleted row pours into a bin by the count (Delete Items). */
+   A deleted row pours into a bin by the count (Delete Items), and the card closes up round the ones that are left. */
 const START = [
   { name: "Q3 plan.pdf", size: "2.4 MB", folder: "Plans", star: true },
   { name: "Brand kit.zip", size: "41 MB", folder: "Design", star: false },
@@ -43,6 +43,7 @@ const copyName = (name: string, taken: string[]) => {
 export function Files() {
   const [files, setFiles] = useState(START);
   const [said, setSaid] = useState("");
+  const [copied, setCopied] = useState("");   // the newest copy: its row opens up, so the card grows round it and doesn't jump
   const rows = useRef<HTMLUListElement>(null);
   /* deleting: a bin buds in at the top right, its lid swings open, the row goes in as goo, the lid shuts and
      the bin goes (Undo is Delete Items' own; here a delete is just a delete) */
@@ -54,12 +55,14 @@ export function Files() {
   };
   const act = (name: string, what: "star" | "copy" | "delete" | string) => {
     if (what === "delete") { melt(name); setSaid(""); return; }
+    const copy = what === "copy" ? copyName(name, files.map((f) => f.name)) : "";
+    if (copy) setCopied(copy);
     setFiles((fs) => {
       const i = fs.findIndex((f) => f.name === name);
       if (i < 0) return fs;
       if (what === "star") return fs.map((f, j) => (j === i ? { ...f, star: !f.star } : f));
       if (what === "copy") {
-        return [...fs.slice(0, i + 1), { ...fs[i], name: copyName(name, fs.map((f) => f.name)), star: false }, ...fs.slice(i + 1)];
+        return [...fs.slice(0, i + 1), { ...fs[i], name: copy, star: false }, ...fs.slice(i + 1)];
       }
       return fs.map((f, j) => (j === i ? { ...f, folder: what } : f));
     });
@@ -73,12 +76,13 @@ export function Files() {
         {said || `${files.length} ${files.length === 1 ? "file" : "files"}`}
       </span>
     }>
-      {/* five whole rows fit, never part of one. It scrolls once there are more than that, and only then: until it does, a menu may reach past its edge. A menu opens up or down to stay inside it (and the list scrolls
+      {/* as tall as its rows, up to five whole ones, never part of one, and never less than one, which is where it says there are
+          none left. It scrolls once there are more than that, and only then: until it does, a menu may reach past its edge. A menu opens up or down to stay inside it (and the list scrolls
           a little first, if it must). It reaches into the panel's padding at the sides, so a submenu fits beside a menu,
           and both slim down in a narrow frame so it still does */}
-      <ul ref={rows} className={`@container -mx-3 -my-3 flex h-[340px] flex-col px-3 [scrollbar-width:thin] ${files.length > 5 ? "overflow-y-auto" : ""}`}>
+      <ul ref={rows} className={`@container -mx-3 -my-3 flex max-h-[340px] min-h-[68px] flex-col px-3 [scrollbar-width:thin] ${files.length > 5 ? "overflow-y-auto" : ""}`}>
         {files.map((f) => (
-          <li key={f.name} data-file={f.name} className="flex h-[68px] shrink-0 items-center gap-3 border-t-[0.5px] border-fg/[0.16] first:border-t-0">
+          <li key={f.name} data-file={f.name} className={`flex h-[68px] shrink-0 items-center gap-3 border-t-[0.5px] border-fg/[0.16] first:border-t-0 ${f.name === copied ? "transition-[height,opacity] duration-200 ease-out motion-reduce:transition-none starting:h-0 starting:opacity-0" : ""}`}>
             <HugeiconsIcon icon={File01Icon} size={18} strokeWidth={1.6} className="shrink-0 text-muted" />
             <span className="flex min-w-0 flex-1 flex-col">
               <span className="truncate text-[13px] font-medium">{f.name}{f.star && <span className="sr-only">, starred</span>}</span>
@@ -96,7 +100,7 @@ export function Files() {
               ]} />
           </li>
         ))}
-        {!files.length && <li className="text-[13px] text-muted">No files left.</li>}
+        {!files.length && <li className="flex h-[68px] items-center text-[13px] text-muted transition-opacity duration-200 starting:opacity-0">No files left.</li>}
       </ul>
     </DemoFrame>
   );
@@ -175,6 +179,7 @@ export function Demos() {
   return (
     <DemoStage
       tall
+      phone={436}   // the Files card at its tallest: on a phone the page below stays put as it closes up
       scenes={[
         { name: "Files", demo: <Files /> },
         { name: "Share", demo: <Share /> },
