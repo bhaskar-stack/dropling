@@ -50,15 +50,16 @@ export function DemoStage({ scenes, tall = false, roomy = false, phone = 0, corn
   };
   return (
     <div className="demo-stage relative flex flex-col rounded-2xl border border-line">
-      <div className="flex items-center justify-end p-3 sm:pointer-events-none sm:absolute sm:inset-x-0 sm:top-0 sm:z-10 sm:items-start sm:*:pointer-events-auto">
+      <div className="flex items-center justify-end p-3 max-sm:isolate sm:pointer-events-none sm:absolute sm:inset-x-0 sm:top-0 sm:z-10 sm:items-start sm:*:pointer-events-auto">
         {corner && <div className="mr-auto">{corner}</div>}
         <AccentPicker />
       </div>
-      {/* above the switcher on a phone, where a menu can come down over it */}
-      <div ref={box} key={scene.name} className={`flex max-sm:relative max-sm:z-1 max-sm:min-h-(--held) ${tall ? (roomy ? "pb-6 sm:h-136" : "pb-6 sm:h-116") : roomy ? "pb-8 sm:h-113" : "pb-8 sm:h-93"} w-full items-start justify-center px-6 pt-5 sm:px-15 sm:pt-8`} style={{ "--held": `${held}px` } as CSSProperties}>
+      {/* over the rows either side of it on a phone, where a menu can come down over them. Those two are closed off rather than
+          this one lifted: in a layer of its own, a deleted row's goo can't get behind the words round it, and pours across them */}
+      <div ref={box} key={scene.name} className={`flex max-sm:relative max-sm:min-h-(--held) ${tall ? (roomy ? "pb-6 sm:h-136" : "pb-6 sm:h-116") : roomy ? "pb-8 sm:h-113" : "pb-8 sm:h-93"} w-full items-start justify-center px-6 pt-5 sm:px-15 sm:pt-8`} style={{ "--held": `${held}px` } as CSSProperties}>
         {scene.demo}
       </div>
-      <div className="flex flex-col items-center gap-2.5 px-3 pb-5 sm:px-6">
+      <div className="flex flex-col items-center gap-2.5 px-3 pb-5 max-sm:isolate sm:px-6">
         {scenes.length > 1 && (
           /* more scenes than fit across a phone, and the row scrolls */
           <div className="max-w-full rounded-2xl max-sm:overflow-x-auto">
