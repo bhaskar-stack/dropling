@@ -94,7 +94,8 @@ export function Popover({ trigger, label, items, hint, children, panelLabel, ali
     return () => { unmount(); api.current = null; clearTimeout(hintTimer.current); };
   }, []);
   /* which way it opens: down if it fits in what holds it (the list it scrolls in, or its section of the page),
-     else up. If neither fits, the list scrolls just enough for it to fit below, or failing that above. */
+     else up. If neither fits, a list scrolls just enough for it to fit below, or failing that above; a section too
+     short for it either way (a card with a row or two left) is let go of, and it goes by the window's room. */
   const makeRoom = () => {
     const r = root.current, l = list.current, b = button.current;
     if (!r || !l || !b) return;
@@ -115,6 +116,7 @@ export function Popover({ trigger, label, items, hint, children, panelLabel, ali
       ({ below, above } = room());
       if (below < need && above < need) { sc.scrollBy({ top: above - need, behavior: "instant" }); ({ below, above } = room()); }
     }
+    if (below < need && above < need && !sc) { const t = b.getBoundingClientRect(); below = window.innerHeight - t.bottom; above = t.top; }
     if (below < need && above > below) r.setAttribute("data-up", "");
   };
   const activeNow = useRef(active);

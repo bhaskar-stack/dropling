@@ -68,9 +68,10 @@ function Volume() {
   </div>;
 }
 
-/* a scene in its own frame, as wide as the card lets it be and no wider than on its page */
-const framed = (Scene: ComponentType) => function Shown() {
-  return <div className="flex w-full justify-center [&>*]:w-full [&>*]:max-w-96"><Scene /></div>;
+/* a scene in its own frame, as wide as the card lets it be and no wider than on its page. held: the height it starts at, for
+   one that can get shorter: the room stays, so the page below doesn't move up as it does */
+const framed = (Scene: ComponentType, held?: number) => function Shown() {
+  return <div className="flex w-full items-start justify-center [&>*]:w-full [&>*]:max-w-96" style={{ minHeight: held }}><Scene /></div>;
 };
 
 /* swiped, it rests as done for a moment, then it's ready to be tried again */
@@ -107,7 +108,7 @@ const SHOWN: Record<string, ComponentType> = {
   select: framed(Shipping),
   tabs: framed(Project),
   persona: Bust,
-  popover: framed(Files),
+  popover: framed(Files, 392),
   "pagination-dots": framed(Workout),
   "swipe-to-confirm": Swipe,
   "avatar-group": () => <AvatarGroup people={TEAM} size={48} />,
