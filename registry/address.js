@@ -7,7 +7,7 @@
 export const REPO = "bhaskar-stack/dropling";
 
 /** Where the site lives. The image and address shown when a link is shared are made from it. */
-export const SITE = "https://dropling.dev";
+export const SITE = "https://dropling.live";
 
 /** The command that adds one component, or several. */
 export const addCommand = (...names) => `npx shadcn@latest add ${names.map((n) => `${REPO}/${n}`).join(" ")}`;
