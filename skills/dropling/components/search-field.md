@@ -3,7 +3,7 @@
 A search field whose clear button appears only once there's text to clear.
 
 ```bash
-npx shadcn@latest add bhaskar-stack/dropling/search-field
+npx shadcn@latest add https://dropling.live/r/search-field.json
 ```
 
 ## Example

@@ -3,7 +3,7 @@
 Pick a colour and see it land on everything it colours, not just a ring on the swatch.
 
 ```bash
-npx shadcn@latest add bhaskar-stack/dropling/colour-swatches
+npx shadcn@latest add https://dropling.live/r/colour-swatches.json
 ```
 
 ## Example

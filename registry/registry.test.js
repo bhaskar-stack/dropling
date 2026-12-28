@@ -6,7 +6,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
-import { GUIDE_COMMAND, SITE, addCommand } from "./address.js";
+import { GUIDE_COMMAND, SITE, addCommand, itemUrl } from "./address.js";
 import { build, filesFor, loadItems } from "./build.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
@@ -46,6 +46,19 @@ test("the guide installs from the same address as everything else, and its links
   for (const file of ["skills/dropling/SKILL.md", "skills/dropling/components.md"]) {
     for (const [, to] of read(file).matchAll(/\]\(([^)#]+)\)/g)) assert.ok(read(path.join(path.dirname(file), to)).length, `${file} → ${to}`);
   }
+});
+
+test("every component can be fetched whole from the site", async () => {
+  const { GET, generateStaticParams } = await import("../app/r/[file]/route.ts");
+  const get = async (file) => { const r = await GET(new Request("http://x"), { params: Promise.resolve({ file }) }); return { status: r.status, body: await r.json() }; };
+  const items = await loadItems(), served = generateStaticParams().map((p) => p.file);
+  assert.deepEqual(served.sort(), ["registry.json", ...items.map((i) => `${i.name}.json`)].sort());
+  for (const { name, files } of items) {
+    const { body } = await get(new URL(itemUrl(name)).pathname.replace("/r/", ""));
+    assert.deepEqual(body.files.map((f) => f.path), files, name);
+    for (const f of body.files) assert.equal(f.content, read(f.path), `${name}: ${f.path}`);
+  }
+  assert.equal((await get("nothing.json")).status, 404);
 });
 
 test("the README has today's commands and address, and its links lead somewhere", () => {

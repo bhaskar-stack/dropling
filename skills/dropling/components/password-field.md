@@ -3,7 +3,7 @@
 Strength as one bar that fills as the password gets stronger, with no label to read.
 
 ```bash
-npx shadcn@latest add bhaskar-stack/dropling/password-field
+npx shadcn@latest add https://dropling.live/r/password-field.json
 ```
 
 ## Example

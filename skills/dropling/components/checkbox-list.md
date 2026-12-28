@@ -3,7 +3,7 @@
 Ticked neighbours fuse into one ribbon. Untick one and it pinches in two.
 
 ```bash
-npx shadcn@latest add bhaskar-stack/dropling/checkbox-list
+npx shadcn@latest add https://dropling.live/r/checkbox-list.json
 ```
 
 ## Example

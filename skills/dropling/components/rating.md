@@ -3,7 +3,7 @@
 A star score where one star travels to the value, so the score reads as a single move.
 
 ```bash
-npx shadcn@latest add bhaskar-stack/dropling/rating
+npx shadcn@latest add https://dropling.live/r/rating.json
 ```
 
 ## Example
