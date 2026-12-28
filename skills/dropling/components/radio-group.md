@@ -3,7 +3,7 @@
 One choice from a few: the dot moves from the old choice to the new, so you see what changed.
 
 ```bash
-npx shadcn@latest add bhaskar-stack/dropling/radio-group
+npx shadcn@latest add https://dropling.live/r/radio-group.json
 ```
 
 ## Example

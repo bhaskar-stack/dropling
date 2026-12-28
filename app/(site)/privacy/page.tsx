@@ -30,7 +30,7 @@ export default function Privacy() {
       </Section>
 
       <Section id="installing" title="Installing a component">
-        <p className={text}>The install command fetches the code from GitHub, so GitHub&apos;s own privacy policy applies there. The components don&apos;t report anything back to us from your project.</p>
+        <p className={text}>The install command fetches the code from this site, so our host may log that request like any other. The guide for coding agents comes from GitHub, where GitHub&apos;s own privacy policy applies. The components don&apos;t report anything back to us from your project.</p>
       </Section>
 
       <Section id="changes" title="Changes and questions">

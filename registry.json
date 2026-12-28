@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "dropling",
-  "homepage": "https://github.com/bhaskar-stack/dropling",
+  "homepage": "https://dropling.live",
   "items": [
     {
       "name": "action-button",
