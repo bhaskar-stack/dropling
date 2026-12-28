@@ -3,7 +3,7 @@
 Open a photo full size out of its thumbnail, and close it back into its place in the grid.
 
 ```bash
-npx shadcn@latest add bhaskar-stack/dropling/photo-viewer
+npx shadcn@latest add https://dropling.live/r/photo-viewer.json
 ```
 
 ## Example

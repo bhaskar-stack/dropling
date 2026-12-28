@@ -3,7 +3,7 @@
 Type and press Enter to turn text into tags; Backspace takes the last one back.
 
 ```bash
-npx shadcn@latest add bhaskar-stack/dropling/tag-input
+npx shadcn@latest add https://dropling.live/r/tag-input.json
 ```
 
 ## Example

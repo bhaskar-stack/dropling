@@ -3,7 +3,7 @@
 A count you change by one, where each unit is visibly added or taken away instead of a number ticking over.
 
 ```bash
-npx shadcn@latest add bhaskar-stack/dropling/stepper
+npx shadcn@latest add https://dropling.live/r/stepper.json
 ```
 
 ## Example

@@ -12,7 +12,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { REPO, addCommand } from "./address.js";
+import { SITE, addCommand } from "./address.js";
 import { CATEGORIES } from "./entries/types.ts";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -105,7 +105,7 @@ function registry(items) {
   return {
     $schema: "https://ui.shadcn.com/schema/registry.json",
     name: "dropling",
-    homepage: `https://github.com/${REPO}`,
+    homepage: SITE,
     items: items.map((item) => ({
       name: item.name,
       /* a universal item: every file says where it goes, so it installs into a

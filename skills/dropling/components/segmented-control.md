@@ -3,7 +3,7 @@
 A few options side by side, one chosen: the selection travels across, so you see where it went.
 
 ```bash
-npx shadcn@latest add bhaskar-stack/dropling/segmented-control
+npx shadcn@latest add https://dropling.live/r/segmented-control.json
 ```
 
 ## Example

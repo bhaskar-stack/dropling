@@ -3,7 +3,7 @@
 Tabs whose underline moves to the one you pick, so you see where you came from.
 
 ```bash
-npx shadcn@latest add bhaskar-stack/dropling/tabs
+npx shadcn@latest add https://dropling.live/r/tabs.json
 ```
 
 ## Example

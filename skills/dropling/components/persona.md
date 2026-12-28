@@ -3,7 +3,7 @@
 The agent as a whole figure that acts out what it's doing: a goo person, the Mascot grown up, or a portrait.
 
 ```bash
-npx shadcn@latest add bhaskar-stack/dropling/persona
+npx shadcn@latest add https://dropling.live/r/persona.json
 ```
 
 ## Example
