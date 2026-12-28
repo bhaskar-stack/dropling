@@ -35,7 +35,7 @@
 
 import { spring, reduced } from "../core/spring.js";
 import { ensureGooFilter } from "../core/filter.js";
-import { drawGrains, letGo, tint } from "./orb-gpu.js";
+import { drawGrains, letGo, square, tint } from "./orb-gpu.js";
 import { MELTS, melt } from "./orb-melt.js";
 import { PER, TAKES, fly, pairs, taker } from "./orb-morph.js";
 import { TURN, clamp, ease, mix, shake, slip, touched } from "./orb-math.js";
@@ -120,7 +120,7 @@ export function orb(canvas, scope, { material: made, state: first, level, toward
     const was = wide;
     wide = canvas.clientWidth;
     px = Math.max(1, Math.round(wide * Math.min(2, devicePixelRatio || 1)));
-    for (const c of sheets) if (c.width !== px) c.width = c.height = px;
+    for (const c of sheets) square(c, px);
     if (wide === was && body) return;
     /* the goo's reach goes with the size: a filter for every few px, shared by all the orbs that big */
     const soft = Math.max(8, Math.round(wide / 8) * 8), url = layers.goo.length ? ensureGooFilter(`dl-orb-goo-${soft}${layers.blur ? `-${material}` : ""}`, { blur: soft * (layers.blur ?? 0.0135), alpha: 20, bias: -8.6, crisp: false, region: [0, 0] }) : "";

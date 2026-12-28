@@ -13,6 +13,7 @@ import { reduced } from "../../core/index.js";
 import { blobKin, seeBlob, type BlobShape } from "../../engines/blob.js";
 import { join, part } from "../../engines/alive.js";
 import { FEEL, REST, drawAll, tones } from "../../engines/creature.js";
+import { square } from "../../engines/orb-gpu.js";
 import { SAYS, pitch, voice } from "../../engines/voice.js";
 
 const FOOT = .5 + (1 / 1.06 / 1.18) * .74 / 2;       // how far down its picture a Blob's foot is
@@ -64,7 +65,7 @@ class Player {
   /* how it looks now, for its own small canvas */
   seen(wide: number, small: number) {
     const { canvas } = this.to;
-    if (canvas.width !== wide) canvas.width = canvas.height = wide;
+    square(canvas, wide);
     const is = seeBlob(wide, this.pose as typeof REST, { t: this.t, lv: 0, lid: this.lid, spin: 0, breath: Math.sin(this.t * 1.9), side: 1, turn: this.round, small, kin: this.made.kin, tones: this.tone, floor: "" });
     is.floor.there = 0;                                  // what it's standing on is an edge, and there's no shadow on that
     return { to: this.to, is };
