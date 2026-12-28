@@ -4,7 +4,7 @@
    address, so every wrong one has a Blob of its own and always the same one. It starts as any Blob, and grows into that
    one as you arrive. A component's name with a slip in it gets the component offered instead. */
 
-import Link from "next/link";
+import { SiteLink } from "./site-link";
 import { useSyncExternalStore } from "react";
 import { Blob } from "../../../components/blob/blob";
 import { nearest } from "./nearest";
@@ -27,7 +27,7 @@ export function Lost({ pages }: { pages: { slug: string; title: string }[] }) {
       <p className="lost-line">
         {meant ? <>Did you mean {meant.title}?</> : path ? <>But <span className="lost-path">{path.length > 42 ? `${path.slice(0, 40)}…` : path}</span> has its own Blob. Every wrong address does.</> : "But every wrong address has its own Blob."}
       </p>
-      {meant ? <Link className="lost-go" href={`/docs/${meant.slug}`}>Go to {meant.title}</Link> : <Link className="lost-go" href="/overview">See the components</Link>}
+      {meant ? <SiteLink className="lost-go" href={`/docs/${meant.slug}`}>Go to {meant.title}</SiteLink> : <SiteLink className="lost-go" href="/overview">See the components</SiteLink>}
     </div>
   );
 }

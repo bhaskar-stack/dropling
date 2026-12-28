@@ -10,7 +10,7 @@
    moved alike, and the menu with them, on one spring. The strip's round corners
    are drawn over the page, by the button that covers it. */
 
-import Link from "next/link";
+import { SiteLink } from "./site-link";
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { onFrame, spring } from "../../../core/spring.js";
@@ -129,7 +129,7 @@ export function MobileNav({ groups }: { groups: NavGroup[] }) {
           <div className="absolute inset-0">
             <div data-menu tabIndex={-1} className="absolute inset-y-0 right-full z-1 flex w-[min(86vw,336px)] flex-col bg-bg outline-none select-none">
               <div className="flex h-14 shrink-0 touch-pinch-zoom items-center px-5">
-                <Link href="/" onClick={close} className={`flex items-center gap-2 rounded-md font-semibold tracking-tight focus-visible:outline-offset-4 ${ring}`}><Mark /> Dropling</Link>
+                <SiteLink href="/" onClick={close} className={`flex items-center gap-2 rounded-md font-semibold tracking-tight focus-visible:outline-offset-4 ${ring}`}><Mark /> Dropling</SiteLink>
               </div>
               <div data-menu-list className="no-scrollbar min-h-0 flex-1 touch-pan-y overflow-y-auto overscroll-contain px-4 pt-4 pb-8 [mask-image:linear-gradient(transparent,#000_20px,#000_calc(100%-32px),transparent)]">
                 <SideNav groups={groups} onNavigate={close} />

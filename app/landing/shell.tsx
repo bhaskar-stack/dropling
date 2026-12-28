@@ -3,7 +3,7 @@
 /* What the public pages share: the bar and the footer. */
 
 import Image from "next/image";
-import Link from "next/link";
+import { SiteLink } from "../docs/_shell/site-link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, type ReactNode } from "react";
 import { GITHUB, GitHubMark } from "../docs/_shell/github";
@@ -38,7 +38,7 @@ export function Shell({ children }: { children: ReactNode }) {
           and fixed like it, not sticky, which an iPhone puts back in place a moment late on every frame of a scroll, so it shivers */}
       <header ref={bar} className="land-head fixed inset-x-0 top-0 z-50 border-b bg-bg md:bg-bg/85 md:backdrop-blur">
         <div className="land-bar h-14 px-4 sm:px-6">
-          <div className="flex items-center gap-3 justify-self-start"><Link href="/" className="flex items-center whitespace-nowrap gap-2 rounded-md font-semibold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fg"><Mark /> <span>Dropling</span></Link><span aria-hidden className="land-docs rounded-full border border-line px-2 text-xs leading-5 text-muted">Docs</span></div>
+          <div className="flex items-center gap-3 justify-self-start"><SiteLink href="/" className="flex items-center whitespace-nowrap gap-2 rounded-md font-semibold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fg"><Mark /> <span>Dropling</span></SiteLink><span aria-hidden className="land-docs rounded-full border border-line px-2 text-xs leading-5 text-muted">Docs</span></div>
           <SiteNav />
           <div className="land-right flex items-center justify-end gap-2">
             {/* GitHub, and what it turns into on the way to the docs (pour.ts) */}
@@ -57,7 +57,7 @@ export function Shell({ children }: { children: ReactNode }) {
         <Field />
         <p>© 2026 Bhaskar Tiwari. Free to use, not to resell.</p>
         <a className="land-by" href={X} target="_blank" rel="noopener noreferrer" aria-label="Built by Bhaskar, on X, opens in a new tab"><Image src={bhaskar} alt="" width={28} height={28} unoptimized />Built by Bhaskar</a>
-        <nav aria-label="More"><Link href="/overview">Components</Link><Link href="/docs/installation">How to use</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms of Use</Link><a className="land-foot-github" href={GITHUB} target="_blank" rel="noopener noreferrer" aria-label="GitHub, opens in a new tab">GitHub</a></nav>
+        <nav aria-label="More"><SiteLink href="/overview">Components</SiteLink><SiteLink href="/docs/installation">How to use</SiteLink><SiteLink href="/privacy">Privacy</SiteLink><SiteLink href="/terms">Terms of Use</SiteLink><a className="land-foot-github" href={GITHUB} target="_blank" rel="noopener noreferrer" aria-label="GitHub, opens in a new tab">GitHub</a></nav>
       </footer>
     </div>
   );

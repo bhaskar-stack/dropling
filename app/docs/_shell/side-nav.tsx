@@ -12,7 +12,7 @@
   the blob just appears in its new place. Styles are in side-nav.css.
 */
 
-import Link from "next/link";
+import { SiteLink } from "./site-link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { spring, onFrame } from "../../../core/spring.js";
@@ -141,10 +141,10 @@ export function SideNav({ groups, onNavigate, at }: { groups: NavGroup[]; onNavi
     return (
       <li key={href} data-href={href} data-current={here ? "" : undefined} className="side-nav-item flex items-center">
         <span className="side-nav-mark" aria-hidden><span className="side-nav-dot" /></span>
-        <Link href={href} onClick={onNavigate} aria-current={here ? "page" : undefined}
+        <SiteLink href={href} onClick={onNavigate} aria-current={here ? "page" : undefined}
           className={`${item} transition-colors ${here ? "bg-fg/[0.06] font-medium text-fg" : "text-fg/75 hover:bg-fg/[0.04] hover:text-fg"}`}>
           {title}
-        </Link>
+        </SiteLink>
       </li>
     );
   };

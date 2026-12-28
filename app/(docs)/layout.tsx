@@ -23,7 +23,7 @@ export default function DocsLayout({ children }: LayoutProps<"/">) {
         <aside data-docs-side="" className="sticky top-14 hidden no-scrollbar h-[calc(100dvh-3.5rem)] w-64 shrink-0 overflow-y-auto border-r border-line px-4 py-8 lg:block">
           <SideNav groups={groups} />
         </aside>
-        <div className="min-w-0 flex-1">{children}</div>
+        <main className="min-w-0 flex-1">{children}</main>
       </div>
     </div>
   );

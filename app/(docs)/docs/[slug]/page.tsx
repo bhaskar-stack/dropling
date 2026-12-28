@@ -10,7 +10,7 @@
 
 import { Fragment, Suspense } from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
+import { SiteLink } from "../../../docs/_shell/site-link";
 import { notFound } from "next/navigation";
 import { READY, entryBySlug } from "../../../../registry/entries";
 import { DEMOS } from "../../../docs/_demos";
@@ -113,7 +113,7 @@ async function Entry({ params }: { params: PageProps<"/docs/[slug]">["params"] }
       <Section id="installation" title="Installation">
         <p className="text-sm text-muted text-pretty">
           If it’s your first, there’s one import to add as well: see{" "}
-          <Link href="/docs/installation" className="font-medium text-fg underline decoration-line underline-offset-2 hover:decoration-fg">Installation</Link>.
+          <SiteLink href="/docs/installation" className="font-medium text-fg underline decoration-line underline-offset-2 hover:decoration-fg">Installation</SiteLink>.
         </p>
         <Command name={name} />
         <Files name={name} files={files} />
