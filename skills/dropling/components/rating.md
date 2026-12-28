@@ -35,7 +35,7 @@ export function RateStay() {
 | `max` | `number` | `5` | How many stars. |
 | `onValueChange` | `(value: number) => void` | – | Every new score, by pointer or key. |
 | `clearable` | `boolean` | `false` | Pressing the chosen star again clears the score to 0. |
-| `getLabel` | `(value: number, max: number) => string` | `"3 stars"` | Each star's accessible name. |
+| `getLabel` | `(value: number, max: number) => string` | `"3 stars"` | Each star’s accessible name. |
 | `name` | `string` | – | Submits the score with a form. |
 | `disabled` | `boolean` | `false` | Turns every star off. |
 | `aria-label / aria-labelledby` | `string` | – | Names the rating. |
@@ -45,14 +45,14 @@ export function RateStay() {
 - **Tab:** Move focus to the chosen star (or the first, with no score yet), or past the stars. The row is one stop.
 - **← → ↑ ↓:** Choose a star lower or higher. Wraps at the ends; with no score yet, the first arrow picks one star.
 - **Home / End:** Choose the lowest or highest score.
-- **Space / Enter:** Choose the focused star, or clear it if it's chosen and the rating is clearable.
+- **Space / Enter:** Choose the focused star, or clear it if it’s chosen and the rating is clearable.
 
 ## Accessibility
 
-- It's a radio group: role="radiogroup" with a <button role="radio"> per star, named "1 star", "2 stars" and so on (getLabel to change it).
+- It’s a radio group: role="radiogroup" with a <button role="radio"> per star, named "1 star", "2 stars" and so on (getLabel to change it).
 - Name the group with aria-label or aria-labelledby ("Rate this recipe").
 - Only one star is in the tab order (a roving tabindex); the arrows choose as they move, the way native radios do.
-- Hovering previews a score by tinting the outlines, for mouse pointers only; touch and keys never show a preview that isn't the score.
+- Hovering previews a score by tinting the outlines, for mouse pointers only; touch and keys never show a preview that isn’t the score.
 - The fill is aria-hidden; the score is announced through the stars themselves.
 
 ## Reduced motion

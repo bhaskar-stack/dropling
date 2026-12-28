@@ -96,7 +96,7 @@ export function GroupSelect({ rows, rowLabels, size, value, defaultValue = null,
 
   const choose = (id: string, announce = true) => {
     const seats = fit(rows, id, size);
-    if (!seats.length) { if (announce) setSaid(`${size} seats together don't fit there.`); return false; }
+    if (!seats.length) { if (announce) setSaid(`${size} seats together don’t fit there.`); return false; }
     if (value === undefined) setInner(id);
     else onValueChange?.(id, seats);
     if (announce) setSaid(seats.length > 1 ? `${nameOf(seats[0])} to ${nameOf(seats[seats.length - 1])}.` : `${nameOf(seats[0])}.`);

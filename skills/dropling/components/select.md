@@ -44,30 +44,30 @@ export function Country() {
 | `defaultValue` | `string` | – | Starting value when uncontrolled. |
 | `onValueChange` | `(value: string) => void` | – | Every new pick, by pointer or key. |
 | `placeholder` | `string` | `"Choose…"` | Shown while nothing is chosen. |
-| `disabled` | `boolean` | `false` | Can't be opened or focused. |
+| `disabled` | `boolean` | `false` | Can’t be opened or focused. |
 | `name` | `string` | – | Submits the value with a form. |
 | `id` | `string` | – | On the trigger, for a <label htmlFor> elsewhere. |
 | `aria-label / aria-labelledby` | `string` | – | Names the field, and its list. |
 
 ## Keyboard
 
-- **Enter / Space / ↓ / ↑:** Open, on the chosen option (or the first). Open: Enter or Space picks the one you're on.
+- **Enter / Space / ↓ / ↑:** Open, on the chosen option (or the first). Open: Enter or Space picks the one you’re on.
 - **↓ ↑:** Move to the next or previous option, skipping disabled ones.
 - **Home / End:** The first or last option (and open, if closed).
 - **Page Up / Page Down:** Ten options up or down.
 - **Letters:** Jump to the next option that starts with what you type.
-- **Alt + ↑:** Pick the one you're on and close.
+- **Alt + ↑:** Pick the one you’re on and close.
 - **Escape:** Close without changing the value.
-- **Tab:** Pick the one you're on, close, and move on.
+- **Tab:** Pick the one you’re on, close, and move on.
 
 ## Accessibility
 
-- It's a select-only combobox, as the WAI-ARIA pattern describes: a <button role="combobox"> with aria-expanded, aria-controls and aria-haspopup="listbox".
-- Focus stays on the trigger while the list is open; aria-activedescendant points at the option you're on, and the list scrolls to keep it in view.
-- The list is role="listbox" with role="option" children, aria-selected on the chosen one and aria-disabled on any that can't be picked. It's hidden while closed.
+- It’s a select-only combobox, as the WAI-ARIA pattern describes: a <button role="combobox"> with aria-expanded, aria-controls and aria-haspopup="listbox".
+- Focus stays on the trigger while the list is open; aria-activedescendant points at the option you’re on, and the list scrolls to keep it in view.
+- The list is role="listbox" with role="option" children, aria-selected on the chosen one and aria-disabled on any that can’t be picked. It’s hidden while closed.
 - Name it with aria-labelledby pointing at a visible label (the list is named the same way), or with aria-label.
 - The surfaces and the ink are drawn in aria-hidden layers; all the text is real.
 
 ## Reduced motion
 
-The menu appears and goes at once, with no drip, neck, wobble or stagger; the ink moves straight to the option you're on, a pick isn't carried up into the trigger, and the value changes without melting.
+The menu appears and goes at once, with no drip, neck, wobble or stagger; the ink moves straight to the option you’re on, a pick isn’t carried up into the trigger, and the value changes without melting.

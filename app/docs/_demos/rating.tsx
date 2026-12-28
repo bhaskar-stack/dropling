@@ -7,7 +7,7 @@ import { useId, useState } from "react";
 import { Rating } from "../../../components/rating/rating";
 import { DemoStage } from "../_shell/demo-stage";
 
-const WORDS = ["Not rated yet", "Didn't like it", "It was okay", "Good", "Really good", "Loved it"];
+const WORDS = ["Not rated yet", "Didn’t like it", "It was okay", "Good", "Really good", "Loved it"];
 
 /* a recipe review: the words follow the score */
 function Recipe() {

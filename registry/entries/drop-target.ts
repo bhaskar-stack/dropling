@@ -32,8 +32,8 @@ export const dropTargetEntry: DocsEntry = {
   accessibility: [
     "The items are buttons named by their name, then described by their second line and how to carry them; aria-pressed while picked up; the targets are a list.",
     "Every pick up, aim and drop is announced (\"Invoice #4821 dropped in Archive.\").",
-    "The target being aimed at takes the accent; keyboard focus is the kit's focus bead (a drop of ink hanging from it, stretching to the next on a neck), never a ring.",
+    "The target being aimed at takes the accent; keyboard focus is the kit’s focus bead (a drop of ink hanging from it, stretching to the next on a neck), never a ring.",
   ],
   reducedMotion: "No arm and no wobble; a dropped item is simply gone and the count changes.",
-  clip: "5 s loop: an email is grabbed and crumbles into a drop, the three places reach for it, it's pulled toward Trash and away (the arm snaps), then let go on Archive, which swallows it and its count pops.",
+  clip: "5 s loop: an email is grabbed and crumbles into a drop, the three places reach for it, it’s pulled toward Trash and away (the arm snaps), then let go on Archive, which swallows it and its count pops.",
 };

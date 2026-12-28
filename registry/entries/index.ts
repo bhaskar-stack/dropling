@@ -57,7 +57,7 @@ export { CATEGORIES };
 export const RELATIONSHIPS: { name: Relationship; meaning: string }[] = [
   { name: "Belonging", meaning: "These items are one group." },
   { name: "Attraction", meaning: "This is where it will land." },
-  { name: "Commitment", meaning: "It's done, it's in." },
+  { name: "Commitment", meaning: "It’s done, it’s in." },
   { name: "Growth", meaning: "More of the same." },
   { name: "Removal", meaning: "Less of it." },
   { name: "Origin", meaning: "Where a value comes from." },

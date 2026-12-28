@@ -54,35 +54,35 @@ export function Memos() {
 ## When to use
 
 - Deleting with one press, where a way back matters more than a question first: a voice memo from its own row, photos picked out of an album, a list of notifications.
-- Several at once: they pour in one after another, so it's plain how many went and from where.
+- Several at once: they pour in one after another, so it’s plain how many went and from where.
 
-**Not for:** Deleting what can't come back (ask first, in a dialog), or a press that should be held to confirm. The bin is for a quick delete with an Undo.
+**Not for:** Deleting what can’t come back (ask first, in a dialog), or a press that should be held to confirm. The bin is for a quick delete with an Undo.
 
 ## Props
 
 | Prop | Type | Default | What it does |
 |---|---|---|---|
-| `ref` | `Ref<DeleteItemsHandle>` | – | swallow(elements, words, remove) draws them in, calls remove so you take them out of your list, and says the words with Undo. release(elements) pours them back out, once they're back in the page. |
+| `ref` | `Ref<DeleteItemsHandle>` | – | swallow(elements, words, remove) draws them in, calls remove so you take them out of your list, and says the words with Undo. release(elements) pours them back out, once they’re back in the page. |
 | `onUndo` | `() => void` | – | Undo: put the things back in your list, then call release() with their elements. Leave it out for no Undo bar, as when each delete gets its own Undo in a Toast Stack (Voice memos does). The bin goes once its lid shuts either way. |
-| `undoIn` | `HTMLElement \| null` | – | Where the Undo bar goes: by the control that deleted, such as a card's footer. Left out, it sits beside the bin. |
+| `undoIn` | `HTMLElement \| null` | – | Where the Undo bar goes: by the control that deleted, such as a card’s footer. Left out, it sits beside the bin. |
 | `undoFor` | `number` | `5000` | How long Undo is offered, in ms. It waits while the pointer or focus is on it. |
-| `className / style` | `string / CSSProperties` | – | On the bin, which sits where it's placed: a card's corner, a toolbar's end. |
-| `--dl-delete-items-color` | `CSS colour` | `its own background` | A thing pours in the colour it's seen as; set this on one whose colour is in an image, as a photo in its own. |
-| `flip(containers, update)` | `function` | – | Runs your state update so the other items glide to their new places rather than jump; use it around Undo's restore. A grid closes up this way after a delete too. |
+| `className / style` | `string / CSSProperties` | – | On the bin, which sits where it’s placed: a card’s corner, a toolbar’s end. |
+| `--dl-delete-items-color` | `CSS colour` | `its own background` | A thing pours in the colour it’s seen as; set this on one whose colour is in an image, as a photo in its own. |
+| `flip(containers, update)` | `function` | – | Runs your state update so the other items glide to their new places rather than jump; use it around Undo’s restore. A grid closes up this way after a delete too. |
 
 ## Keyboard
 
 - **Enter / Space:** On Undo: puts back what just went, and focus goes to the first of it.
-- **Tab:** To Undo while it's there; focus moves to it by itself when what had focus is what went.
-- **Delete / Backspace:** In a swipe-to-dismiss list, dismisses the item you're on, the same as swiping it away.
+- **Tab:** To Undo while it’s there; focus moves to it by itself when what had focus is what went.
+- **Delete / Backspace:** In a swipe-to-dismiss list, dismisses the item you’re on, the same as swiping it away.
 
 ## Accessibility
 
 - What went is said once in a status region ("3 photos deleted"), with Undo beside it as a real button; with a Toast Stack instead, each toast is said and carries its own Undo.
-- Undo waits while you're on it, by pointer or keyboard, so the time limit never takes it away mid-reach.
+- Undo waits while you’re on it, by pointer or keyboard, so the time limit never takes it away mid-reach.
 - A swipe is never the only way: each swipeable item has a dismiss button (shown on hover and focus) and takes Delete. Let go short of a third of the way and it springs back, so a stray drag deletes nothing.
-- Focus is never lost: from a thing that's deleted it goes to Undo, and from Undo back to the first thing restored.
-- The bin and its goo are drawn only (aria-hidden); Undo's text is the accent's, past 4.5:1 in both themes.
+- Focus is never lost: from a thing that’s deleted it goes to Undo, and from Undo back to the first thing restored.
+- The bin and its goo are drawn only (aria-hidden); Undo’s text is the accent’s, past 4.5:1 in both themes.
 
 ## Reduced motion
 

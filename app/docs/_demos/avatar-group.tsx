@@ -56,14 +56,14 @@ function Waitlist() {
           onChange={(e) => setEmail(e.target.value)}
           className="text-field flex-1" />
         <button type="submit" disabled={joined} className="cta">
-          {joined ? "You're in" : "Join waitlist"}
+          {joined ? "You’re in" : "Join waitlist"}
         </button>
       </form>
       <div className="flex items-center justify-between gap-3">
         <AvatarGroup people={people} max={5} expandable={false} label={`${people.length} joined today`} />
         {pause}
       </div>
-      <p className="text-sm text-muted" aria-live="polite">{joined ? "You're on the list. Your face is at the front." : "Add your email to join."}</p>
+      <p className="text-sm text-muted" aria-live="polite">{joined ? "You’re on the list. Your face is at the front." : "Add your email to join."}</p>
     </DemoFrame>
   );
 }

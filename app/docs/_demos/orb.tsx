@@ -58,7 +58,7 @@ const CALL: Beat[] = [
   { state: "speaking", ms: 3200, who: "Assistant", said: "Tasca do Chico has a table at 8. Shall I book it?" },
   { state: "listening", ms: 1700, who: "You", said: "Yes, book it." },
   { state: "thinking", ms: 1100 },
-  { state: "error", ms: 2200, who: "Assistant", said: "Their line's busy. Trying again." },
+  { state: "error", ms: 2200, who: "Assistant", said: "Their line’s busy. Trying again." },
   { state: "thinking", ms: 1300 },
   { state: "done", ms: 2600, who: "Assistant", said: "Booked: Tasca do Chico, 8 PM, for two." },
 ];
@@ -110,7 +110,7 @@ function Chat() {
     <DemoFrame heading="Assistant" status={phase === "thinking" ? "Thinking" : phase === "speaking" ? "Writing" : "Online"} className="w-full max-w-[440px]">
       <div className="flex flex-col gap-3">
         <div className={`${bubble} max-w-[80%] self-end`} style={{ background: "var(--dl-color-accent)", color: "var(--dl-color-accent-contrast)" }}>
-          What&apos;s shipping this week?
+          What’s shipping this week?
         </div>
         <div className="flex items-end gap-2">
           <Orb material="bead" state={phase} level={level} size={44} />
@@ -127,7 +127,7 @@ function Chat() {
 
 type Step = { state: OrbState; ms: number; line: string };
 const FIND: Step[] = [
-  { state: "listening", ms: 2400, line: "“Where's the lease we signed in March?”" },
+  { state: "listening", ms: 2400, line: "“Where’s the lease we signed in March?”" },
   { state: "searching", ms: 2600, line: "Looking in Documents" },
   { state: "error", ms: 2200, line: "Not in Documents" },
   { state: "searching", ms: 2800, line: "Looking in Mail" },
@@ -164,9 +164,9 @@ type Try = { state: OrbState; ms: number; line: string };
 const WARM: Try[] = [
   { state: "listening", ms: 2600, line: "“Can you warm it up in here?”" },
   { state: "searching", ms: 2400, line: "Finding the heating" },
-  { state: "error", ms: 3400, line: "The heating isn't answering" },
+  { state: "error", ms: 3400, line: "The heating isn’t answering" },
   { state: "thinking", ms: 2400, line: "Restarting its hub" },
-  { state: "speaking", ms: 2600, line: "It's on. 21° in half an hour." },
+  { state: "speaking", ms: 2600, line: "It’s on. 21° in half an hour." },
   { state: "done", ms: 3000, line: "Heating on until 11 PM" },
 ];
 function Warm() {
@@ -192,11 +192,11 @@ function Warm() {
 
 type Turn = { state: OrbState; ms: number; from?: "Ada" | "Max"; line: string };
 const MEETING: Turn[] = [
-  { state: "listening", ms: 2400, from: "Ada", line: "Checkout's ready. Can we ship Thursday?" },
+  { state: "listening", ms: 2400, from: "Ada", line: "Checkout’s ready. Can we ship Thursday?" },
   { state: "listening", ms: 2200, from: "Max", line: "Yes, if the refund copy is signed off." },
-  { state: "listening", ms: 1900, from: "Ada", line: "I'll get that done tomorrow." },
+  { state: "listening", ms: 1900, from: "Ada", line: "I’ll get that done tomorrow." },
   { state: "thinking", ms: 1900, line: "Writing the notes" },
-  { state: "speaking", ms: 3000, line: "You're shipping Thursday. Ada signs off the refund copy tomorrow." },
+  { state: "speaking", ms: 3000, line: "You’re shipping Thursday. Ada signs off the refund copy tomorrow." },
   { state: "done", ms: 2400, line: "Notes sent to you both" },
 ];
 function Meeting() {
@@ -268,7 +268,7 @@ function Research() {
 
 const NOTE = "Pick up the lemons, call Ana about Saturday, and book the train for nine.".split(" ");
 type Dictating = "ready" | "listening" | "thinking" | "done" | "error";
-const DICTATING: Record<Dictating, string> = { ready: "Ready", listening: "Listening", thinking: "Tidying up", done: "Saved", error: "Didn't catch that" };
+const DICTATING: Record<Dictating, string> = { ready: "Ready", listening: "Listening", thinking: "Tidying up", done: "Saved", error: "Didn’t catch that" };
 function Dictate({ auto = false }: { auto?: boolean }) {
   const [phase, setPhase] = useState<Dictating>("ready");
   const [heard, setHeard] = useState(0);
@@ -328,9 +328,9 @@ const FRIENDS = ["Ada", "Max", "Ines", "Tom", "Noor"];
 const EVENING: (Line & { out?: string })[] = [
   { state: "listening", ms: 2600, line: "“Find an evening for the five of us.”" },
   { state: "thinking", ms: 3000, line: "Comparing five calendars" },
-  { state: "error", ms: 3200, line: "Ines can't do Friday", status: "Friday", out: "Ines" },
+  { state: "error", ms: 3200, line: "Ines can’t do Friday", status: "Friday", out: "Ines" },
   { state: "searching", ms: 2800, line: "Trying the weekend" },
-  { state: "done", ms: 3200, line: "Saturday at 8. Everyone's free", status: "Saturday" },
+  { state: "done", ms: 3200, line: "Saturday at 8. Everyone’s free", status: "Saturday" },
 ];
 function Evening() {
   const { now, level, status } = useStory(EVENING);
@@ -353,10 +353,10 @@ function Evening() {
 
 /* in a kitchen, with your hands full */
 const KITCHEN: Line[] = [
-  { state: "listening", ms: 2600, line: "“My caramel's gone grainy. Help!”" },
+  { state: "listening", ms: 2600, line: "“My caramel’s gone grainy. Help!”" },
   { state: "thinking", ms: 2600, line: "Working out a fix" },
   { state: "speaking", ms: 3600, line: "Add water, then warm it slowly." },
-  { state: "done", ms: 4200, line: "I'll tell you when it's ready", status: "Timer on" },
+  { state: "done", ms: 4200, line: "I’ll tell you when it’s ready", status: "Timer on" },
 ];
 function Kitchen() {
   const { now, level, status } = useStory(KITCHEN);
@@ -383,7 +383,7 @@ const BILL: Line[] = [
   { state: "searching", ms: 2800, line: "Reading your last six invoices" },
   { state: "thinking", ms: 3000, line: "Working out what happened" },
   { state: "speaking", ms: 3600, line: "Your old card and new one both paid." },
-  { state: "done", ms: 3200, line: "You'll have it back by Monday", status: "Refunded" },
+  { state: "done", ms: 3200, line: "You’ll have it back by Monday", status: "Refunded" },
 ];
 function Bill() {
   const { now, level, status } = useStory(BILL);

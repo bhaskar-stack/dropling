@@ -45,8 +45,8 @@ export function App() {
 | `toast({ summary })` | `(n: number) => string` | – | What a kind merged into one says for its count, as "3 photos uploaded". |
 | `toast({ tone })` | `"default" \| "danger"` | `"default"` | danger is said at once (role="alert") and its icon takes the danger colour. |
 | `toast({ duration })` | `number` | `5000` | How long it stays while nothing is being read, in ms; 0 keeps it until dismissed. |
-| `toast({ action })` | `{ label, onClick }` | – | One action, such as Undo or Retry; the toast goes once it's used. Keep it a word that can't be read as closing the toast (not Remove or Close): the × already does that. |
-| `placement` | `"page" \| "panel"` | `"page"` | page: over the bottom of the window, in the middle, up to 360px wide, so nearly all of a phone's width; keep anything that has to stay in reach clear of there. panel: over the nearest positioned parent, such as a card. |
+| `toast({ action })` | `{ label, onClick }` | – | One action, such as Undo or Retry; the toast goes once it’s used. Keep it a word that can’t be read as closing the toast (not Remove or Close): the × already does that. |
+| `placement` | `"page" \| "panel"` | `"page"` | page: over the bottom of the window, in the middle, up to 360px wide, so nearly all of a phone’s width; keep anything that has to stay in reach clear of there. panel: over the nearest positioned parent, such as a card. |
 | `duration` | `number` | `5000` | The default for every toast. |
 | `label` | `string` | `"Notifications"` | Names the list the toasts are in. |
 | `hotkey` | `string \| null` | `"alt+KeyT"` | Moves focus to the newest toast from anywhere; null for none. |
@@ -55,16 +55,16 @@ export function App() {
 ## Keyboard
 
 - **Alt + T:** Moves focus to the newest toast.
-- **Tab:** Moves through a toast's action and Dismiss; focus in a kind pulls it apart.
+- **Tab:** Moves through a toast’s action and Dismiss; focus in a kind pulls it apart.
 - **Escape:** Dismisses the toast that has focus; focus moves to the next.
 
 ## Accessibility
 
 - Each toast is said once as it arrives, in a polite live region; a danger toast in an alert. A kind that merges says its new count.
 - Timers stop while the pointer or focus is on the stack, and while the page is hidden (WCAG 2.2.1); give anything with an action a longer duration, or 0.
-- Toasts hidden in a merged kind are inert until it's pulled apart, so Tab never lands on something unseen.
-- Dismiss buttons are named for their toast ("Dismiss: Archived …"). Focus shows as the button's colour, never a ring.
-- A toast is the page's own kind of card, light or dark with the theme, its words in the foreground and muted colours (past 4.5:1 on it in both). The accent goes on the icon, the action and the count, in its text shade where it's text.
+- Toasts hidden in a merged kind are inert until it’s pulled apart, so Tab never lands on something unseen.
+- Dismiss buttons are named for their toast ("Dismiss: Archived …"). Focus shows as the button’s colour, never a ring.
+- A toast is the page’s own kind of card, light or dark with the theme, its words in the foreground and muted colours (past 4.5:1 on it in both). The accent goes on the icon, the action and the count, in its text shade where it’s text.
 
 ## Reduced motion
 

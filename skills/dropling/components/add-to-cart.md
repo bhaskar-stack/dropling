@@ -40,10 +40,10 @@ export function Product() {
 |---|---|---|---|
 | `cart` | `RefObject<HTMLElement \| null>` | – | The cart it flies into: any element on the page. |
 | `onAdd` | `() => void` | – | As the drop lands: add the item and bump the count. |
-| `children` | `ReactNode` | `"Add to cart"` | The button's words. |
-| `addedLabel` | `string` | `"Added to cart"` | Read out once it's in. |
-| `disabled` | `boolean` | `false` | Can't be pressed, such as when sold out. |
-| `CartCount` | `{ count: number }` | – | A count for the cart that pops each time it changes, and isn't shown at 0. |
+| `children` | `ReactNode` | `"Add to cart"` | The button’s words. |
+| `addedLabel` | `string` | `"Added to cart"` | Read out once it’s in. |
+| `disabled` | `boolean` | `false` | Can’t be pressed, such as when sold out. |
+| `CartCount` | `{ count: number }` | – | A count for the cart that pops each time it changes, and isn’t shown at 0. |
 
 ## Keyboard
 

@@ -7,7 +7,7 @@
       "name": "action-button",
       "type": "registry:item",
       "title": "Action Button",
-      "description": "A floating button for a few actions; they come out of it, so you see where they belong. Use for: The add button in the middle of a tab bar, bursting into the kinds of thing you can add. A corner button on a map or a photo, fanning out what you can do with it. Attaching to a message from a button by the field: the actions rise and run along over it, never on it. The few things you can make on a screen, in a column with their names: a note, a checklist, a voice memo. Not for: One action (use a plain button), or a long list of them (use Popover's menu).",
+      "description": "A floating button for a few actions; they come out of it, so you see where they belong. Use for: The add button in the middle of a tab bar, bursting into the kinds of thing you can add. A corner button on a map or a photo, fanning out what you can do with it. Attaching to a message from a button by the field: the actions rise and run along over it, never on it. The few things you can make on a screen, in a column with their names: a note, a checklist, a voice memo. Not for: One action (use a plain button), or a long list of them (use Popover’s menu).",
       "dependencies": [
         "@hugeicons/core-free-icons@^4.5.0",
         "@hugeicons/react@^1.1.11"
@@ -159,7 +159,7 @@
       "name": "avatar-group",
       "type": "registry:item",
       "title": "Avatar Group",
-      "description": "A stack of faces that fans out to show who's there, and shows people joining and leaving as it happens. Use for: Who's here: people viewing a doc, members of a channel, guests on an invite. A small group shown in little space, with the names a hover or a key away. Not for: Long member lists: show a list with names written out.",
+      "description": "A stack of faces that fans out to show who’s there, and shows people joining and leaving as it happens. Use for: Who’s here: people viewing a doc, members of a channel, guests on an invite. A small group shown in little space, with the names a hover or a key away. Not for: Long member lists: show a list with names written out.",
       "files": [
         {
           "path": "components/avatar-group/avatar-group.tsx",
@@ -288,7 +288,7 @@
       "name": "badge",
       "type": "registry:item",
       "title": "Badge",
-      "description": "A count that grows out of its icon, so a new count is noticed without anything else moving. Use for: How many of something are waiting on a control: unread messages on a tab. A dot, for a state rather than a number: someone online, out of the bottom of their face. Not for: Status labels or tags with words in them (use a chip), or the only place a count is said: put it in the control's name too.",
+      "description": "A count that grows out of its icon, so a new count is noticed without anything else moving. Use for: How many of something are waiting on a control: unread messages on a tab. A dot, for a state rather than a number: someone online, out of the bottom of their face. Not for: Status labels or tags with words in them (use a chip), or the only place a count is said: put it in the control’s name too.",
       "files": [
         {
           "path": "components/badge/badge.tsx",
@@ -357,7 +357,7 @@
       "name": "blob",
       "type": "registry:item",
       "title": "Blob",
-      "description": "A small goo creature for every name, in twelve shapes: it breathes, blinks and watches the pointer. Use for: Avatars for agents, bots or people without a photo: a name always gives the same Blob. Showing who's away: it turns its back. Empty states and placeholders that should feel alive. Not for: Showing what an agent is doing: use Mascot.",
+      "description": "A small goo creature for every name, in twelve shapes: it breathes, blinks and watches the pointer. Use for: Avatars for agents, bots or people without a photo: a name always gives the same Blob. Showing who’s away: it turns its back. Empty states and placeholders that should feel alive. Not for: Showing what an agent is doing: use Mascot.",
       "files": [
         {
           "path": "components/blob/blob.tsx",
@@ -614,7 +614,7 @@
       "name": "colour-swatches",
       "type": "registry:item",
       "title": "Colour Swatches",
-      "description": "Pick a colour and see it land on everything it colours, not just a ring on the swatch. Use for: Picking a colour for something in view: a product, or one part of it. A colour that's on several things at once, such as every event in a calendar: the pour splits and lands on each, so it's clear what will change. Not for: Choices that aren't colours: use Radio Group or Segmented Control. Any colour at all: use a colour picker.",
+      "description": "Pick a colour and see it land on everything it colours, not just a ring on the swatch. Use for: Picking a colour for something in view: a product, or one part of it. A colour that’s on several things at once, such as every event in a calendar: the pour splits and lands on each, so it’s clear what will change. Not for: Choices that aren’t colours: use Radio Group or Segmented Control. Any colour at all: use a colour picker.",
       "files": [
         {
           "path": "components/colour-swatches/colour-swatches.tsx",
@@ -693,7 +693,7 @@
       "name": "composer",
       "type": "registry:item",
       "title": "Composer",
-      "description": "A message field that takes attachments: what you pick pours out of its button into a tray, then drops into the field and stays joined to it. Use for: A chat or comment field where people attach photos, files or where they are. An assistant's prompt that takes something to ask about. Not for: A plain text field with nothing to attach (use an input), or uploading many files at once (use File Upload).",
+      "description": "A message field that takes attachments: what you pick pours out of its button into a tray, then drops into the field and stays joined to it. Use for: A chat or comment field where people attach photos, files or where they are. An assistant’s prompt that takes something to ask about. Not for: A plain text field with nothing to attach (use an input), or uploading many files at once (use File Upload).",
       "dependencies": [
         "@hugeicons/core-free-icons@^4.5.0",
         "@hugeicons/react@^1.1.11"
@@ -806,7 +806,7 @@
       "name": "date-picker",
       "type": "registry:item",
       "title": "Date Picker",
-      "description": "A date or a range, picked in a calendar that opens out of its field; a range reads as one band across the weeks. Use for: One date: a table booking, a due date, a date of birth. A range, with mode=\"range\": a stay, a trip, a report's period. When the days around it matter, so seeing the month helps: weekends, closed days, what's free. Not for: A date people know by heart and would rather type, or a range that should stay on the page (Range Calendar).",
+      "description": "A date or a range, picked in a calendar that opens out of its field; a range reads as one band across the weeks. Use for: One date: a table booking, a due date, a date of birth. A range, with mode=\"range\": a stay, a trip, a report’s period. When the days around it matter, so seeing the month helps: weekends, closed days, what’s free. Not for: A date people know by heart and would rather type, or a range that should stay on the page (Range Calendar).",
       "files": [
         {
           "path": "components/date-picker/date-picker.tsx",
@@ -875,7 +875,7 @@
       "name": "delete-items",
       "type": "registry:item",
       "title": "Delete Items",
-      "description": "Delete in one press, no confirm dialog: you see what went and where, and Undo brings it back. Use for: Deleting with one press, where a way back matters more than a question first: a voice memo from its own row, photos picked out of an album, a list of notifications. Several at once: they pour in one after another, so it's plain how many went and from where. Not for: Deleting what can't come back (ask first, in a dialog), or a press that should be held to confirm. The bin is for a quick delete with an Undo.",
+      "description": "Delete in one press, no confirm dialog: you see what went and where, and Undo brings it back. Use for: Deleting with one press, where a way back matters more than a question first: a voice memo from its own row, photos picked out of an album, a list of notifications. Several at once: they pour in one after another, so it’s plain how many went and from where. Not for: Deleting what can’t come back (ask first, in a dialog), or a press that should be held to confirm. The bin is for a quick delete with an Undo.",
       "files": [
         {
           "path": "components/delete-items/delete-items.tsx",
@@ -944,7 +944,7 @@
       "name": "dial",
       "type": "registry:item",
       "title": "Dial",
-      "description": "A stepped dial: each stop holds until you turn past it, so you feel every step. Use for: A handful of settings with an order, picked by turning: an oven's modes and temperature, a timer's minutes, a thermostat. Where the control should feel physical, each stop a click: put a knob on the face and it turns with the marker. A value something else moves too: a timer you wind round and let go of runs itself back down (position), a room catches up with its thermostat (ghost). Not for: A free number with no stops (use Slider), or choices with no order (use Radio Group or Segmented Control).",
+      "description": "A stepped dial: each stop holds until you turn past it, so you feel every step. Use for: A handful of settings with an order, picked by turning: an oven’s modes and temperature, a timer’s minutes, a thermostat. Where the control should feel physical, each stop a click: put a knob on the face and it turns with the marker. A value something else moves too: a timer you wind round and let go of runs itself back down (position), a room catches up with its thermostat (ghost). Not for: A free number with no stops (use Slider), or choices with no order (use Radio Group or Segmented Control).",
       "files": [
         {
           "path": "components/dial/dial.tsx",
@@ -1092,7 +1092,7 @@
       "name": "expandable-card",
       "type": "registry:item",
       "title": "Expandable Card",
-      "description": "A card that opens into its detail in place and closes back into the list, so you never lose your place. Use for: Something small that opens into more: an event on a week, a task on a board, a settings row. The detail is too much for the card but too little for a page of its own. A detail you do things in, not only read: the controls work right there, and the card can sum up what you set. Where coming back to the same place matters: the slot keeps a drop while the card's out, and it drips back into it. Cards can sit anywhere in a grid, such as by their time on a week. Opening over only part of a page, such as one column of a board: the detail opens over the component's own box. Or into a panel down the side, as a calendar's event does, so the rest stays in view and in reach. Not for: Photos (use Photo Viewer), choosing from a list (Select), or a detail that's a page in its own right, with its own address.",
+      "description": "A card that opens into its detail in place and closes back into the list, so you never lose your place. Use for: Something small that opens into more: an event on a week, a task on a board, a settings row. The detail is too much for the card but too little for a page of its own. A detail you do things in, not only read: the controls work right there, and the card can sum up what you set. Where coming back to the same place matters: the slot keeps a drop while the card’s out, and it drips back into it. Cards can sit anywhere in a grid, such as by their time on a week. Opening over only part of a page, such as one column of a board: the detail opens over the component’s own box. Or into a panel down the side, as a calendar’s event does, so the rest stays in view and in reach. Not for: Photos (use Photo Viewer), choosing from a list (Select), or a detail that’s a page in its own right, with its own address.",
       "dependencies": [
         "@hugeicons/core-free-icons@^4.5.0",
         "@hugeicons/react@^1.1.11"
@@ -1239,7 +1239,7 @@
       "name": "group-select",
       "type": "registry:item",
       "title": "Group Select",
-      "description": "Pick seats or slots that must stay together: they move as one, and the group grows or shrinks a seat at a time. Use for: Choosing several neighbouring places at once: seats for a party, half-hours for a meeting, nights in a row. When they have to stay together, so moving one moves them all. Not for: Picks that needn't sit together (use Toggle Group or Checkbox List), or a span of days (use Range Calendar).",
+      "description": "Pick seats or slots that must stay together: they move as one, and the group grows or shrinks a seat at a time. Use for: Choosing several neighbouring places at once: seats for a party, half-hours for a meeting, nights in a row. When they have to stay together, so moving one moves them all. Not for: Picks that needn’t sit together (use Toggle Group or Checkbox List), or a span of days (use Range Calendar).",
       "files": [
         {
           "path": "components/group-select/group-select.tsx",
@@ -1496,7 +1496,7 @@
       "name": "orb",
       "type": "registry:item",
       "title": "Orb",
-      "description": "The goo as a voice or chat agent's presence: how it gathers and moves says whether it's listening, thinking, searching, speaking, done or stuck. Ten looks, by material: bead, glaze, huddle, knot, lava, shell, spike, swarm, taffy, urchin. Not for: An agent with a face and moods beside a chat (use Mascot), or one that's the whole page (Persona).",
+      "description": "The goo as a voice or chat agent’s presence: how it gathers and moves says whether it’s listening, thinking, searching, speaking, done or stuck. Ten looks, by material: bead, glaze, huddle, knot, lava, shell, spike, swarm, taffy, urchin. Not for: An agent with a face and moods beside a chat (use Mascot), or one that’s the whole page (Persona).",
       "files": [
         {
           "path": "components/orb/orb.tsx",
@@ -1640,7 +1640,7 @@
       "name": "otp-input",
       "type": "registry:item",
       "title": "OTP Input",
-      "description": "A one-time code field that shows checking and success in the code itself, not in a spinner beside it. Use for: One-time codes sent by text or email, and two-factor sign-in. Short fixed-length codes people copy from somewhere else: a room code, a gift card PIN. A short PIN, with mask: each digit turns into a dot a moment after it's typed. Not for: Passwords or codes of unknown length: use a text field.",
+      "description": "A one-time code field that shows checking and success in the code itself, not in a spinner beside it. Use for: One-time codes sent by text or email, and two-factor sign-in. Short fixed-length codes people copy from somewhere else: a room code, a gift card PIN. A short PIN, with mask: each digit turns into a dot a moment after it’s typed. Not for: Passwords or codes of unknown length: use a text field.",
       "files": [
         {
           "path": "components/otp-input/otp-input.tsx",
@@ -1857,7 +1857,7 @@
       "name": "persona",
       "type": "registry:item",
       "title": "Persona",
-      "description": "The agent as a whole figure that acts out what it's doing: a goo person, the Mascot grown up, or a portrait. Use for: Screens where the agent is the whole page: an assistant's landing, voice mode, onboarding. A large, expressive presence: a lone head that pours out a body when it gets to work. A tile in a call or a voice screen: the portrait fills its own frame. Not for: Small spots beside a chat or an input: use Mascot.",
+      "description": "The agent as a whole figure that acts out what it’s doing: a goo person, the Mascot grown up, or a portrait. Use for: Screens where the agent is the whole page: an assistant’s landing, voice mode, onboarding. A large, expressive presence: a lone head that pours out a body when it gets to work. A tile in a call or a voice screen: the portrait fills its own frame. Not for: Small spots beside a chat or an input: use Mascot.",
       "files": [
         {
           "path": "components/persona/persona.tsx",
@@ -1981,7 +1981,7 @@
       "name": "photo-viewer",
       "type": "registry:item",
       "title": "Photo Viewer",
-      "description": "Open a photo full size out of its thumbnail, and close it back into its place in the grid. Use for: Photos that are small where they live, in a grid, a message or a listing, and worth seeing whole. On a phone: swipe sideways for the next photo, or pull it down to put it back. A mouse can drag it the same way. Where it matters which one you opened: the slot keeps a drop while it's out, and it drips back into the same place. Anything flat and tall or wide that's read, not just looked at, such as receipts, scans or screenshots. It opens in its own shape. Not for: Paging through photos that are already big (use Pagination Dots), or content that isn't a picture (use Expandable Card).",
+      "description": "Open a photo full size out of its thumbnail, and close it back into its place in the grid. Use for: Photos that are small where they live, in a grid, a message or a listing, and worth seeing whole. On a phone: swipe sideways for the next photo, or pull it down to put it back. A mouse can drag it the same way. Where it matters which one you opened: the slot keeps a drop while it’s out, and it drips back into the same place. Anything flat and tall or wide that’s read, not just looked at, such as receipts, scans or screenshots. It opens in its own shape. Not for: Paging through photos that are already big (use Pagination Dots), or content that isn’t a picture (use Expandable Card).",
       "dependencies": [
         "@hugeicons/core-free-icons@^4.5.0",
         "@hugeicons/react@^1.1.11"
@@ -2054,7 +2054,7 @@
       "name": "popover",
       "type": "registry:item",
       "title": "Popover",
-      "description": "One component for a button's menu, submenu, panel or hint, each opening out of the button itself. Use for: A menu of actions on one thing: a file's ⋯ (Star, Duplicate, Delete). A small panel that belongs to a button: sharing a doc, a link and who can open it. Hints on icon-only buttons: the name and shortcut, out of the button on hover or focus. Not for: Picking one value from a list (use Select), or anything that must be answered before going on (use a dialog).",
+      "description": "One component for a button’s menu, submenu, panel or hint, each opening out of the button itself. Use for: A menu of actions on one thing: a file’s ⋯ (Star, Duplicate, Delete). A small panel that belongs to a button: sharing a doc, a link and who can open it. Hints on icon-only buttons: the name and shortcut, out of the button on hover or focus. Not for: Picking one value from a list (use Select), or anything that must be answered before going on (use a dialog).",
       "dependencies": [
         "@hugeicons/core-free-icons@^4.5.0",
         "@hugeicons/react@^1.1.11"
@@ -2137,7 +2137,7 @@
       "name": "progress-steps",
       "type": "registry:item",
       "title": "Progress Steps",
-      "description": "Finished steps fuse into one bar, and the step you're on hangs off its end. Use for: A checkout, sign-up or set-up that takes a few steps in order. Tracking something through fixed stages as it runs: a deploy, an upload, an order. progress moves the bar between them. Not for: Picking one of a few views: use Tabs or Segmented Control.",
+      "description": "Finished steps fuse into one bar, and the step you’re on hangs off its end. Use for: A checkout, sign-up or set-up that takes a few steps in order. Tracking something through fixed stages as it runs: a deploy, an upload, an order. progress moves the bar between them. Not for: Picking one of a few views: use Tabs or Segmented Control.",
       "dependencies": [
         "@hugeicons/core-free-icons@^4.5.0",
         "@hugeicons/react@^1.1.11"
@@ -2210,7 +2210,7 @@
       "name": "pull-to-refresh",
       "type": "registry:item",
       "title": "Pull to Refresh",
-      "description": "Pull to load new items, or tap the pill of waiting ones; each arrives in the list where you can see it. Use for: A feed, an inbox or a list people check again and again, on touch screens first. Anywhere new content arrives at the top: show what's waiting with waiting, and let people take it when they're ready instead of moving the list under them. Not for: Content that changes on its own and should simply appear: a pull is for checking on demand.",
+      "description": "Pull to load new items, or tap the pill of waiting ones; each arrives in the list where you can see it. Use for: A feed, an inbox or a list people check again and again, on touch screens first. Anywhere new content arrives at the top: show what’s waiting with waiting, and let people take it when they’re ready instead of moving the list under them. Not for: Content that changes on its own and should simply appear: a pull is for checking on demand.",
       "files": [
         {
           "path": "components/pull-to-refresh/pull-to-refresh.tsx",
@@ -2353,7 +2353,7 @@
       "name": "range-calendar",
       "type": "registry:item",
       "title": "Range Calendar",
-      "description": "The days in a range fuse into one band as you go, wrapping from one week to the next. Use for: Picking a span of days where the calendar is the main thing on screen: booking leave, a report's period, a stay. When seeing the month the whole time helps: weekends, closed days, what's free. Not for: A range in a form among other fields (use Date Picker with mode=\"range\", which folds into a field), or one date.",
+      "description": "The days in a range fuse into one band as you go, wrapping from one week to the next. Use for: Picking a span of days where the calendar is the main thing on screen: booking leave, a report’s period, a stay. When seeing the month the whole time helps: weekends, closed days, what’s free. Not for: A range in a form among other fields (use Date Picker with mode=\"range\", which folds into a field), or one date.",
       "files": [
         {
           "path": "components/range-calendar/range-calendar.tsx",
@@ -2427,7 +2427,7 @@
       "name": "range-slider",
       "type": "registry:item",
       "title": "Range Slider",
-      "description": "A min and a max on one track; the thumbs join when they meet, so you can't lose one behind the other. Use for: Filtering by a range: price, dates, duration. When the gap between the two ends matters as much as the ends. Not for: A single value: use Slider.",
+      "description": "A min and a max on one track; the thumbs join when they meet, so you can’t lose one behind the other. Use for: Filtering by a range: price, dates, duration. When the gap between the two ends matters as much as the ends. Not for: A single value: use Slider.",
       "files": [
         {
           "path": "components/range-slider/range-slider.tsx",
@@ -2570,7 +2570,7 @@
       "name": "reaction-picker",
       "type": "registry:item",
       "title": "Reaction Picker",
-      "description": "Quick reactions from one button; your pick replaces the old one, with no menu to close. Use for: Reacting to a message, a post or a comment with one of a few emoji. A team's own quick responses on an update: ship it, looking, done. Not for: Choosing from many emoji (use a full emoji picker), or a score (use Rating).",
+      "description": "Quick reactions from one button; your pick replaces the old one, with no menu to close. Use for: Reacting to a message, a post or a comment with one of a few emoji. A team’s own quick responses on an update: ship it, looking, done. Not for: Choosing from many emoji (use a full emoji picker), or a score (use Rating).",
       "files": [
         {
           "path": "components/reaction-picker/reaction-picker.tsx",
@@ -2639,7 +2639,7 @@
       "name": "search-field",
       "type": "registry:item",
       "title": "Search Field",
-      "description": "A search field whose clear button appears only once there's text to clear. Use for: Search boxes and list filters. Anywhere people often clear and start again.",
+      "description": "A search field whose clear button appears only once there’s text to clear. Use for: Search boxes and list filters. Anywhere people often clear and start again.",
       "files": [
         {
           "path": "components/search-field/search-field.tsx",
@@ -2851,7 +2851,7 @@
       "name": "slider",
       "type": "registry:item",
       "title": "Slider",
-      "description": "The value grows out of the thumb, so you see where it comes from. Use for: Values you tune by feel while you watch them: volume, price, size. A value that's used somewhere else on the page: with detach, it floats off toward it. Not for: Choosing from a few fixed options: use Segmented Control.",
+      "description": "The value grows out of the thumb, so you see where it comes from. Use for: Values you tune by feel while you watch them: volume, price, size. A value that’s used somewhere else on the page: with detach, it floats off toward it. Not for: Choosing from a few fixed options: use Segmented Control.",
       "files": [
         {
           "path": "components/slider/slider.tsx",
@@ -2920,7 +2920,7 @@
       "name": "sortable-list",
       "type": "registry:item",
       "title": "Sortable List",
-      "description": "Reorder by dragging: the rest make room as you carry an item, so you see where it will land. Use for: Putting a short list in order: a route's stops, a ranking, steps, priorities. When the order is the point, and people need to see it while they change it. Not for: Sorting into groups (use Chip Group), or filing things away (use Drop Target).",
+      "description": "Reorder by dragging: the rest make room as you carry an item, so you see where it will land. Use for: Putting a short list in order: a route’s stops, a ranking, steps, priorities. When the order is the point, and people need to see it while they change it. Not for: Sorting into groups (use Chip Group), or filing things away (use Drop Target).",
       "files": [
         {
           "path": "components/sortable-list/sortable-list.tsx",
@@ -3068,7 +3068,7 @@
       "name": "swipe-to-confirm",
       "type": "registry:item",
       "title": "Swipe to Confirm",
-      "description": "For an action that shouldn't happen by accident: drag the thumb all the way to confirm. Use for: Actions that should take deliberate effort: paying, deleting, sending. Touch screens, where a stray tap is easy. Not for: Everyday actions: a button is quicker.",
+      "description": "For an action that shouldn’t happen by accident: drag the thumb all the way to confirm. Use for: Actions that should take deliberate effort: paying, deleting, sending. Touch screens, where a stray tap is easy. Not for: Everyday actions: a button is quicker.",
       "files": [
         {
           "path": "components/swipe-to-confirm/swipe-to-confirm.tsx",
@@ -3137,7 +3137,7 @@
       "name": "switch",
       "type": "registry:item",
       "title": "Switch",
-      "description": "On or off, with the change carried by the knob's move instead of a colour flip. Use for: On and off settings that take effect straight away. Preferences and feature toggles in a settings list. Not for: Choices that wait for a Save button: use a checkbox (a Checkbox List with one option).",
+      "description": "On or off, with the change carried by the knob’s move instead of a colour flip. Use for: On and off settings that take effect straight away. Preferences and feature toggles in a settings list. Not for: Choices that wait for a Save button: use a checkbox (a Checkbox List with one option).",
       "files": [
         {
           "path": "components/switch/switch.tsx",
@@ -3349,7 +3349,7 @@
       "name": "theme-switcher",
       "type": "registry:item",
       "title": "Theme Switcher",
-      "description": "Light, dark or the system's, each shown as a small page: the new theme spreads out of the one you pick. Use for: The appearance setting of an app or a site, where there's room to show each theme. A header or an account menu, with the icons alone. Not for: A setting that doesn't change the whole page: use Segmented Control.",
+      "description": "Light, dark or the system’s, each shown as a small page: the new theme spreads out of the one you pick. Use for: The appearance setting of an app or a site, where there’s room to show each theme. A header or an account menu, with the icons alone. Not for: A setting that doesn’t change the whole page: use Segmented Control.",
       "files": [
         {
           "path": "components/theme-switcher/theme-switcher.tsx",

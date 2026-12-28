@@ -8,9 +8,9 @@ export const colourSwatchesEntry: DocsEntry = {
   summary: "Pick a colour and see it land on everything it colours, not just a ring on the swatch.",
   whenToUse: [
     "Picking a colour for something in view: a product, or one part of it.",
-    "A colour that's on several things at once, such as every event in a calendar: the pour splits and lands on each, so it's clear what will change.",
+    "A colour that’s on several things at once, such as every event in a calendar: the pour splits and lands on each, so it’s clear what will change.",
   ],
-  notFor: "Choices that aren't colours: use Radio Group or Segmented Control. Any colour at all: use a colour picker.",
+  notFor: "Choices that aren’t colours: use Radio Group or Segmented Control. Any colour at all: use a colour picker.",
   props: [
     { name: "options", type: "{ value: string; label: string; color: string; disabled?: boolean }[]", description: "The colours, in order. label names each one for screen readers and the tooltip; disabled strikes it through (sold out)." },
     { name: "value", type: "string | null", description: "Controlled value; null for no pick yet. Pair it with onValueChange." },
@@ -29,10 +29,10 @@ export const colourSwatchesEntry: DocsEntry = {
     { keys: "Home / End", action: "Pick the first or last swatch." },
   ],
   accessibility: [
-    "It's a role=\"radiogroup\" of <button role=\"radio\"> swatches, each named by its colour, so a pick is read as \"Cobalt, radio button, checked\".",
-    "Name every colour, and say the picked one in text nearby, as the demos do: a swatch alone tells nothing to someone who can't see it, or can't tell two greens apart.",
-    "A soft tile sits behind the picked swatch, and pale swatches keep a hairline edge, so the pick shows on any colour; the tile travels to a new pick on goo, like the Segmented Control's.",
-    "The pour is drawn on a layer over the page that's aria-hidden and takes no clicks; the target's colour changes whether or not anyone sees it.",
+    "It’s a role=\"radiogroup\" of <button role=\"radio\"> swatches, each named by its colour, so a pick is read as \"Cobalt, radio button, checked\".",
+    "Name every colour, and say the picked one in text nearby, as the demos do: a swatch alone tells nothing to someone who can’t see it, or can’t tell two greens apart.",
+    "A soft tile sits behind the picked swatch, and pale swatches keep a hairline edge, so the pick shows on any colour; the tile travels to a new pick on goo, like the Segmented Control’s.",
+    "The pour is drawn on a layer over the page that’s aria-hidden and takes no clicks; the target’s colour changes whether or not anyone sees it.",
   ],
   reducedMotion: "No pour: everything it colours takes the new colour at once.",
   clip:

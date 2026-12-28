@@ -30,7 +30,7 @@ function Cinema() {
       <GroupSelect aria-label="Seats" rows={SEATS} rowLabels={SEAT_ROWS} size={size} defaultValue="E4" onValueChange={(_, s) => setPicked(s)} className={FITS} />
       <div className="flex items-center gap-3">
         <Stepper aria-label="Party size" value={size} onValueChange={setSize} min={1} max={6} />
-        <span className="text-xs text-muted">{picked.length ? `${picked[0]}–${picked[picked.length - 1].replace(/^\D+/, "")} · €${picked.length * 11}` : "Doesn't fit there"}</span>
+        <span className="text-xs text-muted">{picked.length ? `${picked[0]}–${picked[picked.length - 1].replace(/^\D+/, "")} · €${picked.length * 11}` : "Doesn’t fit there"}</span>
       </div>
     </div>
   );

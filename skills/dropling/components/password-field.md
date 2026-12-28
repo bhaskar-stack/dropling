@@ -55,8 +55,8 @@ export function CurrentPassword() {
 
 ## Accessibility
 
-- A real password input, so password managers and the browser's own tools work with it.
-- The show-password button is labelled and says whether it's on with aria-pressed; pressing it keeps the caret in the field.
+- A real password input, so password managers and the browser’s own tools work with it.
+- The show-password button is labelled and says whether it’s on with aria-pressed; pressing it keeps the caret in the field.
 - The strength is read out as "Password strength: Good" when it changes (a polite live region), and describes the field.
 - The bar is aria-hidden: the word says the same thing.
 - Say what makes a password acceptable in text near the field, not only with the meter.

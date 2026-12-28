@@ -80,7 +80,7 @@ export async function loadItems() {
 
 const ORBS = {
   title: "Orb",
-  summary: "The goo as a voice or chat agent's presence: how it gathers and moves says whether it's listening, thinking, searching, speaking, done or stuck.",
+  summary: "The goo as a voice or chat agent’s presence: how it gathers and moves says whether it’s listening, thinking, searching, speaking, done or stuck.",
 };
 const about = ({ entries }) => (entries.length > 1 ? ORBS : entries[0]);
 const plain = (s) => s.replace(/\s+/g, " ").trim();

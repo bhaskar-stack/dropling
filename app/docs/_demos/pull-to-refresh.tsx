@@ -42,7 +42,7 @@ const POSTS = [
 ] as const;
 
 function Feed() {
-  const [rows, setRows] = useState<Row[]>(() => [row("Sam", "Notes from today's review"), row("Jo", "Coffee at 3?"), row("Weekly", "Five stories you missed")]);
+  const [rows, setRows] = useState<Row[]>(() => [row("Sam", "Notes from today’s review"), row("Jo", "Coffee at 3?"), row("Weekly", "Five stories you missed")]);
   const [queue, setQueue] = useState<Row[]>([]);
   const made = useRef(0);
   useEffect(() => {
@@ -112,7 +112,7 @@ function Offline() {
   return (
     <DemoFrame heading="Trip" status={tries % 3 === 0 && tries ? "Back online" : tries ? `Offline · tried ${tries % 3}×` : "Offline"} className="w-80">
       <PullToRefresh label="Trip notes" onRefresh={refresh} className={`${EDGE} h-[336px]`}
-        labels={{ failed: "Couldn't refresh: you're offline" }}>
+        labels={{ failed: "Couldn’t refresh: you’re offline" }}>
         <Rows rows={rows} />
       </PullToRefresh>
     </DemoFrame>

@@ -62,7 +62,7 @@ const SAY = {
   release: "Let go to refresh",
   refreshing: "Refreshing",
   done: (n: number) => (n ? `${n} new item${n === 1 ? "" : "s"}` : "Up to date"),
-  failed: "Couldn't refresh",
+  failed: "Couldn’t refresh",
 };
 const PILL = (n: number) => `${n} new`;
 

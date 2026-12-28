@@ -25,7 +25,7 @@ function Message() {
           <p className="rounded-2xl rounded-tl-md border border-line bg-surface px-3.5 py-2.5 text-sm text-fg">
             Booked the cabin for the weekend. Lake view, wood stove, no wifi.
           </p>
-          <div className="flex"><ReactionPicker aria-label="React to Maya's message" value={mine} onValueChange={setMine} count={3} /></div>
+          <div className="flex"><ReactionPicker aria-label="React to Maya’s message" value={mine} onValueChange={setMine} count={3} /></div>
         </div>
       </div>
     </div>
@@ -40,7 +40,7 @@ function Post() {
       <div className="flex flex-col gap-3 p-4">
         <p className="text-sm text-fg"><span className="font-semibold">Jonas</span> Last light over the harbour, from the ferry home.</p>
         <div className="flex items-center justify-between">
-          <ReactionPicker aria-label="React to Jonas's post" defaultValue="love" count={127} />
+          <ReactionPicker aria-label="React to Jonas’s post" defaultValue="love" count={127} />
           <span className="text-xs text-muted">14 comments</span>
         </div>
       </div>

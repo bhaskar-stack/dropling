@@ -23,7 +23,7 @@ function Post() {
       <img src={`/demos/lisbon/${HARBOUR.file}.webp`} alt={HARBOUR.alt} width={640} height={480} className="h-36 w-full rounded-[10px] object-cover" />
       <p className="text-sm text-fg">First light at the harbour, and nobody up yet.</p>
       <div className="-my-1.5 -ml-1.5 flex items-center gap-4">
-        <LikeButton aria-label="Like Jonas's photo" count={665} />
+        <LikeButton aria-label="Like Jonas’s photo" count={665} />
         <Aside icon={Comment01Icon}>14</Aside>
         <span className="ml-auto"><Aside icon={Share08Icon} /></span>
       </div>

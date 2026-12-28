@@ -34,10 +34,10 @@ export function Tables() {
 
 | Prop | Type | Default | What it does |
 |---|---|---|---|
-| `value` | `{ id: string; label: string; chips: { id: string; label: string }[]; color?: string }[]` | – | Controlled: the groups and their chips. Pair it with onValueChange. color is a group's ink. |
+| `value` | `{ id: string; label: string; chips: { id: string; label: string }[]; color?: string }[]` | – | Controlled: the groups and their chips. Pair it with onValueChange. color is a group’s ink. |
 | `defaultValue` | `same as value` | – | Starting groups when uncontrolled. |
 | `onValueChange` | `(value) => void` | – | Every move: the groups as they now are. |
-| `disabled` | `boolean` | `false` | Shows the groups; can't be changed. |
+| `disabled` | `boolean` | `false` | Shows the groups; can’t be changed. |
 | `aria-label` | `string` | – | Names the whole. |
 
 ## Keyboard
@@ -53,7 +53,7 @@ export function Tables() {
 
 - Each group is a role="group" named by its label; the chips are buttons, described with how to move them, aria-pressed while picked up.
 - Every pick up, move and put down is announced with where the chip now is ("Ana moved. Maybe, 1 of 3.").
-- Keyboard focus is the kit's focus bead (a drop of ink hanging from it, stretching to the next on a neck), never a ring; a chip picked up rises a little.
+- Keyboard focus is the kit’s focus bead (a drop of ink hanging from it, stretching to the next on a neck), never a ring; a chip picked up rises a little.
 
 ## Reduced motion
 

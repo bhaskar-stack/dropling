@@ -43,14 +43,14 @@ export function Tour() {
 | `value` | `number` | – | Controlled page, from 0. Pair it with onValueChange. |
 | `defaultValue` | `number` | `0` | Starting page when uncontrolled. |
 | `onValueChange` | `(page: number) => void` | – | Every new page, by pointer or key. |
-| `getLabel` | `(page: number, count: number) => string` | `"Page 2 of 5"` | Each dot's accessible name. |
+| `getLabel` | `(page: number, count: number) => string` | `"Page 2 of 5"` | Each dot’s accessible name. |
 | `getControlsId` | `(page: number) => string` | – | The id of the panel each dot shows, for aria-controls. |
 | `disabled` | `boolean` | `false` | Turns every dot off. |
 | `aria-label / aria-labelledby` | `string` | – | Names the dots. |
 
 ## Keyboard
 
-- **Tab:** Move focus to the current page's dot, or past the dots. The row is one stop.
+- **Tab:** Move focus to the current page’s dot, or past the dots. The row is one stop.
 - **← →:** Turn to the previous or next page. Wraps at the ends.
 - **Home / End:** Turn to the first or last page.
 
@@ -59,7 +59,7 @@ export function Tour() {
 - It follows the tabbed carousel pattern: role="tablist" with a <button role="tab"> per page and aria-selected on the current one.
 - Each dot is named by getLabel ("Page 2 of 5" by default), and getControlsId links it to its slide; give the slides role="tabpanel".
 - Only the current dot is in the tab order (a roving tabindex); the arrows turn the page as they move.
-- Each dot's target is 20 × 24, larger than the 8px dot.
+- Each dot’s target is 20 × 24, larger than the 8px dot.
 - If the pages turn on their own, give people a way to pause, and stop while the carousel is hovered or focused.
 
 ## Reduced motion

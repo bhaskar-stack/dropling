@@ -98,7 +98,7 @@ function Bubble({ m }: { m: Msg }) {
 function Chat() {
   const [msgs, setMsgs] = useState<Msg[]>([
     { id: 2, mine: true, text: "Moved in this morning!" },
-    { id: 3, mine: false, text: "How's the new place? Send me some pics!" },
+    { id: 3, mine: false, text: "How’s the new place? Send me some pics!" },
     { id: 4, mine: false, text: "And where is it exactly?" },
   ]);
   const [over, setOver] = useState(false);

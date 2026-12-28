@@ -19,7 +19,7 @@ export const stepperEntry: DocsEntry = {
     { name: "step", type: "number", default: "1", description: "How much one press changes the value." },
     { name: "onValueChange", type: "(value: number) => void", description: "Every change, by button, hold or key." },
     { name: "formatValue", type: "(value: number) => ReactNode", description: "What the pill shows. Defaults to the number." },
-    { name: "getAriaValueText", type: "(value: number) => string", description: "The spoken value, when the number alone isn't enough (\"4 guests\")." },
+    { name: "getAriaValueText", type: "(value: number) => string", description: "The spoken value, when the number alone isn’t enough (\"4 guests\")." },
     { name: "units", type: "boolean", default: "max <= 12", description: "Show the strip of units, one per count." },
     { name: "unitLayout", type: '"row" | "pairs" | "ring"', default: '"row"', description: "How the units sit: a row, in twos, or round a table, a seat each." },
     { name: "unitIcon", type: "ReactNode", description: "A small picture on each unit (SVG content in a 16 × 16 box), so it reads as what it counts. It fades in once the unit has budded, and stays out of the goo." },
@@ -43,7 +43,7 @@ export const stepperEntry: DocsEntry = {
     "The strip of units is aria-hidden; the value is announced through the spin button.",
   ],
   reducedMotion:
-    "Units appear and go at once, all together on a bigger step, and the strip doesn't bump at a limit.",
+    "Units appear and go at once, all together on a bigger step, and the strip doesn’t bump at a limit.",
   clip:
     "6 s loop on a table booking: 2 to 5 guests a press at a time (each unit buds off the last and fuses in), " +
     "a press at the limit (the bar bumps), then back down to 3 as units melt into their neighbours.",

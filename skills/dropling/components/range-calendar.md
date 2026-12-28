@@ -22,8 +22,8 @@ export function Stay() {
 
 ## When to use
 
-- Picking a span of days where the calendar is the main thing on screen: booking leave, a report's period, a stay.
-- When seeing the month the whole time helps: weekends, closed days, what's free.
+- Picking a span of days where the calendar is the main thing on screen: booking leave, a report’s period, a stay.
+- When seeing the month the whole time helps: weekends, closed days, what’s free.
 
 **Not for:** A range in a form among other fields (use Date Picker with mode="range", which folds into a field), or one date.
 
@@ -35,17 +35,17 @@ export function Stay() {
 | `defaultValue` | `{ start: Date; end: Date } \| null` | – | Starting span when uncontrolled. |
 | `onValueChange` | `(value: { start: Date; end: Date }) => void` | – | Once both ends are picked; start is always the earlier. |
 | `min / max` | `Date` | – | The first and last days that can be picked; the month buttons stop there. |
-| `isDateUnavailable` | `(date: Date) => boolean` | – | Days that can't be picked, such as closed days. |
+| `isDateUnavailable` | `(date: Date) => boolean` | – | Days that can’t be picked, such as closed days. |
 | `weekStartsOn` | `0–6` | `1` | The first column: 1 is Monday, 0 Sunday. |
 | `locale` | `string` | `"en-GB"` | The month and weekday names, and the order of the dates. |
-| `disabled` | `boolean` | `false` | Shows the span; can't be changed. |
+| `disabled` | `boolean` | `false` | Shows the span; can’t be changed. |
 | `name` | `string` | – | Sends the span with a form, as start/end in YYYY-MM-DD. |
 | `aria-label / aria-labelledby` | `string` | – | Names the calendar. |
 
 ## Keyboard
 
 - **Tab:** The month buttons, then the days (one stop), then on through the page.
-- **← → ↑ ↓:** The day before or after, or the same day a week before or after; past the month's edge, the grid slides to the next.
+- **← → ↑ ↓:** The day before or after, or the same day a week before or after; past the month’s edge, the grid slides to the next.
 - **Home / End:** The first or last day of the week.
 - **Page Up / Page Down:** The same day a month before or after. With Shift, a year.
 - **Enter / Space:** The first is the start, and the band follows the keys; the second is the end.
@@ -54,7 +54,7 @@ export function Stay() {
 ## Accessibility
 
 - A group named by its label (or its month); the month is announced politely as it changes.
-- The days are a grid; each day is a gridcell named by its full date, with aria-selected on every day of the span, aria-current="date" on today and aria-disabled on any that can't be picked.
+- The days are a grid; each day is a gridcell named by its full date, with aria-selected on every day of the span, aria-current="date" on today and aria-disabled on any that can’t be picked.
 - Focus is a tint on the day, never a ring.
 
 ## Reduced motion

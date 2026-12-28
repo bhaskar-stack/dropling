@@ -14,7 +14,7 @@ export const segmentedControl: DocsEntry = {
   props: [
     { name: "options", type: "{ value: string; label: ReactNode; disabled?: boolean; \"aria-label\"?: string }[]", description: "The choices, in order. Give an aria-label when the label is an icon." },
     { name: "value", type: "string", description: "Controlled value. Pair it with onValueChange." },
-    { name: "defaultValue", type: "string", default: "the first option that's on", description: "Starting value when uncontrolled." },
+    { name: "defaultValue", type: "string", default: "the first option that’s on", description: "Starting value when uncontrolled." },
     { name: "onValueChange", type: "(value: string) => void", description: "Every new choice, by pointer or key." },
     { name: "name", type: "string", description: "Submits the value with a form." },
     { name: "disabled", type: "boolean", default: "false", description: "Turns every option off." },
@@ -24,14 +24,14 @@ export const segmentedControl: DocsEntry = {
   keyboard: [
     { keys: "Tab", action: "Move focus to the chosen option, or past the group. The group is one stop." },
     { keys: "← → ↑ ↓", action: "Choose the next or previous option, skipping ones that are off. Wraps at the ends." },
-    { keys: "Home / End", action: "Choose the first or last option that's on." },
+    { keys: "Home / End", action: "Choose the first or last option that’s on." },
   ],
   accessibility: [
-    "It's a radio group: role=\"radiogroup\" with a <button role=\"radio\"> per option and aria-checked on the chosen one, so screen readers announce it as one of n.",
+    "It’s a radio group: role=\"radiogroup\" with a <button role=\"radio\"> per option and aria-checked on the chosen one, so screen readers announce it as one of n.",
     "Name the group with aria-label or aria-labelledby; options whose label is an icon need their own aria-label.",
     "Only the chosen option is in the tab order (a roving tabindex); the arrows choose as they move, the way native radios do.",
     "The capsule is drawn in an aria-hidden layer behind the labels; the choice is announced through the options themselves.",
-    "Keyboard focus (only :focus-visible) is the kit's focus bead (a drop of ink hanging from it, stretching to the next on a neck), never a ring.",
+    "Keyboard focus (only :focus-visible) is the kit’s focus bead (a drop of ink hanging from it, stretching to the next on a neck), never a ring.",
   ],
   reducedMotion:
     "The capsule moves straight to the new option, with no stretch, pinch or squash, and the labels change colour without fading.",
