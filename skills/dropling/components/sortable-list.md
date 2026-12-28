@@ -27,7 +27,7 @@ export function Stops() {
 
 ## When to use
 
-- Putting a short list in order: a route's stops, a ranking, steps, priorities.
+- Putting a short list in order: a route’s stops, a ranking, steps, priorities.
 - When the order is the point, and people need to see it while they change it.
 
 **Not for:** Sorting into groups (use Chip Group), or filing things away (use Drop Target).
@@ -39,7 +39,7 @@ export function Stops() {
 | `value` | `{ id: string; name: string; content?: ReactNode }[]` | – | Controlled: the rows in order. Pair it with onValueChange. name is read out. |
 | `defaultValue` | `same as value` | – | Starting rows when uncontrolled. |
 | `onValueChange` | `(value) => void` | – | Every move: the rows in their new order. |
-| `disabled` | `boolean` | `false` | Shows the order; can't be changed. |
+| `disabled` | `boolean` | `false` | Shows the order; can’t be changed. |
 | `aria-label / aria-labelledby` | `string` | – | Names the list. |
 
 ## Keyboard
@@ -54,7 +54,7 @@ export function Stops() {
 
 - A list of buttons, each named with its place ("Sintra, 4 of 5"), described with how to move it, aria-pressed while picked up.
 - Every pick up, move and put down is announced with the new place.
-- Keyboard focus is the kit's focus bead and turns the grip to the accent, never a ring; a row picked up rises a little.
+- Keyboard focus is the kit’s focus bead and turns the grip to the accent, never a ring; a row picked up rises a little.
 
 ## Reduced motion
 

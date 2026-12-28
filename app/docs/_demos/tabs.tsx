@@ -36,7 +36,7 @@ function Project({ disabled = false }: { disabled?: boolean }) {
       { ...MEMBERS, disabled },
       { value: "settings", label: "Settings", content: (
         <ul className="flex flex-col divide-y divide-line text-sm">
-          {([["Email me about new tasks", true], ["Notify me when I'm mentioned", true], ["Weekly summary", false]] as const).map(([label, on]) => (
+          {([["Email me about new tasks", true], ["Notify me when I’m mentioned", true], ["Weekly summary", false]] as const).map(([label, on]) => (
             <li key={label}>
               <label className="flex cursor-pointer items-center justify-between gap-4 py-2.5">
                 <span>{label}</span>

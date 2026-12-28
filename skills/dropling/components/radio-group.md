@@ -56,16 +56,16 @@ export function Delivery() {
 
 - **Tab:** Move focus to the chosen option (or the first one, if none is chosen), or past the group. The group is one stop.
 - **← → ↑ ↓:** Choose the next or previous option, skipping ones that are off. Wraps at the ends.
-- **Home / End:** Choose the first or last option that's on.
+- **Home / End:** Choose the first or last option that’s on.
 - **Space / Enter:** Choose the focused option, when nothing is chosen yet.
 
 ## Accessibility
 
-- It's a radio group: role="radiogroup" with a <button role="radio"> per option and aria-checked on the chosen one, so screen readers announce it as one of n.
+- It’s a radio group: role="radiogroup" with a <button role="radio"> per option and aria-checked on the chosen one, so screen readers announce it as one of n.
 - Each option is named by its label and described by its description (aria-labelledby and aria-describedby), so the second line is read as a hint, not part of the name.
 - Name the group with aria-label or aria-labelledby.
 - Only one option is in the tab order (a roving tabindex); the arrows choose as they move, the way native radios do.
-- The rings and the dot are aria-hidden; the choice is announced through the options themselves. Keyboard focus is the kit's focus bead (a drop of ink beside the row, stretching to the next on a neck), never a ring.
+- The rings and the dot are aria-hidden; the choice is announced through the options themselves. Keyboard focus is the kit’s focus bead (a drop of ink beside the row, stretching to the next on a neck), never a ring.
 
 ## Reduced motion
 

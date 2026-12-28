@@ -14,10 +14,10 @@ export const addToCartEntry: DocsEntry = {
   props: [
     { name: "cart", type: "RefObject<HTMLElement | null>", description: "The cart it flies into: any element on the page." },
     { name: "onAdd", type: "() => void", description: "As the drop lands: add the item and bump the count." },
-    { name: "children", type: "ReactNode", default: "\"Add to cart\"", description: "The button's words." },
-    { name: "addedLabel", type: "string", default: "\"Added to cart\"", description: "Read out once it's in." },
-    { name: "disabled", type: "boolean", default: "false", description: "Can't be pressed, such as when sold out." },
-    { name: "CartCount", type: "{ count: number }", description: "A count for the cart that pops each time it changes, and isn't shown at 0." },
+    { name: "children", type: "ReactNode", default: "\"Add to cart\"", description: "The button’s words." },
+    { name: "addedLabel", type: "string", default: "\"Added to cart\"", description: "Read out once it’s in." },
+    { name: "disabled", type: "boolean", default: "false", description: "Can’t be pressed, such as when sold out." },
+    { name: "CartCount", type: "{ count: number }", description: "A count for the cart that pops each time it changes, and isn’t shown at 0." },
   ],
   keyboard: [
     { keys: "Enter / Space", action: "Add it: the same flight as a click." },

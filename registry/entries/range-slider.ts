@@ -5,7 +5,7 @@ export const rangeSlider: DocsEntry = {
   title: "Range Slider",
   category: "Inputs",
   relationships: ["Belonging", "Letting go"],
-  summary: "A min and a max on one track; the thumbs join when they meet, so you can't lose one behind the other.",
+  summary: "A min and a max on one track; the thumbs join when they meet, so you can’t lose one behind the other.",
   whenToUse: [
     "Filtering by a range: price, dates, duration.",
     "When the gap between the two ends matters as much as the ends.",
@@ -20,8 +20,8 @@ export const rangeSlider: DocsEntry = {
     { name: "minGap", type: "number", default: "0", description: "The closest the two values may come. 0 lets the thumbs meet." },
     { name: "onValueChange", type: "(value: [number, number]) => void", description: "Every time either value changes, while dragging or by key." },
     { name: "onValueCommit", type: "(value: [number, number]) => void", description: "When a thumb is let go, or moved by a key." },
-    { name: "formatValue", type: "(value: number, thumb: 0 | 1) => ReactNode", description: "What the bubble shows. Defaults to the number. It shows only while the slider's in use, so put the value in text beside it if it has to be read at rest." },
-    { name: "getAriaValueText", type: "(value: number, thumb: 0 | 1) => string", description: "The spoken value, when the number alone isn't enough." },
+    { name: "formatValue", type: "(value: number, thumb: 0 | 1) => ReactNode", description: "What the bubble shows. Defaults to the number. It shows only while the slider’s in use, so put the value in text beside it if it has to be read at rest." },
+    { name: "getAriaValueText", type: "(value: number, thumb: 0 | 1) => string", description: "The spoken value, when the number alone isn’t enough." },
     { name: "thumbLabels", type: "[string, string]", default: "[\"Minimum\", \"Maximum\"]", description: "Names for the two thumbs." },
     { name: "marks", type: "{ value: number; label?: ReactNode; major?: boolean }[]", description: "Ticks under the track; the ones inside the range light up." },
     { name: "disabled", type: "boolean", default: "false", description: "Takes both thumbs out of the tab order and ignores the pointer." },
@@ -37,10 +37,10 @@ export const rangeSlider: DocsEntry = {
   ],
   accessibility: [
     "The root is a role=\"group\" named by aria-label; each thumb is its own role=\"slider\" with an aria-label (Minimum and Maximum by default).",
-    "Each thumb's aria-valuemin and aria-valuemax follow the other thumb, so a screen reader hears how far it can actually go.",
+    "Each thumb’s aria-valuemin and aria-valuemax follow the other thumb, so a screen reader hears how far it can actually go.",
     "Pressing the track moves the nearer thumb and focuses it; where both thumbs sit, the direction of the drag picks which one moves.",
     "The goo, the neck and the bubble are drawn in an aria-hidden layer; values are announced through the thumbs, with getAriaValueText for units.",
-    "Keyboard focus is the kit's focus bead on the focused thumb (a drop of ink hanging from it), never a ring.",
+    "Keyboard focus is the kit’s focus bead on the focused thumb (a drop of ink hanging from it), never a ring.",
   ],
   reducedMotion:
     "The thumbs move straight to their values, the neck appears and disappears without growing, stretching or melting, and nothing pops.",

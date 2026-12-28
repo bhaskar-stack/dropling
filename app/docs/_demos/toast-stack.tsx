@@ -62,7 +62,7 @@ function Settings() {
     toasts.current?.toast({
       kind: "settings", icon: ch.icon,
       title: `${topic}: ${ch.name.toLowerCase()} ${next ? "on" : "off"}`,
-      body: next ? `You'll get these ${ch.where} again.` : `You'll no longer get these ${ch.where}.`,
+      body: next ? `You’ll get these ${ch.where} again.` : `You’ll no longer get these ${ch.where}.`,
       summary: (n) => `${n} settings changed`, duration: 6000,
       action: { label: "Undo", onClick: () => setOn((o) => ({ ...o, [key]: !next })) },
     });
@@ -182,7 +182,7 @@ export function SharedDoc() {
         toasts.current?.toast({ kind: "mention", icon: AtIcon, title: `${line[1]} mentioned you`, body: `“${line[2]}”`, summary: (n) => `${n} mentions`, duration: 8000, action: { label: "Reply", onClick: () => {} } });
       } else {
         toasts.current?.toast({
-          kind: "fail", tone: "danger", icon: CloudOffIcon, title: "Couldn't save your changes", body: "You're offline. They're safe here.", duration: 0,
+          kind: "fail", tone: "danger", icon: CloudOffIcon, title: "Couldn’t save your changes", body: "You’re offline. They’re safe here.", duration: 0,
           action: { label: "Retry", onClick: () => toasts.current?.toast({ icon: Tick02Icon, title: "All changes saved", duration: 3000 }) },
         });
       }

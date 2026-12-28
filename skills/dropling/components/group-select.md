@@ -33,7 +33,7 @@ export function Seats() {
 - Choosing several neighbouring places at once: seats for a party, half-hours for a meeting, nights in a row.
 - When they have to stay together, so moving one moves them all.
 
-**Not for:** Picks that needn't sit together (use Toggle Group or Checkbox List), or a span of days (use Range Calendar).
+**Not for:** Picks that needn’t sit together (use Toggle Group or Checkbox List), or a span of days (use Range Calendar).
 
 ## Props
 
@@ -45,12 +45,12 @@ export function Seats() {
 | `value` | `string \| null` | – | Controlled: the seat the group starts from. Pair it with onValueChange. |
 | `defaultValue` | `string \| null` | – | Starting seat when uncontrolled. |
 | `onValueChange` | `(anchor: string, seats: string[]) => void` | – | Every change: where it starts, and every seat in it. |
-| `disabled` | `boolean` | `false` | Shows what's chosen; can't be changed. |
+| `disabled` | `boolean` | `false` | Shows what’s chosen; can’t be changed. |
 | `aria-label` | `string` | – | Names the seats. |
 
 ## Keyboard
 
-- **Tab:** Onto the group's first seat: one stop.
+- **Tab:** Onto the group’s first seat: one stop.
 - **← →:** Move the group along the row, skipping seats that are taken.
 - **↑ ↓:** Move it to the nearest place it fits in the row above or below.
 - **Enter / Space:** On any seat: move the group there.
@@ -58,8 +58,8 @@ export function Seats() {
 ## Accessibility
 
 - A group of buttons, aria-pressed on the chosen seats; each is named ("Row E, seat 4") and taken seats are disabled.
-- Every move is announced ("Row E, seat 4 to Row E, seat 6."), and so is a place the group doesn't fit.
-- Keyboard focus is the kit's focus bead (a drop of ink hanging from it, stretching to the next on a neck), never a ring.
+- Every move is announced ("Row E, seat 4 to Row E, seat 6."), and so is a place the group doesn’t fit.
+- Keyboard focus is the kit’s focus bead (a drop of ink hanging from it, stretching to the next on a neck), never a ring.
 
 ## Reduced motion
 

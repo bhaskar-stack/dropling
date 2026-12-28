@@ -6,7 +6,7 @@ import { Section } from "../../docs/_shell/page-parts";
 import { Reading } from "../../landing/shell";
 import { REPO } from "../../../registry/address.js";
 
-export const metadata: Metadata = { title: "Privacy", description: "What this site keeps, and what it doesn't." };
+export const metadata: Metadata = { title: "Privacy", description: "What this site keeps, and what it doesn’t." };
 
 const text = "text-base leading-relaxed text-pretty";
 const link = "font-medium underline decoration-line underline-offset-2 hover:decoration-fg";
@@ -21,16 +21,16 @@ export default function Privacy() {
       </header>
 
       <Section id="browser" title="What stays in your browser">
-        <p className={text}>Two choices are saved so the site looks the same next time: light or dark, and the demo colour you picked. They aren&apos;t sent anywhere, and clearing this site&apos;s data removes them.</p>
-        <p className={text}>The same goes for the demos. A file you drop or a code you type in one is never uploaded, and it&apos;s gone when you leave the page.</p>
+        <p className={text}>Two choices are saved so the site looks the same next time: light or dark, and the demo colour you picked. They aren’t sent anywhere, and clearing this site’s data removes them.</p>
+        <p className={text}>The same goes for the demos. A file you drop or a code you type in one is never uploaded, and it’s gone when you leave the page.</p>
       </Section>
 
       <Section id="host" title="What our host may see">
-        <p className={text}>This site is hosted by Vercel. Like any host, it may keep standard logs of requests, such as your IP address, your browser and the page you asked for, to run the site and keep it secure. What it does with them is in <a className={link} href="https://vercel.com/legal/privacy-notice" target="_blank" rel="noopener noreferrer">Vercel&apos;s privacy notice</a>.</p>
+        <p className={text}>This site is hosted by Vercel. Like any host, it may keep standard logs of requests, such as your IP address, your browser and the page you asked for, to run the site and keep it secure. What it does with them is in <a className={link} href="https://vercel.com/legal/privacy-notice" target="_blank" rel="noopener noreferrer">Vercel’s privacy notice</a>.</p>
       </Section>
 
       <Section id="installing" title="Installing a component">
-        <p className={text}>The install command fetches the code from this site, so our host may log that request like any other. The guide for coding agents comes from GitHub, where GitHub&apos;s own privacy policy applies. The components don&apos;t report anything back to us from your project.</p>
+        <p className={text}>The install command comes from npm, and fetches the code from this site, so our host may log that request like any other. The guide for coding agents comes from GitHub. npm and GitHub each have a privacy policy of their own. The components don’t report anything back to us from your project.</p>
       </Section>
 
       <Section id="changes" title="Changes and questions">

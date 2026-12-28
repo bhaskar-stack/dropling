@@ -82,6 +82,6 @@ npx skills add bhaskar-stack/dropling
 
 Free to use, in personal and commercial work, including products you charge for. You can't sell the components themselves, alone or as part of a kit or template pack that is mostly them. Keep the `LICENSE` file that installs with them.
 
-That's the short version; [LICENSE](LICENSE) (MIT with the Commons Clause) is the one that counts. The photos, the 3D model and the decoder in `public/demos/` belong to their makers and aren't covered by it.
+That's the short version; [LICENSE](LICENSE) (MIT with the Commons Clause) is the one that counts. The photos and the decoder in `public/demos/` belong to their makers and aren't covered by it.
 
 To run the site or work on a component, see [CONTRIBUTING.md](CONTRIBUTING.md).

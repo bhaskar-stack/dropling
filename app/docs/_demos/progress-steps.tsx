@@ -68,7 +68,7 @@ const RECIPE = [
   { label: "Zest", text: "Zest both lemons finely, then squeeze one. Grate the parmesan and keep a little back for the top." },
   { label: "Boil", text: "Salt the water well and cook the pasta a minute short of the packet. Save a cup of the water before you drain it." },
   { label: "Toss", text: "Melt the butter with the zest, add the pasta and a splash of the water, then the cheese and juice. Toss until glossy." },
-  { label: "Serve", text: "Pepper, the last of the cheese, and eat it straight away while it's loose and shiny." },
+  { label: "Serve", text: "Pepper, the last of the cheese, and eat it straight away while it’s loose and shiny." },
 ];
 
 function Recipe() {

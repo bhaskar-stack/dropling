@@ -116,7 +116,7 @@ export function InstallButton({ title, copies }: { title: string; copies: Record
     let ok = true;
     try { await navigator.clipboard.writeText(copies[kind]); } catch { ok = false; }
     setPhase({ is: "done", pick: i, ok });
-    setSaid(ok ? `${name} for ${title} copied` : `Couldn't copy the ${name.toLowerCase()}`);
+    setSaid(ok ? `${name} for ${title} copied` : `Couldn’t copy the ${name.toLowerCase()}`);
   }
 
   function onKeyDown(e: KeyboardEvent) {
@@ -148,7 +148,7 @@ export function InstallButton({ title, copies }: { title: string; copies: Record
               className="install-drop" data-pick={done ? "" : undefined}
               onClick={() => { if (phase.is === "open") void copy(i); }}>
               <span>
-                {done ? (phase.ok ? "Copied" : "Couldn't copy") : name}
+                {done ? (phase.ok ? "Copied" : "Couldn’t copy") : name}
                 {done && phase.ok && <HugeiconsIcon icon={Tick02Icon} size={13} strokeWidth={1.8} aria-hidden="true" />}
               </span>
             </button>

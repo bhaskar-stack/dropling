@@ -69,7 +69,7 @@ export function Sorter() {
 
 - The items are buttons named by their name, then described by their second line and how to carry them; aria-pressed while picked up; the targets are a list.
 - Every pick up, aim and drop is announced ("Invoice #4821 dropped in Archive.").
-- The target being aimed at takes the accent; keyboard focus is the kit's focus bead (a drop of ink hanging from it, stretching to the next on a neck), never a ring.
+- The target being aimed at takes the accent; keyboard focus is the kit’s focus bead (a drop of ink hanging from it, stretching to the next on a neck), never a ring.
 
 ## Reduced motion
 

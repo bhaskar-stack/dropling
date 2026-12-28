@@ -40,7 +40,7 @@ export function Guests() {
 | `step` | `number` | `1` | How much one press changes the value. |
 | `onValueChange` | `(value: number) => void` | – | Every change, by button, hold or key. |
 | `formatValue` | `(value: number) => ReactNode` | – | What the pill shows. Defaults to the number. |
-| `getAriaValueText` | `(value: number) => string` | – | The spoken value, when the number alone isn't enough ("4 guests"). |
+| `getAriaValueText` | `(value: number) => string` | – | The spoken value, when the number alone isn’t enough ("4 guests"). |
 | `units` | `boolean` | `max <= 12` | Show the strip of units, one per count. |
 | `unitLayout` | `"row" \| "pairs" \| "ring"` | `"row"` | How the units sit: a row, in twos, or round a table, a seat each. |
 | `unitIcon` | `ReactNode` | – | A small picture on each unit (SVG content in a 16 × 16 box), so it reads as what it counts. It fades in once the unit has budded, and stays out of the goo. |
@@ -67,4 +67,4 @@ export function Guests() {
 
 ## Reduced motion
 
-Units appear and go at once, all together on a bigger step, and the strip doesn't bump at a limit.
+Units appear and go at once, all together on a bigger step, and the strip doesn’t bump at a limit.

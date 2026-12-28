@@ -20,7 +20,7 @@ function Recipients() {
         <>
           <TagInput id={id} value={to} onValueChange={(v) => { setTo(v); setRefused(""); }} placeholder="Add people by email"
             normalize={(t) => { const e = t.toLowerCase(); if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) return e; setRefused(t); return null; }} />
-          <p className="h-5 px-1 text-xs text-muted" aria-live="polite">{refused ? `"${refused}" isn't an email address` : !to.length ? "Add at least one person" : `${to.length} ${to.length === 1 ? "person" : "people"} will get this`}</p>
+          <p className="h-5 px-1 text-xs text-muted" aria-live="polite">{refused ? `"${refused}" isn’t an email address` : !to.length ? "Add at least one person" : `${to.length} ${to.length === 1 ? "person" : "people"} will get this`}</p>
         </>
       )}
     </Field>

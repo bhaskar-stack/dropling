@@ -1,6 +1,6 @@
 # Switch
 
-On or off, with the change carried by the knob's move instead of a colour flip.
+On or off, with the change carried by the knob’s move instead of a colour flip.
 
 ```bash
 npx dropling add switch
@@ -38,10 +38,10 @@ export function Wifi() {
 | `checked` | `boolean` | – | Controlled state. Pair it with onCheckedChange. |
 | `defaultChecked` | `boolean` | `false` | Starting state when uncontrolled. |
 | `onCheckedChange` | `(checked: boolean) => void` | – | Every flip, by pointer or key. |
-| `disabled` | `boolean` | `false` | Not focusable and can't be flipped. |
+| `disabled` | `boolean` | `false` | Not focusable and can’t be flipped. |
 | `size` | `"sm" \| "md"` | `"md"` | md (52 × 30) beside a label with a hint under it; sm (about 35 × 20) beside a single line of text. |
-| `name` | `string` | – | Submits value with a form while it's on, like a checkbox. |
-| `value` | `string` | `"on"` | What's submitted under name. |
+| `name` | `string` | – | Submits value with a form while it’s on, like a checkbox. |
+| `value` | `string` | `"on"` | What’s submitted under name. |
 | `id` | `string` | – | For a <label htmlFor> elsewhere on the page. |
 | `aria-label / aria-labelledby` | `string` | – | Names the switch. A <label> around it, or pointing at its id, works too. |
 
@@ -52,10 +52,10 @@ export function Wifi() {
 
 ## Accessibility
 
-- It's a native <button> with role="switch" and aria-checked, so screen readers announce it as a switch that's on or off.
+- It’s a native <button> with role="switch" and aria-checked, so screen readers announce it as a switch that’s on or off.
 - Name it with a <label htmlFor> pointing at its id, or with aria-label or aria-labelledby.
 - The knob is drawn in an aria-hidden layer; the state is announced through the button itself.
-- Keyboard focus (only :focus-visible) deepens the track and shows kit's focus bead (a drop of ink hanging from it, stretching to the next on a neck), never a ring.
+- Keyboard focus (only :focus-visible) deepens the track and shows the kit’s focus bead (a drop of ink hanging from it, stretching to the next on a neck), never a ring.
 
 ## Reduced motion
 

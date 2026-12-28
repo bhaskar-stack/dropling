@@ -150,8 +150,8 @@ function Consent() {
         <>
           <CheckboxList aria-labelledby={id} value={on} onValueChange={setOn} options={[
             { value: "terms", label: "I agree to the Terms of Service" },
-            { value: "privacy", label: "I've read the Privacy Policy" },
-            { value: "age", label: "I'm 16 or older" },
+            { value: "privacy", label: "I’ve read the Privacy Policy" },
+            { value: "age", label: "I’m 16 or older" },
           ]} />
           <button type="button" disabled={!ready}
             className="cta mt-2">

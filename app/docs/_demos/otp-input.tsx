@@ -34,7 +34,7 @@ function Verify() {
       <p className="h-5 text-sm text-muted" aria-live="polite">
         {state === "checking" ? "Checking…" : state === "done" ? (
           <button type="button" className="font-medium text-fg underline underline-offset-2" onClick={() => { setCode(""); setState("typing"); }}>Start over</button>
-        ) : "Didn't get it? Resend in 0:24"}
+        ) : "Didn’t get it? Resend in 0:24"}
       </p>
     </div>
   );
@@ -51,7 +51,7 @@ function Wrong() {
     <div className="flex flex-col items-center gap-5">
       <Label id={id} title="Two-step sign-in" hint="Only 482913 works here." hintId={hint} />
       <OtpInput aria-labelledby={id} aria-describedby={hint} value={code} onValueChange={(v) => { setCode(v); if (v) setState("typing"); }}
-        onComplete={check} checking={state === "checking"} invalid={state === "wrong"} invalidLabel="That code didn't work. Try again."
+        onComplete={check} checking={state === "checking"} invalid={state === "wrong"} invalidLabel="That code didn’t work. Try again."
         valid={code === "482913" && state !== "checking"} />
     </div>
   );
@@ -97,7 +97,7 @@ function Room() {
   const [code, setCode] = useState("");
   return (
     <div className="flex flex-col items-center gap-5">
-      <Label id={id} title="Join a room" hint="Type the 4-letter code on the host's screen" />
+      <Label id={id} title="Join a room" hint="Type the 4-letter code on the host’s screen" />
       <OtpInput aria-labelledby={id} length={4} mode="alphanumeric" value={code} onValueChange={setCode} valid={code.length === 4} validLabel="Joined" />
     </div>
   );

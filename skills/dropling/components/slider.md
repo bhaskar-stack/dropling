@@ -35,7 +35,7 @@ export function Tip({ onSave }: { onSave?: (percent: number) => void }) {
 ## When to use
 
 - Values you tune by feel while you watch them: volume, price, size.
-- A value that's used somewhere else on the page: with detach, it floats off toward it.
+- A value that’s used somewhere else on the page: with detach, it floats off toward it.
 
 **Not for:** Choosing from a few fixed options: use Segmented Control.
 
@@ -50,13 +50,13 @@ export function Tip({ onSave }: { onSave?: (percent: number) => void }) {
 | `step` | `number` | `1` | Values snap to this. Arrows move by one step, Page Up and Page Down by ten. |
 | `onValueChange` | `(value: number) => void` | – | Every time the stepped value changes, while dragging or by key. |
 | `onValueCommit` | `(value: number) => void` | – | When a value is let go, or set by a key. |
-| `formatValue` | `(value: number) => ReactNode` | – | What the bubble shows. Defaults to the number. It shows only while the slider's in use, so put the value in text beside it if it has to be read at rest. |
-| `getAriaValueText` | `(value: number) => string` | – | What a screen reader says, when the number alone isn't enough. |
+| `formatValue` | `(value: number) => ReactNode` | – | What the bubble shows. Defaults to the number. It shows only while the slider’s in use, so put the value in text beside it if it has to be read at rest. |
+| `getAriaValueText` | `(value: number) => string` | – | What a screen reader says, when the number alone isn’t enough. |
 | `stops` | `number[]` | – | Magnetic values: they pull the thumb onto them, with a squash as it lands. |
 | `marks` | `{ value, label?, major? }[]` | – | Ticks under the track, with optional labels. |
 | `segments` | `number[]` | – | Values where the track breaks into chapters. |
 | `detach` | `boolean` | `false` | On release, the bubble pinches off and floats away instead of sinking back. |
-| `onDetach` | `() => void` | – | The detached bubble is gone. Show the value arriving where it's used. |
+| `onDetach` | `() => void` | – | The detached bubble is gone. Show the value arriving where it’s used. |
 | `disabled` | `boolean` | `false` | Not focusable; no bubble. |
 | `name` | `string` | – | Submits the value with a form. |
 | `aria-label / aria-labelledby` | `string` | – | Names the slider. |
@@ -73,7 +73,7 @@ export function Tip({ onSave }: { onSave?: (percent: number) => void }) {
 - The root is a focusable element with role="slider", aria-valuemin, aria-valuemax and aria-valuenow, plus aria-valuetext from getAriaValueText.
 - Give it a name with aria-label or aria-labelledby.
 - The goo layer, the bubble label and the ruler are aria-hidden. The value is announced through the slider itself.
-- Keyboard focus is the kit's focus bead (a drop of ink hanging from it), never a ring.
+- Keyboard focus is the kit’s focus bead (a drop of ink hanging from it), never a ring.
 
 ## Reduced motion
 

@@ -46,7 +46,7 @@ export function Packing() {
 | `options` | `{ value: string; label: ReactNode; description?: ReactNode; disabled?: boolean }[]` | – | The options, in order. A description adds a quieter second line. |
 | `value` | `string[]` | – | Controlled value: the ticked options. Pair it with onValueChange. |
 | `defaultValue` | `string[]` | `[]` | Starting value when uncontrolled. |
-| `onValueChange` | `(value: string[]) => void` | – | Every change, in the options' own order. |
+| `onValueChange` | `(value: string[]) => void` | – | Every change, in the options’ own order. |
 | `selectAll` | `boolean \| ReactNode` | – | A row on top that ticks or clears every option at once, ticked, clear or mixed; true labels it "Select all". Options that are off keep what they had. |
 | `name` | `string` | – | Submits each ticked value under this name with a form. |
 | `disabled` | `boolean` | `false` | Turns every option off. |
@@ -62,8 +62,8 @@ export function Packing() {
 - Each option is a <button role="checkbox"> with aria-checked, labelled by its label and described by its description.
 - Select all is aria-checked="mixed" when some are ticked, and points at the options it controls with aria-controls.
 - The list is a role="group"; name it with aria-label or aria-labelledby.
-- Enter does nothing on an option, as on a native checkbox, so it can't untick something by accident while submitting.
-- The ink is aria-hidden; the state is each option's aria-checked.
+- Enter does nothing on an option, as on a native checkbox, so it can’t untick something by accident while submitting.
+- The ink is aria-hidden; the state is each option’s aria-checked.
 
 ## Reduced motion
 
