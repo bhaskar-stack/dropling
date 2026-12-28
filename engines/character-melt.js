@@ -18,7 +18,7 @@
 */
 
 import { draw, ground } from "./creature.js";
-import { drawShader, readied } from "./orb-gpu.js";
+import { drawShader, readied, square } from "./orb-gpu.js";
 import { mix } from "./orb-math.js";
 
 /** How long it takes, in seconds: as long as a goo orb does. */
@@ -127,7 +127,7 @@ export function turning(to, melt, is, box) {
   /* the new one is drawn by itself as soon as it's there, so that has to be ready as well */
   if (!melt.ready && [readied(kind, code), readied(is.kind, is.fragment)].includes("waiting")) {
     const sheet = (melt.sheet ??= document.createElement("canvas")), scale = is.px / box.width, wide = there.width * scale;
-    if (sheet.width !== was.px) sheet.width = sheet.height = was.px;
+    square(sheet, was.px);
     const got = drawShader(/** @type {CanvasRenderingContext2D} */ (sheet.getContext("2d")), was.kind, was.fragment, was.px, was.set, was.fine);
     if (got !== "goo") return got;
     to.clearRect(0, 0, is.px, is.px);

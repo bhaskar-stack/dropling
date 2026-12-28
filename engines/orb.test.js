@@ -12,6 +12,7 @@ import { edge, make as glaze } from "./orb-glaze.js";
 import { SIZE as KNOT, make as knot } from "./orb-knot.js";
 import { seenAt } from "./orb-solid.js";
 import { shake, slip, spread, touched } from "./orb-math.js";
+import { square } from "./orb-gpu.js";
 
 test("ten bodies, each with its layers and a maker", () => {
   assert.deepEqual(Object.keys(BODIES), ["swarm", "taffy", "spike", "urchin", "shell", "bead", "lava", "huddle", "glaze", "knot"]);
@@ -320,5 +321,18 @@ test("failed, it's done everywhere but one place", () => {
     const all = flock(size), inside = (state, open) => all.filter((d) => angle(where(d, swarmed(state, { open })), EYE) < 0.4).length;
     assert.ok(inside("error", 1) < inside("done", 1) * 0.2, `${size}: ${inside("error", 1)} of ${inside("done", 1)}`);
     assert.ok(inside("error", 0.42) < inside("done", 1) * 0.75, `${size}, strained: ${inside("error", 0.42)} of ${inside("done", 1)}`);
+  }
+});
+
+test("a new canvas ends up square at any size, 300 across included, and one that's already right isn't wiped", () => {
+  let wiped = 0;
+  const made = () => { let w = 300, h = 150; return /** @type {any} */ ({ get width() { return w; }, set width(v) { w = v; wiped++; }, get height() { return h; }, set height(v) { h = v; wiped++; } }); };
+  for (const px of [88, 150, 299, 300, 301, 600]) {
+    const canvas = made();
+    square(canvas, px);
+    assert.deepEqual([canvas.width, canvas.height], [px, px]);
+    wiped = 0;
+    square(canvas, px);
+    assert.equal(wiped, 0, `${px}: wiped for nothing`);
   }
 });

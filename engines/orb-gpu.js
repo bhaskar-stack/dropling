@@ -70,6 +70,16 @@ export function drawShader(to, kind, fragment, px, uniforms, fine = px) {
   return "goo";
 }
 
+/**
+ * A canvas as big as it should be, and square. A new one is 300 by 150 until it's told otherwise, so one that's meant to be
+ * 300 across already has the right width: look at the height too, or the goo is drawn in half the room and stretched back out.
+ * Setting either one wipes the canvas, so it's left alone when it's already right.
+ * @param {HTMLCanvasElement} canvas @param {number} px
+ */
+export function square(canvas, px) {
+  if (canvas.width !== px || canvas.height !== px) canvas.width = canvas.height = px;
+}
+
 /** The sheet only ever grows. */
 function room(wide, high) {
   if (sheet.width < wide) sheet.width = wide;
