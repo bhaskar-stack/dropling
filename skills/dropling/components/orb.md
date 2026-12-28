@@ -3,7 +3,7 @@
 The goo as a voice or chat agent's presence: how it gathers and moves says whether it's listening, thinking, searching, speaking, done or stuck.
 
 ```bash
-npx shadcn@latest add bhaskar-stack/dropling/orb
+npx shadcn@latest add https://dropling.live/r/orb.json
 ```
 
 ## Example

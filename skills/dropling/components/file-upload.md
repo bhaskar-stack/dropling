@@ -3,7 +3,7 @@
 A drop zone that shows it will take the file, then adds it to the list where you can see it.
 
 ```bash
-npx shadcn@latest add bhaskar-stack/dropling/file-upload
+npx shadcn@latest add https://dropling.live/r/file-upload.json
 ```
 
 ## Example

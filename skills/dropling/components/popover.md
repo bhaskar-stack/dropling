@@ -3,7 +3,7 @@
 One component for a button's menu, submenu, panel or hint, each opening out of the button itself.
 
 ```bash
-npx shadcn@latest add bhaskar-stack/dropling/popover
+npx shadcn@latest add https://dropling.live/r/popover.json
 ```
 
 ## Example

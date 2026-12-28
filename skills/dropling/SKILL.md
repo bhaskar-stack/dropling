@@ -17,12 +17,10 @@ React components installed as source into one `dropling/` folder. The goo is the
 ## Install
 
 ```bash
-npx shadcn@latest add bhaskar-stack/dropling/slider bhaskar-stack/dropling/switch
+npx shadcn@latest add https://dropling.live/r/slider.json https://dropling.live/r/switch.json
 ```
 
 It brings in everything the component needs, and works without a `components.json` or Tailwind. Files land in `dropling/`, or `src/dropling/` in a project with a `src` folder. Keep that layout: the files import each other by relative path. Keep `dropling/LICENSE` too; the licence asks for it.
-
-If the repository is private, the person needs access to it and the GitHub CLI signed in (`gh auth login`). Ask them to sign in; don't copy the source from somewhere else.
 
 Once per project:
 

@@ -15,7 +15,7 @@ You need React 19. You get the code, not a package: the command copies the sourc
 **1. Add a component.** It lands in one `dropling/` folder, with everything it uses.
 
 ```bash
-npx shadcn@latest add bhaskar-stack/dropling/slider
+npx shadcn@latest add https://dropling.live/r/slider.json
 ```
 
 **2. Bring in the colours, once,** where your app starts: `app/layout.tsx` in Next.js, `src/main.tsx` in Vite.

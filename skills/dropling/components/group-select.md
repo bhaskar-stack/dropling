@@ -3,7 +3,7 @@
 Pick seats or slots that must stay together: they move as one, and the group grows or shrinks a seat at a time.
 
 ```bash
-npx shadcn@latest add bhaskar-stack/dropling/group-select
+npx shadcn@latest add https://dropling.live/r/group-select.json
 ```
 
 ## Example

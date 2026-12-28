@@ -3,7 +3,7 @@
 Delete in one press, no confirm dialog: you see what went and where, and Undo brings it back.
 
 ```bash
-npx shadcn@latest add bhaskar-stack/dropling/delete-items
+npx shadcn@latest add https://dropling.live/r/delete-items.json
 ```
 
 ## Example

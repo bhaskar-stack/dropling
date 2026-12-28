@@ -3,7 +3,7 @@
 Pull to load new items, or tap the pill of waiting ones; each arrives in the list where you can see it.
 
 ```bash
-npx shadcn@latest add bhaskar-stack/dropling/pull-to-refresh
+npx shadcn@latest add https://dropling.live/r/pull-to-refresh.json
 ```
 
 ## Example
