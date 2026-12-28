@@ -3,7 +3,7 @@
 
 import { Fragment } from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
+import { SiteLink } from "../../../docs/_shell/site-link";
 import { GUIDE_COMMAND } from "../../../../registry/address.js";
 import { CodeBlock } from "../../../docs/_shell/code-block";
 import { PICKS } from "../../../docs/_shell/picks";
@@ -70,7 +70,7 @@ export default function Installation() {
 
       <Section id="licence" title="Licence">
         <p className={text}>
-          Free to use, in personal and commercial work, but not to resell. Keep the <Code>dropling/LICENSE</Code> file that comes with them. The details are in the <Link href="/terms" className={link}>Terms of Use</Link>.
+          Free to use, in personal and commercial work, but not to resell. Keep the <Code>dropling/LICENSE</Code> file that comes with them. The details are in the <SiteLink href="/terms" className={link}>Terms of Use</SiteLink>.
         </p>
       </Section>
     </Page>

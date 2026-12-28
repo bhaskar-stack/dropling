@@ -162,6 +162,10 @@ html[data-site-accent="green"] .accent-picker[data-static] [data-accent-option="
    Lying in a row on a phone, its track runs the whole way under the states, past the edge it scrolls at */
 .demo-states .dl-segmented-control { max-width: none; }
 .demo-states .dl-segmented-control-item { padding: 6px 14px 6px 10px; font-size: 13px; line-height: 16px; text-align: left; }
+@media (width < 640px) {
+  .demo-states .dl-segmented-control[data-orientation] { flex-direction: row; padding: 3px; border-radius: 16px; }
+  .demo-states .dl-segmented-control[data-orientation] .dl-segmented-control-item { border-radius: 13px; --dl-focus-bead-place: below; }
+}
 
 /* the demo total's bump as a let-go tip arrives */
 .demo-bump { animation: demo-bump .42s cubic-bezier(.3, 1.6, .5, 1); }

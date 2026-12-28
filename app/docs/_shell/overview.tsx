@@ -4,7 +4,7 @@
    landing shows this same page in a window. */
 
 import type { CSSProperties } from "react";
-import Link from "next/link";
+import { SiteLink } from "./site-link";
 import { addCommand } from "../../../registry/address";
 import { entryBySlug, READY } from "../../../registry/entries";
 import { pick } from "./picks";
@@ -41,7 +41,7 @@ export function Overview({ inside = false }: { inside?: boolean }) {
                 <div className="flex w-full flex-1 items-center justify-center"><Highlight slug={slug} /></div>
                 <div className="flex flex-col items-center gap-0.5 text-center">
                   <Name className="text-base font-medium">
-                    <Link href={`/docs/${slug}`} className="underline-offset-4 hover:underline">{title}</Link>
+                    <SiteLink href={`/docs/${slug}`} className="underline-offset-4 hover:underline">{title}</SiteLink>
                   </Name>
                   <p className="text-sm text-muted">{line}</p>
                 </div>

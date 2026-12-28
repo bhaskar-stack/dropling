@@ -4,7 +4,7 @@
    new tab, can be copied, and is read out as the way round the site. Point at one and the bead runs to it. The ink leaves
    as you press, not once the page has come, so it's always the first thing to answer. */
 
-import Link from "next/link";
+import { SiteLink } from "../docs/_shell/site-link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { mount } from "../../core/mount.js";
@@ -41,7 +41,7 @@ export function SiteNav() {
     <nav ref={root} aria-label="Site" className={`${PREFIX} land-nav`}>
       <svg className={`${PREFIX}-goo`} aria-hidden><g><line className={`${PREFIX}-neck`} /><rect className={`${PREFIX}-tail`} /><rect className={`${PREFIX}-indicator`} /></g></svg>
       {PAGES.map(([href, name]) => (
-        <Link key={href} href={href} className={`${PREFIX}-item`} data-at={at === href ? "" : undefined} aria-current={path === href ? "page" : undefined} onClick={(e) => press(e, href)}>{name}</Link>
+        <SiteLink key={href} href={href} className={`${PREFIX}-item`} data-at={at === href ? "" : undefined} aria-current={path === href ? "page" : undefined} onClick={(e) => press(e, href)}>{name}</SiteLink>
       ))}
     </nav>
   );

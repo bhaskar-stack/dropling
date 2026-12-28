@@ -4,7 +4,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
-import Link from "next/link";
+import { SiteLink } from "../../docs/_shell/site-link";
 import { Section } from "../../docs/_shell/page-parts";
 import { Reading } from "../../landing/shell";
 import { REPO } from "../../../registry/address.js";
@@ -55,7 +55,7 @@ export default function Terms() {
       </Section>
 
       <Section id="changes" title="Changes and questions">
-        <p className={text}>These terms may change, and the date above will change with them. What you&apos;ve already installed keeps the licence it came with. For questions, <a className={link} href={`https://github.com/${REPO}/issues`} target="_blank" rel="noopener noreferrer">open an issue on GitHub</a>. What the site knows about you is under <Link className={link} href="/privacy">Privacy</Link>.</p>
+        <p className={text}>These terms may change, and the date above will change with them. What you&apos;ve already installed keeps the licence it came with. For questions, <a className={link} href={`https://github.com/${REPO}/issues`} target="_blank" rel="noopener noreferrer">open an issue on GitHub</a>. What the site knows about you is under <SiteLink className={link} href="/privacy">Privacy</SiteLink>.</p>
       </Section>
     </Reading>
   );

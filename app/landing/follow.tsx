@@ -4,7 +4,7 @@
    from the bottom edge and stays there. The closing words have one of their own, the same size, and when that has come up
    to where this one stands, this one gives way to it. There's always one to press, and never two. */
 
-import Link from "next/link";
+import { SiteLink } from "../docs/_shell/site-link";
 import { useEffect, useRef } from "react";
 
 const BAR_PX = 57;    // under the bar at the top is out of sight too
@@ -21,5 +21,5 @@ export function Follow() {
     top.observe(first); end.observe(last);
     return () => { top.disconnect(); end.disconnect(); delete land.dataset.follow; };
   }, []);
-  return <div ref={box} className="land-follow"><Link className="land-go" href="/overview">Browse components</Link></div>;
+  return <div ref={box} className="land-follow"><SiteLink className="land-go" href="/overview">Browse components</SiteLink></div>;
 }
