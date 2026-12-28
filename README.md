@@ -1,12 +1,12 @@
 <p align="center">
-  <a href="https://dropling.dev"><img src="app/opengraph-image.png" width="800" alt="Dropling. Make it obvious what goes with what. A glossy black drop hangs over smooth white liquid that has risen to meet it, with rings spreading out around it."></a>
+  <a href="https://dropling.live"><img src="app/opengraph-image.png" width="800" alt="Dropling. Make it obvious what goes with what. A glossy black drop hangs over smooth white liquid that has risen to meet it, with rings spreading out around it."></a>
 </p>
 
 # Dropling
 
 React components that show people where they are, what they picked and where it went.
 
-They're made of goo, and the goo says something: days picked together join into one band, a menu grows out of its button, and what you delete drops into the bin in front of you. Try them all at [dropling.dev](https://dropling.dev).
+They're made of goo, and the goo says something: days picked together join into one band, a menu grows out of its button, and what you delete drops into the bin in front of you. Try them all at [dropling.live](https://dropling.live).
 
 ## Add one to your project
 
