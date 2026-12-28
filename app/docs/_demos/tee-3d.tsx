@@ -166,7 +166,8 @@ export function useTee3D(from: string, label: string) {
         uniforms.uTo.value.set(colour);
         if (still()) { uniforms.uFrom.value.set(colour); wake(); return; }
         shirt.updateMatrixWorld(true);
-        ray.setFromCamera(new T.Vector2((x / wrap.clientWidth) * 2 - 1, -(y / wrap.clientHeight) * 2 + 1), camera);
+        const at = wrap.getBoundingClientRect();   // as it is on the page, since a card may show the shirt larger
+        ray.setFromCamera(new T.Vector2((x / at.width) * 2 - 1, -(y / at.height) * 2 + 1), camera);
         let on = ray.intersectObjects(meshes, false)[0];
         if (!on) {
           // landed past the shirt's edge: splash where the middle of the shirt faces the camera instead
