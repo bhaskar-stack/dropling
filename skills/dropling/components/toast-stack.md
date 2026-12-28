@@ -3,7 +3,7 @@
 Toasts of a kind merge into one with a count, and pull apart to be read.
 
 ```bash
-npx shadcn@latest add https://dropling.live/r/toast-stack.json
+npx dropling add toast-stack
 ```
 
 ## Example

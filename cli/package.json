@@ -1,0 +1,13 @@
+{
+  "name": "dropling",
+  "version": "0.1.1",
+  "description": "Add Dropling components to your React project: npx dropling add slider",
+  "homepage": "https://dropling.live",
+  "repository": { "type": "git", "url": "git+https://github.com/bhaskar-stack/dropling.git", "directory": "cli" },
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "bin": { "dropling": "cli.js" },
+  "files": ["cli.js"],
+  "engines": { "node": ">=18" },
+  "keywords": ["react", "components", "shadcn", "motion", "ui"]
+}

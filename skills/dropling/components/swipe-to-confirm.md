@@ -3,7 +3,7 @@
 For an action that shouldn't happen by accident: drag the thumb all the way to confirm.
 
 ```bash
-npx shadcn@latest add https://dropling.live/r/swipe-to-confirm.json
+npx dropling add swipe-to-confirm
 ```
 
 ## Example

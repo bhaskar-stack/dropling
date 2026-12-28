@@ -3,7 +3,7 @@
 A small goo creature for every name, in twelve shapes: it breathes, blinks and watches the pointer.
 
 ```bash
-npx shadcn@latest add https://dropling.live/r/blob.json
+npx dropling add blob
 ```
 
 ## Example

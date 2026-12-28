@@ -17,10 +17,10 @@ React components installed as source into one `dropling/` folder. The goo is the
 ## Install
 
 ```bash
-npx shadcn@latest add https://dropling.live/r/slider.json https://dropling.live/r/switch.json
+npx dropling add slider switch
 ```
 
-It brings in everything the component needs, and works without a `components.json` or Tailwind. Files land in `dropling/`, or `src/dropling/` in a project with a `src` folder. Keep that layout: the files import each other by relative path. Keep `dropling/LICENSE` too; the licence asks for it.
+This runs shadcn, with `https://dropling.live/r/<name>.json` for each name. It brings in everything the component needs, and works without a `components.json` or Tailwind. Files land in `dropling/`, or `src/dropling/` in a project with a `src` folder. Keep that layout: the files import each other by relative path. Keep `dropling/LICENSE` too; the licence asks for it.
 
 Once per project:
 

@@ -3,7 +3,7 @@
 Light, dark or the system's, each shown as a small page: the new theme spreads out of the one you pick.
 
 ```bash
-npx shadcn@latest add https://dropling.live/r/theme-switcher.json
+npx dropling add theme-switcher
 ```
 
 ## Example

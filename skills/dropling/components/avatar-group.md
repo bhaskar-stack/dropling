@@ -3,7 +3,7 @@
 A stack of faces that fans out to show who's there, and shows people joining and leaving as it happens.
 
 ```bash
-npx shadcn@latest add https://dropling.live/r/avatar-group.json
+npx dropling add avatar-group
 ```
 
 ## Example

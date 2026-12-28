@@ -12,8 +12,11 @@ export const SITE = "https://dropling.live";
 /** Where one component is installed from: a file on the site with all its code in it (app/r). */
 export const itemUrl = (name) => `${SITE}/r/${name}.json`;
 
-/** The command that adds one component, or several. */
-export const addCommand = (...names) => `npx shadcn@latest add ${names.map(itemUrl).join(" ")}`;
+/** The command that adds one component, or several. It's our own small package on npm (cli/), which runs the one below. */
+export const addCommand = (...names) => `npx dropling add ${names.join(" ")}`;
+
+/** The same thing said to shadcn itself. */
+export const shadcnCommand = (...names) => `npx shadcn@latest add ${names.map(itemUrl).join(" ")}`;
 
 /** The command that gives a coding agent the guide. */
 export const GUIDE_COMMAND = `npx skills add ${REPO}`;
