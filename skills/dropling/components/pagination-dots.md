@@ -3,7 +3,7 @@
 Dots for a carousel or onboarding: the current one stretches toward the next, so you see which way you moved.
 
 ```bash
-npx shadcn@latest add https://dropling.live/r/pagination-dots.json
+npx dropling add pagination-dots
 ```
 
 ## Example

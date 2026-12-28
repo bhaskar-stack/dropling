@@ -3,7 +3,7 @@
 A date or a range, picked in a calendar that opens out of its field; a range reads as one band across the weeks.
 
 ```bash
-npx shadcn@latest add https://dropling.live/r/date-picker.json
+npx dropling add date-picker
 ```
 
 ## Example

@@ -3,7 +3,7 @@
 Shows where the item went: it flies into the cart and the count confirms it, no toast needed.
 
 ```bash
-npx shadcn@latest add https://dropling.live/r/add-to-cart.json
+npx dropling add add-to-cart
 ```
 
 ## Example

@@ -3,7 +3,7 @@
 Chips grouped by kind; drag one onto another group to move it there.
 
 ```bash
-npx shadcn@latest add https://dropling.live/r/chip-group.json
+npx dropling add chip-group
 ```
 
 ## Example

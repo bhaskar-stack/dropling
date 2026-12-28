@@ -3,7 +3,7 @@
 A count that grows out of its icon, so a new count is noticed without anything else moving.
 
 ```bash
-npx shadcn@latest add https://dropling.live/r/badge.json
+npx dropling add badge
 ```
 
 ## Example

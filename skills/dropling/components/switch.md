@@ -3,7 +3,7 @@
 On or off, with the change carried by the knob's move instead of a colour flip.
 
 ```bash
-npx shadcn@latest add https://dropling.live/r/switch.json
+npx dropling add switch
 ```
 
 ## Example

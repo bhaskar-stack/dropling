@@ -3,7 +3,7 @@
 A stepped dial: each stop holds until you turn past it, so you feel every step.
 
 ```bash
-npx shadcn@latest add https://dropling.live/r/dial.json
+npx dropling add dial
 ```
 
 ## Example

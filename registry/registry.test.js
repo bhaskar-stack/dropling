@@ -6,7 +6,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
-import { GUIDE_COMMAND, SITE, addCommand, itemUrl } from "./address.js";
+import { GUIDE_COMMAND, SITE, addCommand, itemUrl, shadcnCommand } from "./address.js";
+import { SITE as CLI_SITE, plan } from "../cli/cli.js";
 import { build, filesFor, loadItems } from "./build.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
@@ -61,9 +62,21 @@ test("every component can be fetched whole from the site", async () => {
   assert.equal((await get("nothing.json")).status, 404);
 });
 
+test("the short command runs the long one, from the same site, and lets nothing odd through", () => {
+  assert.equal(CLI_SITE, SITE);
+  assert.equal(read("cli/LICENSE"), read("LICENSE"));
+  const typed = (...names) => addCommand(...names).split(" ").slice(2);
+  assert.deepEqual(plan(typed("slider", "switch")), { run: shadcnCommand("slider", "switch").split(" ") });
+  assert.deepEqual(plan(["add", "slider", "--yes", "-o"]).run.slice(-2), ["--yes", "-o"]);
+  assert.deepEqual(plan(["add", "slider"], "pnpm/12.4.2 npm/? node/v26").run.slice(0, 2), ["pnpm", "dlx"]);
+  assert.deepEqual(plan(["add", "slider"], "bun/1.3.0 npm/? node/v24").run.slice(0, 2), ["bunx", "--bun"]);
+  for (const odd of [["add", "slider;ls"], ["add", "../x"], ["add", "slider", "--x=$(ls)"], ["remove", "slider"], ["add"]]) assert.ok(plan(odd).wrong, odd.join(" "));
+  assert.equal(plan([]).wrong, false);
+});
+
 test("the README has today's commands and address, and its links lead somewhere", () => {
   const text = read("README.md");
-  for (const said of [addCommand("slider"), GUIDE_COMMAND, SITE]) assert.ok(text.includes(said), `README.md doesn't say ${said}`);
+  for (const said of [addCommand("slider"), shadcnCommand("slider"), GUIDE_COMMAND, SITE]) assert.ok(text.includes(said), `README.md doesn't say ${said}`);
   for (const [, to] of text.matchAll(/(?:\]\(|src=")(?!https?:)([^)#"]+)/g)) assert.ok(read(to).length, `README.md → ${to}`);
 });
 

@@ -3,7 +3,7 @@
 The value grows out of the thumb, so you see where it comes from.
 
 ```bash
-npx shadcn@latest add https://dropling.live/r/slider.json
+npx dropling add slider
 ```
 
 ## Example

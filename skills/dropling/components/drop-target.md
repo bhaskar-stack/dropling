@@ -3,7 +3,7 @@
 Drag and drop where targets show they can take the item before you let go.
 
 ```bash
-npx shadcn@latest add https://dropling.live/r/drop-target.json
+npx dropling add drop-target
 ```
 
 ## Example

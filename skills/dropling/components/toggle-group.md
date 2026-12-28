@@ -3,7 +3,7 @@
 Neighbouring picks fuse into one band, like Monday to Wednesday in a week.
 
 ```bash
-npx shadcn@latest add https://dropling.live/r/toggle-group.json
+npx dropling add toggle-group
 ```
 
 ## Example

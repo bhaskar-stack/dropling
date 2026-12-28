@@ -8,6 +8,7 @@ import { CodeBlock } from "../../../docs/_shell/code-block";
 import { Command, Files } from "../../../docs/_shell/get";
 import { Section } from "../../../docs/_shell/page-parts";
 import type { Pick } from "../../../docs/_shell/picks";
+import { shadcnCommand } from "../../../../registry/address.js";
 
 export function Steps({ picks }: { picks: Pick[] }) {
   const [name, setName] = useState(picks[0].name), { title, files, code } = picks.find((p) => p.name === name)!;
@@ -16,6 +17,7 @@ export function Steps({ picks }: { picks: Pick[] }) {
       <Section id="add" title="1. Add a component" action={<div className="w-44"><Select aria-label="Component" options={picks.map((p) => ({ value: p.name, label: p.title }))} value={name} onValueChange={setName} /></div>}>
         <p className="text-sm text-muted text-pretty">Run its command in your project. These are a few to start with; every component has its own on its page.</p>
         <Command name={name} />
+        <p className="text-sm text-muted text-pretty">It runs shadcn for you. To run that yourself: <Code>{shadcnCommand(name)}</Code></p>
         <Files name={name} files={files} />
       </Section>
       <Section id="tokens" title="2. Bring in the colours, once">

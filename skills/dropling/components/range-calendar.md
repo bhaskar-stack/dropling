@@ -3,7 +3,7 @@
 The days in a range fuse into one band as you go, wrapping from one week to the next.
 
 ```bash
-npx shadcn@latest add https://dropling.live/r/range-calendar.json
+npx dropling add range-calendar
 ```
 
 ## Example
