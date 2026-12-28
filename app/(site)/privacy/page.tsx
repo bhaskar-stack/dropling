@@ -17,7 +17,7 @@ export default function Privacy() {
       <header>
         <h1>Privacy</h1>
         <p className="land-lead">No accounts, no cookies, no analytics and no ads.</p>
-        <p className="land-when">Last changed 23 December 2026</p>
+        <p className="land-when">Last changed 28 December 2026</p>
       </header>
 
       <Section id="browser" title="What stays in your browser">
@@ -26,7 +26,7 @@ export default function Privacy() {
       </Section>
 
       <Section id="host" title="What our host may see">
-        <p className={text}>Like any website, this one is served by a hosting company. It may keep standard logs of requests, such as your IP address, your browser and the page you asked for, to run the site and keep it secure.</p>
+        <p className={text}>This site is hosted by Vercel. Like any host, it may keep standard logs of requests, such as your IP address, your browser and the page you asked for, to run the site and keep it secure. What it does with them is in <a className={link} href="https://vercel.com/legal/privacy-notice" target="_blank" rel="noopener noreferrer">Vercel&apos;s privacy notice</a>.</p>
       </Section>
 
       <Section id="installing" title="Installing a component">
