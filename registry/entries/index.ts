@@ -10,6 +10,7 @@ import { switchEntry } from "./switch";
 import { segmentedControl } from "./segmented-control";
 import { themeSwitcherEntry } from "./theme-switcher";
 import { tabs } from "./tabs";
+import { sideNavEntry } from "./side-nav";
 import { rangeSlider } from "./range-slider";
 import { radioGroup } from "./radio-group";
 import { paginationDots } from "./pagination-dots";
@@ -64,7 +65,7 @@ export const RELATIONSHIPS: { name: Relationship; meaning: string }[] = [
   { name: "Letting go", meaning: "No longer together." },
 ];
 
-export const READY: DocsEntry[] = [slider, switchEntry, rangeSlider, stepperEntry, otpInputEntry, ratingEntry, swipeToConfirm, selectEntry, searchFieldEntry, fileUploadEntry, checkboxListEntry, passwordFieldEntry, tagInputEntry, colourSwatchesEntry, dialEntry, likeButtonEntry, reactionPickerEntry, datePickerEntry, composerEntry, toggleGroupEntry, rangeCalendarEntry, chipGroupEntry, dropTargetEntry, sortableListEntry, groupSelectEntry, addToCartEntry, avatarGroupEntry, segmentedControl, themeSwitcherEntry, tabs, radioGroup, paginationDots, progressStepsEntry, pullToRefreshEntry, toastStackEntry, badgeEntry, popoverEntry, deleteItemsEntry, actionButtonEntry, photoViewerEntry, expandableCardEntry, swarmEntry, taffyEntry, urchinEntry, shellEntry, beadEntry, lavaEntry, spikeEntry, huddleEntry, glazeEntry, knotEntry, blobEntry, mascotEntry, personaEntry];
+export const READY: DocsEntry[] = [slider, switchEntry, rangeSlider, stepperEntry, otpInputEntry, ratingEntry, swipeToConfirm, selectEntry, searchFieldEntry, fileUploadEntry, checkboxListEntry, passwordFieldEntry, tagInputEntry, colourSwatchesEntry, dialEntry, likeButtonEntry, reactionPickerEntry, datePickerEntry, composerEntry, toggleGroupEntry, rangeCalendarEntry, chipGroupEntry, dropTargetEntry, sortableListEntry, groupSelectEntry, addToCartEntry, avatarGroupEntry, segmentedControl, themeSwitcherEntry, tabs, radioGroup, sideNavEntry, paginationDots, progressStepsEntry, pullToRefreshEntry, toastStackEntry, badgeEntry, popoverEntry, deleteItemsEntry, actionButtonEntry, photoViewerEntry, expandableCardEntry, swarmEntry, taffyEntry, urchinEntry, shellEntry, beadEntry, lavaEntry, spikeEntry, huddleEntry, glazeEntry, knotEntry, blobEntry, mascotEntry, personaEntry];
 
 export type PlannedEntry = Pick<DocsEntry, "slug" | "title" | "category" | "relationships" | "summary">;
 
@@ -73,14 +74,14 @@ export const PLANNED: PlannedEntry[] = [];
 
 export const entryBySlug = (slug: string) => READY.find((e) => e.slug === slug);
 
-export interface NavItem { slug: string; title: string; ready: boolean }
+export interface NavItem { slug: string; title: string; ready: boolean; isNew?: boolean }
 export interface NavGroup { name: Category; items: NavItem[] }
 
 /** The sidebar: one group per kind, ready components first, then the rest in build order. */
 export function navGroups(): NavGroup[] {
-  const all = [...READY.map((e) => ({ ...e, ready: true })), ...PLANNED.map((e) => ({ ...e, ready: false }))];
+  const all = [...READY.map((e) => ({ ...e, ready: true })), ...PLANNED.map((e) => ({ ...e, ready: false, isNew: false }))];
   return CATEGORIES.map((name) => ({
     name,
-    items: all.filter((e) => e.category === name).map(({ slug, title, ready }) => ({ slug, title, ready })),
+    items: all.filter((e) => e.category === name).map(({ slug, title, ready, isNew }) => ({ slug, title, ready, isNew })),
   })).filter((g) => g.items.length > 0);
 }

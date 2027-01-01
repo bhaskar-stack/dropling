@@ -14,6 +14,8 @@ export interface DocsEntry {
   slug: string;
   title: string;
   category: Category;
+  /** Added since the launch: it has a tag beside its name in the sidebar. */
+  isNew?: boolean;
   /** The relationships the goo shows, the main one first (for planning; not shown on the site). */
   relationships: Relationship[];
   /** One line: what the goo means here. */

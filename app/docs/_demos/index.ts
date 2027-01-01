@@ -6,6 +6,7 @@ import * as slider from "./slider";
 import * as switchDemos from "./switch";
 import * as segmentedControl from "./segmented-control";
 import * as tabs from "./tabs";
+import * as sideNav from "./side-nav";
 import * as rangeSlider from "./range-slider";
 import * as radioGroup from "./radio-group";
 import * as paginationDots from "./pagination-dots";
@@ -79,6 +80,7 @@ export const DEMOS: Record<string, { Demos: ComponentType }> = {
   "segmented-control": segmentedControl,
   tabs,
   "radio-group": radioGroup,
+  "side-nav": sideNav,
   "pagination-dots": paginationDots,
   "progress-steps": progressSteps,
   "pull-to-refresh": pullToRefresh,

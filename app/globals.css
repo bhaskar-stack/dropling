@@ -137,6 +137,13 @@ html[data-site-accent="green"] .accent-picker[data-static] [data-accent-option="
 .motion-switch .dl-switch-goo g { transition: fill .2s ease, stroke .2s ease; }
 @media (prefers-reduced-motion: reduce) { .accent-picker-bead, .motion-switch label, .motion-switch .dl-switch-goo g { transition: none; } }
 
+/* the sidebar is the site's, not a demo: black and white whatever colour the demos are in, and on the page's own ground */
+.site-side-nav.dl-side-nav {
+  --dl-side-nav-ink: var(--site-color-fg);
+  --dl-color-accent: var(--site-color-fg);
+  --dl-color-ground: var(--site-color-bg);
+}
+
 /* the demo stage: plain, so the component is the only thing on it to look at */
 .demo-stage {
   background: var(--site-color-surface);

@@ -56,6 +56,7 @@ Every component, by what it's for. Open its page before using it: the example, p
 - [Pagination Dots](components/pagination-dots.md) (`pagination-dots`): Dots for a carousel or onboarding: the current one stretches toward the next, so you see which way you moved.
 - [Progress Steps](components/progress-steps.md) (`progress-steps`): Finished steps fuse into one bar, and the step you’re on hangs off its end.
 - [Pull to Refresh](components/pull-to-refresh.md) (`pull-to-refresh`): Pull to load new items, or tap the pill of waiting ones; each arrives in the list where you can see it.
+- [Side Nav](components/side-nav.md) (`side-nav`): A sidebar whose marker travels to the page you open, so you see which one you left.
 
 ## Selection
 
