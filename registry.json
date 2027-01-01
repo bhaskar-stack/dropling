@@ -2848,6 +2848,75 @@
       "docs": "Once per project:\n- Add import \"@/dropling/theme/tokens.css\"; where the app starts: app/layout.tsx in Next.js, src/main.tsx in Vite.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\n\"use client\";\n\nimport { useState } from \"react\";\nimport { Select } from \"@/dropling/components/select/select\";\n\nexport function Country() {\n  const [country, setCountry] = useState<string | null>(null);\n  return (\n    <Select\n      aria-label=\"Country\"\n      placeholder=\"Choose a country\"\n      options={[{ value: \"pt\", label: \"Portugal\" }, { value: \"es\", label: \"Spain\" }, { value: \"fr\", label: \"France\" }]}\n      value={country}\n      onValueChange={setCountry}\n    />\n  );\n}"
     },
     {
+      "name": "side-nav",
+      "type": "registry:item",
+      "title": "Side Nav",
+      "description": "A sidebar whose marker travels to the page you open, so you see which one you left. Use for: The sidebar of an app, a dashboard or a set of docs. A list of messages beside the one that’s open. Not for: Switching panels inside one page: use Tabs.",
+      "files": [
+        {
+          "path": "components/side-nav/side-nav.tsx",
+          "type": "registry:file",
+          "target": "dropling/components/side-nav/side-nav.tsx"
+        },
+        {
+          "path": "components/side-nav/side-nav.css",
+          "type": "registry:file",
+          "target": "dropling/components/side-nav/side-nav.css"
+        },
+        {
+          "path": "engines/side-nav.js",
+          "type": "registry:file",
+          "target": "dropling/engines/side-nav.js"
+        },
+        {
+          "path": "core/filter.js",
+          "type": "registry:file",
+          "target": "dropling/core/filter.js"
+        },
+        {
+          "path": "core/focus-bead.js",
+          "type": "registry:file",
+          "target": "dropling/core/focus-bead.js"
+        },
+        {
+          "path": "core/lifecycle.js",
+          "type": "registry:file",
+          "target": "dropling/core/lifecycle.js"
+        },
+        {
+          "path": "core/mount.js",
+          "type": "registry:file",
+          "target": "dropling/core/mount.js"
+        },
+        {
+          "path": "core/neck.js",
+          "type": "registry:file",
+          "target": "dropling/core/neck.js"
+        },
+        {
+          "path": "core/paint.js",
+          "type": "registry:file",
+          "target": "dropling/core/paint.js"
+        },
+        {
+          "path": "core/spring.js",
+          "type": "registry:file",
+          "target": "dropling/core/spring.js"
+        },
+        {
+          "path": "theme/tokens.css",
+          "type": "registry:file",
+          "target": "dropling/theme/tokens.css"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "dropling/LICENSE"
+        }
+      ],
+      "docs": "Once per project:\n- Add import \"@/dropling/theme/tokens.css\"; where the app starts: app/layout.tsx in Next.js, src/main.tsx in Vite.\n- With TypeScript, set \"allowJs\": true in the tsconfig: the engines are typed plain JS.\n- The example imports through an \"@/\" alias. Without one, use a relative path.\n\n\"use client\";\n\nimport Link from \"next/link\";\nimport { usePathname } from \"next/navigation\";\nimport { SideNav } from \"@/dropling/components/side-nav/side-nav\";\n\nexport function Sidebar() {\n  return (\n    <SideNav\n      aria-label=\"Studio\"\n      link={Link}\n      current={usePathname()}\n      groups={[\n        { items: [{ href: \"/\", label: \"Today\" }, { href: \"/classes\", label: \"Classes\", meta: 3 }] },\n        { title: \"Shop\", items: [{ href: \"/orders\", label: \"Orders\" }, { href: \"/gift-cards\", label: \"Gift cards\", badge: \"Soon\", disabled: true }] },\n      ]}\n    />\n  );\n}"
+    },
+    {
       "name": "slider",
       "type": "registry:item",
       "title": "Slider",

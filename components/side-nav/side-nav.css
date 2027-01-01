@@ -1,0 +1,182 @@
+/*
+  Side Nav. A rail of small dots down the side, one for each page, on a faint
+  line. The page you're on has a drop of ink on its dot and a soft wash behind
+  its name. Both are goo layers (engines/side-nav.js): the wash under the
+  names, the drop over the rail. Before the engine starts the same two are
+  drawn here, so the first paint is right.
+
+  With the rail off there's only the wash, across the whole row. A row with
+  more than a name in it (a message) is taller, with rounder corners and its
+  picture's corners to match.
+
+  The wash is solid, mixed from the ground. On a sidebar with a colour of its
+  own, set --dl-color-ground to that colour.
+*/
+
+.dl-side-nav {
+  --dl-side-nav-ink: var(--dl-color-ink);
+  --dl-side-nav-ground: var(--dl-color-ground, var(--dl-color-bg));
+  --dl-side-nav-wash: color-mix(in srgb, var(--dl-color-fg) 6%, var(--dl-side-nav-ground));
+  --dl-side-nav-dot: color-mix(in srgb, var(--dl-color-fg) 28%, var(--dl-side-nav-ground));
+  --dl-side-nav-line: color-mix(in srgb, var(--dl-color-fg) 11%, var(--dl-side-nav-ground));
+  --dl-side-nav-rail: 24px;      /* the column the dots run down the middle of */
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  min-width: 0;
+  color: var(--dl-color-fg);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.dl-side-nav-wash,
+.dl-side-nav-drop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.dl-side-nav-wash { z-index: -1; }
+.dl-side-nav-wash g { fill: var(--dl-side-nav-wash); stroke: var(--dl-side-nav-wash); }
+.dl-side-nav-drop g { fill: var(--dl-side-nav-ink); stroke: var(--dl-side-nav-ink); }
+.dl-side-nav :is(.dl-side-nav-wash, .dl-side-nav-drop) line { fill: none; stroke-width: 0; stroke-linecap: round; }
+.dl-side-nav :is(.dl-side-nav-wash, .dl-side-nav-drop) :is(rect, circle) { stroke: none; }
+
+.dl-side-nav-title {
+  margin: 0;
+  padding: 0 4px 8px;
+  color: var(--dl-color-muted);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.dl-side-nav-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* messages are taller, so they stand a little further apart */
+.dl-side-nav-list:has([data-tall]) { gap: 4px; }
+/* the line the dots sit on, from the middle of the first row to the middle of the last */
+.dl-side-nav-list::before {
+  content: "";
+  position: absolute;
+  inset-block: 16px;
+  inset-inline-start: calc(var(--dl-side-nav-rail) / 2 - .5px);
+  width: 1px;
+  background: var(--dl-side-nav-line);
+}
+
+.dl-side-nav-item { display: flex; align-items: center; }
+
+.dl-side-nav-dot {
+  position: relative;
+  flex: none;
+  width: 5px;
+  height: 5px;
+  margin-inline: calc((var(--dl-side-nav-rail) - 5px) / 2);
+  border-radius: 50%;
+  background: var(--dl-side-nav-dot);
+}
+
+.dl-side-nav-link {
+  /* the focus bead runs down beside the rail rather than on it, where it would look like the page you're on */
+  --dl-focus-bead-place: side;
+  --dl-focus-bead-gap: 19px;
+
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: color-mix(in srgb, var(--dl-color-fg) 75%, transparent);
+  text-decoration: none;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color .15s ease, background-color .15s ease;
+}
+/* the other way round the rail is on the right, and the bead has the left to itself */
+.dl-side-nav-link:dir(rtl) { --dl-focus-bead-gap: 3px; }
+.dl-side-nav-link:is(:hover, :focus-visible):not([aria-disabled], [aria-current]) {
+  background: color-mix(in srgb, var(--dl-color-fg) 4%, var(--dl-side-nav-ground));
+  color: var(--dl-color-fg);
+}
+.dl-side-nav-link[aria-current="page"] { color: var(--dl-color-fg); font-weight: 500; }
+.dl-side-nav-link[aria-disabled="true"] { color: color-mix(in srgb, var(--dl-color-muted) 70%, transparent); cursor: default; }
+
+.dl-side-nav-label { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.dl-side-nav-meta { flex: none; font-size: 12px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.dl-side-nav-icon { flex: none; display: grid; place-items: center; }
+
+/* without the rail */
+.dl-side-nav[data-rail="off"] .dl-side-nav-list::before { content: none; }
+.dl-side-nav[data-rail="off"] .dl-side-nav-title { padding-inline: 10px; }
+.dl-side-nav[data-rail="off"] .dl-side-nav-link { --dl-focus-bead-gap: 3px; gap: 12px; padding-block: 8px; }
+
+/* a message: who it's from and when, what it's about, and how it starts */
+.dl-side-nav .dl-side-nav-link[data-tall] { align-items: flex-start; padding: 8px 12px 8px 8px; border-radius: 16px; }
+.dl-side-nav-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.dl-side-nav-name { display: flex; align-items: baseline; gap: 8px; }
+.dl-side-nav-name .dl-side-nav-label { color: var(--dl-color-fg); font-weight: 500; }
+.dl-side-nav-name .dl-side-nav-label,
+.dl-side-nav-detail { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dl-side-nav-detail { font-size: 13px; font-weight: 400; line-height: 18px; }
+.dl-side-nav-preview {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 4px;
+  color: color-mix(in srgb, var(--dl-color-fg) 68%, transparent);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+/* the row's 16px corners, less the 8px it sits in from them */
+.dl-side-nav-link[data-tall] .dl-side-nav-icon {
+  overflow: hidden;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--dl-color-fg) 10%, var(--dl-side-nav-ground));
+  font-size: 13px;
+  font-weight: 500;
+}
+/* a step darker on the wash, or it would sink into it */
+.dl-side-nav-link[data-tall][aria-current="page"] .dl-side-nav-icon { background: color-mix(in srgb, var(--dl-color-fg) 15%, var(--dl-side-nav-ground)); }
+.dl-side-nav-link[data-tall] .dl-side-nav-icon > img { width: 100%; height: 100%; object-fit: cover; }
+
+.dl-side-nav-badge {
+  flex: none;
+  min-width: 18px;
+  padding: 0 5px;
+  border: 1px solid var(--dl-side-nav-line);
+  border-radius: 9px;
+  color: color-mix(in srgb, var(--dl-color-fg) 70%, transparent);
+  font-size: 10px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 16px;
+  text-align: center;
+}
+
+/* before the engine starts: the page you're on draws its own */
+.dl-side-nav:not([data-mounted]) .dl-side-nav-link[aria-current="page"] { background: var(--dl-side-nav-wash); }
+.dl-side-nav:not([data-mounted]) .dl-side-nav-item:has([aria-current="page"]) .dl-side-nav-dot { background: var(--dl-side-nav-ink); scale: 1.6; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dl-side-nav-link { transition: none; }
+}
