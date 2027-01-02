@@ -55,7 +55,7 @@ export function Shell({ children }: { children: ReactNode }) {
       {children}
       <footer className="land-foot">
         <Field />
-        <p>© 2026 Bhaskar Tiwari. Free to use, not to resell.</p>
+        <p>© 2027 Bhaskar Tiwari. Free to use, not to resell.</p>
         <a className="land-by" href={X} target="_blank" rel="noopener noreferrer" aria-label="Built by Bhaskar, on X, opens in a new tab"><Image src={bhaskar} alt="" width={28} height={28} unoptimized />Built by Bhaskar</a>
         <nav aria-label="More"><SiteLink href="/overview">Components</SiteLink><SiteLink href="/docs/installation">How to use</SiteLink><SiteLink href="/privacy">Privacy</SiteLink><SiteLink href="/terms">Terms of Use</SiteLink><a className="land-foot-github" href={GITHUB} target="_blank" rel="noopener noreferrer" aria-label="GitHub, opens in a new tab">GitHub</a></nav>
       </footer>
